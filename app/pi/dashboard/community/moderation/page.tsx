@@ -5,6 +5,12 @@ import CyberTrustNavigation from "@/components/pi/CyberTrustNavigation";
 import { ArrowLeft, Flag, RefreshCw, ShieldCheck, Eye, CheckCircle2, Clock3, XCircle } from "lucide-react";
 import Link from "next/link";
 
+type AuditEvent = {
+  id: string; moderator_pi_uid: string; moderator_username: string; action: string;
+  topic_id: string | null; reply_id: string | null; report_id: string | null;
+  details: Record<string, unknown>; created_at: string;
+};
+
 type Report = {
   id: string; reporter_pi_uid: string; topic_id: string | null; reply_id: string | null;
   reason: string; details: string | null; status: string; created_at: string;
@@ -25,6 +31,9 @@ export default function PioneerCommunityModerationPage() {
   const [busy, setBusy] = useState("");
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
+  const [view, setView] = useState<"reports" | "activity">("reports");
+  const [events, setEvents] = useState<AuditEvent[]>([]);
+  const [historyLoading, setHistoryLoading] = useState(false);
 
   const load = useCallback(async () => {
     setLoading(true); setError("");
@@ -41,6 +50,22 @@ export default function PioneerCommunityModerationPage() {
   }, [status]);
 
   useEffect(() => { void load(); }, [load]);
+
+  const loadHistory = useCallback(async () => {
+    setHistoryLoading(true); setError("");
+    try {
+      const response = await fetch("/api/pi/community/moderation?history=1", {
+        credentials: "same-origin", cache: "no-store"
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.error || "The activity history could not be loaded.");
+      setEvents(Array.isArray(data.events) ? data.events : []);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "The activity history could not be loaded.");
+    } finally { setHistoryLoading(false); }
+  }, []);
+
+  useEffect(() => { if (view === "activity") void loadHistory(); }, [view, loadHistory]);
 
   async function updateReport(reportId: string, nextStatus: "reviewing" | "resolved" | "dismissed") {
     if (busy) return;
@@ -99,7 +124,11 @@ export default function PioneerCommunityModerationPage() {
           <p>Review member reports and manage the status of reported discussions and replies.</p>
         </header>
 
-        <section className="ct-mod-panel">
+        <div className="ct-mod-view-tabs" role="tablist" aria-label="Moderation views">
+          <button role="tab" aria-selected={view === "reports"} className={view === "reports" ? "active" : ""} onClick={() => setView("reports")}>Report queue</button>
+          <button role="tab" aria-selected={view === "activity"} className={view === "activity" ? "active" : ""} onClick={() => setView("activity")}>Activity history</button>
+        </div>
+        {view === "reports" ? <section className="ct-mod-panel">
           <div className="ct-mod-toolbar">
             <div><h2>Report queue</h2><p>Reports are visible only to explicitly authorized moderators.</p></div>
             <button className="ct-mod-refresh" onClick={() => void load()} disabled={loading}><RefreshCw size={15}/> Refresh</button>
@@ -145,7 +174,29 @@ export default function PioneerCommunityModerationPage() {
               </article>;
             })}</div>
           }
-        </section>
+        </section> : <section className="ct-mod-panel">
+          <div className="ct-mod-toolbar">
+            <div><h2>Moderation activity</h2><p>Recent actions performed by authorized CyberTrust moderators.</p></div>
+            <button className="ct-mod-refresh" onClick={() => void loadHistory()} disabled={historyLoading}><RefreshCw size={15}/> Refresh</button>
+          </div>
+          {error && <div className="ct-mod-message error" role="alert">{error}</div>}
+          {historyLoading ? <div className="ct-mod-empty">Loading moderation activity…</div> :
+            events.length === 0 ? <div className="ct-mod-empty"><ShieldCheck size={24}/><strong>No activity recorded yet</strong><span>Moderator actions will appear here as they happen.</span></div> :
+            <div className="ct-mod-list">{events.map(event => <article className="ct-mod-report" key={event.id}>
+              <div className="ct-mod-report-top">
+                <span className="ct-mod-reason"><ShieldCheck size={14}/>{event.action.replaceAll("_"," ")}</span>
+                <span className="ct-mod-meta">{dateLabel(event.created_at)}</span>
+              </div>
+              <div className="ct-mod-content">Performed by <strong>{event.moderator_username}</strong></div>
+              <div className="ct-mod-meta">
+                {event.topic_id ? "Discussion: " + event.topic_id : ""}
+                {event.reply_id ? "Reply: " + event.reply_id : ""}
+                {event.report_id ? "Report: " + event.report_id : ""}
+              </div>
+              {Object.keys(event.details || {}).length > 0 && <div className="ct-mod-details"><strong>Action details</strong><p>{JSON.stringify(event.details, null, 2)}</p></div>}
+            </article>)}</div>
+          }
+        </section>}
       </div>
     </main>
     <style jsx>{`
@@ -156,6 +207,9 @@ export default function PioneerCommunityModerationPage() {
       .ct-mod-hero{margin-bottom:30px}.ct-mod-kicker{display:flex;align-items:center;gap:8px;color:#69d6cb;font-size:11px;font-weight:800;letter-spacing:.13em}
       .ct-mod-hero h1{font-size:clamp(28px,4vw,40px);letter-spacing:-.04em;margin:12px 0 8px;color:#f2ffff}
       .ct-mod-hero p,.ct-mod-toolbar p{margin:0;color:#9bb4bd;font-size:14px;line-height:1.65}
+      .ct-mod-view-tabs{display:flex;gap:8px;margin:0 0 14px}
+      .ct-mod-view-tabs button{border:1px solid #285361;border-radius:9px;background:transparent;color:#9dbac1;padding:10px 14px;font-size:12px;font-weight:750;cursor:pointer}
+      .ct-mod-view-tabs button.active{background:#164b52;border-color:#3c9c91;color:#9bf0e3}
       .ct-mod-panel{border:1px solid #1e4652;border-radius:18px;background:linear-gradient(145deg,#0d2633,#091d29);padding:24px}
       .ct-mod-toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px}.ct-mod-toolbar h2{margin:0 0 5px;font-size:19px}
       .ct-mod-refresh,.ct-mod-filters button,.ct-mod-actions button{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid #285361;border-radius:9px;background:#102f3c;color:#d7eeee;padding:9px 12px;font-size:12px;font-weight:700;cursor:pointer}
