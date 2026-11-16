@@ -880,7 +880,7 @@ export default function CyberTrustAdventureEpisodePage() {
                       <div className={generalStyles.feedbackCopy}>
                         <span>{savedAnswer.isCorrect ? "DECISION CONFIRMED" : "SECURITY REVIEW"}</span>
                         <strong>{savedAnswer.isCorrect ? "You spotted the safer move." : "Review the signal you missed."}</strong>
-                        <small>{savedAnswer.selectedIndex !== null && challenge.options[savedAnswer.selectedIndex] ? `Your choice: ${typeof challenge.options[savedAnswer.selectedIndex] === "string" ? challenge.options[savedAnswer.selectedIndex] : challenge.options[savedAnswer.selectedIndex].label}` : "Your response has been recorded."}</small>
+                        <small>{savedAnswer.selectedIndex !== null && challenge.options[savedAnswer.selectedIndex] ? `Your choice: ${(() => { const choice = challenge.options[savedAnswer.selectedIndex!]; return typeof choice === "string" ? choice : choice.label; })()}` : "Your response has been recorded."}</small>
                       </div>
                       <div className={generalStyles.feedbackXp}><span>RISK</span><strong>{savedAnswer.riskScore}/100</strong></div>
                     </section>
