@@ -47,6 +47,13 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ matc
     const context = await loadContext(req, matchId);
     if ("error" in context) return context.error;
     const { match, session, client } = context;
+    if (match.status === "active" && match.ends_at && Date.now() >= new Date(match.ends_at).getTime()) {
+      const { error: finishError } = await client.from("cybertrust_pi_competition_matches")
+        .update({ status: "completed", completed_at: new Date().toISOString() })
+        .eq("id", match.id).eq("status", "active");
+      if (finishError) throw finishError;
+      match.status = "completed";
+    }
     if (match.status !== "active" && match.status !== "completed")
       return fail("The match is not active yet. Both players must be ready first.", 409);
     if (!match.challenge_path_id) return fail("No challenge path is assigned to this match.", 409);
