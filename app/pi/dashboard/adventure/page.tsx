@@ -107,13 +107,13 @@ export default function CyberTrustAdventurePage() {
 
         {data && <section className={styles.progressOverview} aria-label="Your CyberTrust adventure progress">
           <div className={styles.overviewHeading}>
-            <div><div className={styles.label}>PIONEER FIELD RECORD</div><h2>Your adventure at a glance</h2></div>
-            <span className={styles.savedIndicator}><ShieldCheck size={14}/> Pi progress connected</span>
+            <div><div className={styles.label}>FIELD RECORD</div><h2>Your progress at a glance</h2></div>
+            <span className={styles.savedIndicator}><ShieldCheck size={14}/> Progress saved</span>
           </div>
           <div className={styles.overviewStats}>
             <div className={styles.overviewStat}><span className={styles.statIcon}><CheckCircle2 size={18}/></span><strong>{data.totals.completedEpisodes}<small>/{data.totals.episodes}</small></strong><span>Episodes completed</span></div>
             <div className={styles.overviewStat}><span className={styles.statIcon}><Target size={18}/></span><strong>{Math.max(0,data.totals.episodes-data.totals.completedEpisodes)}</strong><span>Episodes remaining</span></div>
-            <div className={styles.overviewStat}><span className={styles.statIcon}><Zap size={18}/></span><strong>{data.totals.totalXp.toLocaleString()}</strong><span>Adventure XP earned</span></div>
+            <div className={styles.overviewStat}><span className={styles.statIcon}><Zap size={18}/></span><strong>{data.totals.totalXp.toLocaleString()}</strong><span>Total XP earned</span></div>
           </div>
           <div className={styles.overviewFooter}>
             <div className={styles.overviewTrack}><span style={{width:`${data.totals.episodes ? (data.totals.completedEpisodes/data.totals.episodes)*100 : 0}%`}}/></div>
@@ -127,11 +127,14 @@ export default function CyberTrustAdventurePage() {
         {data && data.campaigns.length > 0 && <div className={styles.campaignList}>
           {data.campaigns.map((campaign, campaignIndex) => {
             const completed = campaign.episodes.filter((episode) => episode.progress.status === "completed").length;
+            const seasonComplete = campaign.episodes.length > 0 && completed === campaign.episodes.length;
+            const seasonXpEarned = campaign.episodes.reduce((sum, episode) => sum + episode.progress.xp_earned, 0);
+            const nextCampaign = data.campaigns[campaignIndex + 1];
             const previousCampaign = data.campaigns[campaignIndex - 1];
             const previousComplete = !previousCampaign || (previousCampaign.episodes.length > 0 && previousCampaign.episodes.every((episode) => episode.progress.status === "completed"));
             const unlocked = campaignIndex === 0 || previousComplete;
             const active = unlocked && completed < campaign.episodes.length;
-            return <section className={`${styles.campaign} ${completed === campaign.episodes.length && campaign.episodes.length ? styles.campaignCompleted : active ? styles.campaignActive : styles.campaignLocked}`} key={campaign.id}>
+            return <section className={`${styles.campaign} ${seasonComplete ? styles.campaignCompleted : active ? styles.campaignActive : styles.campaignLocked}`} key={campaign.id}>
               <div className={styles.campaignHeader}>
                 <div className={styles.campaignNumber}>{unlocked ? String(campaignIndex + 1).padStart(2, "0") : <LockKeyhole size={21}/>}</div>
                 <div className={styles.campaignTitle}>
@@ -142,9 +145,17 @@ export default function CyberTrustAdventurePage() {
                 <div className={styles.campaignXP}><Zap size={15}/><strong>{campaign.completion_xp}</strong><span>XP</span></div>
               </div>
               <div className={styles.campaignProgress}>
-                <div><span>{completed}/{campaign.episodes.length} episodes completed</span><strong>{campaign.episodes.reduce((sum,episode)=>sum+episode.progress.xp_earned,0).toLocaleString()} XP earned</strong></div>
+                <div><span>{completed}/{campaign.episodes.length} episodes completed</span><strong>{seasonXpEarned.toLocaleString()} XP earned</strong></div>
                 <div className={styles.progressTrack}><span style={{width:`${campaign.episodes.length?(completed/campaign.episodes.length)*100:0}%`}}/></div>
               </div>
+              {seasonComplete && <div className={styles.unlockCelebration}>
+                <span className={styles.unlockIcon}><Award size={21}/></span>
+                <span className={styles.unlockCopy}>
+                  <strong>{nextCampaign ? "SEASON COMPLETE · NEXT SEASON UNLOCKED" : "SEASON COMPLETE · ADVENTURE MILESTONE"}</strong>
+                  <small>{nextCampaign ? `You completed every episode in ${campaign.title}. ${nextCampaign.title} is now available.` : `You completed every episode in ${campaign.title}. Your CyberTrust Adventure record has been updated.`}</small>
+                </span>
+                {nextCampaign && <ArrowRight className={styles.unlockArrow} size={19}/>}
+              </div>}
               <div className={styles.episodeMeta}><span><MapPin size={14}/>{campaign.region || "Everyday digital life"}</span><span>{campaign.episodes.length} episodes</span></div>
               <div className={styles.missionList}>
                 {campaign.episodes.map((episode, index) => {
