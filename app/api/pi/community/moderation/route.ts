@@ -1,0 +1,111 @@
+import { createHmac, timingSafeEqual } from "node:crypto";
+import { createClient } from "@supabase/supabase-js";
+import { NextRequest, NextResponse } from "next/server";
+
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+type Session = { uid: string; username: string; exp: number };
+const COOKIE = "cybertrust_pi_session";
+const STATUSES = ["reviewing", "resolved", "dismissed"] as const;
+
+function fail(message: string, status: number) {
+  return NextResponse.json({ error: message }, { status, headers: { "Cache-Control": "no-store" } });
+}
+function readSession(value?: string): Session | null {
+  const secret = process.env.PI_SESSION_SECRET;
+  if (!value || !secret || secret.length < 32) return null;
+  try {
+    const [encoded, signature] = value.split(".");
+    if (!encoded || !signature) return null;
+    const expected = createHmac("sha256", secret).update(encoded).digest("base64url");
+    const a = Buffer.from(signature), b = Buffer.from(expected);
+    if (a.length !== b.length || !timingSafeEqual(a, b)) return null;
+    const payload = JSON.parse(Buffer.from(encoded, "base64url").toString("utf8")) as Session;
+    return typeof payload.uid === "string" && typeof payload.username === "string" &&
+      typeof payload.exp === "number" && payload.exp > Math.floor(Date.now() / 1000) ? payload : null;
+  } catch { return null; }
+}
+function admin() {
+  const url = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key = process.env.SUPABASE_SECRET_KEY;
+  if (!url || !key) throw new Error("Community storage is not configured.");
+  return createClient(url, key, { auth: { autoRefreshToken: false, persistSession: false, detectSessionInUrl: false } });
+}
+async function moderator(request: NextRequest) {
+  const session = readSession(request.cookies.get(COOKIE)?.value);
+  if (!session) return { response: fail("Your Pi session has expired. Sign in with Pi again.", 401) };
+  const db = admin();
+  const { data: profile, error: profileError } = await db.from("cybertrust_pi_profiles")
+    .select("pi_uid").eq("pi_uid", session.uid).maybeSingle();
+  if (profileError) throw profileError;
+  if (!profile) return { response: fail("Your Pi profile could not be verified.", 403) };
+  const { data: membership, error } = await db.from("cybertrust_pi_community_moderators")
+    .select("pi_uid").eq("pi_uid", session.uid).eq("is_active", true).maybeSingle();
+  if (error) throw error;
+  if (!membership) return { response: fail("You are not authorized to access community moderation.", 403) };
+  return { db, session };
+}
+
+export async function GET(request: NextRequest) {
+  try {
+    const auth = await moderator(request);
+    if (auth.response) return auth.response;
+    const status = request.nextUrl.searchParams.get("status") || "open";
+    if (!["open", "reviewing", "resolved", "dismissed", "all"].includes(status))
+      return fail("Choose a valid report status.", 400);
+    let query = auth.db!.from("cybertrust_pi_community_reports")
+      .select("id,reporter_pi_uid,topic_id,reply_id,reason,details,status,created_at")
+      .order("created_at", { ascending: false }).limit(100);
+    if (status !== "all") query = query.eq("status", status);
+    const { data: reports, error } = await query;
+    if (error) throw error;
+    const topicIds = [...new Set((reports || []).map(r => r.topic_id).filter(Boolean))] as string[];
+    const replyIds = [...new Set((reports || []).map(r => r.reply_id).filter(Boolean))] as string[];
+    const [{ data: topics, error: topicError }, { data: replies, error: replyError }] = await Promise.all([
+      topicIds.length ? auth.db!.from("cybertrust_pi_community_topics")
+        .select("id,pi_uid,pi_username,title,content,status,is_pinned").in("id", topicIds) : Promise.resolve({ data: [], error: null }),
+      replyIds.length ? auth.db!.from("cybertrust_pi_community_replies")
+        .select("id,topic_id,pi_uid,pi_username,content,status").in("id", replyIds) : Promise.resolve({ data: [], error: null }),
+    ]);
+    if (topicError) throw topicError;
+    if (replyError) throw replyError;
+    const topicMap = new Map((topics || []).map(item => [item.id, item]));
+    const replyMap = new Map((replies || []).map(item => [item.id, item]));
+    return NextResponse.json({
+      reports: (reports || []).map(report => ({
+        ...report,
+        target: report.topic_id ? { type: "topic", content: topicMap.get(report.topic_id) || null }
+          : { type: "reply", content: replyMap.get(report.reply_id) || null },
+      })),
+    }, { headers: { "Cache-Control": "private, no-store" } });
+  } catch (error) {
+    console.error("[Pi Community] Moderation queue failed:", error);
+    return fail("The moderation queue could not be loaded.", 503);
+  }
+}
+
+export async function PATCH(request: NextRequest) {
+  const origin = request.headers.get("origin");
+  if (origin && origin !== request.nextUrl.origin) return fail("Request origin was not accepted.", 403);
+  try {
+    const auth = await moderator(request);
+    if (auth.response) return auth.response;
+    let body: unknown;
+    try { body = await request.json(); } catch { return fail("Provide a valid moderation action.", 400); }
+    if (!body || typeof body !== "object" || Array.isArray(body)) return fail("Provide a valid moderation action.", 400);
+    const input = body as Record<string, unknown>;
+    const id = typeof input.reportId === "string" ? input.reportId : "";
+    const status = typeof input.status === "string" ? input.status : "";
+    if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id))
+      return fail("The report identifier is invalid.", 400);
+    if (!(STATUSES as readonly string[]).includes(status)) return fail("Choose reviewing, resolved, or dismissed.", 400);
+    const { data, error } = await auth.db!.from("cybertrust_pi_community_reports")
+      .update({ status }).eq("id", id).select("id,status").maybeSingle();
+    if (error) throw error;
+    if (!data) return fail("That report could not be found.", 404);
+    return NextResponse.json({ report: data }, { headers: { "Cache-Control": "no-store" } });
+  } catch (error) {
+    console.error("[Pi Community] Moderation update failed:", error);
+    return fail("The moderation action could not be completed.", 503);
+  }
+}
