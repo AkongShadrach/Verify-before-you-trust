@@ -7,6 +7,7 @@ import { Trophy, Users, Swords, Medal, ArrowRight, ShieldCheck, Crown, Activity,
 
 type PiUser = { uid: string; username: string };
 type PiProgress = { total_xp: number; current_level: number; current_streak?: number };
+type Leader = { rank: number; pi_uid: string; username: string; total_xp: number; current_level: number; current_streak: number; is_current_user: boolean };
 
 const competitionAreas = [
   { title: "Challenge a Friend", description: "Find another CyberTrust pioneer, send a competition invitation and compete head-to-head.", href: "/pi/dashboard/competition/invitations", label: "Find a competitor", Icon: Swords, tag: "INDIVIDUAL" },
@@ -20,6 +21,10 @@ export default function CyberTrustCompetitionPage() {
   const [progress, setProgress] = useState<PiProgress | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [leaders, setLeaders] = useState<Leader[]>([]);
+  const [myRank, setMyRank] = useState<Leader | null>(null);
+  const [leaderboardLoading, setLeaderboardLoading] = useState(true);
+  const [leaderboardError, setLeaderboardError] = useState("");
 
   async function load() {
     setLoading(true);
@@ -37,7 +42,23 @@ export default function CyberTrustCompetitionPage() {
     }
   }
 
-  useEffect(() => { void load(); }, []);
+  async function loadLeaderboard() {
+    setLeaderboardLoading(true);
+    setLeaderboardError("");
+    try {
+      const response = await fetch("/api/pi/competition/leaderboard", { credentials: "same-origin", cache: "no-store" });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.error || "The leaderboard could not be loaded.");
+      setLeaders(data.leaders ?? []);
+      setMyRank(data.currentPlayer ?? null);
+    } catch (err) {
+      setLeaderboardError(err instanceof Error ? err.message : "The leaderboard could not be loaded.");
+    } finally {
+      setLeaderboardLoading(false);
+    }
+  }
+
+  useEffect(() => { void load(); void loadLeaderboard(); }, []);
 
   return <div className="ct-competition-app">
     <CyberTrustNavigation />
@@ -75,9 +96,22 @@ export default function CyberTrustCompetitionPage() {
           </article>)}
         </section>
 
-        <section className="ct-competition-leaderboard">
-          <div className="ct-competition-leaderboard-icon"><Crown size={22}/></div>
-          <div><span className="ct-competition-stat-label">PIONEER RANKINGS</span><h2>Competition leaderboard</h2><p>See how CyberTrust pioneers rank across the network. The dedicated Pi leaderboard will be connected to CyberTrust competition records as the individual and team competition workflows are brought online.</p></div>
+        <section className="ct-pi-leaderboard">
+          <div className="ct-pi-leaderboard-head">
+            <div><span className="ct-competition-stat-label">PIONEER RANKINGS</span><h2>CyberTrust leaderboard</h2><p>Rankings are based on XP recorded against verified Pi identities.</p></div>
+            <button type="button" onClick={() => void loadLeaderboard()} disabled={leaderboardLoading}><RefreshCw size={15} className={leaderboardLoading ? "ct-pi-spin" : ""}/> Refresh</button>
+          </div>
+          {myRank && <div className="ct-pi-my-rank"><div><span>YOUR CURRENT RANK</span><strong>#{myRank.rank}</strong></div><div><span>YOUR XP</span><strong>{myRank.total_xp.toLocaleString()}</strong></div><div><span>LEVEL</span><strong>{myRank.current_level}</strong></div></div>}
+          {leaderboardLoading ? <div className="ct-pi-leader-state">Loading pioneer rankings…</div> :
+            leaderboardError ? <div className="ct-pi-leader-state"><strong>Rankings are temporarily unavailable.</strong><span>{leaderboardError}</span><button type="button" onClick={() => void loadLeaderboard()}>Try again</button></div> :
+            leaders.length === 0 ? <div className="ct-pi-leader-state"><strong>The leaderboard is ready for its first pioneers.</strong><span>Complete CyberTrust learning and security activities to earn XP and appear here.</span></div> :
+            <div className="ct-pi-leader-list">{leaders.map((leader) => <article className={leader.is_current_user ? "is-you" : ""} key={leader.pi_uid}>
+              <span className={"ct-pi-leader-rank " + (leader.rank <= 3 ? "top" : "")}>{leader.rank === 1 ? <Crown size={17}/> : leader.rank}</span>
+              <span className="ct-pi-leader-avatar">{leader.username.slice(0,1).toUpperCase()}</span>
+              <span className="ct-pi-leader-person"><strong>{leader.username}{leader.is_current_user ? " (You)" : ""}</strong><small>Level {leader.current_level} · {leader.current_streak} day streak</small></span>
+              <strong className="ct-pi-leader-xp">{leader.total_xp.toLocaleString()} <small>XP</small></strong>
+            </article>)}</div>}
+          <p className="ct-pi-leader-foot">{leaders.length ? `Showing top ${leaders.length} pioneers · ${myRank ? "Your position is highlighted." : "Your rank will appear after your first XP activity."}` : "XP rankings refresh from CyberTrust progress records."}</p>
         </section>
       </div>
     </main>
@@ -97,8 +131,9 @@ export default function CyberTrustCompetitionPage() {
       .ct-competition-card-top{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px}.ct-competition-card-icon{width:48px;height:48px;border-radius:14px;background:#153f48;border:1px solid #28616a;color:#69d6cb;display:grid;place-items:center}.ct-competition-tag{font-size:9px;letter-spacing:.1em;color:#79b8b5;font-weight:900;text-align:right}
       .ct-competition-card h3{font-size:21px;color:#e5f5f3;margin:19px 0 8px}.ct-competition-card p{font-size:13px;line-height:1.7;color:#91b0b7;margin:0 0 20px;flex:1}.ct-competition-card>a{display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:#69d6cb;font-size:12px;font-weight:900}
       .ct-competition-leaderboard{display:flex;align-items:flex-start;gap:16px;margin-top:16px;padding:22px;border:1px solid #28535b;border-radius:18px;background:linear-gradient(120deg,#103440,#0b2632)}.ct-competition-leaderboard-icon{width:46px;height:46px;flex:0 0 46px;border-radius:14px;background:#19484b;color:#e7cb76;display:grid;place-items:center}.ct-competition-leaderboard h2{font-size:20px;color:#e6f5f3;margin:5px 0}.ct-competition-leaderboard p{font-size:12px;line-height:1.7;color:#91b0b7;margin:0;max-width:800px}
+      .ct-pi-leaderboard{margin-top:16px;padding:22px;border:1px solid #28535b;border-radius:18px;background:linear-gradient(120deg,#103440,#0b2632)}.ct-pi-leaderboard-head{display:flex;align-items:center;justify-content:space-between;gap:14px}.ct-pi-leaderboard-head h2{font-size:23px;color:#e6f5f3;margin:6px 0}.ct-pi-leaderboard-head p{font-size:12px;color:#91b0b7;margin:0}.ct-pi-leaderboard-head button,.ct-pi-leader-state button{display:flex;align-items:center;gap:7px;border:1px solid #35636a;background:#123642;color:#b8f1e7;border-radius:10px;padding:9px 12px;font-size:12px;font-weight:800}.ct-pi-spin{animation:ct-pi-rotate 1s linear infinite}@keyframes ct-pi-rotate{to{transform:rotate(360deg)}}.ct-pi-my-rank{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:17px 0}.ct-pi-my-rank>div{padding:12px;border-radius:12px;background:#123440;border:1px solid #28545c;display:grid;gap:5px}.ct-pi-my-rank span{font-size:9px;letter-spacing:.1em;color:#69d6cb;font-weight:900}.ct-pi-my-rank strong{font-size:22px;color:#e5f7f3}.ct-pi-leader-list{display:grid;gap:7px;margin-top:17px}.ct-pi-leader-list article{display:grid;grid-template-columns:32px 38px minmax(0,1fr) auto;align-items:center;gap:10px;padding:11px;border:1px solid #204650;border-radius:12px;background:#0c2632;min-width:0}.ct-pi-leader-list article.is-you{border-color:#4acdb5;background:#103b3d}.ct-pi-leader-rank{display:grid;place-items:center;color:#9bb8bd;font-weight:900}.ct-pi-leader-rank.top{color:#e7cb76}.ct-pi-leader-avatar{width:36px;height:36px;display:grid;place-items:center;border-radius:50%;background:#17464d;border:1px solid #32746f;color:#8be4d5;font-weight:900}.ct-pi-leader-person{display:grid;gap:4px;min-width:0}.ct-pi-leader-person strong{color:#e5f5f3;font-size:13px;overflow-wrap:anywhere}.ct-pi-leader-person small{color:#8eafb5;font-size:10px}.ct-pi-leader-xp{color:#e7cb76;font-size:13px;white-space:nowrap}.ct-pi-leader-xp small{font-size:9px;color:#a9bfc0}.ct-pi-leader-state{display:grid;justify-items:center;gap:8px;padding:35px 12px;text-align:center;color:#9bb8bd;font-size:12px}.ct-pi-leader-state strong{color:#dff4ef;font-size:14px}.ct-pi-leader-foot{margin:14px 0 0;color:#7fa4aa;font-size:10px;text-align:center}
       .ct-competition-error{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 15px;border:1px solid #704a4d;background:#351f29;color:#f0bec4;border-radius:12px;margin:-18px 0 25px;font-size:12px}.ct-competition-error button{display:inline-flex;align-items:center;gap:7px;border:1px solid #a46b73;background:#4a2b36;color:#f5cbd0;border-radius:8px;padding:8px 10px;font-weight:800}
-      @media(max-width:900px){.ct-competition-main{margin-left:0;padding:82px 18px 48px}}@media(max-width:620px){.ct-competition-main{padding:76px 14px 42px}.ct-competition-hero{border-radius:20px;padding:22px 18px}.ct-competition-hero-grid{grid-template-columns:1fr}.ct-competition-emblem{display:none}.ct-competition-stats{gap:8px}.ct-competition-stats article{padding:13px 10px}.ct-competition-stats small{font-size:9px}.ct-competition-grid{grid-template-columns:1fr}.ct-competition-card{padding:19px}.ct-competition-section-head h2{font-size:23px}.ct-competition-leaderboard{padding:17px}.ct-competition-error{align-items:flex-start;flex-direction:column}}
+      @media(max-width:900px){.ct-competition-main{margin-left:0;padding:82px 18px 48px}}@media(max-width:620px){.ct-competition-main{padding:76px 14px 42px}.ct-pi-leaderboard{padding:16px}.ct-pi-leaderboard-head{align-items:flex-start}.ct-pi-my-rank{gap:6px}.ct-pi-my-rank>div{padding:9px}.ct-pi-my-rank strong{font-size:18px}.ct-pi-leader-list article{grid-template-columns:25px 32px minmax(0,1fr) auto;gap:7px;padding:9px 7px}.ct-pi-leader-avatar{width:31px;height:31px}.ct-pi-leader-person strong{font-size:11px}.ct-pi-leader-xp{font-size:11px}.ct-competition-hero{border-radius:20px;padding:22px 18px}.ct-competition-hero-grid{grid-template-columns:1fr}.ct-competition-emblem{display:none}.ct-competition-stats{gap:8px}.ct-competition-stats article{padding:13px 10px}.ct-competition-stats small{font-size:9px}.ct-competition-grid{grid-template-columns:1fr}.ct-competition-card{padding:19px}.ct-competition-section-head h2{font-size:23px}.ct-competition-leaderboard{padding:17px}.ct-competition-error{align-items:flex-start;flex-direction:column}}
     `}</style>
   </div>;
 }
