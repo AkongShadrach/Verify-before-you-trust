@@ -82,8 +82,9 @@ function PioneerCommunityContent() {
   const categories = feed?.categories ?? ["General Security", "Scam Alerts", "Pi Network & Crypto", "Wallet & Account Security", "Payments & Transactions", "Privacy & Identity", "Business Security", "Community Updates"];
   const totalPages = feed?.pagination.totalPages ?? 1;
 
-  return <main className="ct-pioneer-community">
+  return <main className="ct-dashboard-app ct-pioneer-community">
     <CyberTrustNavigation />
+    <section className="ct-main-area">
     <div className="ct-community-shell">
       <header className="ct-community-hero">
         <div className="ct-community-eyebrow"><UsersIcon /> CYBERTRUST · PIONEER NETWORK</div>
@@ -128,6 +129,7 @@ function PioneerCommunityContent() {
       </section>
       <footer className="ct-community-footer"><strong>CyberTrust</strong><span>Built by Verify Before You Trust Ltd.</span><span>Stop. Verify. Stay Safe.</span></footer>
     </div>
+    </section>
     <style jsx global>{`
       .ct-pioneer-community{min-height:100vh;background:radial-gradient(ellipse at 50% -10%,rgba(25,135,147,.2),transparent 42rem),linear-gradient(180deg,#061723 0%,#071d2b 100%);color:#effbfc;padding:0 0 3rem 0}
       .ct-community-shell{max-width:1120px;margin:0 auto;padding:2rem clamp(1rem,3vw,2rem) 0}
