@@ -4,6 +4,7 @@ import { FormEvent, Suspense, useCallback, useEffect, useMemo, useState } from "
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import CyberTrustNavigation from "@/components/pi/CyberTrustNavigation";
+import CyberTrustAnnouncements from "@/components/pi/CyberTrustAnnouncements";
 import { Search, MessageCircle, Plus, ShieldCheck, ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 
 type Topic = {
@@ -93,6 +94,8 @@ function PioneerCommunityContent() {
           <a className="ct-secondary-button" href="#pioneer-discussions">Explore discussions <ArrowRight size={17}/></a>
         </div>
       </header>
+
+      <CyberTrustAnnouncements />
 
       <section className="ct-community-safety">
         <ShieldCheck size={25}/>
