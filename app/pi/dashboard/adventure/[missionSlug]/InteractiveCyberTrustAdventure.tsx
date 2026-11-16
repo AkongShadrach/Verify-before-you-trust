@@ -991,6 +991,7 @@ export default function InteractiveExperiencePage() {
   const [lastResult, setLastResult] = useState<Outcome | null>(null);
   const [retryMode, setRetryMode] = useState(false);
   const [replayMode, setReplayMode] = useState(false);
+  const [episodeChallengeCount, setEpisodeChallengeCount] = useState(0);
   const [retryOriginal, setRetryOriginal] = useState<{ challenges: Challenge[]; correctIds: string[]; answeredIds: string[]; xp: number } | null>(null);
 
   useEffect(() => {
@@ -1071,6 +1072,8 @@ export default function InteractiveExperiencePage() {
         if (!active) return;
 
         let episodeChallenges = Array.isArray(episode.challenges) ? episode.challenges as Challenge[] : [];
+        const totalEpisodeChallenges = episodeChallenges.length;
+        setEpisodeChallengeCount(totalEpisodeChallenges);
         let attempt = episode.completedAttempt as { id: string; status: string } | null;
         let episodeMission = episode.mission as Mission;
         if (!attempt || attempt.status !== "completed") {
@@ -1272,8 +1275,8 @@ export default function InteractiveExperiencePage() {
 
   const formattedTime = secondsRemaining === null ? null : `${Math.floor(secondsRemaining / 60).toString().padStart(2, "0")}:${(secondsRemaining % 60).toString().padStart(2, "0")}`;
   const isLast = currentIndex === challenges.length - 1;
-  const allCorrect = challenges.length > 0 && correctIds.size >= challenges.length;
-  const allAnswered = challenges.length > 0 && answeredIds.size >= challenges.length;
+  const allCorrect = episodeChallengeCount > 0 && correctIds.size >= episodeChallengeCount;
+  const allAnswered = episodeChallengeCount > 0 && answeredIds.size >= episodeChallengeCount;
 
   const currentEvidence = getChallengeEvidence(currentChallenge, missionSlug);
   const currentActionChecklist = getChallengeActionChecklist(currentChallenge, missionSlug, challenges.length);
@@ -1459,7 +1462,7 @@ export default function InteractiveExperiencePage() {
     });
     const payload = await response.json().catch(() => ({}));
     if (!response.ok) throw new Error(payload.error ?? "Unable to complete this CyberTrust episode.");
-    setSessionXp(Math.max(0, Number(payload.completion?.xp_awarded ?? payload.completion?.xpAwarded ?? 0)));
+    if (!retryMode) setSessionXp(Math.max(0, Number(payload.completion?.xp_awarded ?? payload.completion?.xpAwarded ?? 0)));
     return payload;
   }
 
@@ -1481,7 +1484,7 @@ export default function InteractiveExperiencePage() {
       setStage("complete");
       return;
     }
-    if (outcome.mission_completed || (isLast && !retryMode)) {
+    if (outcome.mission_completed || isLast) {
       setSubmitting(true);
       setError("");
       try {
@@ -1545,7 +1548,24 @@ export default function InteractiveExperiencePage() {
       });
       const payload = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(payload.error ?? "Unable to start the missed-challenge retry.");
-      window.location.reload();
+      if (!payload.attempt?.id || !Array.isArray(payload.challenges) || payload.challenges.length !== missedChallengeIds.length) {
+        throw new Error("The missed-challenge retry was created, but its challenge list could not be confirmed.");
+      }
+      // Keep the original episode totals and earned XP in memory. Only switch
+      // the active attempt/challenge list to the missed challenges.
+      setAttemptId(payload.attempt.id);
+      setChallenges(payload.challenges as Challenge[]);
+      setRetryMode(true);
+      setCurrentIndex(0);
+      setSelectedIndex(null);
+      setInspectedEvidence(new Set());
+      setInvestigationComplete(false);
+      setChallengeStartedAt(null);
+      setSecondsRemaining(null);
+      setOutcome(null);
+      setError("");
+      setStage("investigation");
+      window.scrollTo({ top: 0, behavior: "smooth" });
     } catch (retryError) {
       setError(retryError instanceof Error ? retryError.message : "Unable to start the missed-challenge retry.");
       setStarting(false);
@@ -1758,8 +1778,8 @@ export default function InteractiveExperiencePage() {
             <h1>{allAnswered ? (allCorrect ? `You mastered ${mission?.title ?? "the mission"}.` : `You completed ${mission?.title ?? "the mission"}.`) : "Your run is complete. Keep learning."}</h1>
             <p className={styles.completeLead}>{allCorrect ? (urgencyMission ? "You slowed the pressure down, recognized manufactured deadlines, and verified before acting." : phishingMission ? "You examined suspicious messages, treated links as untrusted, and verified through independent official channels." : bankImpersonationMission ? "You challenged claims of banking authority, kept account secrets private, and verified independently." : otpMission ? "You protected verification codes and chose official account-security steps instead of sharing secrets." : "You verified before trusting, protected the money, avoided suspicious links, and chose a safer way to report the threat.") : allAnswered ? "Your answers have been recorded and the next episode can be unlocked. Review the security insights, and retry any missed challenges whenever you are ready." : "Your decisions have been recorded. Review what you missed, then retry from the first challenge you have not yet passed."}</p>
             <div className={styles.completionMilestone}><span className={styles.completionMilestoneIcon}>{allCorrect ? "✦" : allAnswered ? "✓" : "↗"}</span><div><strong>{allCorrect ? "ALL SIGNALS VERIFIED" : allAnswered ? "FIELD OBJECTIVE RECORDED" : "YOUR PROGRESS IS ON RECORD"}</strong><p>{allCorrect ? "Every challenge passed. Your judgement held under pressure." : allAnswered ? "The episode is complete. Use the lessons to sharpen your next run." : "You have a clear route back to the challenges that need another look."}</p></div></div>
-            <div className={styles.finalStats}><div><strong>{sessionXp}</strong><span>XP earned this run</span></div><div><strong>{correctIds.size}/{challenges.length}</strong><span>Challenges passed</span></div><div><strong>{challenges.length ? Math.round((correctIds.size / challenges.length) * 100) : 0}%</strong><span>Mission accuracy</span></div></div>
-            <div className={styles.completionProgress}><div><span>CHALLENGE CLEAR RATE</span><strong>{challenges.length ? Math.round((correctIds.size / challenges.length) * 100) : 0}%</strong></div><div className={styles.completionProgressTrack} role="progressbar" aria-label="Challenges passed in this episode" aria-valuemin={0} aria-valuemax={challenges.length} aria-valuenow={correctIds.size}><span style={{width:`${challenges.length ? Math.min(100, correctIds.size / challenges.length * 100) : 0}%`}} /></div></div>
+            <div className={styles.finalStats}><div><strong>{sessionXp}</strong><span>XP earned this run</span></div><div><strong>{correctIds.size}/{episodeChallengeCount}</strong><span>Challenges passed</span></div><div><strong>{episodeChallengeCount ? Math.round((correctIds.size / episodeChallengeCount) * 100) : 0}%</strong><span>Mission accuracy</span></div></div>
+            <div className={styles.completionProgress}><div><span>CHALLENGE CLEAR RATE</span><strong>{challenges.length ? Math.round((correctIds.size / challenges.length) * 100) : 0}%</strong></div><div className={styles.completionProgressTrack} role="progressbar" aria-label="Challenges passed in this episode" aria-valuemin={0} aria-valuemax={episodeChallengeCount} aria-valuenow={correctIds.size}><span style={{width:`${episodeChallengeCount ? Math.min(100, correctIds.size / episodeChallengeCount * 100) : 0}%`}} /></div></div>
             <div className={styles.missionTakeaway}><span className={styles.lessonLabel}>EPISODE TAKEAWAY</span><p>{missionTakeaway}</p></div>
             {error && <div className={styles.lessonCard} role="alert"><p>{error}</p></div>}
             <section className={styles.nextObjective} aria-label="Next step in your security adventure">
