@@ -1101,13 +1101,15 @@ export default function InteractiveExperiencePage() {
         if (!eventsResponse.ok) throw new Error(saved.error ?? "Unable to restore CyberTrust progress.");
         if (!active) return;
 
+        const challengeIds = new Set(episodeChallenges.map((item) => item.id));
         const answered = new Set<string>();
         const correct = new Set<string>();
         const evidenceByChallenge = new Map<string, Set<string>>();
         for (const event of (saved.events || []) as Array<{event_type:string; payload?:Record<string,unknown>}>) {
           const payload = event.payload || {};
           const challengeId = typeof payload.challenge_id === "string" ? payload.challenge_id : "";
-          if (!challengeId || payload.source !== "cybertrust_adventure") continue;
+          if (!challengeId || !challengeIds.has(challengeId) ||
+            payload.source !== "cybertrust_adventure" || payload.mission_id !== episodeMission.id) continue;
           if (event.event_type === "decision") {
             answered.add(challengeId);
             if (payload.is_correct === true) correct.add(challengeId);
@@ -1124,9 +1126,10 @@ export default function InteractiveExperiencePage() {
         const nextIndex = firstUnanswered >= 0 ? firstUnanswered : Math.max(0, episodeChallenges.length - 1);
         const nextChallenge = episodeChallenges[nextIndex];
         const restoredEvidence = evidenceByChallenge.get(nextChallenge?.id ?? "") ?? new Set<string>();
-        const clueCount = getChallengeEvidence(nextChallenge ?? null, missionSlug).length;
+        const requiredClues = getChallengeEvidence(nextChallenge ?? null, requestedMissionSlug);
         setInspectedEvidence(restoredEvidence);
-        setInvestigationComplete(clueCount > 0 && restoredEvidence.size >= clueCount);
+        // Count only the required investigation clues, not optional branch evidence.
+        setInvestigationComplete(requiredClues.length > 0 && requiredClues.every((clue) => restoredEvidence.has(clue.id)));
         setCurrentIndex(nextIndex);
         if (attempt.status === "completed" || answered.size === episodeChallenges.length) {
           const reportResponse = await fetch(`/api/pi/adventure/attempts/${attempt.id}/complete`, {
