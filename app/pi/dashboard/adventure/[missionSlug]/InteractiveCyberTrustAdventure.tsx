@@ -1086,20 +1086,6 @@ export default function InteractiveExperiencePage() {
           if (!startResponse.ok) throw new Error(started.error ?? "Unable to start this CyberTrust episode.");
           attempt = started.attempt;
           episodeChallenges = Array.isArray(started.challenges) ? started.challenges as Challenge[] : episodeChallenges;
-          const attemptMetadata = (attempt as { metadata?: Record<string, unknown> }).metadata || {};
-          if (attemptMetadata.retry_only === true) {
-            try {
-              const savedRetry = sessionStorage.getItem(`cybertrust-retry-result:${requestedMissionSlug}`);
-              const original = savedRetry ? JSON.parse(savedRetry) as { challenges?: Challenge[]; correctIds?: string[]; answeredIds?: string[]; xp?: number } : null;
-              if (original && Array.isArray(original.challenges) && Array.isArray(original.correctIds) && Array.isArray(original.answeredIds)) {
-                setRetryOriginal({ challenges: original.challenges, correctIds: original.correctIds, answeredIds: original.answeredIds, xp: Number(original.xp) || 0 });
-                setCorrectIds(new Set(original.correctIds));
-                setAnsweredIds(new Set(original.answeredIds));
-                setSessionXp(Math.max(0, Number(original.xp) || 0));
-                setRetryMode(true);
-              }
-            } catch { /* A missing local display snapshot must not block the server-backed retry. */ }
-          }
           episodeMission = (started.mission || episodeMission) as Mission;
         }
         if (!attempt?.id) throw new Error("The CyberTrust attempt could not be confirmed.");
@@ -1138,21 +1124,10 @@ export default function InteractiveExperiencePage() {
             evidenceByChallenge.set(challengeId, keys);
           }
         }
-        let restoredAnswered = answered;
-        let restoredCorrect = correct;
+        setAnsweredIds(answered);
+        setCorrectIds(correct);
         const activeMetadata = (attempt as { metadata?: Record<string, unknown> }).metadata || {};
-        if (activeMetadata.retry_only === true) {
-          try {
-            const savedRetry = sessionStorage.getItem(`cybertrust-retry-result:${requestedMissionSlug}`);
-            const original = savedRetry ? JSON.parse(savedRetry) as { answeredIds?: string[]; correctIds?: string[] } : null;
-            if (original) {
-              restoredAnswered = new Set([...answered, ...(original.answeredIds || [])]);
-              restoredCorrect = new Set([...correct, ...(original.correctIds || [])]);
-            }
-          } catch { /* Continue with the server-restored retry events. */ }
-        }
-        setAnsweredIds(restoredAnswered);
-        setCorrectIds(restoredCorrect);
+        setRetryMode(activeMetadata.retry_only === true);
         const firstUnanswered = episodeChallenges.findIndex((item) => !answered.has(item.id));
         const nextIndex = firstUnanswered >= 0 ? firstUnanswered : Math.max(0, episodeChallenges.length - 1);
         const nextChallenge = episodeChallenges[nextIndex];
@@ -1357,14 +1332,13 @@ export default function InteractiveExperiencePage() {
 
   async function startPiReplay() {
     if (!missionSlug || !allAnswered || submitting || starting) return;
-    try {
-      sessionStorage.setItem(`cybertrust-retry-result:${missionSlug}`, JSON.stringify({
-        challenges,
-        correctIds: [...correctIds],
-        answeredIds: [...answeredIds],
-        xp: sessionXp,
-      }));
-    } catch { /* Retry can still proceed; only the combined display snapshot is unavailable. */ }
+    const originalResult = {
+      challenges: [...challenges],
+      correctIds: [...correctIds],
+      answeredIds: [...answeredIds],
+      xp: sessionXp,
+    };
+    setRetryOriginal(originalResult);
     setStarting(true);
     setError("");
     try {
@@ -1479,7 +1453,7 @@ export default function InteractiveExperiencePage() {
         setAnsweredIds(answered);
         setSessionXp(retryOriginal.xp);
         setRetryMode(false);
-        try { sessionStorage.removeItem(`cybertrust-retry-result:${missionSlug}`); } catch {}
+        setRetryOriginal(null);
       }
       setStage("complete");
       return;
@@ -1555,6 +1529,9 @@ export default function InteractiveExperiencePage() {
       // the active attempt/challenge list to the missed challenges.
       setAttemptId(payload.attempt.id);
       setChallenges(payload.challenges as Challenge[]);
+      setCorrectIds(new Set(originalResult.correctIds));
+      setAnsweredIds(new Set(originalResult.answeredIds));
+      setSessionXp(originalResult.xp);
       setRetryMode(true);
       setCurrentIndex(0);
       setSelectedIndex(null);
@@ -1567,6 +1544,7 @@ export default function InteractiveExperiencePage() {
       setStage("investigation");
       window.scrollTo({ top: 0, behavior: "smooth" });
     } catch (retryError) {
+      setRetryOriginal(null);
       setError(retryError instanceof Error ? retryError.message : "Unable to start the missed-challenge retry.");
       setStarting(false);
     }
@@ -1779,7 +1757,7 @@ export default function InteractiveExperiencePage() {
             <p className={styles.completeLead}>{allCorrect ? (urgencyMission ? "You slowed the pressure down, recognized manufactured deadlines, and verified before acting." : phishingMission ? "You examined suspicious messages, treated links as untrusted, and verified through independent official channels." : bankImpersonationMission ? "You challenged claims of banking authority, kept account secrets private, and verified independently." : otpMission ? "You protected verification codes and chose official account-security steps instead of sharing secrets." : "You verified before trusting, protected the money, avoided suspicious links, and chose a safer way to report the threat.") : allAnswered ? "Your answers have been recorded and the next episode can be unlocked. Review the security insights, and retry any missed challenges whenever you are ready." : "Your decisions have been recorded. Review what you missed, then retry from the first challenge you have not yet passed."}</p>
             <div className={styles.completionMilestone}><span className={styles.completionMilestoneIcon}>{allCorrect ? "✦" : allAnswered ? "✓" : "↗"}</span><div><strong>{allCorrect ? "ALL SIGNALS VERIFIED" : allAnswered ? "FIELD OBJECTIVE RECORDED" : "YOUR PROGRESS IS ON RECORD"}</strong><p>{allCorrect ? "Every challenge passed. Your judgement held under pressure." : allAnswered ? "The episode is complete. Use the lessons to sharpen your next run." : "You have a clear route back to the challenges that need another look."}</p></div></div>
             <div className={styles.finalStats}><div><strong>{sessionXp}</strong><span>XP earned this run</span></div><div><strong>{correctIds.size}/{episodeChallengeCount}</strong><span>Challenges passed</span></div><div><strong>{episodeChallengeCount ? Math.round((correctIds.size / episodeChallengeCount) * 100) : 0}%</strong><span>Mission accuracy</span></div></div>
-            <div className={styles.completionProgress}><div><span>CHALLENGE CLEAR RATE</span><strong>{challenges.length ? Math.round((correctIds.size / challenges.length) * 100) : 0}%</strong></div><div className={styles.completionProgressTrack} role="progressbar" aria-label="Challenges passed in this episode" aria-valuemin={0} aria-valuemax={episodeChallengeCount} aria-valuenow={correctIds.size}><span style={{width:`${episodeChallengeCount ? Math.min(100, correctIds.size / episodeChallengeCount * 100) : 0}%`}} /></div></div>
+            <div className={styles.completionProgress}><div><span>CHALLENGE CLEAR RATE</span><strong>{episodeChallengeCount ? Math.round((correctIds.size / episodeChallengeCount) * 100) : 0}%</strong></div><div className={styles.completionProgressTrack} role="progressbar" aria-label="Challenges passed in this episode" aria-valuemin={0} aria-valuemax={episodeChallengeCount} aria-valuenow={correctIds.size}><span style={{width:`${episodeChallengeCount ? Math.min(100, correctIds.size / episodeChallengeCount * 100) : 0}%`}} /></div></div>
             <div className={styles.missionTakeaway}><span className={styles.lessonLabel}>EPISODE TAKEAWAY</span><p>{missionTakeaway}</p></div>
             {error && <div className={styles.lessonCard} role="alert"><p>{error}</p></div>}
             <section className={styles.nextObjective} aria-label="Next step in your security adventure">
