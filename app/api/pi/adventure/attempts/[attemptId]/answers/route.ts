@@ -164,9 +164,21 @@ export async function POST(
     const challengeTitle = typeof sourceChallenge.title === "string" ? sourceChallenge.title : "";
     const challengeExplanation = typeof sourceChallenge.explanation === "string" ? sourceChallenge.explanation : "";
     const challengeWarnings = Array.isArray(sourceChallenge.warning_signs) ? sourceChallenge.warning_signs : [];
+    const timeLimit = Number(sourceChallenge.time_limit_seconds);
+    let timedOut = false;
+    if (Number.isInteger(timeLimit) && timeLimit > 0) {
+      const { data: startEvent, error: startError } = await client.from("cybertrust_pi_simulation_events")
+        .select("created_at").eq("attempt_id", attemptId).eq("pi_uid", session.uid)
+        .eq("event_key", `challenge-start:${challengeIdFromSnapshot}`).maybeSingle();
+      if (startError) throw startError;
+      if (!startEvent?.created_at) return fail("Start the timed challenge before submitting a decision.", 409);
+      const startedAt = new Date(startEvent.created_at).getTime();
+      if (!Number.isFinite(startedAt)) throw new Error("The saved challenge start time is invalid.");
+      timedOut = Date.now() > startedAt + timeLimit * 1000;
+    }
 
     const eventKey = `challenge:${challengeIdFromSnapshot}`;
-    const isCorrect = (selectedIndex as number) === Number(correctIndex);
+    const isCorrect = !timedOut && (selectedIndex as number) === Number(correctIndex);
     const previousRisk = Number.isInteger(attempt.risk_score) ? attempt.risk_score : initialRisk;
     const riskDelta = isCorrect ? correctRiskDelta : incorrectRiskDelta;
     const nextRisk = Math.max(minimumRisk, Math.min(maximumRisk, previousRisk + riskDelta));
@@ -192,6 +204,7 @@ export async function POST(
         mission_id: missionId,
         challenge_id: challengeIdFromSnapshot,
         selected_index: selectedIndex,
+        timed_out: timedOut,
         // Snapshot submitted content so historical records survive later challenge edits.
         selected_answer: typeof options[selectedIndex as number] === "string"
           ? options[selectedIndex as number]
@@ -240,6 +253,7 @@ export async function POST(
         challengeId: String(challengeIdFromSnapshot),
         selectedIndex: Number.isInteger(savedIndex) ? savedIndex : null,
         isCorrect: savedIsCorrect,
+        timedOut: savedPayload.timed_out === true,
         riskScore: savedRisk,
         riskDelta: Number.isInteger(savedPayload.risk_delta) ? Number(savedPayload.risk_delta) : riskDelta,
         consequence: savedConsequence,
