@@ -1137,7 +1137,6 @@ export default function InteractiveExperiencePage() {
           const reportPayload = await reportResponse.json().catch(() => ({}));
           if (!reportResponse.ok) throw new Error(reportPayload.error ?? "Unable to restore the completed episode report.");
           if (!active) return;
-          setCompletionReport(reportPayload as Record<string, unknown>);
           setSessionXp(Math.max(0, Number(reportPayload.completion?.xp_awarded ?? reportPayload.completion?.xpAwarded ?? 0)));
           setStage("complete");
         } else {
@@ -1411,7 +1410,6 @@ export default function InteractiveExperiencePage() {
     const payload = await response.json().catch(() => ({}));
     if (!response.ok) throw new Error(payload.error ?? "Unable to complete this CyberTrust episode.");
     setSessionXp(Math.max(0, Number(payload.completion?.xp_awarded ?? payload.completion?.xpAwarded ?? 0)));
-    setCompletionReport(payload as Record<string, unknown>);
     return payload;
   }
 
