@@ -1344,14 +1344,30 @@ export default function InteractiveExperiencePage() {
     }
   }
 
+  async function completePiEpisode() {
+    if (!attemptId) throw new Error("The CyberTrust attempt is missing.");
+    const response = await fetch(`/api/pi/adventure/attempts/${attemptId}/complete`, {
+      method: "POST", credentials: "same-origin",
+    });
+    const payload = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(payload.error ?? "Unable to complete this CyberTrust episode.");
+    setSessionXp((value) => value + Math.max(0, Number(payload.completion?.xp_awarded ?? payload.completion?.xpAwarded ?? 0)));
+    return payload;
+  }
+
   async function continueMission() {
     if (!currentChallenge || !outcome) return;
-    if (outcome.mission_completed) {
-      setStage("complete");
-      return;
-    }
-    if (isLast && !retryMode) {
-      setStage("complete");
+    if (outcome.mission_completed || (isLast && !retryMode)) {
+      setSubmitting(true);
+      setError("");
+      try {
+        await completePiEpisode();
+        setStage("complete");
+      } catch (completionError) {
+        setError(completionError instanceof Error ? completionError.message : "Unable to complete this episode.");
+      } finally {
+        setSubmitting(false);
+      }
       return;
     }
 
@@ -1371,7 +1387,6 @@ export default function InteractiveExperiencePage() {
     }
 
     setCurrentIndex(nextIndex);
-    setAttemptId(null);
     setChallengeStartedAt(null);
     setSecondsRemaining(null);
     setSelectedIndex(null);
@@ -1417,7 +1432,6 @@ export default function InteractiveExperiencePage() {
     setLineIndex(0);
     setCurrentIndex(0);
     setSelectedIndex(null);
-    setAttemptId(null);
     setOutcome(null);
     setLastResult(null);
     setSessionXp(0);
