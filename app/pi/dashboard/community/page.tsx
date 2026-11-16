@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, Suspense, useCallback, useEffect, useMemo, useState } from "react";
+import { FormEvent, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import CyberTrustNavigation from "@/components/pi/CyberTrustNavigation";
@@ -31,6 +31,8 @@ function PioneerCommunityContent() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [composerOpen, setComposerOpen] = useState(false);
+  const composerRef = useRef<HTMLFormElement>(null);
+  const titleInputRef = useRef<HTMLInputElement>(null);
   const [title, setTitle] = useState("");
   const [body, setBody] = useState("");
   const [newCategory, setNewCategory] = useState("General Security");
@@ -60,6 +62,15 @@ function PioneerCommunityContent() {
   }, [category, search, sort, page]);
 
   useEffect(() => { void loadFeed(); }, [loadFeed]);
+
+  useEffect(() => {
+    if (!composerOpen) return;
+    const frame = window.requestAnimationFrame(() => {
+      composerRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+      titleInputRef.current?.focus({ preventScroll: true });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [composerOpen]);
 
   async function publish(event: FormEvent<HTMLFormElement>) {
     event.preventDefault(); setNotice("");
@@ -103,10 +114,10 @@ function PioneerCommunityContent() {
         <div><strong>Learn together. Verify independently.</strong><p>Never share passwords, OTPs, PINs, wallet passphrases, private keys or sensitive personal information. Treat community posts as user-generated information, not verified security advice.</p></div>
       </section>
 
-      {composerOpen && <form className="ct-community-composer" onSubmit={publish}>
+      {composerOpen && <form ref={composerRef} className="ct-community-composer" onSubmit={publish}>
         <div className="ct-section-kicker">NEW PIONEER DISCUSSION</div><h2>Start a useful conversation</h2>
         <label>Category<select value={newCategory} onChange={e => setNewCategory(e.target.value)}>{categories.map(item => <option key={item}>{item}</option>)}</select></label>
-        <label>Discussion title<input value={title} onChange={e => setTitle(e.target.value)} maxLength={180} placeholder="What would you like to discuss?"/></label>
+        <label>Discussion title<input ref={titleInputRef} value={title} onChange={e => setTitle(e.target.value)} maxLength={180} placeholder="What would you like to discuss?"/></label>
         <label>Your discussion<textarea value={body} onChange={e => setBody(e.target.value)} maxLength={10000} rows={6} placeholder="Share the question, experience or security lesson. Do not include private credentials."/></label>
         {notice && <p className="ct-community-notice" role="status">{notice}</p>}
         <div className="ct-community-form-actions"><button className="ct-primary-button" disabled={saving}>{saving ? "Publishing..." : "Publish discussion"}</button><button className="ct-secondary-button" type="button" onClick={() => setComposerOpen(false)}>Cancel</button></div>
@@ -141,7 +152,7 @@ function PioneerCommunityContent() {
       .ct-primary-button,.ct-secondary-button{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;min-height:46px;padding:.75rem 1.1rem;border-radius:.8rem;font-weight:850;text-decoration:none;cursor:pointer;border:1px solid transparent}
       .ct-primary-button{background:linear-gradient(110deg,#43dfb5,#77e6d5);color:#05252b;border-color:#62e3d1}.ct-secondary-button{background:rgba(255,255,255,.045);color:#c4e6e4;border-color:rgba(110,207,201,.28)}
       .ct-community-safety{display:flex;gap:1rem;align-items:flex-start;margin:1.25rem 0;padding:1.2rem 1.35rem;border:1px solid rgba(102,220,202,.28);border-radius:1rem;background:rgba(15,61,62,.36);color:#72dfcf}.ct-community-safety strong{color:#e8fbf8}.ct-community-safety p{margin:.35rem 0 0;color:#b6ced0;line-height:1.7}
-      .ct-community-composer,.ct-community-feed{margin-top:1.4rem;padding:clamp(1rem,3vw,1.7rem);border:1px solid rgba(117,181,195,.18);border-radius:1.2rem;background:linear-gradient(145deg,rgba(12,43,57,.95),rgba(7,29,42,.97))}
+      .ct-community-composer,.ct-community-feed{margin-top:1.4rem;scroll-margin-top:1.25rem;padding:clamp(1rem,3vw,1.7rem);border:1px solid rgba(117,181,195,.18);border-radius:1.2rem;background:linear-gradient(145deg,rgba(12,43,57,.95),rgba(7,29,42,.97))}
       .ct-community-composer h2,.ct-community-section-heading h2{margin:.55rem 0;color:#f3fbfc;font-size:clamp(1.4rem,3vw,2rem)}
       .ct-community-composer label{display:grid;gap:.45rem;margin-top:1rem;color:#d5e9e9;font-weight:750}.ct-community-composer input,.ct-community-composer select,.ct-community-composer textarea,.ct-community-search input,.ct-community-filters select{width:100%;min-width:0;padding:.8rem .9rem;border:1px solid rgba(125,185,194,.28);border-radius:.7rem;background:#0a2634;color:#f2fbfb;font:inherit}.ct-community-composer input:focus,.ct-community-composer textarea:focus,.ct-community-composer select:focus,.ct-community-search input:focus{outline:2px solid #64d9cb;outline-offset:2px}
       .ct-community-section-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem}.ct-community-section-heading p{margin:.35rem 0 0;color:#a9c3cb}.ct-community-count{color:#75dacc;font-size:.72rem;font-weight:900;letter-spacing:.12em;white-space:nowrap}
