@@ -1533,6 +1533,7 @@ export default function InteractiveExperiencePage() {
       setAnsweredIds(new Set(originalResult.answeredIds));
       setSessionXp(originalResult.xp);
       setRetryMode(true);
+      setStarting(false);
       setCurrentIndex(0);
       setSelectedIndex(null);
       setInspectedEvidence(new Set());
