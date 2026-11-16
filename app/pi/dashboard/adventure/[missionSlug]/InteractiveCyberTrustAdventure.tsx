@@ -1309,6 +1309,27 @@ export default function InteractiveExperiencePage() {
     setStage("decision");
   };
 
+  async function startPiReplay() {
+    if (!missionSlug || !allAnswered || submitting || starting) return;
+    setStarting(true);
+    setError("");
+    try {
+      const response = await fetch("/api/pi/adventure/attempts", {
+        method: "POST", credentials: "same-origin",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ missionSlug, retry: true }),
+      });
+      const payload = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(payload.error ?? "Unable to start a fresh CyberTrust replay.");
+      // The newly-created attempt has its own immutable event history. Reloading
+      // lets the normal loader restore that new attempt without touching the old report.
+      window.location.reload();
+    } catch (replayError) {
+      setError(replayError instanceof Error ? replayError.message : "Unable to start a fresh replay.");
+      setStarting(false);
+    }
+  }
+
   async function startChallengeFor(challenge: Challenge) {
     if (starting || submitting) return false;
     if (!signedIn || !attemptId) {
@@ -1690,6 +1711,7 @@ export default function InteractiveExperiencePage() {
               {allAnswered && <Link href="/missions" className={styles.nextObjectiveLink} aria-label="Open Mission Center to continue your adventure">OPEN <ArrowRight size={16}/></Link>}
             </section>
             <div className={styles.outcomeActions}>
+              {allAnswered && <button type="button" className={styles.primaryButton} onClick={() => void startPiReplay()} disabled={starting}>{starting ? "Starting fresh replay..." : "Replay episode"} <ArrowRight size={18}/></button>}
               <Link href="/security-hub" className={styles.secondaryButton}>Security Hub</Link>
             </div>
             <p className={styles.prototypeNote}>Your decisions and episode reward are recorded against your Pi identity. Your selected game identity is stored on this device.</p>
