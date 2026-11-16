@@ -68,8 +68,12 @@ export default function CyberTrustAdventurePage() {
   return (
     <div className="ct-dashboard-app">
       <CyberTrustNavigation />
-      <main className={styles.shell}>
-      <section className={styles.hero}><div className={styles.heroInner}>
+      <main className={`${styles.shell} ct-adventure-page`}>
+      <header className="ct-dashboard-topbar">
+        <div><span className="ct-breadcrumb-muted">Workspace</span><span className="ct-breadcrumb-divider">/</span><strong>Cyber Adventure</strong></div>
+        <span className="ct-adventure-topbar-tag"><Gamepad2 size={15}/> CYBERTRUST ADVENTURE</span>
+      </header>
+      <section className={`${styles.hero} ct-adventure-hero`}><div className={styles.heroInner}>
         <div className={styles.eyebrow}>CYBERTRUST ADVENTURE</div>
         <h1>Your Security Adventure</h1>
         <p>Progress through story-driven seasons that turn cybersecurity knowledge into decisions you can make under pressure.</p>
