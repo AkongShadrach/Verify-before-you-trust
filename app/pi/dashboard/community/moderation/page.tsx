@@ -128,6 +128,7 @@ export default function PioneerCommunityModerationPage() {
           <p>Review member reports and manage the status of reported discussions and replies.</p>
         </header>
 
+        <div className="ct-mod-team-link"><Link href="/pi/dashboard/community/moderation/team"><ShieldCheck size={15}/> Manage moderator team</Link></div>
         <div className="ct-mod-view-tabs" role="tablist" aria-label="Moderation views">
           <button role="tab" aria-selected={view === "reports"} className={view === "reports" ? "active" : ""} onClick={() => setView("reports")}>Report queue</button>
           <button role="tab" aria-selected={view === "activity"} className={view === "activity" ? "active" : ""} onClick={() => setView("activity")}>Activity history</button>
@@ -211,7 +212,7 @@ export default function PioneerCommunityModerationPage() {
       .ct-mod-hero{margin-bottom:30px}.ct-mod-kicker{display:flex;align-items:center;gap:8px;color:#69d6cb;font-size:11px;font-weight:800;letter-spacing:.13em}
       .ct-mod-hero h1{font-size:clamp(28px,4vw,40px);letter-spacing:-.04em;margin:12px 0 8px;color:#f2ffff}
       .ct-mod-hero p,.ct-mod-toolbar p{margin:0;color:#9bb4bd;font-size:14px;line-height:1.65}
-      .ct-mod-view-tabs{display:flex;gap:8px;margin:0 0 14px}
+      .ct-mod-team-link{display:flex;justify-content:flex-end;margin:-12px 0 14px}.ct-mod-team-link a{display:inline-flex;align-items:center;gap:8px;border:1px solid #367f79;border-radius:9px;background:#123b42;color:#aaf0e3;padding:9px 12px;text-decoration:none;font-size:12px;font-weight:750}.ct-mod-view-tabs{display:flex;gap:8px;margin:0 0 14px}
       .ct-mod-view-tabs button{border:1px solid #285361;border-radius:9px;background:transparent;color:#9dbac1;padding:10px 14px;font-size:12px;font-weight:750;cursor:pointer}
       .ct-mod-view-tabs button.active{background:#164b52;border-color:#3c9c91;color:#9bf0e3}
       .ct-mod-panel{border:1px solid #1e4652;border-radius:18px;background:linear-gradient(145deg,#0d2633,#091d29);padding:24px}
