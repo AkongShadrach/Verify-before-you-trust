@@ -191,6 +191,14 @@ export async function POST(
     const consequence = branch?.consequence || (isCorrect
       ? "You used a safer response. The immediate risk is reduced, and you keep control of the situation."
       : "That choice increases exposure. The situation can still be contained, but you must respond more carefully from here.");
+    // Read the reward values from the immutable episode snapshot. This is a
+    // display/report value only; the existing Pi completion RPC remains the
+    // sole authority that credits XP and enforces first-completion/replay rules.
+    const baseXp = Number.isInteger(sourceChallenge.base_xp) && Number(sourceChallenge.base_xp) > 0
+      ? Number(sourceChallenge.base_xp) : 0;
+    const bonusXp = Number.isInteger(sourceChallenge.bonus_xp) && Number(sourceChallenge.bonus_xp) > 0
+      ? Number(sourceChallenge.bonus_xp) : 0;
+    const challengeXp = isCorrect ? baseXp + bonusXp : 0;
     const { data: recorded, error: recordError } = await client.rpc("record_cybertrust_pi_simulation_event", {
       p_pi_uid: session.uid,
       p_attempt_id: attemptId,
@@ -216,6 +224,9 @@ export async function POST(
         explanation_snapshot: challengeExplanation,
         warning_signs_snapshot: challengeWarnings.filter((item: unknown): item is string => typeof item === "string"),
         is_correct: isCorrect,
+        challenge_xp: challengeXp,
+        base_xp: baseXp,
+        bonus_xp: bonusXp,
         risk_before: previousRisk,
         risk_after: nextRisk,
         risk_delta: riskDelta,
@@ -254,6 +265,9 @@ export async function POST(
         selectedIndex: Number.isInteger(savedIndex) ? savedIndex : null,
         isCorrect: savedIsCorrect,
         timedOut: savedPayload.timed_out === true,
+        xpEarned: Number.isInteger(savedPayload.challenge_xp) ? Number(savedPayload.challenge_xp) : challengeXp,
+        baseXp: Number.isInteger(savedPayload.base_xp) ? Number(savedPayload.base_xp) : baseXp,
+        bonusXp: Number.isInteger(savedPayload.bonus_xp) ? Number(savedPayload.bonus_xp) : bonusXp,
         riskScore: savedRisk,
         riskDelta: Number.isInteger(savedPayload.risk_delta) ? Number(savedPayload.risk_delta) : riskDelta,
         consequence: savedConsequence,
