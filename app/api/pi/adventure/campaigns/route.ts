@@ -58,9 +58,45 @@ export async function GET(request: NextRequest) {
       : { data: [], error: null };
     if (episodeError) throw episodeError;
 
+    const missionIds = (episodes ?? []).map((episode) => episode.id);
+    const { data: attempts, error: attemptsError } = missionIds.length
+      ? await client.from("cybertrust_pi_simulation_attempts")
+          .select("id,scenario_id,status,metadata,xp_awarded,created_at,updated_at")
+          .eq("pi_uid", session.uid).eq("scenario_category", "cybertrust_adventure")
+      : { data: [], error: null };
+    if (attemptsError) throw attemptsError;
+
+    const attemptByMission = new Map<string, { status: string; xp: number; attemptId: string; updatedAt: string }>();
+    for (const attempt of attempts ?? []) {
+      const metadata = attempt.metadata && typeof attempt.metadata === "object"
+        ? attempt.metadata as Record<string, unknown> : {};
+      const missionId = metadata.mission_id;
+      if (metadata.source !== "cybertrust_adventure" || typeof missionId !== "string" ||
+        attempt.scenario_id !== `adventure:${missionId}` || !missionIds.includes(missionId)) continue;
+      const previous = attemptByMission.get(missionId);
+      if (!previous || (attempt.status === "completed" && previous.status !== "completed") ||
+        (attempt.status === previous.status && String(attempt.updated_at || attempt.created_at || "") > previous.updatedAt)) {
+        attemptByMission.set(missionId, {
+          status: attempt.status,
+          xp: Number(attempt.xp_awarded || 0),
+          attemptId: attempt.id,
+          updatedAt: String(attempt.updated_at || attempt.created_at || ""),
+        });
+      }
+    }
     const grouped = (campaigns ?? []).map((campaign) => ({
       ...campaign,
-      episodes: (episodes ?? []).filter((episode) => episode.campaign_id === campaign.id),
+      episodes: (episodes ?? []).filter((episode) => episode.campaign_id === campaign.id).map((episode) => {
+        const saved = attemptByMission.get(episode.id);
+        return {
+          ...episode,
+          progress: {
+            status: saved?.status === "completed" ? "completed" : saved?.status === "in_progress" ? "in_progress" : "available",
+            xp_earned: saved?.xp ?? 0,
+            attempt_id: saved?.attemptId ?? null,
+          },
+        };
+      }),
     }));
     return NextResponse.json({
       campaigns: grouped,
@@ -68,6 +104,8 @@ export async function GET(request: NextRequest) {
         campaigns: grouped.length,
         episodes: (episodes ?? []).length,
         challenges: (episodes ?? []).reduce((sum, episode) => sum + (episode.challenge_count ?? 0), 0),
+        completedEpisodes: [...attemptByMission.values()].filter((item) => item.status === "completed").length,
+        totalXp: [...attemptByMission.values()].filter((item) => item.status === "completed").reduce((sum, item) => sum + item.xp, 0),
       },
     }, { headers: { "Cache-Control": "no-store" } });
   } catch (error) {
