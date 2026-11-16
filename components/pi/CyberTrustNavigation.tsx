@@ -18,7 +18,7 @@ const sections = [
   { label: "Cyber Adventure", href: "/pi/dashboard/adventure", Icon: Gamepad2 },
   { label: "Competitions", href: "/competition", Icon: Trophy },
   { label: "Progress & Assessment", href: "/assessment", Icon: ChartNoAxesCombined },
-  { label: "Pioneer Community", href: "/community", Icon: Users },
+  { label: "Pioneer Community", href: "/pi/dashboard/community", Icon: Users },
 ];
 
 const account = [
