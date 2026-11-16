@@ -1319,10 +1319,16 @@ export default function InteractiveExperiencePage() {
     setStarting(true);
     setError("");
     try {
-      // The Pi attempt is episode-scoped and is created/restored by the Pi API
-      // during episode loading. Do not create a normal challenge_attempt row.
-      setChallengeStartedAt(new Date().toISOString());
-      setSecondsRemaining(challenge.time_limit_seconds ?? null);
+      // Start time is recorded by the Pi server; the browser clock is display-only.
+      const response = await fetch(`/api/pi/adventure/attempts/${attemptId}/start`, {
+        method: "POST", credentials: "same-origin",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ challengeId: challenge.id }),
+      });
+      const payload = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(payload.error ?? "Unable to start this timed challenge.");
+      setChallengeStartedAt(payload.startedAt || new Date().toISOString());
+      setSecondsRemaining(Number.isInteger(payload.timeLimitSeconds) ? payload.timeLimitSeconds : challenge.time_limit_seconds ?? null);
       return true;
     } catch (startError) {
       setError(startError instanceof Error ? startError.message : "Unable to enter this challenge.");
@@ -1352,7 +1358,7 @@ export default function InteractiveExperiencePage() {
       const answer = payload.answer || {};
       const result: Outcome = {
         correct: answer.isCorrect === true,
-        timed_out: false,
+        timed_out: answer.timedOut === true,
         // Pi XP is awarded by the Pi completion/progression service, never by
         // the normal-user challenge XP endpoint.
         xp_earned: 0,
