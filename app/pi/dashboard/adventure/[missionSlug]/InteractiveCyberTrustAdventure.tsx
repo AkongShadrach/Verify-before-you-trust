@@ -991,6 +991,7 @@ export default function InteractiveExperiencePage() {
   const [lastResult, setLastResult] = useState<Outcome | null>(null);
   const [retryMode, setRetryMode] = useState(false);
   const [replayMode, setReplayMode] = useState(false);
+  const [retryOriginal, setRetryOriginal] = useState<{ challenges: Challenge[]; correctIds: string[]; answeredIds: string[]; xp: number } | null>(null);
 
   useEffect(() => {
     setGameAudioEnabled(soundOn);
@@ -1060,6 +1061,7 @@ export default function InteractiveExperiencePage() {
         setAnsweredIds(new Set());
         setRetryMode(false);
         setReplayMode(false);
+        setRetryOriginal(null);
 
         const episodeResponse = await fetch(`/api/pi/adventure/episodes/${encodeURIComponent(requestedMissionSlug)}`, {
           credentials: "same-origin", cache: "no-store",
@@ -1081,6 +1083,20 @@ export default function InteractiveExperiencePage() {
           if (!startResponse.ok) throw new Error(started.error ?? "Unable to start this CyberTrust episode.");
           attempt = started.attempt;
           episodeChallenges = Array.isArray(started.challenges) ? started.challenges as Challenge[] : episodeChallenges;
+          const attemptMetadata = (attempt as { metadata?: Record<string, unknown> }).metadata || {};
+          if (attemptMetadata.retry_only === true) {
+            try {
+              const savedRetry = sessionStorage.getItem(`cybertrust-retry-result:${requestedMissionSlug}`);
+              const original = savedRetry ? JSON.parse(savedRetry) as { challenges?: Challenge[]; correctIds?: string[]; answeredIds?: string[]; xp?: number } : null;
+              if (original && Array.isArray(original.challenges) && Array.isArray(original.correctIds) && Array.isArray(original.answeredIds)) {
+                setRetryOriginal({ challenges: original.challenges, correctIds: original.correctIds, answeredIds: original.answeredIds, xp: Number(original.xp) || 0 });
+                setCorrectIds(new Set(original.correctIds));
+                setAnsweredIds(new Set(original.answeredIds));
+                setSessionXp(Math.max(0, Number(original.xp) || 0));
+                setRetryMode(true);
+              }
+            } catch { /* A missing local display snapshot must not block the server-backed retry. */ }
+          }
           episodeMission = (started.mission || episodeMission) as Mission;
         }
         if (!attempt?.id) throw new Error("The CyberTrust attempt could not be confirmed.");
@@ -1325,6 +1341,14 @@ export default function InteractiveExperiencePage() {
 
   async function startPiReplay() {
     if (!missionSlug || !allAnswered || submitting || starting) return;
+    try {
+      sessionStorage.setItem(`cybertrust-retry-result:${missionSlug}`, JSON.stringify({
+        challenges,
+        correctIds: [...correctIds],
+        answeredIds: [...answeredIds],
+        xp: sessionXp,
+      }));
+    } catch { /* Retry can still proceed; only the combined display snapshot is unavailable. */ }
     setStarting(true);
     setError("");
     try {
@@ -1428,6 +1452,22 @@ export default function InteractiveExperiencePage() {
 
   async function continueMission() {
     if (!currentChallenge || !outcome) return;
+    if (retryMode && isLast) {
+      if (retryOriginal) {
+        const passed = new Set(correctIds);
+        passed.add(currentChallenge.id);
+        const answered = new Set(answeredIds);
+        answered.add(currentChallenge.id);
+        setChallenges(retryOriginal.challenges);
+        setCorrectIds(passed);
+        setAnsweredIds(answered);
+        setSessionXp(retryOriginal.xp);
+        setRetryMode(false);
+        try { sessionStorage.removeItem(`cybertrust-retry-result:${missionSlug}`); } catch {}
+      }
+      setStage("complete");
+      return;
+    }
     if (outcome.mission_completed || (isLast && !retryMode)) {
       setSubmitting(true);
       setError("");
