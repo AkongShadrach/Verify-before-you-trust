@@ -1517,7 +1517,7 @@ export default function InteractiveExperiencePage() {
     <main className={styles.page}>
       <header className={styles.topbar}>
         <Link href="/pi/dashboard/adventure" className={styles.back}><ArrowLeft size={16} /> Mission Center</Link>
-        <div className={styles.brand}><span className={styles.brandIcon}><ShieldCheck size={19} /></span><span>VERIFY BEFORE YOU TRUST<small>INTERACTIVE CYBER ADVENTURE</small></span></div>
+        <div className={styles.brand}><span className={styles.brandIcon}><ShieldCheck size={19} /></span><span>CyberTrust<small>INTERACTIVE CYBER ADVENTURE</small></span></div>
         <button className={styles.soundButton} onClick={() => { if (!soundOn) unlockGameAudio(); else setGameAudioEnabled(false); setSoundOn((value) => !value); }} aria-pressed={soundOn} title={soundOn ? "Sound on" : "Sound off"}>{soundOn ? <Volume2 size={18} /> : <VolumeX size={18} />}<span>{soundOn ? "Sound on" : "Sound off"}</span></button>
       </header>
 
@@ -1659,7 +1659,7 @@ export default function InteractiveExperiencePage() {
             <section className={`${styles.decisionFeedback} ${outcome.correct ? styles.feedbackCorrect : styles.feedbackRisk}`} aria-live="polite" aria-atomic="true">
               <span className={styles.feedbackSignal}>{outcome.correct ? "✓" : "!"}</span>
               <div className={styles.feedbackCopy}><span>{outcome.correct ? "DECISION CONFIRMED" : outcome.timed_out ? "DECISION WINDOW CLOSED" : "SECURITY REVIEW"}</span><strong>{outcome.correct ? "You spotted the safer move." : "Review the signal you missed."}</strong><small>{selectedIndex !== null && currentOptions[selectedIndex] ? `Your choice: ${optionText(currentOptions[selectedIndex])}` : "Your response has been recorded."}</small></div>
-              <div className={styles.feedbackXp}><span>XP</span><strong>+{Math.max(0, outcome.xp_earned ?? 0) + Math.max(0, outcome.mission_completion_xp ?? 0)}</strong></div>
+              <div className={styles.feedbackXp}><span>EPISODE XP</span><strong>At finish</strong></div>
             </section>
             <div className={`${styles.outcomeIcon} ${outcome.correct ? styles.outcomeSafe : styles.outcomeWarning}`}>{outcome.correct ? <CheckCircle2 size={32}/> : <XCircle size={32}/>}</div>
             <p className={styles.kicker}>{outcome.timed_out ? "TIME EXPIRED" : outcome.correct ? "GOOD INSTINCT" : "CONSEQUENCE"}</p>
@@ -1684,7 +1684,7 @@ export default function InteractiveExperiencePage() {
               <small>{outcome.correct ? "SAFER DECISION" : "RISK TO REVIEW"} · Feedback reflects this challenge's recorded result.</small>
             </section>}
             {currentActionChecklist && <section className={styles.actionChecklist} aria-label="Practical safety checklist"><div className={styles.actionChecklistLabel}>TAKE THIS INTO REAL LIFE</div><h2>{currentActionChecklist.title}</h2><ol>{currentActionChecklist.steps.map((step, index) => <li key={step}><span>{String(index + 1).padStart(2, "0")}</span><p>{step}</p></li>)}</ol></section>}
-            <div className={styles.reward}><span className={styles.rewardMark}>{outcome.correct ? "✦" : "◈"}</span><div><strong>{(outcome.xp_earned + (outcome.mission_completion_xp ?? 0)) > 0 ? `+${outcome.xp_earned + (outcome.mission_completion_xp ?? 0)} XP recorded` : "No XP this attempt"}</strong><small>Challenge {currentIndex + 1} of {challenges.length}{(outcome.mission_completion_xp ?? 0) > 0 ? " · Episode completion bonus included" : ""} · {outcome.correct ? "Correct decision" : "Learning opportunity"}</small></div></div>
+            <div className={styles.reward}><span className={styles.rewardMark}>{outcome.correct ? "✦" : "◈"}</span><div><strong>{(outcome.xp_earned + (outcome.mission_completion_xp ?? 0)) > 0 ? `+${outcome.xp_earned + (outcome.mission_completion_xp ?? 0)} XP recorded` : "Episode reward pending"}</strong><small>Challenge {currentIndex + 1} of {challenges.length} · Pi XP is credited after the full episode is completed · {outcome.correct ? "Correct decision" : "Learning opportunity"}</small></div></div>
             <div className={styles.outcomeActions}><button className={styles.primaryButton} onClick={continueMission}>{outcome.mission_completed || isLast ? "View episode result" : "Continue challenge"} <ArrowRight size={18}/></button></div>
           </div>
         )}
