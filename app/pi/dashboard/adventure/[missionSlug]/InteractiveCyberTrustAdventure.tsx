@@ -1438,7 +1438,7 @@ export default function InteractiveExperiencePage() {
     if (retryMode && isLast) {
       if (retryOriginal) {
         const passed = new Set(correctIds);
-        passed.add(currentChallenge.id);
+        if (outcome.correct) passed.add(currentChallenge.id);
         const answered = new Set(answeredIds);
         answered.add(currentChallenge.id);
         setChallenges(retryOriginal.challenges);
