@@ -52,7 +52,7 @@ export async function GET(request: NextRequest) {
     if (auth.response) return auth.response;
     const { data, error } = await auth.db!.from("cybertrust_pi_community_announcements")
       .select("id,author_pi_uid,title,content,status,is_pinned,published_at,updated_at")
-      .eq("status", "published").order("is_pinned", { ascending: false })
+      .in("status", auth.isModerator ? ["published", "archived"] : ["published"]).order("is_pinned", { ascending: false })
       .order("published_at", { ascending: false }).limit(20);
     if (error) throw error;
     const authorIds = [...new Set((data || []).map(item => item.author_pi_uid))];
