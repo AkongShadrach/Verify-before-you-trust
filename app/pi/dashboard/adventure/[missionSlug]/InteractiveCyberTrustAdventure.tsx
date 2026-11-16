@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useMemo, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
+import { useParams } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Volume2, VolumeX, ShieldCheck, RotateCcw, CheckCircle2, XCircle, Trophy, Zap, LockKeyhole, Target } from "lucide-react";
-import { createClient } from "@/lib/browser-client";
 import styles from "./general-experience.module.css";
 import ChallengeFriend from "@/components/ChallengeFriend";
 import { playGameAmbience, playGameSound, setGameAudioEnabled, stopGameAmbience, unlockGameAudio } from "./general-game-audio";
@@ -963,7 +963,7 @@ const episodeStoryProfiles: Record<string, EpisodeStoryProfile> = {
 
 
 export default function InteractiveExperiencePage() {
-  const supabase = useMemo(() => createClient(), []);
+  const params = useParams<{ missionSlug: string }>();
   const [stage, setStage] = useState<"avatar" | "intro" | "investigation" | "decision" | "outcome" | "complete" | "signin">("avatar");
   const [avatarId, setAvatarId] = useState("akong");
   const [missionSlug, setMissionSlug] = useState("the-friendly-stranger");
@@ -1040,11 +1040,9 @@ export default function InteractiveExperiencePage() {
     let active = true;
     async function loadMission() {
       try {
-        const requestedMissionSlug = new URLSearchParams(window.location.search).get("mission") || "the-friendly-stranger";
-        const isUrgencyMission = requestedMissionSlug === "the-urgency-game";
+        const requestedMissionSlug = params.missionSlug;
+        if (!requestedMissionSlug) throw new Error("The episode identifier is missing.");
         setMissionSlug(requestedMissionSlug);
-        // Reset episode-scoped state together so a new mission never briefly
-        // displays the previous episode's clues, answer feedback, or timer.
         setLoading(true);
         setError("");
         setMission(null);
@@ -1063,82 +1061,83 @@ export default function InteractiveExperiencePage() {
         setAnsweredIds(new Set());
         setRetryMode(false);
         setReplayMode(false);
-        const [{ data: authData }, { data: missionData, error: missionError }, { data: seasonData }] = await Promise.all([
-          supabase.auth.getUser(),
-          supabase.from("challenge_missions")
-            .select("id,title,briefing,mission_number,campaign_id,challenge_count,completion_xp")
-            .eq("slug", requestedMissionSlug).eq("active", true).maybeSingle(),
-          supabase.from("challenge_campaigns").select("id,title,slug").eq("active", true).order("sort_order", { ascending: true }).order("title", { ascending: true }),
-        ]);
+
+        const episodeResponse = await fetch(`/api/pi/adventure/episodes/${encodeURIComponent(requestedMissionSlug)}`, {
+          credentials: "same-origin", cache: "no-store",
+        });
+        const episode = await episodeResponse.json().catch(() => ({}));
+        if (!episodeResponse.ok) throw new Error(episode.error ?? "Unable to load this CyberTrust episode.");
         if (!active) return;
-        const user = authData.user ?? null;
-        setSignedIn(Boolean(user));
-        if (missionError) throw new Error(missionError.message);
-        if (!missionData) throw new Error("This mission is not available right now.");
-        const missionRow = missionData as Mission;
-        setMission(missionRow);
-        const seasonIndex = (seasonData ?? []).findIndex((item) => item.id === missionRow.campaign_id);
-        setSeasonNumber(seasonIndex >= 0 ? seasonIndex + 1 : 1);
-        setSeasonTitle(seasonIndex >= 0 ? (seasonData?.[seasonIndex]?.title ?? "The Art of Deception") : "The Art of Deception");
 
-        const { data: challengeData, error: challengeError } = await supabase.from("challenge_definitions")
-          .select("id,slug,title,description,challenge_type,scenario_text,options,base_xp,bonus_xp,mission_order,time_limit_seconds")
-          .eq("mission_id", missionRow.id).eq("active", true).order("mission_order", { ascending: true });
-        if (challengeError) throw new Error(challengeError.message);
-        const normalized = ((challengeData ?? []) as Challenge[]).filter(
-          (item) => Array.isArray(item.options) && item.options.length > 0,
-        );
-        if (!normalized.length) throw new Error("This episode has no active challenges.");
+        let episodeChallenges = Array.isArray(episode.challenges) ? episode.challenges as Challenge[] : [];
+        let attempt = episode.completedAttempt as { id: string; status: string } | null;
+        let episodeMission = episode.mission as Mission;
+        if (!attempt || attempt.status !== "completed") {
+          const startResponse = await fetch("/api/pi/adventure/attempts", {
+            method: "POST", credentials: "same-origin",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ missionSlug: requestedMissionSlug }),
+          });
+          const started = await startResponse.json().catch(() => ({}));
+          if (!startResponse.ok) throw new Error(started.error ?? "Unable to start this CyberTrust episode.");
+          attempt = started.attempt;
+          episodeChallenges = Array.isArray(started.challenges) ? started.challenges as Challenge[] : episodeChallenges;
+          episodeMission = (started.mission || episodeMission) as Mission;
+        }
+        if (!attempt?.id) throw new Error("The CyberTrust attempt could not be confirmed.");
+        if (!episodeChallenges.length) throw new Error("This episode has no active challenges.");
+
+        setMission(episodeMission);
+        setChallenges(episodeChallenges);
+        setSeasonTitle(episode.campaign?.title || "CyberTrust Adventure");
+        setSeasonNumber(1);
+        setAttemptId(attempt.id);
+        setSignedIn(true);
+
+        const eventsResponse = await fetch(`/api/pi/adventure/attempts/${attempt.id}/events`, {
+          credentials: "same-origin", cache: "no-store",
+        });
+        const saved = await eventsResponse.json().catch(() => ({}));
+        if (!eventsResponse.ok) throw new Error(saved.error ?? "Unable to restore CyberTrust progress.");
         if (!active) return;
-        setChallenges(normalized);
 
-        let savedAvatar: string | null = null;
-        try {
-          savedAvatar = window.localStorage.getItem(GAME_AVATAR_KEY);
-          // Migrate selections saved before the character rename so returning
-          // players keep their chosen character instead of silently resetting.
-          const legacyAvatarIds: Record<string, string> = { jordan: "akong", sam: "julia" };
-          const migratedAvatar = savedAvatar ? (legacyAvatarIds[savedAvatar] ?? savedAvatar) : null;
-          if (migratedAvatar && gameAvatars.some((avatar) => avatar.id === migratedAvatar)) {
-            savedAvatar = migratedAvatar;
-            setAvatarId(migratedAvatar);
-            if (migratedAvatar !== window.localStorage.getItem(GAME_AVATAR_KEY)) {
-              window.localStorage.setItem(GAME_AVATAR_KEY, migratedAvatar);
-            }
-            setStage("intro");
+        const answered = new Set<string>();
+        const correct = new Set<string>();
+        const inspectedByCurrent = new Set<string>();
+        for (const event of (saved.events || []) as Array<{event_type:string; payload?:Record<string,unknown>}>) {
+          const payload = event.payload || {};
+          const challengeId = typeof payload.challenge_id === "string" ? payload.challenge_id : "";
+          if (!challengeId || payload.source !== "cybertrust_adventure") continue;
+          if (event.event_type === "decision") {
+            answered.add(challengeId);
+            if (payload.is_correct === true) correct.add(challengeId);
           }
-        } catch { /* local identity is optional */ }
-
-        if (user) {
-          const { data: attempts } = await supabase.from("challenge_attempts")
-            .select("challenge_id,is_correct,status")
-            .eq("user_id", user.id).eq("status", "completed")
-            .in("challenge_id", normalized.map((item) => item.id));
-          if (!active) return;
-          const answered = new Set((attempts ?? []).map((item) => item.challenge_id as string));
-          const correct = new Set((attempts ?? []).filter((item) => item.is_correct === true).map((item) => item.challenge_id as string));
-          setAnsweredIds(answered);
-          setCorrectIds(correct);
-          const firstUnanswered = normalized.findIndex((item) => !answered.has(item.id));
-          if (correct.size === normalized.length) {
-            setCurrentIndex(normalized.length - 1);
-            setStage((savedAvatar && gameAvatars.some((avatar) => avatar.id === savedAvatar)) ? "complete" : "avatar");
-          } else if (firstUnanswered >= 0) {
-            setCurrentIndex(firstUnanswered);
-          } else if (answered.size >= normalized.length) {
-            setCurrentIndex(normalized.length - 1);
-            setStage((savedAvatar && gameAvatars.some((avatar) => avatar.id === savedAvatar)) ? "complete" : "avatar");
-          }
+          if (event.event_type === "evidence_step" && challengeId === episodeChallenges[0]?.id &&
+              typeof payload.step_key === "string") inspectedByCurrent.add(payload.step_key);
+        }
+        setAnsweredIds(answered);
+        setCorrectIds(correct);
+        setInspectedEvidence(inspectedByCurrent);
+        const firstUnanswered = episodeChallenges.findIndex((item) => !answered.has(item.id));
+        const nextIndex = firstUnanswered >= 0 ? firstUnanswered : Math.max(0, episodeChallenges.length - 1);
+        setCurrentIndex(nextIndex);
+        if (attempt.status === "completed" || correct.size === episodeChallenges.length) {
+          setStage("complete");
+        } else if (firstUnanswered > 0) {
+          setStage("investigation");
         }
       } catch (loadError) {
-        if (active) setError(loadError instanceof Error ? loadError.message : "Unable to load this mission.");
+        if (active) {
+          setSignedIn(false);
+          setError(loadError instanceof Error ? loadError.message : "Unable to load this mission.");
+        }
       } finally {
         if (active) setLoading(false);
       }
     }
     void loadMission();
     return () => { active = false; };
-  }, [supabase]);
+  }, [params.missionSlug]);
 
   const selectedAvatar = gameAvatars.find((avatar) => avatar.id === avatarId) ?? gameAvatars[0];
   const urgencyMission = missionSlug === "the-urgency-game";
@@ -1282,22 +1281,18 @@ export default function InteractiveExperiencePage() {
 
   async function startChallengeFor(challenge: Challenge) {
     if (starting || submitting) return false;
-    if (!signedIn) {
+    if (!signedIn || !attemptId) {
+      setError("Your Pi session could not be verified. Please sign in again.");
       setStage("signin");
       return false;
     }
     setStarting(true);
     setError("");
     try {
-      const response = await fetch(`/api/challenges/${challenge.id}`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ action: "start" }),
-      });
-      const payload = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error(payload.error ?? "Unable to enter this challenge.");
-      setAttemptId(payload.attempt_id);
-      setChallengeStartedAt(typeof payload.started_at === "string" ? payload.started_at : new Date().toISOString());
+      // The Pi attempt is episode-scoped and is created/restored by the Pi API
+      // during episode loading. Do not create a normal challenge_attempt row.
+      setChallengeStartedAt(new Date().toISOString());
+      setSecondsRemaining(challenge.time_limit_seconds ?? null);
       return true;
     } catch (startError) {
       setError(startError instanceof Error ? startError.message : "Unable to enter this challenge.");
@@ -1317,22 +1312,28 @@ export default function InteractiveExperiencePage() {
     setSubmitting(true);
     setError("");
     try {
-      const response = await fetch(`/api/challenges/${currentChallenge.id}`, {
-        method: "POST",
+      const response = await fetch(`/api/pi/adventure/attempts/${attemptId}/answers`, {
+        method: "POST", credentials: "same-origin",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          action: "submit",
-          attempt_id: attemptId,
-          selected_choice_index: selectedIndex,
-          client_timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
-        }),
+        body: JSON.stringify({ challengeId: currentChallenge.id, selectedIndex }),
       });
       const payload = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error(payload.error ?? "Unable to submit your decision.");
-      const result = payload as Outcome;
+      if (!response.ok) throw new Error(payload.error ?? "Unable to save your CyberTrust decision.");
+      const answer = payload.answer || {};
+      const result: Outcome = {
+        correct: answer.isCorrect === true,
+        timed_out: false,
+        // Pi XP is awarded by the Pi completion/progression service, never by
+        // the normal-user challenge XP endpoint.
+        xp_earned: 0,
+        mission_completion_xp: 0,
+        explanation: typeof answer.explanation === "string" ? answer.explanation : null,
+        current_level: 1,
+        current_streak: 0,
+        mission_completed: false,
+      };
       setOutcome(result);
       setLastResult(result);
-      setSessionXp((value) => value + Math.max(0, result.xp_earned ?? 0) + Math.max(0, result.mission_completion_xp ?? 0));
       setStage("outcome");
       setAnsweredIds((previous) => new Set(previous).add(currentChallenge.id));
       if (result.correct) setCorrectIds((previous) => new Set(previous).add(currentChallenge.id));
