@@ -1076,6 +1076,7 @@ export default function InteractiveExperiencePage() {
         setEpisodeChallengeCount(totalEpisodeChallenges);
         let attempt = episode.completedAttempt as { id: string; status: string } | null;
         let episodeMission = episode.mission as Mission;
+        let resumedExistingAttempt = false;
         if (!attempt || attempt.status !== "completed") {
           const startResponse = await fetch("/api/pi/adventure/attempts", {
             method: "POST", credentials: "same-origin",
@@ -1085,6 +1086,7 @@ export default function InteractiveExperiencePage() {
           const started = await startResponse.json().catch(() => ({}));
           if (!startResponse.ok) throw new Error(started.error ?? "Unable to start this CyberTrust episode.");
           attempt = started.attempt;
+          resumedExistingAttempt = started.resumed === true;
           episodeChallenges = Array.isArray(started.challenges) ? started.challenges as Challenge[] : episodeChallenges;
           episodeMission = (started.mission || episodeMission) as Mission;
         }
@@ -1146,6 +1148,11 @@ export default function InteractiveExperiencePage() {
           if (!active) return;
           setSessionXp(Math.max(0, Number(reportPayload.completion?.xp_awarded ?? reportPayload.completion?.xpAwarded ?? 0)));
           setStage("complete");
+        } else if (!resumedExistingAttempt && answered.size === 0) {
+          // A genuinely new episode attempt begins with its existing cinematic
+          // introduction. Resumed attempts bypass the intro and restore play.
+          setLineIndex(0);
+          setStage("intro");
         } else {
           setStage("investigation");
         }
