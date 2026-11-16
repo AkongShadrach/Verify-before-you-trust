@@ -55,7 +55,7 @@ export async function GET(request: NextRequest, context: { params: Promise<{ top
       .eq("topic_id", topicId).eq("status", "published").order("created_at", { ascending: true });
     if (error) throw error;
     return NextResponse.json({
-      replies: (data || []).map(row => ({ ...row, author: { pi_uid: row.pi_uid, username: row.pi_username } })),
+      replies: (data || []).map(row => ({ ...row, author: { pi_uid: row.pi_uid, username: row.pi_username }, is_owner: row.pi_uid === session.uid })),
     }, { headers: { "Cache-Control": "private, no-store" } });
   } catch (error) {
     console.error("[Pi Community] Reply load failed:", error);
