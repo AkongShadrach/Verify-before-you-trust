@@ -61,7 +61,7 @@ export async function GET(request: NextRequest) {
     const missionIds = (episodes ?? []).map((episode) => episode.id);
     const { data: attempts, error: attemptsError } = missionIds.length
       ? await client.from("cybertrust_pi_simulation_attempts")
-          .select("id,scenario_id,status,metadata,xp_awarded,created_at,updated_at")
+          .select("id,scenario_id,status,metadata,xp_awarded,started_at,last_activity_at,completed_at")
           .eq("pi_uid", session.uid).eq("scenario_category", "cybertrust_adventure")
       : { data: [], error: null };
     if (attemptsError) throw attemptsError;
@@ -75,12 +75,12 @@ export async function GET(request: NextRequest) {
         attempt.scenario_id !== `adventure:${missionId}` || !missionIds.includes(missionId)) continue;
       const previous = attemptByMission.get(missionId);
       if (!previous || (attempt.status === "completed" && previous.status !== "completed") ||
-        (attempt.status === previous.status && String(attempt.updated_at || attempt.created_at || "") > previous.updatedAt)) {
+        (attempt.status === previous.status && String(attempt.last_activity_at || attempt.completed_at || attempt.started_at || "") > previous.updatedAt)) {
         attemptByMission.set(missionId, {
           status: attempt.status,
           xp: Number(attempt.xp_awarded || 0),
           attemptId: attempt.id,
-          updatedAt: String(attempt.updated_at || attempt.created_at || ""),
+          updatedAt: String(attempt.last_activity_at || attempt.completed_at || attempt.started_at || ""),
         });
       }
     }
