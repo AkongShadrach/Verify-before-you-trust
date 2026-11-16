@@ -85,6 +85,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ matc
     return NextResponse.json({
       match: { id: match.id, status: match.status, starts_at: match.starts_at, ends_at: match.ends_at, server_time: new Date().toISOString() },
       opponent_username: opponent?.pi_username || "CyberTrust Pioneer",
+      current_pi_uid: session.uid,
       challenges,
       scores: totals,
       answered_challenge_ids: (attempts || []).filter(x => x.player_pi_uid === session.uid).map(x => x.challenge_id),
