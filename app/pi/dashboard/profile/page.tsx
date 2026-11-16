@@ -67,6 +67,15 @@ export default function CyberTrustProfilePage() {
 
   const loadProfile = useCallback(async () => {
     try {
+      // Refresh competition achievement eligibility first. The statistics API
+      // awards qualifying badges idempotently into the shared Pi achievement
+      // tables, which the profile response below already reads.
+      await fetch("/api/pi/competition/statistics", {
+        method: "GET",
+        cache: "no-store",
+        credentials: "same-origin",
+      }).catch(() => null);
+
       const response = await fetch("/api/pi/auth", { method: "GET", cache: "no-store", credentials: "same-origin" });
       const result = await response.json().catch(() => ({}));
       if (!response.ok || !result.authenticated || !result.user?.uid) {
@@ -189,7 +198,7 @@ export default function CyberTrustProfilePage() {
             {earnedCount ? <div className="ct-achievement-grid">{achievements.filter((item) => item.achievement).map((item) => {
               const badge = item.achievement!;
               return <article className={"ct-achievement-card rarity-" + badge.rarity} key={badge.id}><div className="ct-achievement-icon">{badgeIcon(badge.icon)}</div><strong>{badge.title}</strong><span>{badge.rarity.toUpperCase()}</span><small>Earned {formatDate(item.earned_at)}</small></article>;
-            })}</div> : <div className="ct-empty-achievements"><span>✧</span><div><strong>Your achievement locker is ready</strong><p>Complete lessons and security challenges to earn your first badge. Your achievements will appear here automatically.</p></div></div>}
+            })}</div> : <div className="ct-empty-achievements"><span>✧</span><div><strong>Your achievement locker is ready</strong><p>Complete lessons, security challenges and head-to-head competitions to earn your first badge. Your achievements will appear here automatically.</p></div></div>}
           </section>
 
           <section className="ct-profile-section-v2">
