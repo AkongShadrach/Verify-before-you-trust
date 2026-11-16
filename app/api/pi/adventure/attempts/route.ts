@@ -50,6 +50,13 @@ export async function POST(request: NextRequest) {
   const missionSlug = input.missionSlug;
   const retry = input.retry === true;
   if (input.retry !== undefined && typeof input.retry !== "boolean") return fail("The retry flag is invalid.", 400);
+  const retryChallengeIds = input.retryChallengeIds;
+  if (retryChallengeIds !== undefined && (!retry || !Array.isArray(retryChallengeIds) ||
+    retryChallengeIds.length < 1 || retryChallengeIds.length > 100 ||
+    retryChallengeIds.some((id) => typeof id !== "string" || !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id)) ||
+    new Set(retryChallengeIds).size !== retryChallengeIds.length)) {
+    return fail("The missed challenge selection is invalid.", 400);
+  }
   if (typeof missionSlug !== "string" || !/^[a-z0-9-]{1,180}$/.test(missionSlug)) {
     return fail("The episode identifier is invalid.", 400);
   }
@@ -79,6 +86,15 @@ export async function POST(request: NextRequest) {
       .order("mission_order", { ascending: true });
     if (challengeError) throw challengeError;
     if (!challengeRows?.length) return fail("This episode is not ready to play yet.", 409);
+    let episodeChallengeRows = challengeRows;
+    if (Array.isArray(retryChallengeIds)) {
+      const requestedIds = new Set(retryChallengeIds as string[]);
+      const matchedRows = challengeRows.filter((challenge) => requestedIds.has(challenge.id));
+      if (matchedRows.length !== requestedIds.size) {
+        return fail("One or more missed challenges do not belong to this episode.", 400);
+      }
+      episodeChallengeRows = matchedRows;
+    }
 
     const scenarioId = `adventure:${mission.id}`;
     if (retry) {
@@ -119,7 +135,7 @@ export async function POST(request: NextRequest) {
       version: 1,
       capturedAt: new Date().toISOString(),
       rules: {
-        completionXp: mission.completion_xp,
+        completionXp: Array.isArray(retryChallengeIds) ? 0 : mission.completion_xp,
         risk: { initial: 30, correctDelta: -8, incorrectDelta: 15, minimum: 0, maximum: 100 },
         investigationScore: {
           weights: { decisionQuality: 50, evidenceCollection: 30, investigationDiscipline: 10, riskContainment: 10 },
@@ -130,7 +146,7 @@ export async function POST(request: NextRequest) {
       },
       campaign,
       mission,
-      challenges: challengeRows.map((challenge) => ({
+      challenges: episodeChallengeRows.map((challenge) => ({
         ...challenge,
         options: Array.isArray(challenge.options) ? challenge.options : [],
         branching_content: {
