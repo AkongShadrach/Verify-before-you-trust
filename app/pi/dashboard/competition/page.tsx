@@ -1,0 +1,104 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import CyberTrustNavigation from "@/components/pi/CyberTrustNavigation";
+import { Trophy, Users, Swords, Medal, ArrowRight, ShieldCheck, Crown, Activity, RefreshCw } from "lucide-react";
+
+type PiUser = { uid: string; username: string };
+type PiProgress = { total_xp: number; current_level: number; current_streak?: number };
+
+const competitionAreas = [
+  { title: "Challenge a Friend", description: "Find another CyberTrust pioneer, send a competition invitation and compete head-to-head.", href: "/pi/dashboard/competition/invitations", label: "Find a competitor", Icon: Swords, tag: "INDIVIDUAL" },
+  { title: "My Competitions", description: "Open your preparation rooms, check match readiness, follow active matches and review final results.", href: "/pi/dashboard/competition/matches", label: "View my matches", Icon: Trophy, tag: "MATCH CENTRE" },
+  { title: "Community Competitions", description: "Create or join a school, organisation or group, organise events and follow community standings.", href: "/pi/dashboard/competition/communities", label: "Explore communities", Icon: Users, tag: "TEAM COMPETITION" },
+  { title: "Inter-Community", description: "Connect communities, challenge other teams, manage rosters and compete in organised team matches.", href: "/pi/dashboard/competition/intercommunity", label: "Open team challenges", Icon: Medal, tag: "COMMUNITY VS COMMUNITY" },
+];
+
+export default function CyberTrustCompetitionPage() {
+  const [user, setUser] = useState<PiUser | null>(null);
+  const [progress, setProgress] = useState<PiProgress | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  async function load() {
+    setLoading(true);
+    setError("");
+    try {
+      const response = await fetch("/api/pi/auth", { method: "GET", credentials: "same-origin", cache: "no-store" });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok || !data.authenticated || !data.user?.uid) throw new Error(data.error || "Your CyberTrust session could not be verified.");
+      setUser(data.user);
+      setProgress(data.progress ?? null);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Competition information could not be loaded.");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  useEffect(() => { void load(); }, []);
+
+  return <div className="ct-competition-app">
+    <CyberTrustNavigation />
+    <main className="ct-competition-main">
+      <div className="ct-competition-wrap">
+        <header className="ct-competition-hero">
+          <div className="ct-competition-kicker"><Trophy size={16}/> CYBERTRUST · PIONEER NETWORK</div>
+          <div className="ct-competition-hero-grid">
+            <div>
+              <h1>Competition <span>Centre</span></h1>
+              <p>Put your cybersecurity knowledge to the test. Challenge fellow pioneers, represent your community and earn your place among the strongest defenders.</p>
+              <div className="ct-competition-actions">
+                <Link href="/pi/dashboard/competition/invitations" className="ct-competition-primary"><Swords size={18}/> Challenge a friend <ArrowRight size={17}/></Link>
+                <Link href="/pi/dashboard/competition/communities" className="ct-competition-secondary"><Users size={18}/> Community competitions</Link>
+              </div>
+            </div>
+            <div className="ct-competition-emblem"><Trophy size={66}/><span>COMPETE · LEARN · RISE</span></div>
+          </div>
+          <div className="ct-competition-pills"><span><ShieldCheck size={15}/> Skill-based competition</span><span><Crown size={15}/> Earn recognition</span><span><Activity size={15}/> Track your progress</span></div>
+        </header>
+
+        <section className="ct-competition-stats">
+          <article><span className="ct-competition-stat-label">PIONEER</span><strong>{loading ? "…" : user ? "@" + user.username : "—"}</strong><small>Your CyberTrust identity</small></article>
+          <article><span className="ct-competition-stat-label">TOTAL XP</span><strong>{loading ? "…" : (progress?.total_xp ?? 0).toLocaleString()}</strong><small>Learning and activity XP</small></article>
+          <article><span className="ct-competition-stat-label">CURRENT LEVEL</span><strong>{loading ? "…" : progress?.current_level ?? 1}</strong><small>Your CyberTrust level</small></article>
+        </section>
+        {error && <div className="ct-competition-error" role="alert"><span>{error}</span><button onClick={() => void load()}><RefreshCw size={15}/> Retry</button></div>}
+
+        <div className="ct-competition-section-head"><div><span>COMPETE YOUR WAY</span><h2>Competition pathways</h2><p>Choose how you want to compete in the CyberTrust network.</p></div></div>
+        <section className="ct-competition-grid">
+          {competitionAreas.map(({title,description,href,label,Icon,tag})=><article className="ct-competition-card" key={title}>
+            <div className="ct-competition-card-top"><span className="ct-competition-card-icon"><Icon size={23}/></span><span className="ct-competition-tag">{tag}</span></div>
+            <h3>{title}</h3><p>{description}</p>
+            <Link href={href}>{label}<ArrowRight size={16}/></Link>
+          </article>)}
+        </section>
+
+        <section className="ct-competition-leaderboard">
+          <div className="ct-competition-leaderboard-icon"><Crown size={22}/></div>
+          <div><span className="ct-competition-stat-label">PIONEER RANKINGS</span><h2>Competition leaderboard</h2><p>See how CyberTrust pioneers rank across the network. The dedicated Pi leaderboard will be connected to CyberTrust competition records as the individual and team competition workflows are brought online.</p></div>
+        </section>
+      </div>
+    </main>
+    <style jsx global>{`
+      .ct-competition-app{min-height:100vh;background:#061722;color:#e8f5f5}.ct-competition-main{margin-left:260px;min-height:100vh;padding:42px 34px 72px}.ct-competition-wrap{max-width:1120px;margin:0 auto}
+      .ct-competition-hero{padding:clamp(22px,4vw,42px);border:1px solid #20505a;border-radius:26px;background:radial-gradient(ellipse at 85% 15%,rgba(54,190,171,.2),transparent 45%),linear-gradient(135deg,#103441,#09212d 72%);box-shadow:0 22px 60px rgba(0,0,0,.2)}
+      .ct-competition-kicker{display:flex;align-items:center;gap:9px;color:#69d6cb;font-size:12px;font-weight:850;letter-spacing:.14em}.ct-competition-hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 220px;align-items:center;gap:22px;margin-top:22px}
+      .ct-competition-hero h1{font-size:clamp(38px,6vw,66px);line-height:1.02;letter-spacing:-.055em;margin:0;color:#effafa}.ct-competition-hero h1 span{color:#69d6cb}.ct-competition-hero p{max-width:690px;color:#a9c6cc;font-size:clamp(15px,1.8vw,18px);line-height:1.75;margin:18px 0 24px}
+      .ct-competition-actions{display:flex;gap:11px;flex-wrap:wrap}.ct-competition-primary,.ct-competition-secondary{min-height:48px;padding:0 17px;display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:13px;text-decoration:none;font-size:13px;font-weight:850}
+      .ct-competition-primary{background:linear-gradient(110deg,#39d5b2,#72e2ce);color:#062b2b}.ct-competition-secondary{border:1px solid #35636a;background:#123642;color:#b8f1e7}
+      .ct-competition-emblem{width:190px;height:190px;border:1px solid rgba(105,214,203,.28);border-radius:34px;background:linear-gradient(145deg,rgba(105,214,203,.13),rgba(4,22,31,.4));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:17px;color:#69d6cb;transform:rotate(3deg)}.ct-competition-emblem span{font-size:9px;letter-spacing:.16em;font-weight:900}
+      .ct-competition-pills{display:flex;gap:9px;flex-wrap:wrap;margin-top:28px}.ct-competition-pills span{display:inline-flex;align-items:center;gap:7px;padding:9px 12px;border:1px solid #28535c;border-radius:30px;background:rgba(4,25,34,.45);color:#a9d8d3;font-size:11px;font-weight:700}
+      .ct-competition-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:18px 0 35px}.ct-competition-stats article{min-width:0;padding:17px 19px;border:1px solid #204650;border-radius:16px;background:linear-gradient(145deg,#102e3a,#0a202c);display:grid;gap:7px}
+      .ct-competition-stat-label{color:#69d6cb;font-size:10px;letter-spacing:.13em;font-weight:900}.ct-competition-stats strong{font-size:clamp(20px,3vw,27px);color:#e2f6f3;overflow-wrap:anywhere}.ct-competition-stats small{color:#83aab1;font-size:11px}
+      .ct-competition-section-head{margin-bottom:16px}.ct-competition-section-head>div>span{font-size:10px;letter-spacing:.15em;color:#69d6cb;font-weight:900}.ct-competition-section-head h2{font-size:27px;letter-spacing:-.035em;color:#e9f7f5;margin:6px 0}.ct-competition-section-head p{margin:0;color:#91b0b7;font-size:13px}
+      .ct-competition-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.ct-competition-card{padding:22px;border:1px solid #204650;border-radius:19px;background:linear-gradient(145deg,#102c38,#091f2b);min-width:0;display:flex;flex-direction:column;align-items:flex-start}
+      .ct-competition-card-top{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px}.ct-competition-card-icon{width:48px;height:48px;border-radius:14px;background:#153f48;border:1px solid #28616a;color:#69d6cb;display:grid;place-items:center}.ct-competition-tag{font-size:9px;letter-spacing:.1em;color:#79b8b5;font-weight:900;text-align:right}
+      .ct-competition-card h3{font-size:21px;color:#e5f5f3;margin:19px 0 8px}.ct-competition-card p{font-size:13px;line-height:1.7;color:#91b0b7;margin:0 0 20px;flex:1}.ct-competition-card>a{display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:#69d6cb;font-size:12px;font-weight:900}
+      .ct-competition-leaderboard{display:flex;align-items:flex-start;gap:16px;margin-top:16px;padding:22px;border:1px solid #28535b;border-radius:18px;background:linear-gradient(120deg,#103440,#0b2632)}.ct-competition-leaderboard-icon{width:46px;height:46px;flex:0 0 46px;border-radius:14px;background:#19484b;color:#e7cb76;display:grid;place-items:center}.ct-competition-leaderboard h2{font-size:20px;color:#e6f5f3;margin:5px 0}.ct-competition-leaderboard p{font-size:12px;line-height:1.7;color:#91b0b7;margin:0;max-width:800px}
+      .ct-competition-error{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 15px;border:1px solid #704a4d;background:#351f29;color:#f0bec4;border-radius:12px;margin:-18px 0 25px;font-size:12px}.ct-competition-error button{display:inline-flex;align-items:center;gap:7px;border:1px solid #a46b73;background:#4a2b36;color:#f5cbd0;border-radius:8px;padding:8px 10px;font-weight:800}
+      @media(max-width:900px){.ct-competition-main{margin-left:0;padding:82px 18px 48px}}@media(max-width:620px){.ct-competition-main{padding:76px 14px 42px}.ct-competition-hero{border-radius:20px;padding:22px 18px}.ct-competition-hero-grid{grid-template-columns:1fr}.ct-competition-emblem{display:none}.ct-competition-stats{gap:8px}.ct-competition-stats article{padding:13px 10px}.ct-competition-stats small{font-size:9px}.ct-competition-grid{grid-template-columns:1fr}.ct-competition-card{padding:19px}.ct-competition-section-head h2{font-size:23px}.ct-competition-leaderboard{padding:17px}.ct-competition-error{align-items:flex-start;flex-direction:column}}
+    `}</style>
+  </div>;
+}
