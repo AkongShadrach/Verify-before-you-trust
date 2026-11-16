@@ -108,3 +108,17 @@ linear-gradient(145deg,#06364f,#05273d 65%,#031c2f);color:#fff;padding:66px 24px
 .accountAvatarPosition :global(.security-hub-account-link){width:100%;min-height:45px;display:flex;align-items:center;gap:11px;padding:10px 11px;border:0;border-radius:11px;background:transparent;color:inherit;font-size:.82rem;font-weight:750;text-decoration:none;text-align:left;cursor:pointer;box-sizing:border-box}
 .accountAvatarPosition :global(.security-hub-account-link:hover){background:#edf6f8}
 @media(max-width:560px){.accountAvatarPosition :global(.security-hub-account-menu){top:220px;right:0}}
+
+
+/* CyberTrust Pioneer adaptations for the shared Mission Center landing layout. */
+.heroNote{display:flex;align-items:center;gap:10px;max-width:720px;margin-top:22px;padding:13px 15px;border:1px solid rgba(70,234,182,.28);border-radius:13px;background:rgba(5,25,34,.32);color:#c9e8e2;font-size:.82rem;font-weight:750;line-height:1.55}
+.heroNote svg{flex:0 0 auto;color:#46eab6}
+.loading,.error{padding:22px;border:1px solid rgba(116,220,246,.2);border-radius:16px;background:linear-gradient(145deg,rgba(8,58,82,.9),rgba(3,31,48,.94));color:#c4dce2}
+.error{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.error p{margin:0}
+.error button{padding:9px 14px;border:1px solid rgba(70,234,182,.45);border-radius:9px;background:rgba(23,74,72,.8);color:#e8fffa;font-weight:800}
+.episodeMeta{display:flex;gap:18px;margin:18px 0 10px;padding-top:13px;border-top:1px solid rgba(116,220,246,.14);color:#84a9aa;font-size:.72rem}
+.episodeMeta span{display:flex;align-items:center;gap:6px}
+.footer{display:flex;justify-content:space-between;gap:12px;margin-top:36px;padding-top:17px;border-top:1px solid rgba(116,220,246,.15);color:#608a8b;font-size:.65rem;font-weight:900;letter-spacing:.13em}
+.footer span{color:#7eb9ae}
+@media(max-width:700px){.heroNote{font-size:.76rem}.episodeMeta{font-size:.65rem}.footer{font-size:.58rem}}
