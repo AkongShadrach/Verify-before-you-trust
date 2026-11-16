@@ -132,6 +132,7 @@ export default function CyberTrustAdventurePage() {
           </div>
         </>}
       </section>
+      <footer className="ct-dashboard-footer"><span>CyberTrust</span><span>Built by Verify Before You Trust Ltd.</span><span>Stop. Verify. Stay Safe.</span></footer>
       </main>
     </div>
   );
