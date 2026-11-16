@@ -99,3 +99,50 @@ export async function POST(request: NextRequest, context: { params: Promise<{ to
     return fail("We could not publish your reply. Please try again.", 503);
   }
 }
+
+export async function PATCH(request:NextRequest,context:{params:Promise<{topicId:string}>}) {
+  const origin=request.headers.get("origin");
+  if(origin&&origin!==request.nextUrl.origin)return fail("Request origin was not accepted.",403);
+  const session=readSession(request.cookies.get(COOKIE_NAME)?.value);
+  if(!session)return fail("Your Pi session has expired. Sign in with Pi again.",401);
+  const {topicId}=await context.params;
+  if(!validId(topicId))return fail("The discussion identifier is invalid.",400);
+  let body:unknown;try{body=await request.json();}catch{return fail("Provide valid reply changes.",400);}
+  const input=body&&typeof body==="object"&&!Array.isArray(body)?body as Record<string,unknown>:{};
+  const replyId=typeof input.replyId==="string"?input.replyId:"";
+  const content=typeof input.content==="string"?input.content.trim():"";
+  if(!validId(replyId))return fail("The reply identifier is invalid.",400);
+  if(content.length<1||content.length>5000)return fail("A reply must contain between 1 and 5,000 characters.",400);
+  try{
+    const db=admin();
+    const {data:profile,error:profileError}=await db.from("cybertrust_pi_profiles").select("pi_uid").eq("pi_uid",session.uid).maybeSingle();
+    if(profileError)throw profileError;if(!profile)return fail("Your Pi profile could not be verified.",403);
+    const {data,error}=await db.from("cybertrust_pi_community_replies")
+      .update({content,updated_at:new Date().toISOString()}).eq("id",replyId).eq("topic_id",topicId).eq("pi_uid",session.uid).eq("status","published")
+      .select("id,content,updated_at").maybeSingle();
+    if(error)throw error;
+    if(!data)return fail("You can only edit your own published reply.",403);
+    return NextResponse.json({reply:data},{headers:{"Cache-Control":"no-store"}});
+  }catch(error){console.error("[Pi Community] Reply edit failed:",error);return fail("Your reply could not be updated.",503);}
+}
+export async function DELETE(request:NextRequest,context:{params:Promise<{topicId:string}>}) {
+  const origin=request.headers.get("origin");
+  if(origin&&origin!==request.nextUrl.origin)return fail("Request origin was not accepted.",403);
+  const session=readSession(request.cookies.get(COOKIE_NAME)?.value);
+  if(!session)return fail("Your Pi session has expired. Sign in with Pi again.",401);
+  const {topicId}=await context.params;
+  if(!validId(topicId))return fail("The discussion identifier is invalid.",400);
+  const replyId=request.nextUrl.searchParams.get("replyId")||"";
+  if(!validId(replyId))return fail("The reply identifier is invalid.",400);
+  try{
+    const db=admin();
+    const {data:profile,error:profileError}=await db.from("cybertrust_pi_profiles").select("pi_uid").eq("pi_uid",session.uid).maybeSingle();
+    if(profileError)throw profileError;if(!profile)return fail("Your Pi profile could not be verified.",403);
+    const {data,error}=await db.from("cybertrust_pi_community_replies")
+      .update({status:"removed",updated_at:new Date().toISOString()}).eq("id",replyId).eq("topic_id",topicId).eq("pi_uid",session.uid).eq("status","published")
+      .select("id").maybeSingle();
+    if(error)throw error;
+    if(!data)return fail("You can only remove your own published reply.",403);
+    return NextResponse.json({ok:true},{headers:{"Cache-Control":"no-store"}});
+  }catch(error){console.error("[Pi Community] Reply removal failed:",error);return fail("Your reply could not be removed.",503);}
+}
