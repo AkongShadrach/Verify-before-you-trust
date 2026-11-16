@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { getChallengeEvidence } from "@/lib/pi-adventure/evidence-content";
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { ArrowLeft, ArrowRight, CheckCircle2, ChevronRight, Eye, Flag, LockKeyhole, ShieldCheck, Sparkles, Volume2, VolumeX, Zap } from "lucide-react";
+import { ArrowLeft, ArrowRight, CheckCircle2, ChevronRight, Eye, Flag, LockKeyhole, ShieldCheck, Sparkles, Volume2, VolumeX } from "lucide-react";
 import CyberTrustNavigation from "@/components/pi/CyberTrustNavigation";
 import styles from "./episode.module.css";
 import generalStyles from "./general-experience.module.css";
