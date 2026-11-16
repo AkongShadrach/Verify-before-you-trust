@@ -8,7 +8,7 @@ import {
   LayoutDashboard, GraduationCap, ShieldCheck, FlaskConical, Gamepad2,
   Trophy, ChartNoAxesCombined, Users, UserRound, Settings, PanelLeftClose,
   PanelLeftOpen, Menu, X, LifeBuoy, Info, BookOpen, ChevronDown,
-  ClipboardCheck,
+  ClipboardCheck, ShieldAlert,
 } from "lucide-react";
 
 const sections = [
@@ -32,6 +32,7 @@ export default function CyberTrustNavigation() {
   const pathname = usePathname();
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [canModerate, setCanModerate] = useState(false);
   const academyActive = pathname === "/pi/dashboard/academy" ||
     pathname.startsWith("/pi/dashboard/academy/") ||
     pathname === "/pi/dashboard/assessment" ||
@@ -41,6 +42,14 @@ export default function CyberTrustNavigation() {
   useEffect(() => {
     if (academyActive) setAcademyExpanded(true);
   }, [academyActive]);
+
+  useEffect(() => {
+    let active = true;
+    fetch("/api/pi/community/moderation?access=1", { credentials: "same-origin", cache: "no-store" })
+      .then((response) => { if (active && response.ok) setCanModerate(true); })
+      .catch(() => { if (active) setCanModerate(false); });
+    return () => { active = false; };
+  }, []);
 
   useEffect(() => {
     if (!mobileOpen) return;
@@ -99,6 +108,13 @@ export default function CyberTrustNavigation() {
           </div>}
         </div>
         {links(sections.slice(1))}
+        {canModerate && <Link href="/pi/dashboard/community/moderation"
+          aria-current={pathname.startsWith("/pi/dashboard/community/moderation") ? "page" : undefined}
+          className={pathname.startsWith("/pi/dashboard/community/moderation") ? "ct-nav-link active" : "ct-nav-link"}
+          onClick={() => setMobileOpen(false)}>
+          <span className="ct-nav-icon"><ShieldAlert size={20} strokeWidth={1.9}/></span>
+          <span className="ct-nav-label">Moderation Centre</span>
+        </Link>}
       </nav>
       <div className="ct-nav-divider"/>
       <div className="ct-workspace-label ct-account-label">ACCOUNT</div>
