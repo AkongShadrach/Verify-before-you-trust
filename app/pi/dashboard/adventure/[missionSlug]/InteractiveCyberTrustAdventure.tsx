@@ -986,7 +986,6 @@ export default function InteractiveExperiencePage() {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
   const [sessionXp, setSessionXp] = useState(0);
-  const [completionReport, setCompletionReport] = useState<Record<string, unknown> | null>(null);
   const [correctIds, setCorrectIds] = useState<Set<string>>(new Set());
   const [answeredIds, setAnsweredIds] = useState<Set<string>>(new Set());
   const [lastResult, setLastResult] = useState<Outcome | null>(null);
@@ -1688,18 +1687,6 @@ export default function InteractiveExperiencePage() {
             <h1>{allAnswered ? (allCorrect ? `You mastered ${mission?.title ?? "the mission"}.` : `You completed ${mission?.title ?? "the mission"}.`) : "Your run is complete. Keep learning."}</h1>
             <p className={styles.completeLead}>{allCorrect ? (urgencyMission ? "You slowed the pressure down, recognized manufactured deadlines, and verified before acting." : phishingMission ? "You examined suspicious messages, treated links as untrusted, and verified through independent official channels." : bankImpersonationMission ? "You challenged claims of banking authority, kept account secrets private, and verified independently." : otpMission ? "You protected verification codes and chose official account-security steps instead of sharing secrets." : "You verified before trusting, protected the money, avoided suspicious links, and chose a safer way to report the threat.") : allAnswered ? "Your answers have been recorded and the next episode can be unlocked. Review the security insights, and retry any missed challenges whenever you are ready." : "Your decisions have been recorded. Review what you missed, then retry from the first challenge you have not yet passed."}</p>
             <div className={styles.completionMilestone}><span className={styles.completionMilestoneIcon}>{allCorrect ? "✦" : allAnswered ? "✓" : "↗"}</span><div><strong>{allCorrect ? "ALL SIGNALS VERIFIED" : allAnswered ? "FIELD OBJECTIVE RECORDED" : "YOUR PROGRESS IS ON RECORD"}</strong><p>{allCorrect ? "Every challenge passed. Your judgement held under pressure." : allAnswered ? "The episode is complete. Use the lessons to sharpen your next run." : "You have a clear route back to the challenges that need another look."}</p></div></div>
-            {completionReport && (() => {
-              const score = completionReport.investigationScore as Record<string, unknown> | undefined;
-              const review = completionReport.incidentReview as Record<string, unknown> | undefined;
-              const timeline = Array.isArray(review?.timeline) ? review.timeline as Array<Record<string, unknown>> : [];
-              return <section className={styles.evidenceRecap} aria-label="Pi episode investigation report">
-                <div className={styles.evidenceRecapHeading}><span>CYBERTRUST INVESTIGATION REPORT</span><strong><ShieldCheck size={15}/> PI RECORD</strong></div>
-                <h2>Investigation results</h2>
-                {score && <p><strong>{String(score.total ?? score.score ?? "—")}</strong> · Investigation score</p>}
-                {review && <p>{String(review.summary ?? review.conclusion ?? "Your incident review has been recorded.")}</p>}
-                {timeline.length > 0 && <ol>{timeline.map((item, index) => <li key={String(item.order ?? index)}><strong>{String(item.title ?? `Investigation step ${index + 1}`)} · {item.isCorrect === true ? "Safer decision" : "Risk to review"}</strong><p>{String(item.selectedAnswer ?? "")}</p><p>{String(item.consequence ?? item.explanation ?? "")}</p>{Array.isArray(item.evidence) && item.evidence.map((entry, evidenceIndex) => { const evidenceItem = entry as Record<string, unknown>; return <p key={evidenceIndex}><strong>{String(evidenceItem.title ?? "Evidence")}: </strong>{String(evidenceItem.detail ?? "")}</p>; })}</li>)}</ol>}
-              </section>;
-            })()}
             <div className={styles.finalStats}><div><strong>{sessionXp}</strong><span>XP earned this run</span></div><div><strong>{correctIds.size}/{challenges.length}</strong><span>Challenges passed</span></div><div><strong>{challenges.length ? Math.round((correctIds.size / challenges.length) * 100) : 0}%</strong><span>Mission accuracy</span></div></div>
             <div className={styles.completionProgress}><div><span>CHALLENGE CLEAR RATE</span><strong>{challenges.length ? Math.round((correctIds.size / challenges.length) * 100) : 0}%</strong></div><div className={styles.completionProgressTrack} role="progressbar" aria-label="Challenges passed in this episode" aria-valuemin={0} aria-valuemax={challenges.length} aria-valuenow={correctIds.size}><span style={{width:`${challenges.length ? Math.min(100, correctIds.size / challenges.length * 100) : 0}%`}} /></div></div>
             <div className={styles.missionTakeaway}><span className={styles.lessonLabel}>EPISODE TAKEAWAY</span><p>{missionTakeaway}</p></div>
