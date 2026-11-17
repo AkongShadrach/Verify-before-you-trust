@@ -48,28 +48,28 @@ export default function PiSecurityCentrePage() {
             </div>
 
             <div className="ct-security-clinic-card-grid">
-              <Link href="/pi/dashboard/security/personal" className="ct-security-clinic-card">
+              <Link href="/pi/dashboard/security/personal" className="ct-security-clinic-card" style={{display:"flex",flexDirection:"column",alignItems:"flex-start",minWidth:0,minHeight:250,padding:22,border:"1px solid rgba(116,205,200,.42)",borderRadius:18,background:"linear-gradient(145deg,#153b4b 0%,#102f40 58%,#0c2938 100%)",boxShadow:"0 14px 32px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.06)",color:"#f4fafc",textDecoration:"none"}}>
                 <div className="ct-security-clinic-card-heading">
-                  <span className="ct-security-clinic-card-icon"><UserRound size={23} /></span>
-                  <span className="ct-security-clinic-card-label">INDIVIDUAL SECURITY</span>
+                  <span className="ct-security-clinic-card-icon" style={{display:"grid",width:48,height:48,flex:"0 0 48px",placeItems:"center",border:"1px solid rgba(116,205,200,.4)",borderRadius:13,background:"rgba(83,198,189,.16)",color:"#91eee1"}}><UserRound size={23} /></span>
+                  <span className="ct-security-clinic-card-label" style={{color:"#80e0d5",fontSize:".66rem",fontWeight:900,letterSpacing:".12em"}}>INDIVIDUAL SECURITY</span>
                 </div>
-                <h3>Personal Security</h3>
-                <p>
+                <h3 style={{display:"block",margin:"20px 0 8px",color:"#f4fafc",fontSize:"1.25rem",fontWeight:850,lineHeight:1.25,opacity:1}}>Personal Security</h3>
+                <p style={{display:"block",maxWidth:470,margin:"0 0 22px",color:"#c4d7df",fontSize:".88rem",fontWeight:400,lineHeight:1.8,opacity:1}}>
                   Assess how you protect your accounts, devices, identity, money, privacy and
                   everyday digital activities.
                 </p>
-                <span className="ct-security-clinic-card-action">
+                <span className="ct-security-clinic-card-action" style={{display:"flex",alignItems:"center",gap:6,marginTop:"auto",paddingTop:14,borderTop:"1px solid rgba(207,225,239,.16)",color:"#91eee1",fontSize:".8rem",fontWeight:850}}>
                   Start personal assessment <ChevronRight size={17} />
                 </span>
               </Link>
 
-              <Link href="/pi/dashboard/security/business" className="ct-security-clinic-card">
+              <Link href="/pi/dashboard/security/business" className="ct-security-clinic-card" style={{display:"flex",flexDirection:"column",alignItems:"flex-start",minWidth:0,minHeight:250,padding:22,border:"1px solid rgba(116,205,200,.42)",borderRadius:18,background:"linear-gradient(145deg,#153b4b 0%,#102f40 58%,#0c2938 100%)",boxShadow:"0 14px 32px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.06)",color:"#f4fafc",textDecoration:"none"}}>
                 <div className="ct-security-clinic-card-heading">
-                  <span className="ct-security-clinic-card-icon"><Building2 size={23} /></span>
+                  <span className="ct-security-clinic-card-icon" style={{display:"grid",width:48,height:48,flex:"0 0 48px",placeItems:"center",border:"1px solid rgba(116,205,200,.4)",borderRadius:13,background:"rgba(83,198,189,.16)",color:"#91eee1"}}><Building2 size={23} /></span>
                   <span className="ct-security-clinic-card-label">ORGANISATIONAL SECURITY</span>
                 </div>
-                <h3>Business Security</h3>
-                <p>
+                <h3 style={{display:"block",margin:"20px 0 8px",color:"#f4fafc",fontSize:"1.25rem",fontWeight:850,lineHeight:1.25,opacity:1}}>Business Security</h3>
+                <p style={{display:"block",maxWidth:470,margin:"0 0 22px",color:"#c4d7df",fontSize:".88rem",fontWeight:400,lineHeight:1.8,opacity:1}}>
                   Assess how your organisation protects its people, systems, information, finances
                   and business operations.
                 </p>
