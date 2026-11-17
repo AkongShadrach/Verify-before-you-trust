@@ -51,7 +51,7 @@ export default function CyberTrustCompetitionPage() {
       const data = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(data.error || "The leaderboard could not be loaded.");
       setLeaders(data.leaders ?? []);
-      setMyRank(data.currentPlayer ?? null);
+      setMyRank(data.currentPlayer ?? data.leaders?.find((leader: Leader) => leader.is_current_user) ?? (data.leaders?.length === 1 ? data.leaders[0] : null));
     } catch (err) {
       setLeaderboardError(err instanceof Error ? err.message : "The leaderboard could not be loaded.");
     } finally {
@@ -76,24 +76,6 @@ export default function CyberTrustCompetitionPage() {
           </div>
           <div className="ct-competition-pills"><span><ShieldCheck size={15}/> Skill-based competition</span><span><Crown size={15}/> Earn recognition</span><span><Activity size={15}/> Track your progress</span></div>
         </header>
-
-        <section className="ct-competition-stats">
-          <article><span className="ct-competition-stat-label">PIONEER</span><strong>{loading ? "…" : user ? "@" + user.username : "—"}</strong><small>Your CyberTrust identity</small></article>
-          <article><span className="ct-competition-stat-label">TOTAL XP</span><strong>{loading ? "…" : (progress?.total_xp ?? 0).toLocaleString()}</strong><small>Learning and activity XP</small></article>
-          <article><span className="ct-competition-stat-label">CURRENT LEVEL</span><strong>{loading ? "…" : progress?.current_level ?? 1}</strong><small>Your CyberTrust level</small></article>
-        </section>
-        {error && <div className="ct-competition-error" role="alert"><span>{error}</span><button onClick={() => void load()}><RefreshCw size={15}/> Retry</button></div>}
-
-        <div className="ct-competition-section-head"><div><span>COMPETE YOUR WAY</span><h2>Competition pathways</h2><p>Choose how you want to compete in the CyberTrust network.</p></div></div>
-        <section className="ct-competition-grid">
-          {competitionAreas.map(({title,description,href,label,Icon,tag})=><article className="ct-competition-card" key={title}>
-            <div className="ct-competition-card-top"><span className="ct-competition-card-icon"><Icon size={23}/></span><span className="ct-competition-tag">{tag}</span></div>
-            <h3>{title}</h3><p>{description}</p>
-            <Link href={href}>{label}<ArrowRight size={16}/></Link>
-          </article>)}
-        </section>
-
-        <section className="ct-pi-leaderboard">
           <div className="ct-pi-rank-summary">
             <article className="ct-pi-rank-card">
               <span>YOUR LEADERBOARD RANK</span>
@@ -108,6 +90,20 @@ export default function CyberTrustCompetitionPage() {
               <p>Your current cybersecurity level</p>
             </article>
           </div>
+
+
+        {error && <div className="ct-competition-error" role="alert"><span>{error}</span><button onClick={() => void load()}><RefreshCw size={15}/> Retry</button></div>}
+
+        <div className="ct-competition-section-head"><div><span>COMPETE YOUR WAY</span><h2>Competition pathways</h2><p>Choose how you want to compete in the CyberTrust network.</p></div></div>
+        <section className="ct-competition-grid">
+          {competitionAreas.map(({title,description,href,label,Icon,tag})=><article className="ct-competition-card" key={title}>
+            <div className="ct-competition-card-top"><span className="ct-competition-card-icon"><Icon size={23}/></span><span className="ct-competition-tag">{tag}</span></div>
+            <h3>{title}</h3><p>{description}</p>
+            <Link href={href}>{label}<ArrowRight size={16}/></Link>
+          </article>)}
+        </section>
+
+        <section className="ct-pi-leaderboard">
           <div className="ct-pi-live-standings">
             <div className="ct-pi-live-head">
               <div><span>LIVE STANDINGS</span><h2>Top Players</h2></div>
