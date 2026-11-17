@@ -8,7 +8,7 @@ import { useRouter } from "next/navigation";
 import { LayoutDashboard, UserRound, GraduationCap, ShieldCheck, Zap, Activity, Settings, FlaskConical } from "lucide-react";
 
 type PiUser = { uid: string; username: string };
-type PiProgress = { total_xp: number; current_level: number; lessons_started: number; lessons_completed: number; challenges_attempted: number; challenges_completed: number; simulations_started: number; simulations_completed: number };
+type PiProgress = { total_xp: number; current_level: number; lessons_started: number; lessons_completed: number; challenges_attempted: number; challenges_completed: number; simulations_started: number; simulations_completed: number };\ntype Achievement = { earned_at: string; achievement: { id: string; title: string; description: string; category: string; rarity: "common" | "rare" | "epic" | "legendary"; icon: string; xp_reward: number } | null };
 
 const navItems = [
   { label: "Overview", href: "/pi/dashboard", Icon: LayoutDashboard },
@@ -23,7 +23,7 @@ const navItems = [
 export default function CyberTrustDashboardPage() {
   const router = useRouter();
   const [user, setUser] = useState<PiUser | null>(null);
-  const [progress, setProgress] = useState<PiProgress | null>(null);
+  const [progress, setProgress] = useState<PiProgress | null>(null);\n  const [achievements, setAchievements] = useState<Achievement[]>([]);
   const [loading, setLoading] = useState(true);
   const [signingOut, setSigningOut] = useState(false);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -33,7 +33,7 @@ export default function CyberTrustDashboardPage() {
     let active = true;
     setLoading(true);
     setLoadError(null);
-    fetch("/api/pi/auth", { method: "GET", cache: "no-store", credentials: "same-origin" })
+    fetch("/api/pi/competition/statistics", { method: "GET", cache: "no-store", credentials: "same-origin" })\n      .catch(() => null)\n      .then(() => fetch("/api/pi/auth", { method: "GET", cache: "no-store", credentials: "same-origin" }))
       .then(async (response) => {
         const data = await response.json().catch(() => ({}));
         if (!response.ok) {
@@ -50,7 +50,7 @@ export default function CyberTrustDashboardPage() {
         }
         if (active) {
           setUser(data.user);
-          setProgress(data.progress ?? { total_xp: 0, current_level: 1, lessons_started: 0, lessons_completed: 0, challenges_attempted: 0, challenges_completed: 0, simulations_started: 0, simulations_completed: 0 });
+          setProgress(data.progress ?? { total_xp: 0, current_level: 1, lessons_started: 0, lessons_completed: 0, challenges_attempted: 0, challenges_completed: 0, simulations_started: 0, simulations_completed: 0 });\n          setAchievements(Array.isArray(data.achievements) ? data.achievements : []);
         }
       })
       .catch(() => {
@@ -134,6 +134,33 @@ export default function CyberTrustDashboardPage() {
             <article className="ct-home-stat ct-stat-xp"><span className="ct-home-stat-icon"><Zap size={21}/></span><div><strong>Total experience</strong><span>Level {progress?.current_level ?? "—"}</span></div><b>{progress ? `${progress.total_xp.toLocaleString()} XP` : "—"}</b></article>
             <article className="ct-home-stat ct-stat-learning"><span className="ct-home-stat-icon"><GraduationCap size={21}/></span><div><strong>Lessons completed</strong><span>{progress?.lessons_started ?? "—"} lessons started</span></div><b>{progress?.lessons_completed ?? "—"}</b></article>
             <article className="ct-home-stat ct-stat-challenges"><span className="ct-home-stat-icon"><FlaskConical size={21}/></span><div><strong>Simulations completed</strong><span>{progress?.simulations_started ?? "—"} unique scenarios started</span></div><b>{progress?.simulations_completed ?? "—"}</b></article>
+          </section>
+
+          <section className="ct-home-section ct-home-achievements">
+            <div className="ct-home-section-heading">
+              <div><span className="ct-eyebrow">MILESTONES & RECOGNITION</span><h2>Competitive achievements</h2><p>Your earned competition badges, alongside the rest of your CyberTrust milestones.</p></div>
+              <Link href="/pi/dashboard/competition/history" className="ct-card-link">Competition record →</Link>
+            </div>
+            {achievements.filter((item) => item.achievement?.category === "competition").length ? (
+              <div className="ct-home-action-grid">
+                {achievements.filter((item) => item.achievement?.category === "competition").slice(0, 3).map((item) => {
+                  const badge = item.achievement!;
+                  return <article className={"ct-home-action-card ct-competition-badge rarity-" + badge.rarity} key={badge.id}>
+                    <span className="ct-action-icon"><span aria-hidden="true">{badge.icon === "trophy" ? "🏆" : badge.icon === "award" ? "✧" : "◇"}</span></span>
+                    <span className="ct-feature-kicker">{badge.rarity.toUpperCase()} ACHIEVEMENT</span>
+                    <h3>{badge.title}</h3>
+                    <p>{badge.description}</p>
+                    <span className="ct-card-link">Earned {new Intl.DateTimeFormat("en", { day: "numeric", month: "short", year: "numeric" }).format(new Date(item.earned_at))}</span>
+                  </article>;
+                })}
+              </div>
+            ) : (
+              <div className="ct-home-progress-card">
+                <h2>Your competitive journey starts here</h2>
+                <p>Complete head-to-head matches to unlock your first competition achievement. Your earned badges will appear here automatically.</p>
+                <Link href="/pi/dashboard/competition">Explore Competition Centre <span>→</span></Link>
+              </div>
+            )}
           </section>
 
           <section className="ct-home-section">
