@@ -87,7 +87,7 @@ export async function GET(request:NextRequest) {
         my_community_ids:ids.filter(id=>id===c.community_a_id||id===c.community_b_id),
         can_manage_a:isManager(ctx.members,c.community_a_id),can_manage_b:isManager(ctx.members,c.community_b_id),
         can_respond:isManager(ctx.members,c.community_b_id)&&c.status==="pending",
-        can_join:(status==="accepted"||status==="active")&&now<new Date(c.ends_at).getTime()&&ids.some(id=>id===c.community_a_id||id===c.community_b_id)&&!roster.some(p=>p.pi_uid===ctx.uid)};
+        can_join:status==="accepted"&&now<new Date(c.starts_at).getTime()&&ids.some(id=>id===c.community_a_id||id===c.community_b_id)&&!roster.some(p=>p.pi_uid===ctx.uid)};
     });
     return NextResponse.json({communities:communities||[],competitions:result,user:{pi_uid:ctx.uid,username:ctx.username}},{headers:{"Cache-Control":"private,no-store"}});
   } catch(e) {
@@ -149,7 +149,7 @@ export async function POST(request:NextRequest) {
     }
     if(action==="join") {
       const now=Date.now();
-      if(c.status!=="accepted"||now>=new Date(c.ends_at).getTime()) return fail("Team registration is not currently open.",409);
+      if(c.status!=="accepted"||now>=new Date(c.starts_at).getTime()) return fail("Team registration closes when the competition starts.",409);
       const communityId=typeof body.community_id==="string"?body.community_id:"";
       if(![c.community_a_id,c.community_b_id].includes(communityId)) return fail("Choose one of the competing communities.");
       if(!ctx.members.some(m=>m.community_id===communityId)) return fail("You must belong to that community before joining its team.",403);
