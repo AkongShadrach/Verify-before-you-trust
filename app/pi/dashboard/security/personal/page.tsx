@@ -24,6 +24,7 @@ export default function PersonalSecurityAssessmentPage(){
  const [answers,setAnswers]=useState<Record<string,Choice>>({}),[result,setResult]=useState<Attempt|null>(null),[recommendations,setRecommendations]=useState<Recommendation[]>([]);
  const load=useCallback(async()=>{setLoading(true);setError("");try{const r=await fetch("/api/pi/security/personal-assessment",{credentials:"same-origin",cache:"no-store"});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||"Could not load your Personal Security Clinic.");setDomains(d.questionBank||[]);setAttempts(d.attempts||[]);}catch(e){setError(e instanceof Error?e.message:"Could not load your assessment.");}finally{setLoading(false);}},[]);
  useEffect(()=>{void load();},[load]);
+ useEffect(()=>{if(!domains.length)return;const requested=new URLSearchParams(window.location.search).get("domain");if(requested&&domains.some(d=>d.id===requested)){setDomainId(requested);setScope("domain");}},[domains]);
  const selectedDomains=useMemo(()=>scope==="full"?domains:domains.filter(d=>d.id===domainId),[domains,scope,domainId]);
  const questions=useMemo(()=>selectedDomains.flatMap(d=>d.questions.map(q=>({...q,domainId:d.id,domainTitle:d.title}))),[selectedDomains]);
  const answered=questions.filter(q=>answers[q.id]).length;
