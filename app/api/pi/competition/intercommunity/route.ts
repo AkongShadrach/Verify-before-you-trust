@@ -123,7 +123,7 @@ export async function POST(request:NextRequest) {
       const title=typeof body.title==="string"?body.title.trim():"";
       const description=typeof body.description==="string"?body.description.trim():"";
       const start=typeof body.starts_at==="string"?Date.parse(body.starts_at):NaN;
-      const end=Number.isFinite(start)?start+80*60*1000:NaN;
+      const end=Number.isFinite(start)?start+50*60*1000:NaN;
       if(!isManager(ctx.members,a)) return fail("Only an owner or admin can issue a challenge for your community.",403);
       if(a===b||!b) return fail("Choose a different community to challenge.");
       if(title.length<3||title.length>100||description.length>1000) return fail("Enter a title of 3–100 characters and description up to 1,000 characters.");
