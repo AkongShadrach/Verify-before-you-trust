@@ -5,7 +5,7 @@ import CyberTrustNavigation from "@/components/pi/CyberTrustNavigation";
 import {ArrowLeft,ArrowRight,RefreshCw,Swords,Trophy,Users,Medal,CalendarDays} from "lucide-react";
 type Community={id:string;name:string;community_type:string;role?:string};
 type Player={pi_uid:string;username:string;event_xp:number};
-type Match={id:string;title:string;description:string;starts_at:string;ends_at:string;status:string;community_a:Community|null;community_b:Community|null;teams:{a:{participants:Player[];count:number;total_xp:number};b:{participants:Player[];count:number;total_xp:number}};can_manage_a:boolean;can_manage_b:boolean;can_respond:boolean;can_join:boolean;my_community_ids:string[]};
+type Match={id:string;title:string;description:string;starts_at:string;ends_at:string;status:string;community_a:Community|null;community_b:Community|null;teams:{a:{participants:Player[];count:number;total_xp:number};b:{participants:Player[];count:number;total_xp:number}};can_manage_a:boolean;can_manage_b:boolean;can_respond:boolean;can_join:boolean;is_sent:boolean;is_received:boolean;my_community_ids:string[]};
 export default function InterCommunityPage(){
  const [communities,setCommunities]=useState<Community[]>([]),[matches,setMatches]=useState<Match[]>([]),[currentUid,setCurrentUid]=useState("");
  const [found,setFound]=useState<Community[]>([]),[q,setQ]=useState(""),[own,setOwn]=useState(""),[target,setTarget]=useState("");
@@ -18,8 +18,8 @@ export default function InterCommunityPage(){
  async function search(v:string){setQ(v);if(v.trim().length<2){setFound([]);return;}try{const r=await fetch("/api/pi/competition/communities?discover=true&q="+encodeURIComponent(v),{cache:"no-store"});const d=await r.json();setFound(r.ok?d.discoverable||[]:[]);}catch{setFound([]);}}
  const when=(v:string)=>new Date(v).toLocaleString("en-NG",{dateStyle:"medium",timeStyle:"short"});
  const calculatedEnd=starts?new Date(new Date(starts).getTime()+50*60*1000):null;
- const received=matches.filter(m=>m.status==="pending"&&m.can_respond);
- const sent=matches.filter(m=>m.status==="pending"&&m.can_manage_a);
+ const received=matches.filter(m=>m.is_received);
+ const sent=matches.filter(m=>m.is_sent);
  const ongoing=matches.filter(m=>m.status==="accepted"||m.status==="active");
  const history=matches.filter(m=>m.status==="completed"||m.status==="declined"||m.status==="cancelled");
  const visibleMatches=activeView==="received"?received:activeView==="sent"?sent:activeView==="ongoing"?ongoing:history;
