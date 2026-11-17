@@ -34,5 +34,35 @@ const {data:earnedAfter,error:earnedAfterError}=await client.from("cybertrust_pi
 if(earnedAfterError)throw earnedAfterError;
 const earnedMap=new Map((earnedAfter||[]).map(x=>[x.achievement_id,x.earned_at]));
 const achievements=(achievementRows||[]).map(a=>({...a,earned:earnedMap.has(a.id),earned_at:earnedMap.get(a.id)||null}));
-return NextResponse.json({username:session.username,stats:{total_matches:total,wins,losses,draws,win_rate:total?Math.round(wins/total*100):0,total_xp:totalXp,questions_answered:answered,correct_answers:correct,accuracy:answered?Math.round(correct/answered*100):0,current_win_streak:winStreak},history,achievements,newly_earned:newlyEarned},{headers:{"Cache-Control":"private,no-store"}});
+const {data:memberships,error:membershipError}=await client.from("cybertrust_pi_competition_community_members").select("community_id").eq("pi_uid",session.uid);
+if(membershipError)throw membershipError;
+const communityIds=[...new Set((memberships||[]).map(m=>m.community_id))];
+let intercommunityHistory:any[]=[];
+if(communityIds.length){
+ const {data:teamMatches,error:teamError}=await client.from("cybertrust_pi_intercommunity_competitions").select("*").or("community_a_id.in.("+communityIds.join(",")+"),community_b_id.in.("+communityIds.join(",")+")").order("ends_at",{ascending:false}).limit(100);
+ if(teamError)throw teamError;
+ const teams=teamMatches||[];
+ const allIds=[...new Set(teams.flatMap(m=>[m.community_a_id,m.community_b_id]))];
+ const competitionIds=teams.map(m=>m.id);
+ const [{data:communityRows,error:communityError},{data:playerRows,error:playerError}]=await Promise.all([
+  allIds.length?client.from("cybertrust_pi_competition_communities").select("id,name").in("id",allIds):Promise.resolve({data:[],error:null}),
+  competitionIds.length?client.from("cybertrust_pi_intercommunity_competition_players").select("competition_id,community_id,pi_uid,baseline_xp").in("competition_id",competitionIds):Promise.resolve({data:[],error:null})
+ ]);
+ if(communityError)throw communityError;
+ if(playerError)throw playerError;
+ const playerUids=[...new Set((playerRows||[]).map(p=>p.pi_uid))];
+ const {data:progressRows,error:progressError}=playerUids.length?await client.from("cybertrust_pi_progress").select("pi_uid,total_xp").in("pi_uid",playerUids):{data:[],error:null};
+ if(progressError)throw progressError;
+ const communityNames=new Map((communityRows||[]).map(c=>[c.id,c.name]));
+ const progressByUid=new Map((progressRows||[]).map(p=>[p.pi_uid,Number(p.total_xp)||0]));
+ const now=Date.now();
+ intercommunityHistory=teams.map(m=>{
+  const status=m.status==="accepted"?(now<new Date(m.starts_at).getTime()?"accepted":now<=new Date(m.ends_at).getTime()?"active":"completed"):m.status;
+  const participants=(playerRows||[]).filter(p=>p.competition_id===m.id);
+  const score=(communityId:string)=>participants.filter(p=>p.community_id===communityId).reduce((sum,p)=>sum+Math.max(0,(progressByUid.get(p.pi_uid)||0)-Number(p.baseline_xp||0)),0);
+  const a=score(m.community_a_id),b=score(m.community_b_id);
+  return {id:m.id,title:m.title,starts_at:m.starts_at,ends_at:m.ends_at,status,community_a_name:communityNames.get(m.community_a_id)||"Community A",community_b_name:communityNames.get(m.community_b_id)||"Community B",my_community_ids:communityIds.filter(id=>id===m.community_a_id||id===m.community_b_id),team_a_xp:a,team_b_xp:b,my_team_xp:communityIds.includes(m.community_a_id)?a:communityIds.includes(m.community_b_id)?b:0,opponent_team_xp:communityIds.includes(m.community_a_id)?b:a,result:status!=="completed"?"—":a===b?"Draw":a>b?"Community A won":"Community B won",participants:participants.length};
+ });
+}
+return NextResponse.json({username:session.username,intercommunity_history:intercommunityHistory,stats:{total_matches:total,wins,losses,draws,win_rate:total?Math.round(wins/total*100):0,total_xp:totalXp,questions_answered:answered,correct_answers:correct,accuracy:answered?Math.round(correct/answered*100):0,current_win_streak:winStreak},history,achievements,newly_earned:newlyEarned},{headers:{"Cache-Control":"private,no-store"}});
 }catch(error){console.error("CyberTrust competition statistics failed:",error);return fail("Unable to load your competition record.",503);}}
