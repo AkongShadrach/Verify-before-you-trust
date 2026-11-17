@@ -45,6 +45,7 @@ export async function GET(request:NextRequest){
       assessmentVersion:"1.0.0",
       domains:PERSONAL_SECURITY_DOMAINS.map(d=>({id:d.id,title:d.title,description:d.description,questionCount:d.questions.length})),
       questionCount:PERSONAL_SECURITY_DOMAINS.reduce((n,d)=>n+d.questions.length,0),
+      questionBank:PERSONAL_SECURITY_DOMAINS.map(d=>({id:d.id,title:d.title,description:d.description,order:d.order,questions:d.questions.map(q=>({id:q.id,title:q.title,prompt:q.prompt,why:q.why,recommendation:q.recommendation,weight:q.weight}))})),
       attempts:attempts||[]
     },{headers:{"Cache-Control":"private,no-store"}});
   }catch(error){console.error("[Security Clinic] Load failed:",error);return fail("Your Security Clinic could not be loaded. Please try again.",503);}
