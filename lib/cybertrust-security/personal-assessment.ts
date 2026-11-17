@@ -6,7 +6,7 @@ export type PersonalSecurityQuestion = {
   id: string; title: string; prompt: string; why: string; recommendation: string;
   control: string; weight: number; lessonSlug: string;
 };
-export const PERSONAL_SECURITY_DOMAINS: PersonalSecurityDomain[] = [
+const RAW_PERSONAL_SECURITY_DOMAINS: {id:string;title:string;description:string;order:number;questions:[string,string,string,string,string,string][]}[] = [
  {id:"account-security",title:"Account Security",description:"Protect your email, social, work and other online accounts.",order:1,questions:[
   ["Use unique passwords","Do you use a different password for each important online account?","A password reused across services can expose several accounts when one service is breached.","Use a unique password for every important account and prioritise your primary email.","password-uniqueness","password-security"],
   ["Use long passwords","Are your important account passwords long and difficult for another person to guess?","Short or predictable passwords are easier to guess or crack.","Use long, unique passphrases or randomly generated passwords.","password-strength","password-security"],
@@ -127,4 +127,5 @@ export const PERSONAL_SECURITY_DOMAINS: PersonalSecurityDomain[] = [
   ["Document incident actions","Do you keep a clear record of important actions taken during a security incident, including dates, contacts and reference numbers?","A timeline helps with recovery, reporting and investigation.","Record actions and provider case references in a secure place.","incident-timeline","incident-response"],
   ["Review after an incident","After resolving a security incident, do you review how it happened and change the practices that allowed it?","Without learning from incidents, the same weakness may remain.","Update credentials, permissions, recovery methods and habits based on what the incident revealed.","post-incident-review","incident-response"]
  ]}
-].map(domain=>({...domain,questions:domain.questions.map((q,index)=>({id:`${domain.id}-${String(index+1).padStart(2,"0")}`,title:q[0],prompt:q[1],why:q[2],recommendation:q[3],control:q[4],lessonSlug:q[5],weight:["otp-safety","recovery-phrase","transfer-verification","secret-code-scams"].includes(q[4])?2:1}))}));
+];
+export const PERSONAL_SECURITY_DOMAINS: PersonalSecurityDomain[] = RAW_PERSONAL_SECURITY_DOMAINS.map(domain=>({...domain,questions:domain.questions.map((q,index)=>({id:`${domain.id}-${String(index+1).padStart(2,"0")}`,title:q[0],prompt:q[1],why:q[2],recommendation:q[3],control:q[4],lessonSlug:q[5],weight:["otp-safety","recovery-phrase","transfer-verification","secret-code-scams"].includes(q[4])?2:1}))}));
