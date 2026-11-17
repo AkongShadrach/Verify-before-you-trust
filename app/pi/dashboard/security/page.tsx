@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import CyberTrustNavigation from "@/components/pi/CyberTrustNavigation";
-import {ArrowUpRight,Building2,ChevronRight,UserRound,GraduationCap,Zap,ShieldCheck} from "lucide-react";
+import {ArrowUpRight,Building2,ChevronRight,UserRound,GraduationCap,Zap} from "lucide-react";
 
 export default function PiSecurityCentrePage(){
  return <main className="ct-dashboard-app"><CyberTrustNavigation/><section className="ct-main-area">
@@ -36,8 +36,7 @@ export default function PiSecurityCentrePage(){
       <span className="ct-clinic-entry-action">Open business assessment <ChevronRight size={18}/></span>
      </Link>
     </div>
-    <div className="ct-clinic-safety-note"><ShieldCheck size={19}/><p><strong>Your security matters.</strong> Never share passwords, one-time codes, recovery phrases or private keys. CyberTrust will never ask you to disclose them.</p></div>
-   </section>
+    </section>
    <footer className="ct-dashboard-footer"><span>CyberTrust</span><span>Built by Verify Before You Trust Ltd.</span><span>Stop. Verify. Stay Safe.</span></footer>
   </div>
  </section>
@@ -55,10 +54,6 @@ export default function PiSecurityCentrePage(){
  .ct-clinic-entry-card h3{margin:24px 0 9px!important;color:#f4fbfc!important;font-size:clamp(21px,2.4vw,25px)!important;line-height:1.2!important;font-weight:850!important}
  .ct-clinic-entry-card p{max-width:440px;margin:0 0 26px!important;color:#b7cdd3!important;font-size:13px!important;line-height:1.8!important}
  .ct-clinic-entry-action{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:15px;border-top:1px solid rgba(132,205,200,.16);color:#8ce5d9!important;font-size:13px!important;font-weight:900!important}
- .ct-clinic-safety-note{display:flex;align-items:flex-start;gap:12px;margin-top:18px;padding:15px 17px;border:1px solid rgba(232,184,91,.2);border-radius:13px;background:rgba(232,184,91,.045);color:#e9c77f}
- .ct-clinic-safety-note svg{flex:0 0 auto;margin-top:2px}
- .ct-clinic-safety-note p{margin:0!important;color:#b8c9cc!important;font-size:11px!important;line-height:1.7!important}
- .ct-clinic-safety-note strong{color:#f0d18e!important}
  @media(max-width:680px){.ct-clinic-entry-grid{grid-template-columns:1fr;gap:13px}.ct-clinic-entry-card{min-height:230px;padding:21px}.ct-clinic-choice-section{margin-top:27px}}
  `}</style></main>;
 }
