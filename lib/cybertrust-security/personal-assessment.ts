@@ -3,7 +3,7 @@ export type PersonalSecurityDomain = {
   questions: PersonalSecurityQuestion[];
 };
 export type PersonalSecurityQuestion = {
-  id: string; prompt: string; why: string; recommendation: string;
+  id: string; title: string; prompt: string; why: string; recommendation: string;
   control: string; weight: number; lessonSlug: string;
 };
 export const PERSONAL_SECURITY_DOMAINS: PersonalSecurityDomain[] = [
@@ -127,4 +127,4 @@ export const PERSONAL_SECURITY_DOMAINS: PersonalSecurityDomain[] = [
   ["Document incident actions","Do you keep a clear record of important actions taken during a security incident, including dates, contacts and reference numbers?","A timeline helps with recovery, reporting and investigation.","Record actions and provider case references in a secure place.","incident-timeline","incident-response"],
   ["Review after an incident","After resolving a security incident, do you review how it happened and change the practices that allowed it?","Without learning from incidents, the same weakness may remain.","Update credentials, permissions, recovery methods and habits based on what the incident revealed.","post-incident-review","incident-response"]
  ]}
-].map(domain=>({...domain,questions:domain.questions.map((q,index)=>({id:`${domain.id}-${String(index+1).padStart(2,"0")}`,title:q[0],prompt:q[1],why:q[2],recommendation:q[3],control:q[4],lessonSlug:q[5],weight:["secret-code-scams","protect recovery phrases","Verify payment proof"].includes(q[0])?2:1}))}));
+].map(domain=>({...domain,questions:domain.questions.map((q,index)=>({id:`${domain.id}-${String(index+1).padStart(2,"0")}`,title:q[0],prompt:q[1],why:q[2],recommendation:q[3],control:q[4],lessonSlug:q[5],weight:["otp-safety","recovery-phrase","transfer-verification","secret-code-scams"].includes(q[4])?2:1}))}));
