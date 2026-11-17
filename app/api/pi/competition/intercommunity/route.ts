@@ -87,7 +87,7 @@ export async function GET(request:NextRequest) {
         my_community_ids:ids.filter(id=>id===c.community_a_id||id===c.community_b_id),
         can_manage_a:isManager(ctx.members,c.community_a_id),can_manage_b:isManager(ctx.members,c.community_b_id),
         can_respond:isManager(ctx.members,c.community_b_id)&&c.status==="pending",
-        can_join:c.status==="accepted"&&now<new Date(c.ends_at).getTime()&&ids.some(id=>id===c.community_a_id||id===c.community_b_id)&&!roster.some(p=>p.pi_uid===ctx.uid)};
+        can_join:(status==="accepted"||status==="active")&&now<new Date(c.ends_at).getTime()&&ids.some(id=>id===c.community_a_id||id===c.community_b_id)&&!roster.some(p=>p.pi_uid===ctx.uid)};
     });
     return NextResponse.json({communities:communities||[],competitions:result,user:{pi_uid:ctx.uid,username:ctx.username}},{headers:{"Cache-Control":"private,no-store"}});
   } catch(e) {
@@ -162,6 +162,7 @@ export async function POST(request:NextRequest) {
       return NextResponse.json({success:true},{headers:{"Cache-Control":"no-store"}});
     }
     if(action==="leave") {
+      if(Date.now()>=new Date(c.starts_at).getTime()) return fail("You can no longer withdraw after the competition starts.",409);
       const {error}=await ctx.db.from("cybertrust_pi_intercommunity_competition_players").delete().eq("competition_id",id).eq("pi_uid",ctx.uid);
       if(error) throw error;
       return NextResponse.json({success:true},{headers:{"Cache-Control":"no-store"}});
