@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import CyberTrustNavigation from "@/components/pi/CyberTrustNavigation";
-import { Trophy, Users, Swords, Medal, ArrowRight, ShieldCheck, Crown, Activity, RefreshCw, ChartNoAxesCombined } from "lucide-react";
+import { Trophy, Users, Swords, Medal, ArrowRight, ShieldCheck, Crown, Activity, RefreshCw, ChartNoAxesCombined, UserRound } from "lucide-react";
 
 type PiUser = { uid: string; username: string };
 type PiProgress = { total_xp: number; current_level: number; current_streak?: number };
