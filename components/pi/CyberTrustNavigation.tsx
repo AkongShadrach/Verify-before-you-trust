@@ -13,7 +13,7 @@ import {
 
 const sections = [
   { label: "Command Centre", href: "/pi/dashboard", Icon: LayoutDashboard },
-  { label: "Security Centre", href: "/pi/dashboard/security", Icon: ShieldCheck },
+  { label: "My Security Clinic", href: "/pi/dashboard/security", Icon: ShieldCheck },
   { label: "Simulation Lab", href: "/pi/dashboard/simulations", Icon: FlaskConical },
   { label: "Cyber Adventure", href: "/pi/dashboard/adventure", Icon: Gamepad2 },
   { label: "Competitions", href: "/pi/dashboard/competition", Icon: Trophy },
