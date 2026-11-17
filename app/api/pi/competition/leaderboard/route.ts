@@ -60,12 +60,23 @@ export async function GET(request: NextRequest) {
     if (error) throw error;
 
     const rows = (data || []) as unknown as LeaderboardRow[];
+    const usernames = [...new Set(rows.map((row) => {
+      const profileRow = Array.isArray(row.profile) ? row.profile[0] : row.profile;
+      return profileRow?.pi_username || "";
+    }).filter(Boolean))];
+    const { data: publicProfiles, error: publicProfilesError } = usernames.length
+      ? await db.from("community_public_profiles").select("username,avatar_url").in("username", usernames)
+      : { data: [], error: null };
+    if (publicProfilesError) throw publicProfilesError;
+    const avatarByUsername = new Map((publicProfiles || []).map((profile) => [profile.username.toLowerCase(), profile.avatar_url]));
     const ranked = rows.map((row, index) => {
       const profileRow = Array.isArray(row.profile) ? row.profile[0] : row.profile;
+      const username = profileRow?.pi_username || "CyberTrust Pioneer";
       return {
         rank: index + 1,
         pi_uid: row.pi_uid,
-        username: profileRow?.pi_username || "CyberTrust Pioneer",
+        username,
+        avatar_url: avatarByUsername.get(username.toLowerCase()) || null,
         total_xp: Number(row.total_xp || 0),
         current_level: Number(row.current_level || 1),
         current_streak: Number(row.current_streak || 0),
