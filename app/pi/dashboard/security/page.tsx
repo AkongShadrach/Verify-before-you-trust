@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import CyberTrustNavigation from "@/components/pi/CyberTrustNavigation";
-import { ArrowUpRight, Building2, ChevronRight, GraduationCap, UserRound, Zap } from "lucide-react";
+import { Building2, ChevronRight, UserRound } from "lucide-react";
 
 export default function PiSecurityCentrePage() {
   return (
@@ -19,6 +19,7 @@ export default function PiSecurityCentrePage() {
         </header>
 
         <div className="ct-dashboard-content ct-security-clinic-content">
+          <div className="ct-security-clinic-shell">
           <section className="ct-security-clinic-hero">
             <span className="ct-eyebrow">CYBERTRUST · SECURITY HEALTH &amp; IMPROVEMENT</span>
             <h1>My Security Clinic</h1>
@@ -27,14 +28,6 @@ export default function PiSecurityCentrePage() {
               identify weaknesses and get practical steps to improve. Personal and organisational
               security are assessed separately.
             </p>
-            <div className="ct-security-clinic-hero-actions">
-              <Link href="/pi/dashboard/academy" className="ct-home-primary-action">
-                <GraduationCap size={18} /> Learn security skills <ArrowUpRight size={17} />
-              </Link>
-              <Link href="/pi/dashboard/challenges" className="ct-home-secondary-action">
-                <Zap size={17} /> Practise with challenges
-              </Link>
-            </div>
           </section>
 
           <section className="ct-security-clinic-choices">
@@ -85,30 +78,32 @@ export default function PiSecurityCentrePage() {
             <span>Built by Verify Before You Trust Ltd.</span>
             <span>Stop. Verify. Stay Safe.</span>
           </footer>
+          </div>
         </div>
       </section>
 
       <style jsx>{`
-        .ct-security-clinic-content{padding-bottom:4rem!important}
-        .ct-security-clinic-hero{padding:clamp(28px,5vw,52px)!important;border:1px solid rgba(83,198,189,.2)!important;border-radius:16px!important;background:radial-gradient(circle at 86% 12%,rgba(83,198,189,.14),transparent 21rem),linear-gradient(145deg,#102a3a,#0b202e)!important;box-shadow:0 14px 36px rgba(0,0,0,.14)!important}
+        .ct-security-clinic-content{padding-bottom:3rem!important}
+        .ct-security-clinic-shell{position:relative;isolation:isolate;max-width:1160px;margin:0 auto;padding:clamp(22px,4.5vw,52px);border:1px solid rgba(83,198,189,.27);border-radius:24px;background:radial-gradient(ellipse at 88% 0%,rgba(66,174,180,.16),transparent 34rem),linear-gradient(155deg,#102f40 0%,#0b2534 52%,#091e2b 100%);box-shadow:0 22px 55px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.055)}
+        .ct-security-clinic-hero{padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
         .ct-security-clinic-hero h1{margin:12px 0!important;color:#f2f7fa!important;font-size:clamp(2.15rem,5vw,3.5rem)!important;font-weight:850!important;letter-spacing:-.04em!important;line-height:1.1!important}
-        .ct-security-clinic-hero>p{max-width:760px!important;margin:0!important;color:#b8cbd6!important;font-size:.94rem!important;line-height:1.85!important}
-        .ct-security-clinic-hero-actions{display:flex!important;flex-wrap:wrap!important;gap:10px!important;margin-top:22px!important}
-        .ct-security-clinic-choices{max-width:1040px!important;margin:34px auto 0!important}
-        .ct-security-clinic-section-heading{margin-bottom:18px!important}
+        .ct-security-clinic-hero>p{max-width:760px!important;margin:0!important;color:#c1d2dc!important;font-size:.94rem!important;line-height:1.85!important}
+        .ct-security-clinic-choices{max-width:none!important;margin:clamp(28px,4vw,42px) 0 0!important}
+        .ct-security-clinic-section-heading{margin-bottom:20px!important}
         .ct-security-clinic-section-heading h2{margin:8px 0!important;color:#f2f7fa!important;font-size:clamp(1.45rem,3vw,2rem)!important;font-weight:850!important;letter-spacing:-.03em!important;line-height:1.2!important}
-        .ct-security-clinic-section-heading p{max-width:700px!important;margin:0!important;color:#a9bfcc!important;font-size:.88rem!important;line-height:1.8!important}
-        .ct-security-clinic-card-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px!important}
-        .ct-security-clinic-card-grid>a.ct-security-clinic-card,.ct-security-clinic-card-grid>a.ct-security-clinic-card:link,.ct-security-clinic-card-grid>a.ct-security-clinic-card:visited{display:flex!important;min-width:0!important;min-height:250px!important;flex-direction:column!important;align-items:flex-start!important;padding:22px!important;border:1px solid rgba(120,166,190,.25)!important;border-radius:16px!important;background:linear-gradient(145deg,#102a3a 0%,#0b202e 100%)!important;color:#f2f7fa!important;box-shadow:0 12px 30px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.035)!important;text-decoration:none!important;transition:border-color .18s ease,background .18s ease,transform .18s ease,box-shadow .18s ease!important}
-        .ct-security-clinic-card-grid>a.ct-security-clinic-card:hover,.ct-security-clinic-card-grid>a.ct-security-clinic-card:focus-visible{border-color:rgba(83,198,189,.6)!important;background:linear-gradient(145deg,#123344 0%,#0c2635 100%)!important;color:#f2f7fa!important;transform:translateY(-2px)!important;box-shadow:0 16px 34px rgba(0,0,0,.28)!important;outline:none!important}
+        .ct-security-clinic-section-heading p{max-width:700px!important;margin:0!important;color:#b8cbd6!important;font-size:.88rem!important;line-height:1.8!important}
+        .ct-security-clinic-card-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:18px!important}
+        .ct-security-clinic-card-grid>a.ct-security-clinic-card{display:flex!important;min-width:0!important;min-height:245px!important;flex-direction:column!important;align-items:flex-start!important;padding:clamp(19px,2.4vw,26px)!important;border:1px solid rgba(116,205,200,.4)!important;border-radius:18px!important;background:linear-gradient(145deg,#174252 0%,#123546 58%,#102e3e 100%)!important;color:#f4fafc!important;box-shadow:0 14px 32px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.06)!important;text-decoration:none!important;transition:border-color .18s ease,transform .18s ease,box-shadow .18s ease!important}
+        .ct-security-clinic-card-grid>a.ct-security-clinic-card:hover,.ct-security-clinic-card-grid>a.ct-security-clinic-card:focus-visible{border-color:rgba(131,223,211,.8)!important;transform:translateY(-2px)!important;box-shadow:0 18px 38px rgba(0,0,0,.3)!important;outline:none!important}
         .ct-security-clinic-card-heading{display:flex!important;align-items:center!important;gap:13px!important}
-        .ct-security-clinic-card-icon{display:grid!important;width:48px!important;height:48px!important;flex:0 0 48px!important;place-items:center!important;border:1px solid rgba(83,198,189,.3)!important;border-radius:13px!important;background:rgba(83,198,189,.12)!important;color:#83dfd3!important}
-        .ct-security-clinic-card-label{color:#69d2c7!important;font-size:.64rem!important;font-weight:900!important;letter-spacing:.12em!important;line-height:1.5!important}
-        .ct-security-clinic-card-grid>a.ct-security-clinic-card h3{display:block!important;margin:20px 0 8px!important;color:#f2f7fa!important;font-size:1.25rem!important;font-weight:850!important;letter-spacing:-.02em!important;line-height:1.25!important;opacity:1!important}
-        .ct-security-clinic-card-grid>a.ct-security-clinic-card p{display:block!important;max-width:470px!important;margin:0 0 22px!important;color:#b8cbd6!important;font-size:.84rem!important;font-weight:400!important;line-height:1.8!important;opacity:1!important}
-        .ct-security-clinic-card-action{display:flex!important;align-items:center!important;gap:6px!important;margin-top:auto!important;padding-top:14px!important;border-top:1px solid rgba(207,225,239,.13)!important;color:#8fd7ce!important;font-size:.78rem!important;font-weight:850!important}
-        .ct-security-clinic-card-action svg{color:#8fd7ce!important}
-        @media(max-width:680px){.ct-security-clinic-hero{padding:24px 20px!important}.ct-security-clinic-hero>p{font-size:.88rem!important}.ct-security-clinic-choices{margin-top:28px!important}.ct-security-clinic-card-grid{grid-template-columns:1fr!important;gap:13px!important}.ct-security-clinic-card-grid>a.ct-security-clinic-card{min-height:215px!important;padding:19px!important}.ct-security-clinic-card-grid>a.ct-security-clinic-card h3{margin-top:17px!important}}
+        .ct-security-clinic-card-icon{display:grid!important;width:48px!important;height:48px!important;flex:0 0 48px!important;place-items:center!important;border:1px solid rgba(116,205,200,.4)!important;border-radius:13px!important;background:rgba(83,198,189,.16)!important;color:#91eee1!important}
+        .ct-security-clinic-card-label{color:#80e0d5!important;font-size:.66rem!important;font-weight:900!important;letter-spacing:.12em!important;line-height:1.5!important}
+        .ct-security-clinic-card-grid>a.ct-security-clinic-card h3{display:block!important;margin:20px 0 8px!important;color:#f4fafc!important;font-size:1.25rem!important;font-weight:850!important;letter-spacing:-.02em!important;line-height:1.25!important;opacity:1!important}
+        .ct-security-clinic-card-grid>a.ct-security-clinic-card p{display:block!important;max-width:470px!important;margin:0 0 22px!important;color:#c4d7df!important;font-size:.88rem!important;font-weight:400!important;line-height:1.8!important;opacity:1!important}
+        .ct-security-clinic-card-action{display:flex!important;align-items:center!important;gap:6px!important;margin-top:auto!important;padding-top:14px!important;border-top:1px solid rgba(207,225,239,.16)!important;color:#91eee1!important;font-size:.8rem!important;font-weight:850!important}
+        .ct-security-clinic-card-action svg{color:#91eee1!important}
+        .ct-dashboard-footer{margin-top:34px!important;padding-top:22px!important;border-top:1px solid rgba(207,225,239,.13)!important}
+        @media(max-width:680px){.ct-security-clinic-shell{padding:24px 18px!important;border-radius:20px!important}.ct-security-clinic-hero>p{font-size:.88rem!important}.ct-security-clinic-choices{margin-top:28px!important}.ct-security-clinic-card-grid{grid-template-columns:1fr!important;gap:14px!important}.ct-security-clinic-card-grid>a.ct-security-clinic-card{min-height:210px!important;padding:19px!important}.ct-security-clinic-card-grid>a.ct-security-clinic-card h3{margin-top:17px!important}}
       `}</style>
     </main>
   );
