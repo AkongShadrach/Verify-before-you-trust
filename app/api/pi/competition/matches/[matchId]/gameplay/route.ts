@@ -156,8 +156,36 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ mat
     }).select("id,challenge_id,is_correct,points,answered_at").single();
     if (insertError?.code === "23505") return fail("You have already answered this challenge.", 409);
     if (insertError) throw insertError;
+
+    // Finish immediately when both players have answered every active question
+    // in the assigned challenge path; the scheduled end remains a hard timeout.
+    const { data: allChallenges, error: allChallengesError } = await client.from("challenge_definitions")
+      .select("id").eq("active", true).in("mission_id", missionIds);
+    if (allChallengesError) throw allChallengesError;
+    const challengeIds = (allChallenges || []).map(row => row.id);
+    let matchCompleted = false;
+    if (challengeIds.length > 0) {
+      const { data: allAttempts, error: allAttemptsError } = await client.from("cybertrust_pi_competition_attempts")
+        .select("player_pi_uid,challenge_id,points").eq("match_id", match.id);
+      if (allAttemptsError) throw allAttemptsError;
+      const answeredByPlayer = (playerUid: string) => new Set((allAttempts || [])
+        .filter(row => row.player_pi_uid === playerUid).map(row => row.challenge_id));
+      const firstAnswered = answeredByPlayer(match.player_one_pi_uid);
+      const secondAnswered = answeredByPlayer(match.player_two_pi_uid);
+      const bothFinished = challengeIds.every(id => firstAnswered.has(id) && secondAnswered.has(id));
+      if (bothFinished) {
+        const firstScore = (allAttempts || []).filter(row => row.player_pi_uid === match.player_one_pi_uid).reduce((sum,row)=>sum+Number(row.points||0),0);
+        const secondScore = (allAttempts || []).filter(row => row.player_pi_uid === match.player_two_pi_uid).reduce((sum,row)=>sum+Number(row.points||0),0);
+        const winner = firstScore === secondScore ? null : firstScore > secondScore ? match.player_one_pi_uid : match.player_two_pi_uid;
+        const { data: finished, error: finishError } = await client.from("cybertrust_pi_competition_matches")
+          .update({ status:"completed", completed_at:new Date().toISOString(), player_one_score:firstScore, player_two_score:secondScore, winner_pi_uid:winner, completed_reason:"all_questions_answered" })
+          .eq("id",match.id).eq("status","active").select("id").maybeSingle();
+        if (finishError) throw finishError;
+        matchCompleted = Boolean(finished);
+      }
+    }
     return NextResponse.json({
-      success: true, attempt: inserted, feedback: { is_correct: correct, points, explanation: correct ? "Correct decision. Points have been added to your match score." : "That is not the safest decision. Review the scenario and continue to the next challenge." },
+      success: true, match_completed: matchCompleted, attempt: inserted, feedback: { is_correct: correct, points, explanation: correct ? "Correct decision. Points have been added to your match score." : "That is not the safest decision. Review the scenario and continue to the next challenge." },
     }, { headers: { "Cache-Control": "no-store" } });
   } catch (error) {
     console.error("CyberTrust match answer submission failed:", error);
