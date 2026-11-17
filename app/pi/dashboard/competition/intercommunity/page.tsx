@@ -2,7 +2,7 @@
 import {useEffect,useState} from "react";
 import Link from "next/link";
 import CyberTrustNavigation from "@/components/pi/CyberTrustNavigation";
-import {ArrowLeft,ArrowRight,RefreshCw,Swords,Trophy,Users,Medal,CalendarDays} from "lucide-react";
+import {ArrowLeft,ArrowRight,RefreshCw,Swords,Trophy,Medal,CalendarDays} from "lucide-react";
 type Community={id:string;name:string;community_type:string;role?:string};
 type Player={pi_uid:string;username:string;event_xp:number};
 type Match={id:string;title:string;description:string;starts_at:string;ends_at:string;status:string;community_a:Community|null;community_b:Community|null;teams:{a:{participants:Player[];count:number;total_xp:number};b:{participants:Player[];count:number;total_xp:number}};can_manage_a:boolean;can_manage_b:boolean;can_respond:boolean;can_join:boolean;is_sent:boolean;is_received:boolean;my_community_ids:string[]};
@@ -24,7 +24,6 @@ export default function InterCommunityPage(){
  const history=matches.filter(m=>m.status==="completed"||m.status==="declined"||m.status==="cancelled");
  const visibleMatches=activeView==="received"?received:activeView==="sent"?sent:activeView==="ongoing"?ongoing:history;
  const viewTitle={received:"Received invitations",sent:"Sent invitations",ongoing:"Ongoing competitions",history:"Competition history"};
- const canManage=communities.filter(c=>matches.some(m=>(m.community_a?.id===c.id&&m.can_manage_a)||(m.community_b?.id===c.id&&m.can_manage_b))).map(c=>c.id);
  return <div className="ct-inter-app"><CyberTrustNavigation/><main className="ct-inter-main"><div className="ct-inter-wrap">
  <Link href="/pi/dashboard/competition" className="ct-inter-back"><ArrowLeft size={16}/> Competition Centre</Link>
  <header className="ct-inter-hero"><span><Medal size={16}/> CYBERTRUST · TEAM CHALLENGES</span><div><div><h1>Inter-Community <b>Competitions</b></h1><p>Challenge another CyberTrust community, assemble your pioneer team and compete through XP earned during the scheduled challenge.</p></div><Swords size={60}/></div></header>
