@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight, Award, Building2, ChartNoAxesCombined, FlaskConical,
-  Gamepad2, GraduationCap, RefreshCw, ShieldCheck, Target, UserRound,
+  Gamepad2, GraduationCap, RefreshCw, UserRound,
 } from "lucide-react";
 import CyberTrustNavigation from "@/components/pi/CyberTrustNavigation";
 
