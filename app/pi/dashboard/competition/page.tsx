@@ -112,7 +112,7 @@ export default function CyberTrustCompetitionPage() {
             {leaderboardLoading ? <div className="ct-pi-leader-state">Loading pioneer rankings…</div> :
               leaderboardError ? <div className="ct-pi-leader-state"><strong>Rankings are temporarily unavailable.</strong><span>{leaderboardError}</span><button type="button" onClick={() => void loadLeaderboard()}>Try again</button></div> :
               leaders.length === 0 ? <div className="ct-pi-leader-state"><strong>The leaderboard is ready for its first pioneers.</strong><span>Complete CyberTrust learning and security activities to earn XP and appear here.</span></div> : <>
-                <div className="ct-pi-podium">
+                <div className={`ct-pi-podium ${leaders.length === 1 ? "single-player" : leaders.length === 2 ? "two-players" : ""}`}>
                   {leaders.slice(0,3).map((leader,index)=><article className={`ct-pi-podium-card place-${index+1}`} key={leader.pi_uid}>
                     <div className="ct-pi-podium-avatar">{leader.avatar_url ? <img src={leader.avatar_url} alt={leader.username}/> : <UserRound size={34}/>}</div>
                     <span className="ct-pi-podium-medal">{index===0?<Crown size={31}/>:<Medal size={29}/>}</span>
@@ -163,7 +163,7 @@ export default function CyberTrustCompetitionPage() {
       .ct-pi-live-head>div>span{color:#65cbd0;font-size:11px;letter-spacing:.15em;font-weight:900}
       .ct-pi-live-head h2{font-size:28px;letter-spacing:-.04em;color:#edf8f8;margin:8px 0 0}
       .ct-pi-live-head button{display:flex;align-items:center;gap:8px;border:1px solid #2b6170;background:#0c2b39;color:#c0e1e7;border-radius:14px;padding:13px 16px;font-size:13px}
-      .ct-pi-podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 18px}
+      .ct-pi-podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 18px}.ct-pi-podium.single-player{grid-template-columns:minmax(0,1fr);justify-items:center}.ct-pi-podium.single-player .ct-pi-podium-card{width:100%;max-width:260px}.ct-pi-podium.two-players{grid-template-columns:repeat(2,minmax(0,1fr))}
       .ct-pi-podium-card{min-width:0;min-height:270px;padding:17px 10px;border:1px solid #234b58;border-radius:19px;background:#0d2937;display:flex;flex-direction:column;align-items:center;text-align:center}
       .ct-pi-podium-card.place-1{border-color:#887a43;background:linear-gradient(155deg,#293b39,#102d37)}
       .ct-pi-podium-avatar{width:76px;height:76px;overflow:hidden;display:grid;place-items:center;border-radius:50%;border:4px solid #3c7382;background:#123b4a;color:#85d7e7}
