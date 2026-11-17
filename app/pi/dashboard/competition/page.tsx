@@ -71,10 +71,6 @@ export default function CyberTrustCompetitionPage() {
             <div>
               <h1>Competition <span>Centre</span></h1>
               <p>Put your cybersecurity knowledge to the test. Challenge fellow pioneers, represent your community and earn your place among the strongest defenders.</p>
-              <div className="ct-competition-actions">
-                <Link href="/pi/dashboard/competition/invitations" className="ct-competition-primary"><Swords size={18}/> Challenge a friend <ArrowRight size={17}/></Link>
-                <Link href="/pi/dashboard/competition/communities" className="ct-competition-secondary"><Users size={18}/> Community competitions</Link>\n                <Link href="/pi/dashboard/competition/intercommunity" className="ct-competition-secondary"><Medal size={18}/> Inter-community</Link>
-              </div>
             </div>
             <div className="ct-competition-emblem"><Trophy size={66}/><span>COMPETE · LEARN · RISE</span></div>
           </div>
