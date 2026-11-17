@@ -72,7 +72,6 @@ export async function GET(request:NextRequest) {
     const communityMap=new Map((allCommunities||[]).map(c=>[c.id,c]));
     const profileMap=new Map((profiles||[]).map(p=>[p.pi_uid,p]));
     const progressMap=new Map((progress||[]).map(p=>[p.pi_uid,p]));
-    const myMap=new Map(ctx.members.map(m=>[m.community_id,m.role]));
     const now=Date.now();
     const result=competitions.map(c=>{
       const status=c.status==="accepted"?(now<new Date(c.starts_at).getTime()? "accepted":now<=new Date(c.ends_at).getTime()?"active":"completed"):c.status;
