@@ -3,7 +3,7 @@ import {useCallback,useEffect,useMemo,useState} from "react";
 import Link from "next/link";
 import {ArrowLeft,ArrowRight,Building2,CheckCircle2,Loader2,ShieldCheck,Target,Trophy,AlertTriangle,RefreshCw,ClipboardCheck} from "lucide-react";
 import CyberTrustNavigation from "@/components/pi/CyberTrustNavigation";
-import "../../academy/academy-v2.css";
+import "../../../academy/academy-v2.css";
 type Choice="implemented"|"partially_implemented"|"not_implemented"|"not_known"|"not_applicable";
 type Question={id:string;title:string;prompt:string;why:string;recommendation:string;weight:number};
 type Domain={id:string;title:string;description:string;order:number;questions:Question[]};
