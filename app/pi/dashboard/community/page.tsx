@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import CyberTrustNavigation from "@/components/pi/CyberTrustNavigation";
 import CyberTrustAnnouncements from "@/components/pi/CyberTrustAnnouncements";
+import CyberTrustCompetitionAnnouncements from "@/components/pi/CyberTrustCompetitionAnnouncements";
 import { Search, MessageCircle, Plus, ShieldCheck, ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 
 type Topic = {
@@ -108,6 +109,7 @@ function PioneerCommunityContent() {
       </header>
 
       <CyberTrustAnnouncements />
+      <CyberTrustCompetitionAnnouncements />
 
       <section className="ct-community-safety">
         <ShieldCheck size={25}/>
