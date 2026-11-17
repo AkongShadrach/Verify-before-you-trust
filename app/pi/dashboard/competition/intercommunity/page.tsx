@@ -3,7 +3,7 @@ import {useEffect,useState} from "react";
 import Link from "next/link";
 import CyberTrustNavigation from "@/components/pi/CyberTrustNavigation";
 import {ArrowLeft,ArrowRight,RefreshCw,Swords,Trophy,Users,Medal} from "lucide-react";
-type Community={id:string;name:string;community_type:string};
+type Community={id:string;name:string;community_type:string;role?:string};
 type Player={pi_uid:string;username:string;event_xp:number};
 type Match={id:string;title:string;description:string;starts_at:string;ends_at:string;status:string;community_a:Community|null;community_b:Community|null;teams:{a:{participants:Player[];count:number;total_xp:number};b:{participants:Player[];count:number;total_xp:number}};can_manage_a:boolean;can_manage_b:boolean;can_respond:boolean;can_join:boolean;my_community_ids:string[]};
 export default function InterCommunityPage(){
@@ -23,7 +23,7 @@ export default function InterCommunityPage(){
  {error&&<p className="ct-inter-alert">{error}</p>}{notice&&<p className="ct-inter-notice">{notice}</p>}
  <section className="ct-inter-panel"><span className="ct-inter-kicker">ISSUE A CHALLENGE</span><h2>Challenge another community</h2><p className="ct-inter-muted">Only an owner or admin can send a challenge on behalf of a community.</p>
  <div className="ct-inter-form">
- <label>Your community<select value={own} onChange={e=>setOwn(e.target.value)}><option value="">Select community</option>{communities.filter(c=>canManage.includes(c.id)||!matches.length).map(c=><option key={c.id} value={c.id}>{c.name}</option>)}</select></label>
+ <label>Your community<select value={own} onChange={e=>setOwn(e.target.value)}><option value="">Select community</option>{communities.filter(c=>c.role==="owner"||c.role==="admin").map(c=><option key={c.id} value={c.id}>{c.name}</option>)}</select></label>
  <label>Find a community<input value={q} onChange={e=>void search(e.target.value)} placeholder="Search by community name"/><select value={target} onChange={e=>setTarget(e.target.value)}><option value="">Select community to challenge</option>{found.map(c=><option key={c.id} value={c.id}>{c.name}</option>)}</select></label>
  <label>Competition title<input value={title} onChange={e=>setTitle(e.target.value)} placeholder="Cyber Defence Championship"/></label>
  <label>Description<textarea value={description} onChange={e=>setDescription(e.target.value)} placeholder="Challenge details (optional)"/></label>
