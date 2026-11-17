@@ -8,7 +8,8 @@ import { useRouter } from "next/navigation";
 import { LayoutDashboard, UserRound, GraduationCap, ShieldCheck, Zap, Activity, Settings, FlaskConical } from "lucide-react";
 
 type PiUser = { uid: string; username: string };
-type PiProgress = { total_xp: number; current_level: number; lessons_started: number; lessons_completed: number; challenges_attempted: number; challenges_completed: number; simulations_started: number; simulations_completed: number };\ntype Achievement = { earned_at: string; achievement: { id: string; title: string; description: string; category: string; rarity: "common" | "rare" | "epic" | "legendary"; icon: string; xp_reward: number } | null };
+type PiProgress = { total_xp: number; current_level: number; lessons_started: number; lessons_completed: number; challenges_attempted: number; challenges_completed: number; simulations_started: number; simulations_completed: number };
+type Achievement = { earned_at: string; achievement: { id: string; title: string; description: string; category: string; rarity: "common" | "rare" | "epic" | "legendary"; icon: string; xp_reward: number } | null };
 
 const navItems = [
   { label: "Overview", href: "/pi/dashboard", Icon: LayoutDashboard },
@@ -23,7 +24,8 @@ const navItems = [
 export default function CyberTrustDashboardPage() {
   const router = useRouter();
   const [user, setUser] = useState<PiUser | null>(null);
-  const [progress, setProgress] = useState<PiProgress | null>(null);\n  const [achievements, setAchievements] = useState<Achievement[]>([]);
+  const [progress, setProgress] = useState<PiProgress | null>(null);
+  const [achievements, setAchievements] = useState<Achievement[]>([]);
   const [loading, setLoading] = useState(true);
   const [signingOut, setSigningOut] = useState(false);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -33,7 +35,9 @@ export default function CyberTrustDashboardPage() {
     let active = true;
     setLoading(true);
     setLoadError(null);
-    fetch("/api/pi/competition/statistics", { method: "GET", cache: "no-store", credentials: "same-origin" })\n      .catch(() => null)\n      .then(() => fetch("/api/pi/auth", { method: "GET", cache: "no-store", credentials: "same-origin" }))
+    fetch("/api/pi/competition/statistics", { method: "GET", cache: "no-store", credentials: "same-origin" })
+      .catch(() => null)
+      .then(() => fetch("/api/pi/auth", { method: "GET", cache: "no-store", credentials: "same-origin" }))
       .then(async (response) => {
         const data = await response.json().catch(() => ({}));
         if (!response.ok) {
@@ -50,7 +54,8 @@ export default function CyberTrustDashboardPage() {
         }
         if (active) {
           setUser(data.user);
-          setProgress(data.progress ?? { total_xp: 0, current_level: 1, lessons_started: 0, lessons_completed: 0, challenges_attempted: 0, challenges_completed: 0, simulations_started: 0, simulations_completed: 0 });\n          setAchievements(Array.isArray(data.achievements) ? data.achievements : []);
+          setProgress(data.progress ?? { total_xp: 0, current_level: 1, lessons_started: 0, lessons_completed: 0, challenges_attempted: 0, challenges_completed: 0, simulations_started: 0, simulations_completed: 0 });
+          setAchievements(Array.isArray(data.achievements) ? data.achievements : []);
         }
       })
       .catch(() => {
