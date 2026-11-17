@@ -193,8 +193,9 @@ export default function SecurityProgressPage() {
   useEffect(() => { void load(); }, [load]);
 
   const academyChecks = data.lessons.filter((item) =>
-    item.status === "completed" && Number.isFinite(Number(item.knowledge_check_score)) &&
-    Number.isFinite(Number(item.knowledge_check_total)) && Number(item.knowledge_check_total) > 0
+    item.status === "completed" && item.knowledge_check_score !== null && item.knowledge_check_score !== undefined &&
+    item.knowledge_check_total !== null && item.knowledge_check_total !== undefined &&
+    Number.isFinite(Number(item.knowledge_check_score)) && Number.isFinite(Number(item.knowledge_check_total)) && Number(item.knowledge_check_total) > 0
   );
   const academyTotal = academyChecks.reduce((sum, item) => sum + Number(item.knowledge_check_total), 0);
   const academyEarned = academyChecks.reduce((sum, item) => sum + Number(item.knowledge_check_score), 0);
