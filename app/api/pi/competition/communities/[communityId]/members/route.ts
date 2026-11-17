@@ -58,7 +58,7 @@ export async function GET(request: NextRequest, route: RouteContext) {
     const ctx = await context(request, communityId);
     if ("response" in ctx) return ctx.response;
     const { data: community, error: communityError } = await ctx.db.from("cybertrust_pi_competition_communities")
-      .select("id,name,community_type,created_by_pi_uid,discovery_visibility,competition_requests_enabled").eq("id", communityId).maybeSingle();
+      .select("id,name,community_type,join_code,created_by_pi_uid,discovery_visibility,competition_requests_enabled").eq("id", communityId).maybeSingle();
     if (communityError) throw communityError;
     if (!community) return fail("Community not found.", 404);
 
