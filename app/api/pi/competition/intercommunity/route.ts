@@ -97,6 +97,7 @@ export async function GET(request:NextRequest) {
       return {...c,status,community_a:communityMap.get(c.community_a_id)||null,community_b:communityMap.get(c.community_b_id)||null,
         teams:{a:{participants:a,count:a.length,total_xp:a.reduce((s,p)=>s+p.event_xp,0)},b:{participants:b,count:b.length,total_xp:b.reduce((s,p)=>s+p.event_xp,0)}},
         my_community_ids:ids.filter(id=>id===c.community_a_id||id===c.community_b_id),
+        is_sent:c.status==="pending"&&ids.includes(c.community_a_id),is_received:c.status==="pending"&&ids.includes(c.community_b_id),
         can_manage_a:isManager(ctx.members,c.community_a_id),can_manage_b:isManager(ctx.members,c.community_b_id),
         can_respond:isManager(ctx.members,c.community_b_id)&&c.status==="pending",
         can_join:status==="accepted"&&now<new Date(c.starts_at).getTime()&&ids.some(id=>id===c.community_a_id||id===c.community_b_id)&&!roster.some(p=>p.pi_uid===ctx.uid)};
