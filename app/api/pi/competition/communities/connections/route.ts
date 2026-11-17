@@ -55,7 +55,7 @@ export async function GET(request:NextRequest){
       connection_id:x.id,community_a_id:x.community_a_id,community_a_name:names.get(x.community_a_id)||"Community",
       community_b_id:x.community_b_id,community_b_name:names.get(x.community_b_id)||"Community",
       status:x.status,requested_by:x.requested_by_pi_uid,created_at:x.created_at,
-      received:x.requested_by_pi_uid!==auth.uid && (roles.get(x.community_a_id)==="owner"||roles.get(x.community_a_id)==="admin"||roles.get(x.community_b_id)==="owner"||roles.get(x.community_b_id)==="admin"),
+      received:x.requested_by_pi_uid!==auth.uid && (roles.get(x.community_b_id)==="owner"||roles.get(x.community_b_id)==="admin"),
       can_manage:roles.get(x.community_a_id)==="owner"||roles.get(x.community_a_id)==="admin"||roles.get(x.community_b_id)==="owner"||roles.get(x.community_b_id)==="admin"
     }));
     return NextResponse.json({connections:result},{headers:{"Cache-Control":"private,no-store"}});
@@ -96,10 +96,8 @@ export async function POST(request:NextRequest){
     if(body.action==="respond"){
       if(connection.status!=="pending")return fail("This request is no longer pending.",409);
       if(connection.requested_by_pi_uid===auth.uid)return fail("The requesting community cannot approve its own request.",403);
-      const {data:requester,error:requesterError}=await db.from("cybertrust_pi_competition_community_members").select("community_id").eq("pi_uid",connection.requested_by_pi_uid).in("community_id",[connection.community_a_id,connection.community_b_id]).maybeSingle();
-      if(requesterError)throw requesterError;
-      const targetId=connection.community_a_id===requester?.community_id?connection.community_b_id:connection.community_a_id;
-      if(!await isAdmin(db,targetId,auth.uid))return fail("Only the receiving community's owner or admin can respond.",403);
+      // Requests store the requesting community in community_a_id and receiving community in community_b_id.
+      if(!await isAdmin(db,connection.community_b_id,auth.uid))return fail("Only the receiving community owner or admin can respond.",403);
       const {error}=await db.from("cybertrust_pi_competition_community_connections").update({status:body.approve===true?"approved":"declined",responded_at:new Date().toISOString()}).eq("id",id).eq("status","pending");
       if(error)throw error;
       return NextResponse.json({success:true,status:body.approve===true?"approved":"declined"},{headers:{"Cache-Control":"no-store"}});
