@@ -116,7 +116,7 @@ export default function CyberTrustCompetitionInvitationsPage() {
               <span className={"ct-invite-status " + item.status}>{item.status === "pending" ? "Awaiting response" : item.status}</span>
             </article>)}</div>}
         </section>
-        <div className="ct-invite-foot"><strong>What happens after acceptance?</strong><p>Accepted challenges will move into the match-room workflow, where both pioneers can prepare and follow the competition. That is the next stage we are adapting from the existing general competition engine.</p></div>
+        <div className="ct-invite-foot"><strong>What happens after acceptance?</strong><p>Once your challenge is accepted, a match room is created for both pioneers. You can enter the room, confirm your readiness and follow the competition as it begins.</p></div>
         <button className="ct-invite-refresh" onClick={() => void load()} disabled={loading}><RefreshCw size={15}/> Refresh invitations</button>
       </div>
     </section>
