@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Award, BookOpen, Building2, CalendarDays, ChartNoAxesCombined, FlaskConical, Gamepad2, GraduationCap, RefreshCw, ShieldCheck, Target, UserRound, Zap } from "lucide-react";
+import { ArrowRight, Award, Building2, CalendarDays, ChartNoAxesCombined, FlaskConical, Gamepad2, GraduationCap, RefreshCw, ShieldCheck, Target, UserRound, Zap } from "lucide-react";
 import CyberTrustNavigation from "@/components/pi/CyberTrustNavigation";
 
 type DomainScore = { domainId: string; title: string; score: number | null; applicable?: number; questionCount?: number };
@@ -82,7 +82,8 @@ export default function SecurityProgressPage() {
   const personalLatest = data.personal[0] ?? null;
   const businessLatest = data.business[0] ?? null;
   const assessments = data.personal.length + data.business.length;
-  const completedSimulations = data.simulations.filter((item) => item.status === "completed");
+  const simulationLabAttempts = data.simulations.filter((item) => item.scenario_category !== "cybertrust_adventure");
+  const completedSimulations = simulationLabAttempts.filter((item) => item.status === "completed");
   const uniqueCompletedScenarios = new Set(completedSimulations.map((item) => item.scenario_id)).size;
   const latestActivity = useMemo(() => [
     ...data.lessons.filter((item) => item.status === "completed").map((item) => ({ key: "lesson-" + item.lesson_id, title: item.lesson_id.replaceAll("-", " "), type: "Learning completed", date: item.completed_at ?? null, href: "/pi/dashboard/academy" })),
@@ -128,7 +129,7 @@ export default function SecurityProgressPage() {
         {loading ? <div className="ct-progress-loading">Loading your CyberTrust journey…</div> : <>
           <section className="ct-journey-grid" aria-label="Journey progress">
             <article className="ct-journey-card"><span className="ct-journey-icon"><GraduationCap/></span><span className="ct-progress-kicker">LEARNING ACADEMY</span><strong>{data.lessonSummary.lessonsCompleted}</strong><b>Lessons completed</b><small>{data.lessonSummary.lessonsStarted} started · {data.lessonSummary.modulesCompleted} modules completed</small><Link href="/pi/dashboard/academy">Continue learning <ArrowRight size={15}/></Link></article>
-            <article className="ct-journey-card"><span className="ct-journey-icon"><FlaskConical/></span><span className="ct-progress-kicker">SIMULATION LAB</span><strong>{uniqueCompletedScenarios}</strong><b>Unique scenarios completed</b><small>{data.simulations.length} saved attempts · {completedSimulations.length} completed attempts</small><Link href="/pi/dashboard/simulations">Enter Simulation Lab <ArrowRight size={15}/></Link></article>
+            <article className="ct-journey-card"><span className="ct-journey-icon"><FlaskConical/></span><span className="ct-progress-kicker">SIMULATION LAB</span><strong>{uniqueCompletedScenarios}</strong><b>Unique scenarios completed</b><small>{simulationLabAttempts.length} saved attempts · {completedSimulations.length} completed attempts</small><Link href="/pi/dashboard/simulations">Enter Simulation Lab <ArrowRight size={15}/></Link></article>
             <article className="ct-journey-card"><span className="ct-journey-icon"><Gamepad2/></span><span className="ct-progress-kicker">CYBER ADVENTURE</span><strong>{data.adventure.completedEpisodes}/{data.adventure.episodes}</strong><b>Episodes completed</b><small>{data.adventure.campaigns} active story campaigns</small><Link href="/pi/dashboard/adventure">Continue your adventure <ArrowRight size={15}/></Link></article>
             <article className="ct-journey-card"><span className="ct-journey-icon"><ShieldCheck/></span><span className="ct-progress-kicker">SECURITY CLINIC</span><strong>{assessments}</strong><b>Assessments completed</b><small>{data.personal.length} personal · {data.business.length} business</small><Link href="/pi/dashboard/security">Open Security Clinic <ArrowRight size={15}/></Link></article>
           </section>
