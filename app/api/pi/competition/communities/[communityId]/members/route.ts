@@ -88,7 +88,7 @@ export async function GET(request: NextRequest, route: RouteContext) {
       is_current_user: row.pi_uid === ctx.uid,
     }));
     members.sort((a, b) => b.total_xp - a.total_xp || a.joined_at.localeCompare(b.joined_at));
-    return NextResponse.json({ community, actor_role: ctx.role, members: members.map((m, i) => ({ ...m, rank: i + 1 })) },
+    return NextResponse.json({ community: { ...community, join_code: ctx.role === "owner" || ctx.role === "admin" ? community.join_code : null }, actor_role: ctx.role, members: members.map((m, i) => ({ ...m, rank: i + 1 })) },
       { headers: { "Cache-Control": "private, no-store" } });
   } catch (error) {
     console.error("[CyberTrust Team Competition] Member list failed:", error);
