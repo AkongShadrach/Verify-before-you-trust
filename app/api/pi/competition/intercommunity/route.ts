@@ -75,7 +75,7 @@ export async function GET(request:NextRequest) {
     const myMap=new Map(ctx.members.map(m=>[m.community_id,m.role]));
     const now=Date.now();
     const result=competitions.map(c=>{
-      const status=c.status==="accepted"?(now<c.starts_at? "accepted":now<=new Date(c.ends_at).getTime()?"active":"completed"):c.status;
+      const status=c.status==="accepted"?(now<new Date(c.starts_at).getTime()? "accepted":now<=new Date(c.ends_at).getTime()?"active":"completed"):c.status;
       const roster=pRows.filter(p=>p.competition_id===c.id).map(p=>{
         const pr=progressMap.get(p.pi_uid);
         return {...p,username:profileMap.get(p.pi_uid)?.pi_username||"Pioneer",total_xp:pr?.total_xp||0,
@@ -83,7 +83,6 @@ export async function GET(request:NextRequest) {
       });
       const team=(id:string)=>roster.filter(p=>p.community_id===id).sort((a,b)=>b.event_xp-a.event_xp);
       const a=team(c.community_a_id),b=team(c.community_b_id);
-      const canRespond=c.status==="pending"&&c.community_b_id in myMap;
       return {...c,status,community_a:communityMap.get(c.community_a_id)||null,community_b:communityMap.get(c.community_b_id)||null,
         teams:{a:{participants:a,count:a.length,total_xp:a.reduce((s,p)=>s+p.event_xp,0)},b:{participants:b,count:b.length,total_xp:b.reduce((s,p)=>s+p.event_xp,0)}},
         my_community_ids:ids.filter(id=>id===c.community_a_id||id===c.community_b_id),
