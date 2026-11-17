@@ -7,7 +7,7 @@ import CyberTrustNavigation from "@/components/pi/CyberTrustNavigation";
 import { ArrowLeft, Crown, ShieldCheck, Users, Trophy, RefreshCw, UserMinus, UserCog } from "lucide-react";
 
 type Member = { pi_uid: string; username: string; role: "owner" | "admin" | "member"; joined_at: string; total_xp: number; current_level: number; current_streak: number; lessons_completed: number; challenges_completed: number; is_current_user: boolean; rank: number };
-type Data = { community: { id: string; name: string; community_type: string; created_by_pi_uid: string }; actor_role: "owner" | "admin" | "member"; members: Member[] };
+type Data = { community: { id: string; name: string; community_type: string; created_by_pi_uid: string; discovery_visibility: "private" | "discoverable"; competition_requests_enabled: boolean }; actor_role: "owner" | "admin" | "member"; members: Member[] };
 
 export default function CyberTrustCommunityMembersPage() {
   const params = useParams<{ communityId: string }>();
@@ -18,6 +18,8 @@ export default function CyberTrustCommunityMembersPage() {
   const [busyUid, setBusyUid] = useState("");
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
+  const [visibility, setVisibility] = useState<"private" | "discoverable">("discoverable");
+  const [requestsEnabled, setRequestsEnabled] = useState(true);
 
   const load = useCallback(async () => {
     setLoading(true); setError("");
@@ -26,11 +28,24 @@ export default function CyberTrustCommunityMembersPage() {
       const result = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(result.error || "Community members could not be loaded.");
       setData(result as Data);
+      setVisibility(result.community.discovery_visibility);
+      setRequestsEnabled(result.community.competition_requests_enabled);
     } catch (e) { setError(e instanceof Error ? e.message : "Community members could not be loaded."); }
     finally { setLoading(false); }
   }, [communityId]);
 
   useEffect(() => { if (communityId) void load(); }, [communityId, load]);
+
+  async function savePreferences() {
+    setBusyUid("preferences"); setError(""); setNotice("");
+    try {
+      const response = await fetch("/api/pi/competition/communities", { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "update_preferences", community_id: communityId, discovery_visibility: visibility, competition_requests_enabled: requestsEnabled }) });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(result.error || "Preferences could not be saved.");
+      setNotice("Community discovery preferences saved."); await load();
+    } catch (e) { setError(e instanceof Error ? e.message : "Preferences could not be saved."); }
+    finally { setBusyUid(""); }
+  }
 
   async function updateRole(member: Member, role: "admin" | "member") {
     if (!data || member.is_current_user) return;
@@ -92,7 +107,7 @@ export default function CyberTrustCommunityMembersPage() {
     <section className="ct-team-panel ct-team-rules"><div className="ct-team-kicker"><Crown size={15}/> ROLE PERMISSIONS</div><div className="ct-team-rule-grid"><article><strong>Owner</strong><p>Full community control, including appointing or demoting administrators and removing members.</p></article><article><strong>Admin</strong><p>Can remove regular members. Administrator roles remain under the owner's control.</p></article><article><strong>Member</strong><p>Can participate in community activities and appear in the team standings.</p></article></div></section>
   </div></main>
   <style jsx global>{`
-    .ct-team-page{min-height:100vh;background:#061722;color:#e8f5f5}.ct-team-main{margin-left:260px;min-height:100vh;padding:40px 32px 70px}.ct-team-wrap{max-width:1050px;margin:0 auto}.ct-team-toplinks{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.ct-team-events-link{display:inline-flex;align-items:center;gap:7px;padding:9px 12px;border:1px solid #32636a;border-radius:9px;background:#123944;color:#b9eee5;text-decoration:none;font-size:11px;font-weight:850}.ct-team-back{display:inline-flex;align-items:center;gap:8px;color:#8edfd5;text-decoration:none;font-size:12px;font-weight:850;margin-bottom:17px}
+    .ct-team-setting{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px solid #204954;color:#d8eeee}.ct-team-setting span{display:grid;gap:5px}.ct-team-setting strong{font-size:13px}.ct-team-setting small{color:#8eafb6;font-size:10px;line-height:1.5}.ct-team-setting select{background:#09232f;color:#effafa;border:1px solid #2b5862;border-radius:9px;padding:9px}.ct-team-setting input{width:20px;height:20px;accent-color:#69d6cb}.ct-team-save{margin-top:14px;padding:10px 16px;border-radius:9px;border:1px solid #3c958b;background:#17665f;color:#eafffa;font-weight:850}.ct-team-page{min-height:100vh;background:#061722;color:#e8f5f5}.ct-team-main{margin-left:260px;min-height:100vh;padding:40px 32px 70px}.ct-team-wrap{max-width:1050px;margin:0 auto}.ct-team-toplinks{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.ct-team-events-link{display:inline-flex;align-items:center;gap:7px;padding:9px 12px;border:1px solid #32636a;border-radius:9px;background:#123944;color:#b9eee5;text-decoration:none;font-size:11px;font-weight:850}.ct-team-back{display:inline-flex;align-items:center;gap:8px;color:#8edfd5;text-decoration:none;font-size:12px;font-weight:850;margin-bottom:17px}
     .ct-team-hero,.ct-team-panel{border:1px solid #24515a;border-radius:20px;background:linear-gradient(145deg,#103440,#09232f);padding:clamp(18px,3vw,28px)}.ct-team-kicker,.ct-team-heading>div>span{display:flex;align-items:center;gap:8px;color:#69d6cb;font-size:10px;font-weight:950;letter-spacing:.14em}.ct-team-hero h1{font-size:clamp(30px,5vw,48px);letter-spacing:-.045em;color:#effafa;margin:14px 0 8px}.ct-team-hero p,.ct-team-heading p{color:#9dbbc2;font-size:13px;line-height:1.7;margin:0}.ct-team-pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:17px}.ct-team-pills span{border:1px solid #32636a;border-radius:30px;padding:7px 10px;color:#aee8df;font-size:10px;text-transform:capitalize}
     .ct-team-panel{margin-top:16px;background:linear-gradient(145deg,#0d2b37,#091f2b)}.ct-team-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px}.ct-team-heading h2{color:#eaf8f6;font-size:22px;margin:6px 0}.ct-team-heading button,.ct-team-actions button{display:inline-flex;align-items:center;gap:6px;border:1px solid #32616a;border-radius:9px;padding:8px 10px;background:#123944;color:#b9eee5;font-size:10px;font-weight:850;cursor:pointer}.ct-team-member{display:grid;grid-template-columns:28px 38px minmax(0,1fr) auto;align-items:center;gap:10px;padding:12px 10px;border:1px solid #1d4651;border-radius:13px;background:#0b2632;margin-top:8px;min-width:0}.ct-team-member.is-you{border-color:#4acdb5;background:#103a3c}.ct-team-rank{color:#79dacc;font-size:11px;font-weight:900;text-align:center}.ct-team-avatar{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#17464d;color:#8ce8dc;font-weight:950}.ct-team-person{display:grid;gap:4px;min-width:0}.ct-team-person strong{font-size:12px;color:#e4f7f3;overflow-wrap:anywhere}.ct-team-person small{font-size:10px;color:#91b4bb}.ct-team-xp{display:grid;justify-items:end;gap:2px}.ct-team-xp strong{font-size:15px;color:#e8d28a}.ct-team-xp small{font-size:9px;color:#a6c3c4}.ct-team-actions{grid-column:3/-1;display:flex;gap:7px;flex-wrap:wrap}.ct-team-actions button.remove{color:#f2b9bd;border-color:#70464d;background:#38232c}.ct-team-actions button:disabled,.ct-team-heading button:disabled{opacity:.45;cursor:wait}.ct-team-working{grid-column:3/-1;color:#79dacc;font-size:10px}.ct-team-notice,.ct-team-error{margin-top:14px;padding:12px 14px;border-radius:10px;font-size:12px}.ct-team-notice{border:1px solid #28665d;background:#103b38;color:#a9f0df}.ct-team-error{border:1px solid #754c55;background:#38242c;color:#f0c4c9}.ct-team-error button{margin-left:12px;color:#a8e9df;background:transparent;border:0;text-decoration:underline}.ct-team-empty{padding:28px;text-align:center;color:#9cb8bf}.ct-team-footnote{display:flex;gap:7px;align-items:flex-start;color:#7fa9ae;font-size:10px;line-height:1.6;margin:15px 0 0}.ct-team-rules .ct-team-kicker{margin-bottom:14px}.ct-team-rule-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.ct-team-rule-grid article{padding:13px;border:1px solid #204954;border-radius:12px;background:#0b2632}.ct-team-rule-grid strong{color:#b8eee5;font-size:12px}.ct-team-rule-grid p{color:#8eafb6;font-size:10px;line-height:1.6;margin:7px 0 0}
     @media(max-width:900px){.ct-team-main{margin-left:0;padding:80px 16px 50px}}@media(max-width:600px){.ct-team-main{padding:76px 12px 40px}.ct-team-member{grid-template-columns:22px 32px minmax(0,1fr) auto;gap:7px;padding:10px 7px}.ct-team-avatar{width:30px;height:30px}.ct-team-person strong{font-size:11px}.ct-team-person small{font-size:9px}.ct-team-actions{grid-column:1/-1;padding-left:28px}.ct-team-rule-grid{grid-template-columns:1fr}.ct-team-heading{align-items:flex-start}.ct-team-heading h2{font-size:19px}}
