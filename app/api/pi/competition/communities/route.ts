@@ -58,7 +58,7 @@ export async function GET(request: NextRequest) {
     const memberRows = memberships || [];
     const memberIds = memberRows.map(row => row.community_id);
     const { data: ownCommunities, error: ownError } = memberIds.length
-      ? await db.from("cybertrust_pi_competition_communities").select("id,name,description,community_type,join_code,created_by_pi_uid,created_at").in("id", memberIds)
+      ? await db.from("cybertrust_pi_competition_communities").select("id,name,description,community_type,join_code,created_by_pi_uid,created_at,discovery_visibility,competition_requests_enabled").in("id", memberIds)
       : { data: [], error: null };
     if (ownError) throw ownError;
     const { data: counts, error: countError } = memberIds.length
@@ -76,8 +76,8 @@ export async function GET(request: NextRequest) {
     let discoverable: unknown[] = [];
     if (discover && q.length >= 2) {
       const { data, error } = await db.from("cybertrust_pi_competition_communities")
-        .select("id,name,description,community_type,created_at")
-        .ilike("name", `%${q}%`).not("id", "in", memberIds.length ? `(${memberIds.join(",")})` : "(00000000-0000-0000-0000-000000000000)")
+        .select("id,name,description,community_type,created_at,competition_requests_enabled")
+        .eq("discovery_visibility", "discoverable").ilike("name", `%${q}%`).not("id", "in", memberIds.length ? `(${memberIds.join(",")})` : "(00000000-0000-0000-0000-000000000000)")
         .order("name").limit(20);
       if (error) throw error;
       const rows = data || [];
@@ -142,6 +142,19 @@ export async function POST(request: NextRequest) {
       }
       return NextResponse.json({ success: true, community: { ...created, role: "owner", member_count: 1 } },
         { status: 201, headers: { "Cache-Control": "no-store" } });
+    }
+
+    if (body.action === "update_preferences") {
+      const id = typeof body.community_id === "string" ? body.community_id : "";
+      const visibility = body.discovery_visibility;
+      const requestsEnabled = body.competition_requests_enabled;
+      if (!id || (visibility !== "private" && visibility !== "discoverable") || typeof requestsEnabled !== "boolean") return fail("Choose valid community discovery preferences.");
+      const { data: member, error: memberError } = await db.from("cybertrust_pi_competition_community_members").select("role").eq("community_id", id).eq("pi_uid", session.uid).maybeSingle();
+      if (memberError) throw memberError;
+      if (!member || (member.role !== "owner" && member.role !== "admin")) return fail("Only community owners and admins can change these preferences.", 403);
+      const { data, error } = await db.from("cybertrust_pi_competition_communities").update({ discovery_visibility: visibility, competition_requests_enabled: requestsEnabled }).eq("id", id).select("id,discovery_visibility,competition_requests_enabled").single();
+      if (error) throw error;
+      return NextResponse.json({ success: true, community: data }, { headers: { "Cache-Control": "no-store" } });
     }
 
     if (body.action === "join") {
