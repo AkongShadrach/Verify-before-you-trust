@@ -623,7 +623,7 @@
 /* Mobile navigation hardening: one drawer, no legacy bottom dock */
 @media(max-width:680px){
   .ct-dashboard-app{display:block!important;padding-bottom:0!important}
-  .ct-dashboard-app>.ct-shared-sidebar{
+  .ct-shared-sidebar{
     position:fixed!important;top:0!important;right:auto!important;bottom:auto!important;left:0!important;
     z-index:1002!important;width:min(84vw,320px)!important;height:100dvh!important;min-height:0!important;
     display:flex!important;flex-direction:column!important;overflow-y:auto!important;
@@ -634,16 +634,16 @@
     transform:translateX(-110%)!important;transition:transform .26s cubic-bezier(.2,.75,.25,1)!important;
     visibility:hidden;pointer-events:none;
   }
-  .ct-dashboard-app>.ct-shared-sidebar.is-mobile-open{transform:translateX(0)!important;visibility:visible;pointer-events:auto}
-  .ct-dashboard-app>.ct-shared-sidebar .ct-side-nav{height:auto!important;display:grid!important;grid-template-columns:1fr!important;align-items:stretch!important;justify-content:initial!important;gap:5px!important}
-  .ct-dashboard-app>.ct-shared-sidebar .ct-side-nav a{display:flex!important;min-height:46px!important;flex-direction:row!important;justify-content:flex-start!important;gap:13px!important;padding:0 12px!important;font-size:.84rem!important;text-align:left!important;white-space:normal!important}
-  .ct-dashboard-app>.ct-shared-sidebar .ct-side-nav a:nth-child(n){display:flex!important}
-  .ct-dashboard-app>.ct-shared-sidebar .ct-logo,.ct-dashboard-app>.ct-shared-sidebar .ct-workspace-label,.ct-dashboard-app>.ct-shared-sidebar .ct-sidebar-bottom{display:block!important}
-  .ct-dashboard-app>.ct-shared-sidebar .ct-logo{display:flex!important}
-  .ct-dashboard-app>.ct-shared-sidebar .ct-nav-label,.ct-dashboard-app>.ct-shared-sidebar .ct-sidebar-bottom p{display:block!important}
-  .ct-dashboard-app>.ct-shared-sidebar .ct-sidebar-heading{display:flex!important;justify-content:space-between!important;flex-wrap:nowrap!important}
-  .ct-dashboard-app>.ct-shared-sidebar .ct-sidebar-collapse{display:none!important}
-  .ct-dashboard-app>.ct-shared-sidebar .ct-mobile-nav-close{display:grid!important;width:40px!important;height:40px!important}
+  .ct-shared-sidebar.is-mobile-open{transform:translateX(0)!important;visibility:visible;pointer-events:auto}
+  .ct-shared-sidebar .ct-side-nav{height:auto!important;display:grid!important;grid-template-columns:1fr!important;align-items:stretch!important;justify-content:initial!important;gap:5px!important}
+  .ct-shared-sidebar .ct-side-nav a{display:flex!important;min-height:46px!important;flex-direction:row!important;justify-content:flex-start!important;gap:13px!important;padding:0 12px!important;font-size:.84rem!important;text-align:left!important;white-space:normal!important}
+  .ct-shared-sidebar .ct-side-nav a:nth-child(n){display:flex!important}
+  .ct-shared-sidebar .ct-logo,.ct-shared-sidebar .ct-workspace-label,.ct-shared-sidebar .ct-sidebar-bottom{display:block!important}
+  .ct-shared-sidebar .ct-logo{display:flex!important}
+  .ct-shared-sidebar .ct-nav-label,.ct-shared-sidebar .ct-sidebar-bottom p{display:block!important}
+  .ct-shared-sidebar .ct-sidebar-heading{display:flex!important;justify-content:space-between!important;flex-wrap:nowrap!important}
+  .ct-shared-sidebar .ct-sidebar-collapse{display:none!important}
+  .ct-shared-sidebar .ct-mobile-nav-close{display:grid!important;width:40px!important;height:40px!important}
   .ct-mobile-menu-trigger{
     appearance:none!important;-webkit-appearance:none!important;position:fixed!important;top:12px!important;left:12px!important;
     z-index:1001!important;width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important;
@@ -677,21 +677,21 @@
 
 /* Improve mobile drawer readability and touch comfort */
 @media(max-width:680px){
-  .ct-dashboard-app>.ct-shared-sidebar{
+  .ct-shared-sidebar{
     padding:24px 17px max(22px,env(safe-area-inset-bottom))!important;
   }
-  .ct-dashboard-app>.ct-shared-sidebar .ct-logo{
+  .ct-shared-sidebar .ct-logo{
     font-size:1.3rem!important;
   }
-  .ct-dashboard-app>.ct-shared-sidebar .ct-workspace-label{
+  .ct-shared-sidebar .ct-workspace-label{
     margin:30px 12px 15px!important;
     font-size:.72rem!important;
     letter-spacing:.16em!important;
   }
-  .ct-dashboard-app>.ct-shared-sidebar .ct-side-nav{
+  .ct-shared-sidebar .ct-side-nav{
     gap:7px!important;
   }
-  .ct-dashboard-app>.ct-shared-sidebar .ct-side-nav a{
+  .ct-shared-sidebar .ct-side-nav a{
     min-height:52px!important;
     gap:14px!important;
     padding:0 13px!important;
@@ -699,18 +699,18 @@
     font-weight:700!important;
     letter-spacing:-.01em!important;
   }
-  .ct-dashboard-app>.ct-shared-sidebar .ct-nav-icon{
+  .ct-shared-sidebar .ct-nav-icon{
     width:24px!important;
     flex:0 0 24px!important;
   }
-  .ct-dashboard-app>.ct-shared-sidebar .ct-nav-icon svg{
+  .ct-shared-sidebar .ct-nav-icon svg{
     width:23px!important;
     height:23px!important;
   }
-  .ct-dashboard-app>.ct-shared-sidebar .ct-nav-divider{
+  .ct-shared-sidebar .ct-nav-divider{
     margin:21px 9px 16px!important;
   }
-  .ct-dashboard-app>.ct-shared-sidebar .ct-sidebar-bottom{
+  .ct-shared-sidebar .ct-sidebar-bottom{
     font-size:.76rem!important;
   }
 }
