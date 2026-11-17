@@ -94,7 +94,7 @@ function latestDomainScores(attempts: AssessmentAttempt[]): PerformanceDomain[] 
 }
 
 function SectionHeading({ eyebrow, title, description }: { eyebrow: string; title: string; description: string }) {
-  return <div className="ct-section-heading">
+  return <div className="ct-progress-section-heading">
     <span className="ct-eyebrow">{eyebrow}</span>
     <h2>{title}</h2>
     <p>{description}</p>
@@ -344,7 +344,7 @@ export default function SecurityProgressPage() {
       </div>
     </section>
     <style jsx>{`
-      .ct-security-progress-content{max-width:1160px;margin:auto;padding-bottom:4rem}
+      .ct-security-progress-content{box-sizing:border-box;width:100%;max-width:1160px;min-width:0;margin:0 auto;padding-bottom:4rem;overflow-x:clip}
       .ct-progress-hero{padding:clamp(24px,4vw,42px);border:1px solid rgba(83,198,189,.25);border-radius:20px;background:radial-gradient(circle at 85% 10%,rgba(83,198,189,.16),transparent 22rem),linear-gradient(145deg,#102f40,#0b2433);box-shadow:0 16px 36px rgba(0,0,0,.2)}
       .ct-progress-hero h1{margin:10px 0;color:#f2f7fa;font-size:clamp(27px,4.5vw,42px);font-weight:900;letter-spacing:-.035em;line-height:1.15}
       .ct-progress-hero>p{max-width:760px;margin:0;color:#bdd0d9;font-size:14px;line-height:1.8}
@@ -353,8 +353,8 @@ export default function SecurityProgressPage() {
       .ct-progress-summary span{display:block;color:#83dcd4;font-size:9px;font-weight:900;letter-spacing:.1em}
       .ct-progress-summary strong{display:block;margin-top:7px;color:#f2f7fa;font-size:clamp(19px,3vw,25px);font-weight:900}
       .ct-eyebrow{color:#75d9d0;font-size:9px;font-weight:900;letter-spacing:.13em}
-      .ct-section-heading{margin:28px 2px 12px}.ct-section-heading h2{margin:6px 0;color:#f2f7fa;font-size:clamp(20px,3vw,25px);font-weight:900}.ct-section-heading p{max-width:800px;margin:0;color:#a9c0cb;font-size:12px;line-height:1.7}
-      .ct-performance-stack{display:grid;gap:0}.ct-performance-card{min-width:0;padding:clamp(17px,3vw,25px);border:1px solid rgba(120,166,190,.2);border-radius:17px;background:linear-gradient(145deg,#102a3a,#0b202e);box-shadow:0 12px 28px rgba(0,0,0,.14)}
+      .ct-progress-section-heading{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;width:100%;min-width:0;margin:28px 0 13px}.ct-progress-section-heading .ct-eyebrow{display:block;min-width:0;line-height:1.55}.ct-progress-section-heading h2{min-width:0;margin:0;color:#f2f7fa!important;font-size:clamp(20px,3vw,25px);font-weight:900;line-height:1.2;overflow-wrap:anywhere}.ct-progress-section-heading p{width:100%;max-width:800px;min-width:0;margin:0;color:#a9c0cb!important;font-size:12px;line-height:1.7;overflow-wrap:anywhere}
+      .ct-performance-stack{display:grid;grid-template-columns:minmax(0,1fr);gap:0;width:100%;min-width:0}.ct-performance-card{box-sizing:border-box;width:100%;max-width:100%;min-width:0;padding:clamp(17px,3vw,25px);border:1px solid rgba(120,166,190,.2);border-radius:17px;background:linear-gradient(145deg,#102a3a,#0b202e);box-shadow:0 12px 28px rgba(0,0,0,.14)}
       .ct-card-heading{display:flex;align-items:center;gap:12px;min-width:0}.ct-card-icon{display:grid;place-items:center;flex:0 0 43px;width:43px;height:43px;border:1px solid rgba(83,198,189,.3);border-radius:12px;background:rgba(83,198,189,.12);color:#83dfd3}
       .ct-card-heading>div{min-width:0;flex:1}.ct-kicker{color:#75d9d0;font-size:9px;font-weight:900;letter-spacing:.11em}.ct-card-heading h3{margin:4px 0 0;color:#f2f7fa;font-size:18px;font-weight:900}.ct-record-count{margin-left:auto;color:#9db8c5;font-size:10px;text-align:right;white-space:nowrap}
       .ct-overall-row{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-top:22px}.ct-overall-row>div:first-child>span,.ct-average>span{display:block;color:#a9c0cb;font-size:11px}.ct-overall-row strong{display:block;margin-top:5px;font-size:38px;font-weight:950;line-height:1}.ct-overall-row strong small{font-size:16px}.ct-average{text-align:right}.ct-average b{display:block;margin-top:5px;color:#e6f0f4;font-size:20px}
@@ -365,8 +365,8 @@ export default function SecurityProgressPage() {
       .ct-legend{display:flex;flex-wrap:wrap;gap:12px 18px;margin:20px 2px 0;color:#9fb6c1;font-size:10px}.ct-legend span{display:flex;align-items:center;gap:6px}.ct-legend i{width:8px;height:8px;border-radius:50%}.ct-legend .good{background:#66d6ae}.ct-legend .watch{background:#e9c477}.ct-legend .risk{background:#f18b8b}.ct-legend .none{background:#91a7b2}
       .ct-empty{margin:18px 0 4px;color:#a9c0cb;font-size:12px;line-height:1.8}.ct-priority-list{display:grid;gap:0}.ct-priority-list>div{display:flex;align-items:center;gap:11px;padding:13px 0;border-bottom:1px solid rgba(207,225,239,.08)}.ct-priority-list>div:last-child{border-bottom:0}.ct-priority-marker{width:9px;height:9px;flex:0 0 auto;border-radius:50%}.ct-priority-list>div>div{flex:1;min-width:0}.ct-priority-list strong{display:block;color:#e5eef2;font-size:12px}.ct-priority-list small{display:block;margin-top:3px;color:#91aab5;font-size:10px}.ct-priority-list>b{font-size:12px}
       .ct-progress-error{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;padding:13px;border:1px solid rgba(241,139,139,.35);border-radius:12px;background:rgba(241,139,139,.08);color:#f5c5c5;font-size:12px}.ct-progress-error button{display:flex;align-items:center;gap:6px;border:0;background:transparent;color:#8fe4d9;font-weight:800}.ct-progress-loading{padding:38px 12px;text-align:center;color:#a9c0cb;font-size:13px}
-      @media(max-width:760px){.ct-progress-summary{grid-template-columns:1fr 1fr}.ct-progress-summary>div:last-child{grid-column:1/-1}.ct-insight-grid{grid-template-columns:1fr}}
-      @media(max-width:420px){.ct-card-heading{gap:9px}.ct-card-heading h3{font-size:15px}.ct-record-count{font-size:9px}.ct-overall-row strong{font-size:33px}.ct-legend{gap:9px 12px}}
+      @media(max-width:760px){.ct-dashboard-content.ct-security-progress-content{width:100%;max-width:100%;padding:0 14px 3rem!important;margin:0 auto;overflow-x:clip}.ct-progress-hero{width:100%;padding:23px 18px;border-radius:17px}.ct-progress-section-heading{display:flex;flex-direction:column;align-items:stretch;gap:6px;margin:25px 0 12px}.ct-progress-section-heading .ct-eyebrow{font-size:9px;line-height:1.6;overflow-wrap:anywhere}.ct-progress-section-heading h2{width:100%;font-size:22px;line-height:1.22;letter-spacing:-.025em;overflow-wrap:break-word}.ct-progress-section-heading p{width:100%;max-width:none;font-size:12px;line-height:1.65;overflow-wrap:break-word}.ct-performance-stack,.ct-performance-card{width:100%;max-width:100%;min-width:0}.ct-card-heading h3{color:#f2f7fa!important}.ct-empty,.ct-record-date,.ct-context-note{color:#a9c0cb!important}.ct-insight-grid{grid-template-columns:1fr}.ct-progress-summary{grid-template-columns:1fr 1fr}.ct-progress-summary>div:last-child{grid-column:1/-1}.ct-domain-top>div{min-width:0;overflow-wrap:anywhere}.ct-domain-top strong{overflow-wrap:anywhere}.ct-section-link{min-width:0;overflow-wrap:anywhere}}
+      @media(max-width:420px){.ct-dashboard-content.ct-security-progress-content{padding-right:12px!important;padding-left:12px!important}.ct-progress-section-heading h2{font-size:20px}.ct-card-heading{gap:9px}.ct-card-heading h3{font-size:15px}.ct-record-count{font-size:9px}.ct-overall-row strong{font-size:33px}.ct-legend{gap:9px 12px}}
     `}</style>
   </main>;
 }
