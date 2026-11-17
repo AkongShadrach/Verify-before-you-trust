@@ -2,41 +2,155 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Award, Building2, CalendarDays, ChartNoAxesCombined, FlaskConical, Gamepad2, GraduationCap, RefreshCw, ShieldCheck, Target, UserRound, Zap } from "lucide-react";
+import {
+  ArrowRight, Award, Building2, ChartNoAxesCombined, FlaskConical,
+  Gamepad2, GraduationCap, RefreshCw, ShieldCheck, Target, UserRound,
+} from "lucide-react";
 import CyberTrustNavigation from "@/components/pi/CyberTrustNavigation";
 
-type DomainScore = { domainId: string; title: string; score: number | null; applicable?: number; questionCount?: number };
+type DomainScore = {
+  domainId: string;
+  title: string;
+  score: number | null;
+  applicable?: number;
+  questionCount?: number;
+};
 type AssessmentAttempt = {
-  id: string; assessment_scope: "full" | "domain"; domain_id?: string | null;
-  question_count: number; answered_count?: number; applicable_count: number;
-  overall_score: number; domain_scores: DomainScore[]; completed_at: string;
+  id: string;
+  assessment_scope: "full" | "domain";
+  domain_id?: string | null;
+  question_count: number;
+  overall_score: number;
+  domain_scores: DomainScore[];
+  completed_at: string;
   organisation_name?: string;
 };
-type LessonRow = { lesson_id: string; module_slug: string; status: string; completed_at?: string | null; knowledge_check_score?: number | null; knowledge_check_total?: number | null };
-type SimulationAttempt = { id: string; scenario_id: string; scenario_title: string; scenario_category?: string | null; status: string; xp_awarded?: number | null; started_at: string; completed_at?: string | null; risk_score?: number | null };
+type LessonRow = {
+  lesson_id: string;
+  module_slug: string;
+  status: string;
+  completed_at?: string | null;
+  knowledge_check_score?: number | null;
+  knowledge_check_total?: number | null;
+};
+type SimulationAttempt = {
+  id: string;
+  scenario_id: string;
+  scenario_title: string;
+  scenario_category?: string | null;
+  status: string;
+  started_at: string;
+  completed_at?: string | null;
+};
 type ActivityData = {
-  personal: AssessmentAttempt[]; business: AssessmentAttempt[];
-  lessons: LessonRow[]; lessonSummary: { lessonsStarted: number; lessonsCompleted: number; modulesCompleted: number; moduleXpAwarded: number };
-  simulations: SimulationAttempt[]; adventure: { campaigns: number; episodes: number; completedEpisodes: number; totalXp: number };
-  profile: { total_xp: number; current_level: number; current_streak?: number; longest_streak?: number };
+  personal: AssessmentAttempt[];
+  business: AssessmentAttempt[];
+  lessons: LessonRow[];
+  simulations: SimulationAttempt[];
+  adventure: {
+    campaigns: number;
+    episodes: number;
+    completedEpisodes: number;
+  };
+  profile: { total_xp: number; current_level: number };
   achievements: number;
 };
+type PerformanceDomain = { id: string; title: string; score: number; date: string };
+
 const emptyData: ActivityData = {
-  personal: [], business: [], lessons: [], lessonSummary: { lessonsStarted: 0, lessonsCompleted: 0, modulesCompleted: 0, moduleXpAwarded: 0 },
-  simulations: [], adventure: { campaigns: 0, episodes: 0, completedEpisodes: 0, totalXp: 0 },
+  personal: [], business: [], lessons: [], simulations: [],
+  adventure: { campaigns: 0, episodes: 0, completedEpisodes: 0 },
   profile: { total_xp: 0, current_level: 1 }, achievements: 0,
 };
-const scoreColor = (score: number | null) => score === null ? "#91a7b2" : score >= 80 ? "#66d6ae" : score >= 60 ? "#e9c477" : "#f18b8b";
+const scoreColor = (score: number | null) =>
+  score === null ? "#91a7b2" : score >= 80 ? "#66d6ae" : score >= 60 ? "#e9c477" : "#f18b8b";
+const scoreLabel = (score: number | null) =>
+  score === null ? "No data" : score >= 80 ? "Strong" : score >= 60 ? "Developing" : "Critical priority";
+const dateValue = (value?: string | null) => value ? new Date(value).getTime() || 0 : 0;
 const dateLabel = (value?: string | null) => {
   if (!value) return "Date unavailable";
   const date = new Date(value);
-  return Number.isNaN(date.getTime()) ? "Date unavailable" : new Intl.DateTimeFormat("en-NG", { day: "numeric", month: "short", year: "numeric" }).format(date);
+  return Number.isNaN(date.getTime()) ? "Date unavailable" :
+    new Intl.DateTimeFormat("en-NG", { day: "numeric", month: "short", year: "numeric" }).format(date);
 };
 async function readJson(url: string) {
   const response = await fetch(url, { credentials: "same-origin", cache: "no-store" });
   const data = await response.json().catch(() => ({}));
   if (!response.ok) throw new Error(data.error || "A progress source could not be loaded.");
   return data;
+}
+function latestDomainScores(attempts: AssessmentAttempt[]): PerformanceDomain[] {
+  const latest = new Map<string, PerformanceDomain>();
+  [...attempts].sort((a, b) => dateValue(a.completed_at) - dateValue(b.completed_at)).forEach((attempt) => {
+    (Array.isArray(attempt.domain_scores) ? attempt.domain_scores : []).forEach((domain) => {
+      if (domain.score === null || !Number.isFinite(Number(domain.score))) return;
+      latest.set(domain.domainId, {
+        id: domain.domainId, title: domain.title,
+        score: Math.max(0, Math.min(100, Number(domain.score))), date: attempt.completed_at,
+      });
+    });
+  });
+  return [...latest.values()].sort((a, b) => a.score - b.score);
+}
+
+function SectionHeading({ eyebrow, title, description }: { eyebrow: string; title: string; description: string }) {
+  return <div className="ct-section-heading">
+    <span className="ct-eyebrow">{eyebrow}</span>
+    <h2>{title}</h2>
+    <p>{description}</p>
+  </div>;
+}
+
+function DomainPerformance({ domains, emptyText }: { domains: PerformanceDomain[]; emptyText: string }) {
+  if (!domains.length) return <p className="ct-empty">{emptyText}</p>;
+  const weak = domains.filter((item) => item.score < 60).slice(0, 3);
+  const strong = [...domains].filter((item) => item.score >= 80).sort((a, b) => b.score - a.score).slice(0, 3);
+  return <>
+    <div className="ct-domain-list">
+      {domains.map((item) => <div className="ct-domain-row" key={item.id}>
+        <div className="ct-domain-top"><div><strong>{item.title}</strong><small>{scoreLabel(item.score)} · assessed {dateLabel(item.date)}</small></div>
+          <b style={{ color: scoreColor(item.score) }}>{item.score}%</b></div>
+        <div className="ct-track" role="progressbar" aria-label={item.title} aria-valuemin={0} aria-valuemax={100} aria-valuenow={item.score}>
+          <i style={{ width: item.score + "%", background: scoreColor(item.score) }} />
+        </div>
+      </div>)}
+    </div>
+    <div className="ct-insight-grid">
+      <div className="ct-insight-box"><span className="ct-insight-label">PRIORITY AREAS</span>
+        {weak.length ? weak.map((item) => <p key={item.id}><strong>{item.title}</strong><span>{item.score}%</span></p>) : <p>No critical domain score recorded.</p>}
+      </div>
+      <div className="ct-insight-box"><span className="ct-insight-label">STRONGEST AREAS</span>
+        {strong.length ? strong.map((item) => <p key={item.id}><strong>{item.title}</strong><span>{item.score}%</span></p>) : <p>More assessment data is needed to identify strong areas.</p>}
+      </div>
+    </div>
+  </>;
+}
+
+function AssessmentSection({ title, subtitle, icon, attempts, href, emptyText }: {
+  title: string; subtitle: string; icon: "personal" | "business";
+  attempts: AssessmentAttempt[]; href: string; emptyText: string;
+}) {
+  const Icon = icon === "personal" ? UserRound : Building2;
+  const latest = attempts[0];
+  const domains = useMemo(() => latestDomainScores(attempts), [attempts]);
+  const average = attempts.length
+    ? Math.round(attempts.reduce((sum, item) => sum + Number(item.overall_score || 0), 0) / attempts.length)
+    : null;
+  return <section className="ct-performance-card">
+    <div className="ct-card-heading"><span className="ct-card-icon"><Icon size={21}/></span>
+      <div><span className="ct-kicker">{subtitle}</span><h3>{title}</h3></div>
+      <span className="ct-record-count">{attempts.length} assessment{attempts.length === 1 ? "" : "s"}</span>
+    </div>
+    {latest ? <>
+      <div className="ct-overall-row"><div><span>Latest overall result</span><strong style={{ color: scoreColor(Number(latest.overall_score)) }}>{Math.round(Number(latest.overall_score))}<small>/100</small></strong></div>
+        <div className="ct-average"><span>Recorded average</span><b>{average}%</b></div></div>
+      <div className="ct-track ct-overall-track"><i style={{ width: Math.max(0, Math.min(100, Number(latest.overall_score))) + "%", background: scoreColor(Number(latest.overall_score)) }}/></div>
+      <p className="ct-record-date">Latest assessment · {dateLabel(latest.completed_at)} · {latest.question_count} questions</p>
+      <h4 className="ct-subheading">Security area performance</h4>
+      <DomainPerformance domains={domains} emptyText="Domain-level results are not available for these records."/>
+    </> : <p className="ct-empty">{emptyText}</p>}
+    <Link href={href} className="ct-section-link">View {title.toLowerCase()} assessments <ArrowRight size={15}/></Link>
+  </section>;
 }
 
 export default function SecurityProgressPage() {
@@ -51,23 +165,22 @@ export default function SecurityProgressPage() {
         readJson("/api/pi/security/personal-assessment"),
         readJson("/api/pi/security/business-assessment"),
         readJson("/api/pi/learning/lesson-progress"),
-        readJson("/api/pi/simulations/attempts?limit=100"),
+        readJson("/api/pi/simulations/attempts?limit=500"),
         readJson("/api/pi/adventure/campaigns"),
         readJson("/api/pi/auth"),
       ]);
       if (!auth.authenticated || !auth.user) throw new Error("Your CyberTrust session has expired. Sign in with Pi again.");
       const lessonRows = Array.isArray(learning.lessons) ? learning.lessons as LessonRow[] : [];
       const simulationRows = Array.isArray(simulations.attempts) ? simulations.attempts as SimulationAttempt[] : [];
-      const adventureTotals = adventure.totals ?? {};
+      const totals = adventure.totals ?? {};
       setData({
         personal: Array.isArray(personal.attempts) ? personal.attempts : [],
         business: Array.isArray(business.attempts) ? business.attempts : [],
         lessons: lessonRows,
-        lessonSummary: learning.summary ?? { lessonsStarted: lessonRows.length, lessonsCompleted: lessonRows.filter((row) => row.status === "completed").length, modulesCompleted: 0, moduleXpAwarded: 0 },
         simulations: simulationRows,
         adventure: {
-          campaigns: Number(adventureTotals.campaigns ?? 0), episodes: Number(adventureTotals.episodes ?? 0),
-          completedEpisodes: Number(adventureTotals.completedEpisodes ?? 0), totalXp: Number(adventureTotals.totalXp ?? 0),
+          campaigns: Number(totals.campaigns ?? 0), episodes: Number(totals.episodes ?? 0),
+          completedEpisodes: Number(totals.completedEpisodes ?? 0),
         },
         profile: auth.progress ?? emptyData.profile,
         achievements: Array.isArray(auth.achievements) ? auth.achievements.length : 0,
@@ -79,45 +192,45 @@ export default function SecurityProgressPage() {
 
   useEffect(() => { void load(); }, [load]);
 
-  const personalLatest = data.personal[0] ?? null;
-  const businessLatest = data.business[0] ?? null;
-  const assessments = data.personal.length + data.business.length;
-  const simulationLabAttempts = data.simulations.filter((item) => item.scenario_category !== "cybertrust_adventure");
-  const completedSimulations = simulationLabAttempts.filter((item) => item.status === "completed");
-  const uniqueCompletedScenarios = new Set(completedSimulations.map((item) => item.scenario_id)).size;
-  const latestActivity = useMemo(() => [
-    ...data.lessons.filter((item) => item.status === "completed").map((item) => ({ key: "lesson-" + item.lesson_id, title: item.lesson_id.replaceAll("-", " "), type: "Learning completed", date: item.completed_at ?? null, href: "/pi/dashboard/academy" })),
-    ...completedSimulations.map((item) => ({ key: "simulation-" + item.id, title: item.scenario_title || item.scenario_id, type: "Simulation completed", date: item.completed_at ?? null, href: "/pi/dashboard/simulations" })),
-    ...data.personal.map((item) => ({ key: "personal-" + item.id, title: "Personal security assessment", type: "Security Clinic", date: item.completed_at, href: "/pi/dashboard/security" })),
-    ...data.business.map((item) => ({ key: "business-" + item.id, title: item.organisation_name || "Business security assessment", type: "Business Security Clinic", date: item.completed_at, href: "/pi/dashboard/security/business/assessment" })),
-  ].sort((a, b) => new Date(b.date ?? 0).getTime() - new Date(a.date ?? 0).getTime()).slice(0, 8), [data]);
-
-  function AssessmentPanel({ title, subtitle, icon, attempt, href }: {
-    title: string; subtitle: string; icon: "personal" | "business"; attempt: AssessmentAttempt | null; href: string;
-  }) {
-    const Icon = icon === "personal" ? UserRound : Building2;
-    return <article className="ct-progress-panel">
-      <div className="ct-progress-panel-head"><span className="ct-progress-icon"><Icon size={22}/></span><span className="ct-progress-kicker">{subtitle}</span></div>
-      <h3>{title}</h3>
-      {attempt ? <>
-        <div className="ct-progress-score-row"><strong style={{ color: scoreColor(Number(attempt.overall_score)) }}>{Math.round(Number(attempt.overall_score))}<small>/100</small></strong><span>Latest score</span></div>
-        <p className="ct-progress-meta"><CalendarDays size={14}/> {dateLabel(attempt.completed_at)} · {attempt.question_count} questions</p>
-        <div className="ct-progress-track"><i style={{ width: Math.max(0, Math.min(100, Number(attempt.overall_score))) + "%", background: scoreColor(Number(attempt.overall_score)) }}/></div>
-        <div className="ct-progress-domains">{attempt.domain_scores?.slice(0, 3).map((domain) => <div key={domain.domainId}><span>{domain.title}</span><b style={{ color: scoreColor(domain.score) }}>{domain.score === null ? "—" : domain.score + "%"}</b></div>)}</div>
-      </> : <p className="ct-progress-empty">No completed assessment yet. Complete your first assessment to establish a baseline.</p>}
-      <Link href={href} className="ct-progress-link">{attempt ? "Open assessment and history" : "Start assessment"} <ArrowRight size={16}/></Link>
-    </article>;
-  }
+  const academyChecks = data.lessons.filter((item) =>
+    item.status === "completed" && Number.isFinite(Number(item.knowledge_check_score)) &&
+    Number.isFinite(Number(item.knowledge_check_total)) && Number(item.knowledge_check_total) > 0
+  );
+  const academyTotal = academyChecks.reduce((sum, item) => sum + Number(item.knowledge_check_total), 0);
+  const academyEarned = academyChecks.reduce((sum, item) => sum + Number(item.knowledge_check_score), 0);
+  const academyScore = academyTotal ? Math.round((academyEarned / academyTotal) * 100) : null;
+  const simulationLab = data.simulations.filter((item) => item.scenario_category !== "cybertrust_adventure");
+  const completedSimulationAttempts = simulationLab.filter((item) => item.status === "completed");
+  const uniqueScenarios = new Set(completedSimulationAttempts.map((item) => item.scenario_id)).size;
+  const simulationRate = simulationLab.length
+    ? Math.round((completedSimulationAttempts.length / simulationLab.length) * 100) : null;
+  const simulationCategories = useMemo(() => {
+    const groups = new Map<string, { total: number; completed: number }>();
+    simulationLab.forEach((item) => {
+      const key = item.scenario_category || "Uncategorised";
+      const current = groups.get(key) ?? { total: 0, completed: 0 };
+      current.total += 1;
+      if (item.status === "completed") current.completed += 1;
+      groups.set(key, current);
+    });
+    return [...groups.entries()].map(([name, value]) => ({
+      name, total: value.total, completed: value.completed,
+      rate: value.total ? Math.round((value.completed / value.total) * 100) : 0,
+    })).sort((a, b) => a.rate - b.rate);
+  }, [simulationLab]);
+  const adventureRate = data.adventure.episodes
+    ? Math.round((data.adventure.completedEpisodes / data.adventure.episodes) * 100) : null;
 
   return <main className="ct-dashboard-app ct-clinic-app">
     <CyberTrustNavigation/>
     <section className="ct-main-area">
-      <header className="ct-dashboard-topbar"><div><span className="ct-breadcrumb-muted">CyberTrust</span><span className="ct-breadcrumb-divider">/</span><strong>Progress &amp; Assessment</strong></div><span className="ct-academy-top-label"><ChartNoAxesCombined size={16}/> YOUR JOURNEY</span></header>
+      <header className="ct-dashboard-topbar"><div><span className="ct-breadcrumb-muted">CyberTrust</span><span className="ct-breadcrumb-divider">/</span><strong>Progress &amp; Assessment</strong></div>
+        <span className="ct-academy-top-label"><ChartNoAxesCombined size={16}/> PERFORMANCE INTELLIGENCE</span></header>
       <div className="ct-dashboard-content ct-security-progress-content">
         <section className="ct-progress-hero">
           <span className="ct-eyebrow">CYBERTRUST · YOUR SECURITY JOURNEY</span>
           <h1>My CyberTrust Journey</h1>
-          <p>Your learning, practical skills, security performance and achievements in one place. Track your progress and see what to work on next.</p>
+          <p>A detailed view of your security knowledge, practical performance, strengths and areas that need attention.</p>
           <div className="ct-progress-summary">
             <div><span>TOTAL EXPERIENCE</span><strong>{loading ? "—" : data.profile.total_xp.toLocaleString() + " XP"}</strong></div>
             <div><span>YOUR LEVEL</span><strong>{loading ? "—" : "Level " + data.profile.current_level}</strong></div>
@@ -126,40 +239,105 @@ export default function SecurityProgressPage() {
         </section>
 
         {error && <div className="ct-progress-error" role="alert">{error}<button onClick={() => void load()}><RefreshCw size={14}/> Try again</button></div>}
-        {loading ? <div className="ct-progress-loading">Loading your CyberTrust journey…</div> : <>
-          <section className="ct-journey-grid" aria-label="Journey progress">
-            <article className="ct-journey-card"><span className="ct-journey-icon"><GraduationCap/></span><span className="ct-progress-kicker">LEARNING ACADEMY</span><strong>{data.lessonSummary.lessonsCompleted}</strong><b>Lessons completed</b><small>{data.lessonSummary.lessonsStarted} started · {data.lessonSummary.modulesCompleted} modules completed</small><Link href="/pi/dashboard/academy">Continue learning <ArrowRight size={15}/></Link></article>
-            <article className="ct-journey-card"><span className="ct-journey-icon"><FlaskConical/></span><span className="ct-progress-kicker">SIMULATION LAB</span><strong>{uniqueCompletedScenarios}</strong><b>Unique scenarios completed</b><small>{simulationLabAttempts.length} saved attempts · {completedSimulations.length} completed attempts</small><Link href="/pi/dashboard/simulations">Enter Simulation Lab <ArrowRight size={15}/></Link></article>
-            <article className="ct-journey-card"><span className="ct-journey-icon"><Gamepad2/></span><span className="ct-progress-kicker">CYBER ADVENTURE</span><strong>{data.adventure.completedEpisodes}/{data.adventure.episodes}</strong><b>Episodes completed</b><small>{data.adventure.campaigns} active story campaigns</small><Link href="/pi/dashboard/adventure">Continue your adventure <ArrowRight size={15}/></Link></article>
-            <article className="ct-journey-card"><span className="ct-journey-icon"><ShieldCheck/></span><span className="ct-progress-kicker">SECURITY CLINIC</span><strong>{assessments}</strong><b>Assessments completed</b><small>{data.personal.length} personal · {data.business.length} business</small><Link href="/pi/dashboard/security">Open Security Clinic <ArrowRight size={15}/></Link></article>
-          </section>
+        {loading ? <div className="ct-progress-loading">Analysing your CyberTrust performance…</div> : <>
+          <div className="ct-legend"><span><i className="good"/>Strong · 80–100%</span><span><i className="watch"/>Developing · 60–79%</span><span><i className="risk"/>Critical · 0–59%</span><span><i className="none"/>No recorded data</span></div>
 
-          <section className="ct-progress-panels">
-            <AssessmentPanel title="Personal Security" subtitle="INDIVIDUAL SECURITY" icon="personal" attempt={personalLatest} href="/pi/dashboard/security/personal"/>
-            <AssessmentPanel title="Business Security" subtitle="ORGANISATIONAL SECURITY" icon="business" attempt={businessLatest} href="/pi/dashboard/security/business/assessment"/>
-          </section>
+          <div className="ct-performance-stack">
+            <SectionHeading eyebrow="01 · PERSONAL SECURITY CLINIC" title="Personal security performance"
+              description="Your latest recorded personal security controls, domain strengths and areas that need improvement."/>
+            <AssessmentSection title="Personal Security Clinic" subtitle="INDIVIDUAL SECURITY HEALTH" icon="personal"
+              attempts={data.personal} href="/pi/dashboard/security/personal"
+              emptyText="No completed personal security assessment is recorded yet. Complete an assessment to establish your baseline."/>
 
-          <section className="ct-progress-two-column">
-            <article className="ct-progress-history">
-              <div className="ct-progress-section-head"><div><span className="ct-eyebrow">RECENT ACTIVITY</span><h2>Your latest milestones</h2></div><span>{latestActivity.length} records</span></div>
-              {latestActivity.length ? latestActivity.map((item) => <Link href={item.href} className="ct-activity-row" key={item.key}><span className="ct-activity-dot"/><span className="ct-activity-copy"><strong>{item.title}</strong><small>{item.type} · {dateLabel(item.date)}</small></span><ArrowRight size={15}/></Link>) : <p className="ct-progress-empty">Your completed learning, simulations and assessments will appear here.</p>}
-            </article>
-            <article className="ct-progress-history">
-              <div className="ct-progress-section-head"><div><span className="ct-eyebrow">RECOGNITION</span><h2>Your achievements</h2></div><Award size={20}/></div>
-              <div className="ct-recognition-stat"><Award size={27}/><strong>{data.achievements}</strong><span>earned achievements</span></div>
-              <div className="ct-recognition-stat"><Zap size={25}/><strong>{data.profile.current_streak ?? 0}</strong><span>current learning streak</span></div>
-              <div className="ct-recognition-stat"><Target size={25}/><strong>{data.profile.longest_streak ?? 0}</strong><span>longest learning streak</span></div>
-              <Link href="/pi/dashboard/profile" className="ct-progress-link">View profile and badges <ArrowRight size={16}/></Link>
-            </article>
-          </section>
+            <SectionHeading eyebrow="02 · BUSINESS SECURITY CLINIC" title="Business security performance"
+              description="Assess organisational security maturity and identify the controls that require attention."/>
+            <AssessmentSection title="Business Security Clinic" subtitle="ORGANISATIONAL SECURITY HEALTH" icon="business"
+              attempts={data.business} href="/pi/dashboard/security/business/assessment"
+              emptyText="No completed business security assessment is recorded yet."/>
 
-          <section className="ct-progress-history">
-            <div className="ct-progress-section-head"><div><span className="ct-eyebrow">YOUR RECORD</span><h2>Assessment history</h2></div><span>{assessments} total</span></div>
-            {assessments === 0 ? <p className="ct-progress-empty">Your completed assessments will appear here. Start with a personal or business baseline.</p> : <>
-              {data.personal.length > 0 && <div className="ct-progress-history-group"><h3><UserRound size={17}/> Personal Security</h3>{data.personal.map((item) => <div className="ct-progress-history-row" key={"p-" + item.id}><div><strong>{item.assessment_scope === "full" ? "Full personal assessment" : "Domain assessment"}</strong><small>{dateLabel(item.completed_at)} · {item.question_count} questions</small></div><b style={{ color: scoreColor(Number(item.overall_score)) }}>{Math.round(Number(item.overall_score))}/100</b></div>)}</div>}
-              {data.business.length > 0 && <div className="ct-progress-history-group"><h3><Building2 size={17}/> Business Security</h3>{data.business.map((item) => <div className="ct-progress-history-row" key={"b-" + item.id}><div><strong>{item.organisation_name || "Organisation"} · {item.assessment_scope === "full" ? "Full baseline" : "Domain assessment"}</strong><small>{dateLabel(item.completed_at)} · {item.question_count} questions</small></div><b style={{ color: scoreColor(Number(item.overall_score)) }}>{Math.round(Number(item.overall_score))}/100</b></div>)}</div>}
-            </>}
-          </section>
+            <SectionHeading eyebrow="03 · LEARNING ACADEMY" title="Knowledge and learning performance"
+              description="Your knowledge-check accuracy is calculated from completed lessons with recorded scores. Lessons without a saved score are not included."/>
+            <section className="ct-performance-card">
+              <div className="ct-card-heading"><span className="ct-card-icon"><GraduationCap size={21}/></span>
+                <div><span className="ct-kicker">KNOWLEDGE CHECKS</span><h3>Academy assessment</h3></div>
+                <span className="ct-record-count">{academyChecks.length} scored lessons</span></div>
+              {academyScore === null ? <p className="ct-empty">No completed lesson knowledge-check scores are available yet.</p> : <>
+                <div className="ct-overall-row"><div><span>Knowledge-check accuracy</span><strong style={{ color: scoreColor(academyScore) }}>{academyScore}<small>%</small></strong></div>
+                  <div className="ct-average"><span>Correct answers</span><b>{academyEarned}/{academyTotal}</b></div></div>
+                <div className="ct-track ct-overall-track"><i style={{ width: academyScore + "%", background: scoreColor(academyScore) }}/></div>
+                <div className="ct-insight-grid">
+                  <div className="ct-insight-box"><span className="ct-insight-label">LESSONS TO REVIEW</span>
+                    {academyChecks.filter((item) => Number(item.knowledge_check_score) / Number(item.knowledge_check_total) < .6).slice(0, 5).map((item) =>
+                      <p key={item.lesson_id}><strong>{item.lesson_id.replaceAll("-", " ")}</strong><span>{Math.round(Number(item.knowledge_check_score) / Number(item.knowledge_check_total) * 100)}%</span></p>)}
+                    {!academyChecks.some((item) => Number(item.knowledge_check_score) / Number(item.knowledge_check_total) < .6) && <p>No low-scoring completed knowledge checks.</p>}
+                  </div>
+                  <div className="ct-insight-box"><span className="ct-insight-label">LEARNING COVERAGE</span>
+                    <p><strong>Lessons completed</strong><span>{academyChecks.length}</span></p>
+                    <p><strong>Lessons started</strong><span>{data.lessons.length}</span></p>
+                    <p><strong>Not yet scored</strong><span>{data.lessons.filter((item) => item.status === "completed" && item.knowledge_check_score == null).length}</span></p>
+                  </div>
+                </div>
+              </>}
+              <Link href="/pi/dashboard/academy" className="ct-section-link">Continue in Learning Academy <ArrowRight size={15}/></Link>
+            </section>
+
+            <SectionHeading eyebrow="04 · SIMULATION LAB" title="Practical simulation performance"
+              description="Completion patterns across your saved attempts. Completion rate describes activity outcomes; it is not presented as a measure of security mastery."/>
+            <section className="ct-performance-card">
+              <div className="ct-card-heading"><span className="ct-card-icon"><FlaskConical size={21}/></span>
+                <div><span className="ct-kicker">SCENARIO PRACTICE</span><h3>Simulation Lab</h3></div>
+                <span className="ct-record-count">{simulationLab.length} attempts</span></div>
+              {simulationRate === null ? <p className="ct-empty">No Simulation Lab attempts are recorded yet.</p> : <>
+                <div className="ct-overall-row"><div><span>Attempt completion rate</span><strong style={{ color: scoreColor(simulationRate) }}>{simulationRate}<small>%</small></strong></div>
+                  <div className="ct-average"><span>Unique scenarios completed</span><b>{uniqueScenarios}</b></div></div>
+                <div className="ct-track ct-overall-track"><i style={{ width: simulationRate + "%", background: scoreColor(simulationRate) }}/></div>
+                <h4 className="ct-subheading">Completion by security category</h4>
+                <div className="ct-domain-list">{simulationCategories.map((item) => <div className="ct-domain-row" key={item.name}>
+                  <div className="ct-domain-top"><div><strong>{item.name.replaceAll("_", " ")}</strong><small>{item.completed} completed of {item.total} attempts</small></div><b style={{ color: scoreColor(item.rate) }}>{item.rate}%</b></div>
+                  <div className="ct-track"><i style={{ width: item.rate + "%", background: scoreColor(item.rate) }}/></div>
+                </div>)}</div>
+              </>}
+              <Link href="/pi/dashboard/simulations" className="ct-section-link">Open Simulation Lab <ArrowRight size={15}/></Link>
+            </section>
+
+            <SectionHeading eyebrow="05 · CYBER ADVENTURE" title="Mission and decision progress"
+              description="Track mission coverage and completion across the CyberTrust Adventure campaigns."/>
+            <section className="ct-performance-card">
+              <div className="ct-card-heading"><span className="ct-card-icon"><Gamepad2 size={21}/></span>
+                <div><span className="ct-kicker">APPLIED SECURITY MISSIONS</span><h3>Cyber Adventure</h3></div>
+                <span className="ct-record-count">{data.adventure.campaigns} campaigns</span></div>
+              {adventureRate === null ? <p className="ct-empty">Adventure mission data is not available yet.</p> : <>
+                <div className="ct-overall-row"><div><span>Episode completion</span><strong style={{ color: scoreColor(adventureRate) }}>{adventureRate}<small>%</small></strong></div>
+                  <div className="ct-average"><span>Episodes completed</span><b>{data.adventure.completedEpisodes}/{data.adventure.episodes}</b></div></div>
+                <div className="ct-track ct-overall-track"><i style={{ width: adventureRate + "%", background: scoreColor(adventureRate) }}/></div>
+                <p className="ct-context-note">This reflects mission completion only. Decision quality and evidence-handling scores are not inferred where the mission records do not provide them.</p>
+              </>}
+              <Link href="/pi/dashboard/adventure" className="ct-section-link">Continue Cyber Adventure <ArrowRight size={15}/></Link>
+            </section>
+
+            <SectionHeading eyebrow="06 · COMPETITION" title="Competitive participation"
+              description="Competition standing belongs in its own performance view and should not be mixed with cybersecurity proficiency."/>
+            <section className="ct-performance-card">
+              <div className="ct-card-heading"><span className="ct-card-icon"><Award size={21}/></span>
+                <div><span className="ct-kicker">COMMUNITY AND MATCH PERFORMANCE</span><h3>Competition record</h3></div></div>
+              <p className="ct-empty">Competition standings, match results and community rankings are not yet connected to this dashboard's data sources. They will appear here once the verified competition records are integrated.</p>
+            </section>
+
+            <SectionHeading eyebrow="07 · YOUR DEVELOPMENT PRIORITIES" title="What to work on next"
+              description="A consolidated view of the lowest-scoring security domains recorded by your Personal and Business Security Clinics."/>
+            <section className="ct-performance-card">
+              {(() => {
+                const priorities = [
+                  ...latestDomainScores(data.personal).map((item) => ({ ...item, source: "Personal security" })),
+                  ...latestDomainScores(data.business).map((item) => ({ ...item, source: "Business security" })),
+                ].filter((item) => item.score < 70).sort((a, b) => a.score - b.score).slice(0, 6);
+                return priorities.length ? <div className="ct-priority-list">{priorities.map((item) => <div key={item.source + item.id}>
+                  <span className="ct-priority-marker" style={{ background: scoreColor(item.score) }}/><div><strong>{item.title}</strong><small>{item.source} · {item.score}% · {scoreLabel(item.score)}</small></div>
+                  <b style={{ color: scoreColor(item.score) }}>{item.score}%</b></div>)}</div> :
+                  <p className="ct-empty">No critical or developing clinic domains are currently recorded. Complete assessments to build your improvement plan.</p>;
+              })()}
+            </section>
+          </div>
         </>}
         <footer className="ct-dashboard-footer"><span>CyberTrust</span><span>Built by Verify Before You Trust Ltd.</span><span>Stop. Verify. Stay Safe.</span></footer>
       </div>
@@ -173,44 +351,21 @@ export default function SecurityProgressPage() {
       .ct-progress-summary>div{padding:14px 16px;border:1px solid rgba(120,166,190,.2);border-radius:13px;background:rgba(5,25,36,.38)}
       .ct-progress-summary span{display:block;color:#83dcd4;font-size:9px;font-weight:900;letter-spacing:.1em}
       .ct-progress-summary strong{display:block;margin-top:7px;color:#f2f7fa;font-size:clamp(19px,3vw,25px);font-weight:900}
-      .ct-journey-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-top:20px}
-      .ct-journey-card{min-width:0;padding:18px;border:1px solid rgba(120,166,190,.2);border-radius:16px;background:linear-gradient(145deg,#102f40,#0b2433);display:flex;flex-direction:column;align-items:flex-start;gap:7px}
-      .ct-journey-icon{display:grid;place-items:center;width:40px;height:40px;border:1px solid rgba(83,198,189,.3);border-radius:11px;background:rgba(83,198,189,.12);color:#83dfd3}
-      .ct-progress-kicker{color:#75d9d0;font-size:9px;font-weight:900;letter-spacing:.12em}
-      .ct-journey-card>strong{margin-top:5px;color:#f2f7fa;font-size:29px;font-weight:950}
-      .ct-journey-card>b{color:#dce9ef;font-size:12px}
-      .ct-journey-card>small{min-height:32px;color:#a9c0cb;font-size:10px;line-height:1.6}
-      .ct-journey-card>a{display:flex;align-items:center;gap:6px;margin-top:auto;padding-top:12px;color:#8fe4d9;text-decoration:none;font-size:11px;font-weight:900}
-      .ct-progress-panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
-      .ct-progress-panel{min-width:0;padding:22px;border:1px solid rgba(120,166,190,.22);border-radius:17px;background:linear-gradient(145deg,#102f40,#0b2433);box-shadow:0 12px 28px rgba(0,0,0,.16)}
-      .ct-progress-panel-head{display:flex;align-items:center;gap:12px}
-      .ct-progress-icon{display:grid;width:44px;height:44px;place-items:center;border:1px solid rgba(83,198,189,.3);border-radius:12px;background:rgba(83,198,189,.12);color:#83dfd3}
-      .ct-progress-panel h3{margin:17px 0 10px;color:#f2f7fa;font-size:20px;font-weight:900}
-      .ct-progress-score-row{display:flex;align-items:baseline;gap:10px}.ct-progress-score-row strong{font-size:37px;font-weight:950;line-height:1}.ct-progress-score-row small{font-size:15px}.ct-progress-score-row span{color:#a9c0cb;font-size:12px}
-      .ct-progress-meta{display:flex;align-items:center;gap:6px;margin:10px 0;color:#a9c0cb;font-size:11px}
-      .ct-progress-track{height:8px;overflow:hidden;border-radius:99px;background:#294b58}.ct-progress-track i{display:block;height:100%;border-radius:99px}
-      .ct-progress-domains{display:grid;gap:7px;margin-top:14px}.ct-progress-domains>div{display:flex;justify-content:space-between;gap:12px;color:#bfd0d8;font-size:11px}.ct-progress-domains b{white-space:nowrap}
-      .ct-progress-link{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:18px;padding-top:14px;border-top:1px solid rgba(207,225,239,.12);color:#8fe4d9;text-decoration:none;font-size:12px;font-weight:900}
-      .ct-progress-two-column{display:grid;grid-template-columns:1.35fr .85fr;gap:16px;margin-top:20px}
-      .ct-progress-history{min-width:0;margin-top:20px;padding:22px;border:1px solid rgba(120,166,190,.2);border-radius:17px;background:linear-gradient(145deg,#102a3a,#0b202e)}
-      .ct-progress-two-column .ct-progress-history{margin-top:0}
-      .ct-progress-section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
-      .ct-progress-section-head h2{margin:6px 0 0;color:#f2f7fa;font-size:22px;font-weight:900}
-      .ct-progress-section-head>span{color:#8fd7ce;font-size:12px;font-weight:800}
-      .ct-activity-row{display:flex;align-items:center;gap:11px;padding:12px 0;border-top:1px solid rgba(207,225,239,.08);color:#dce9ef;text-decoration:none}
-      .ct-activity-dot{width:8px;height:8px;flex:0 0 auto;border-radius:50%;background:#73d9ce;box-shadow:0 0 0 4px rgba(115,217,206,.1)}
-      .ct-activity-copy{min-width:0;flex:1}.ct-activity-copy strong{display:block;overflow-wrap:anywhere;font-size:12px}.ct-activity-copy small{display:block;margin-top:4px;color:#a9c0cb;font-size:10px}
-      .ct-recognition-stat{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid rgba(207,225,239,.08);color:#83dfd3}
-      .ct-recognition-stat strong{color:#f2f7fa;font-size:22px;font-weight:950}.ct-recognition-stat span{color:#a9c0cb;font-size:11px}
-      .ct-progress-history-group+.ct-progress-history-group{margin-top:22px;padding-top:18px;border-top:1px solid rgba(207,225,239,.12)}
-      .ct-progress-history-group h3{display:flex;align-items:center;gap:8px;margin:0 0 10px;color:#8fe4d9;font-size:13px;font-weight:900}
-      .ct-progress-history-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-top:1px solid rgba(207,225,239,.08)}
-      .ct-progress-history-row>div{min-width:0}.ct-progress-history-row strong{display:block;overflow-wrap:anywhere;color:#f2f7fa;font-size:13px;font-weight:850}.ct-progress-history-row small{display:block;margin-top:4px;color:#a9c0cb;font-size:10px}.ct-progress-history-row>b{flex:0 0 auto;font-size:15px;font-weight:950}
-      .ct-progress-empty,.ct-progress-loading{padding:16px;border:1px solid rgba(120,166,190,.15);border-radius:12px;background:rgba(5,25,36,.28);color:#b8cbd6;font-size:13px;line-height:1.7}
-      .ct-progress-error{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px;padding:13px;border:1px solid rgba(240,128,128,.3);border-radius:12px;background:rgba(240,128,128,.07);color:#ffc0c0;font-size:12px}
-      .ct-progress-error button{display:flex;align-items:center;gap:6px;border:0;background:transparent;color:#91eee1;font-weight:800}
-      @media(max-width:900px){.ct-journey-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ct-progress-two-column{grid-template-columns:1fr}}
-      @media(max-width:680px){.ct-progress-summary{grid-template-columns:1fr 1fr}.ct-progress-summary>div:first-child{grid-column:span 2}.ct-progress-panels{grid-template-columns:1fr}.ct-progress-panel{padding:19px}.ct-progress-history{padding:17px}.ct-progress-hero{padding:23px 19px}}
+      .ct-eyebrow{color:#75d9d0;font-size:9px;font-weight:900;letter-spacing:.13em}
+      .ct-section-heading{margin:28px 2px 12px}.ct-section-heading h2{margin:6px 0;color:#f2f7fa;font-size:clamp(20px,3vw,25px);font-weight:900}.ct-section-heading p{max-width:800px;margin:0;color:#a9c0cb;font-size:12px;line-height:1.7}
+      .ct-performance-stack{display:grid;gap:0}.ct-performance-card{min-width:0;padding:clamp(17px,3vw,25px);border:1px solid rgba(120,166,190,.2);border-radius:17px;background:linear-gradient(145deg,#102a3a,#0b202e);box-shadow:0 12px 28px rgba(0,0,0,.14)}
+      .ct-card-heading{display:flex;align-items:center;gap:12px;min-width:0}.ct-card-icon{display:grid;place-items:center;flex:0 0 43px;width:43px;height:43px;border:1px solid rgba(83,198,189,.3);border-radius:12px;background:rgba(83,198,189,.12);color:#83dfd3}
+      .ct-card-heading>div{min-width:0;flex:1}.ct-kicker{color:#75d9d0;font-size:9px;font-weight:900;letter-spacing:.11em}.ct-card-heading h3{margin:4px 0 0;color:#f2f7fa;font-size:18px;font-weight:900}.ct-record-count{margin-left:auto;color:#9db8c5;font-size:10px;text-align:right;white-space:nowrap}
+      .ct-overall-row{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-top:22px}.ct-overall-row>div:first-child>span,.ct-average>span{display:block;color:#a9c0cb;font-size:11px}.ct-overall-row strong{display:block;margin-top:5px;font-size:38px;font-weight:950;line-height:1}.ct-overall-row strong small{font-size:16px}.ct-average{text-align:right}.ct-average b{display:block;margin-top:5px;color:#e6f0f4;font-size:20px}
+      .ct-track{height:8px;overflow:hidden;border-radius:99px;background:#294b58}.ct-track i{display:block;height:100%;border-radius:99px;transition:width .25s ease}.ct-overall-track{margin-top:13px}.ct-record-date,.ct-context-note{margin:10px 0 0;color:#9fb6c1;font-size:10px;line-height:1.6}.ct-subheading{margin:22px 0 12px;color:#e3edf1;font-size:13px;font-weight:850}
+      .ct-domain-list{display:grid;gap:14px;margin-top:12px}.ct-domain-row{min-width:0}.ct-domain-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:7px}.ct-domain-top>div{min-width:0}.ct-domain-top strong{display:block;color:#dce9ef;font-size:12px;text-transform:capitalize}.ct-domain-top small{display:block;margin-top:3px;color:#8faab6;font-size:9px}.ct-domain-top>b{font-size:12px;white-space:nowrap}
+      .ct-insight-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}.ct-insight-box{padding:13px;border:1px solid rgba(120,166,190,.15);border-radius:12px;background:rgba(4,20,30,.24)}.ct-insight-label{display:block;margin-bottom:9px;color:#83dcd4;font-size:9px;font-weight:900;letter-spacing:.1em}.ct-insight-box p{display:flex;justify-content:space-between;gap:10px;margin:7px 0;color:#c9d9df;font-size:10px;text-transform:capitalize}.ct-insight-box p span{color:#e9c477;font-weight:850;white-space:nowrap}
+      .ct-section-link{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:19px;padding-top:14px;border-top:1px solid rgba(207,225,239,.12);color:#8fe4d9;text-decoration:none;font-size:11px;font-weight:900}
+      .ct-legend{display:flex;flex-wrap:wrap;gap:12px 18px;margin:20px 2px 0;color:#9fb6c1;font-size:10px}.ct-legend span{display:flex;align-items:center;gap:6px}.ct-legend i{width:8px;height:8px;border-radius:50%}.ct-legend .good{background:#66d6ae}.ct-legend .watch{background:#e9c477}.ct-legend .risk{background:#f18b8b}.ct-legend .none{background:#91a7b2}
+      .ct-empty{margin:18px 0 4px;color:#a9c0cb;font-size:12px;line-height:1.8}.ct-priority-list{display:grid;gap:0}.ct-priority-list>div{display:flex;align-items:center;gap:11px;padding:13px 0;border-bottom:1px solid rgba(207,225,239,.08)}.ct-priority-list>div:last-child{border-bottom:0}.ct-priority-marker{width:9px;height:9px;flex:0 0 auto;border-radius:50%}.ct-priority-list>div>div{flex:1;min-width:0}.ct-priority-list strong{display:block;color:#e5eef2;font-size:12px}.ct-priority-list small{display:block;margin-top:3px;color:#91aab5;font-size:10px}.ct-priority-list>b{font-size:12px}
+      .ct-progress-error{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;padding:13px;border:1px solid rgba(241,139,139,.35);border-radius:12px;background:rgba(241,139,139,.08);color:#f5c5c5;font-size:12px}.ct-progress-error button{display:flex;align-items:center;gap:6px;border:0;background:transparent;color:#8fe4d9;font-weight:800}.ct-progress-loading{padding:38px 12px;text-align:center;color:#a9c0cb;font-size:13px}
+      @media(max-width:760px){.ct-progress-summary{grid-template-columns:1fr 1fr}.ct-progress-summary>div:last-child{grid-column:1/-1}.ct-insight-grid{grid-template-columns:1fr}}
+      @media(max-width:420px){.ct-card-heading{gap:9px}.ct-card-heading h3{font-size:15px}.ct-record-count{font-size:9px}.ct-overall-row strong{font-size:33px}.ct-legend{gap:9px 12px}}
     `}</style>
   </main>;
 }
