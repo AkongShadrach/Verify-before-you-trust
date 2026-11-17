@@ -16,7 +16,8 @@ export default function InterCommunityPage(){
  useEffect(()=>{void load();},[]);
  async function action(action:string,extra:Record<string,string>={}){setBusy(true);setError("");setNotice("");try{const r=await fetch("/api/pi/competition/intercommunity",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action,...extra})});const d=await r.json();if(!r.ok)throw Error(d.error||"Action failed.");setNotice("Competition action completed.");await load();}catch(e){setError(e instanceof Error?e.message:"Action failed.");}finally{setBusy(false);}}
  async function search(v:string){setQ(v);if(v.trim().length<2){setFound([]);return;}try{const r=await fetch("/api/pi/competition/communities?discover=true&q="+encodeURIComponent(v),{cache:"no-store"});const d=await r.json();setFound(r.ok?d.discoverable||[]:[]);}catch{setFound([]);}}
- function localDateTimeMinimum(date:Date){const adjusted=new Date(date.getTime()-date.getTimezoneOffset()*60000);return adjusted.toISOString().slice(0,16);}\n const when=(v:string)=>new Date(v).toLocaleString("en-NG",{dateStyle:"medium",timeStyle:"short"});
+ function localDateTimeMinimum(date:Date){const adjusted=new Date(date.getTime()-date.getTimezoneOffset()*60000);return adjusted.toISOString().slice(0,16);}
+  const when=(v:string)=>new Date(v).toLocaleString("en-NG",{dateStyle:"medium",timeStyle:"short"});
  const calculatedEnd=starts?new Date(new Date(starts).getTime()+50*60*1000):null;
  const received=matches.filter(m=>m.is_received);
  const sent=matches.filter(m=>m.is_sent);
