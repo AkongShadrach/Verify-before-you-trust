@@ -51,15 +51,22 @@ if(communityIds.length){
  if(communityError)throw communityError;
  if(playerError)throw playerError;
  const playerUids=[...new Set((playerRows||[]).map(p=>p.pi_uid))];
- const {data:progressRows,error:progressError}=playerUids.length?await client.from("cybertrust_pi_progress").select("pi_uid,total_xp").in("pi_uid",playerUids):{data:[],error:null};
- if(progressError)throw progressError;
+ const earliestStart=teams.length?new Date(Math.min(...teams.map(m=>new Date(m.starts_at).getTime()))).toISOString():null;
+ const latestEnd=teams.length?new Date(Math.max(...teams.map(m=>new Date(m.ends_at).getTime()))).toISOString():null;
+ const {data:xpEvents,error:xpError}=playerUids.length&&earliestStart&&latestEnd
+  ?await client.from("cybertrust_pi_activity").select("pi_uid,xp_earned,created_at").in("pi_uid",playerUids).gt("xp_earned",0).gte("created_at",earliestStart).lte("created_at",latestEnd).order("created_at",{ascending:true}).range(0,9999)
+  :{data:[],error:null};
+ if(xpError)throw xpError;
  const communityNames=new Map((communityRows||[]).map(c=>[c.id,c.name]));
- const progressByUid=new Map((progressRows||[]).map(p=>[p.pi_uid,Number(p.total_xp)||0]));
  const now=Date.now();
  intercommunityHistory=teams.map(m=>{
-  const status=m.status==="accepted"?(now<new Date(m.starts_at).getTime()?"accepted":now<=new Date(m.ends_at).getTime()?"active":"completed"):m.status;
+  const startMs=new Date(m.starts_at).getTime(),endMs=new Date(m.ends_at).getTime(),scoreEnd=Math.min(now,endMs);
+  const status=m.status==="accepted"?(now<startMs?"accepted":now<=endMs?"active":"completed"):m.status;
   const participants=(playerRows||[]).filter(p=>p.competition_id===m.id);
-  const score=(communityId:string)=>participants.filter(p=>p.community_id===communityId).reduce((sum,p)=>sum+Math.max(0,(progressByUid.get(p.pi_uid)||0)-Number(p.baseline_xp||0)),0);
+  const score=(communityId:string)=>participants.filter(p=>p.community_id===communityId).reduce((sum,p)=>sum+(xpEvents||[]).reduce((playerSum,event)=>{
+   const t=new Date(event.created_at).getTime();
+   return event.pi_uid===p.pi_uid&&t>=startMs&&t<=scoreEnd?playerSum+Math.max(0,Number(event.xp_earned)||0):playerSum;
+  },0),0);
   const a=score(m.community_a_id),b=score(m.community_b_id);
   return {id:m.id,title:m.title,starts_at:m.starts_at,ends_at:m.ends_at,status,community_a_name:communityNames.get(m.community_a_id)||"Community A",community_b_name:communityNames.get(m.community_b_id)||"Community B",my_community_ids:communityIds.filter(id=>id===m.community_a_id||id===m.community_b_id),team_a_xp:a,team_b_xp:b,my_team_xp:communityIds.includes(m.community_a_id)?a:communityIds.includes(m.community_b_id)?b:0,opponent_team_xp:communityIds.includes(m.community_a_id)?b:a,result:status!=="completed"?"—":a===b?"Draw":a>b?"Community A won":"Community B won",participants:participants.length};
  });
