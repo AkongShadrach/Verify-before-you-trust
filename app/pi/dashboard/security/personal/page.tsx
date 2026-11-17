@@ -3,7 +3,7 @@ import {useCallback,useEffect,useMemo,useState} from "react";
 import Link from "next/link";
 import {ArrowLeft,ArrowRight,CheckCircle2,ChevronDown,ClipboardCheck,Loader2,ShieldCheck,Target,Trophy,AlertTriangle,BookOpen,RefreshCw} from "lucide-react";
 import CyberTrustNavigation from "@/components/pi/CyberTrustNavigation";
-import "../academy/academy-v2.css";
+import "../../academy/academy-v2.css";
 
 type Choice="consistently"|"sometimes"|"no"|"not_sure"|"not_applicable";
 type Question={id:string;title:string;prompt:string;why:string;recommendation:string;weight:number};
