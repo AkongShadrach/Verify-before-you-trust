@@ -90,6 +90,13 @@ export default function CyberTrustCommunityMembersPage() {
     {notice && <div className="ct-team-notice" role="status">{notice}</div>}
     {error && <div className="ct-team-error" role="alert">{error}<button onClick={() => void load()}>Retry</button></div>}
 
+    {canManage && data && <section className="ct-team-panel ct-team-preferences">
+      <div className="ct-team-heading"><div><span>COMMUNITY PREFERENCES</span><h2>Discovery & invitations</h2><p>Control public search visibility and whether other communities may request an ongoing connection.</p></div></div>
+      <label className="ct-team-setting"><span><strong>Public community discovery</strong><small>Discoverable communities appear in public search. Private communities remain hidden.</small></span><select value={visibility} onChange={e => setVisibility(e.target.value as "private" | "discoverable")} disabled={!!busyUid}><option value="discoverable">Discoverable</option><option value="private">Private / hidden</option></select></label>
+      <label className="ct-team-setting"><span><strong>Accept connection requests</strong><small>This controls ongoing community connections only. It does not prevent a community from accepting a direct competition invitation.</small></span><input type="checkbox" checked={requestsEnabled} onChange={e => setRequestsEnabled(e.target.checked)} disabled={!!busyUid}/></label>
+      <button className="ct-team-save" onClick={() => void savePreferences()} disabled={!!busyUid}>{busyUid === "preferences" ? "Saving…" : "Save preferences"}</button>
+    </section>}
+
     <section className="ct-team-panel">
       <div className="ct-team-heading"><div><span>COMMUNITY ROSTER</span><h2>Members & administration</h2><p>Roles control who can administer this community.</p></div><button onClick={() => void load()} disabled={loading}><RefreshCw size={15}/> Refresh</button></div>
       {loading ? <div className="ct-team-empty">Loading community roster…</div> : !data ? <div className="ct-team-empty">Community information is unavailable.</div> : data.members.map(member => <article className={member.is_current_user ? "ct-team-member is-you" : "ct-team-member"} key={member.pi_uid}>
