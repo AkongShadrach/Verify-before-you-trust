@@ -123,11 +123,11 @@ export async function POST(request:NextRequest) {
       const title=typeof body.title==="string"?body.title.trim():"";
       const description=typeof body.description==="string"?body.description.trim():"";
       const start=typeof body.starts_at==="string"?Date.parse(body.starts_at):NaN;
-      const end=typeof body.ends_at==="string"?Date.parse(body.ends_at):NaN;
+      const end=Number.isFinite(start)?start+80*60*1000:NaN;
       if(!isManager(ctx.members,a)) return fail("Only an owner or admin can issue a challenge for your community.",403);
       if(a===b||!b) return fail("Choose a different community to challenge.");
       if(title.length<3||title.length>100||description.length>1000) return fail("Enter a title of 3–100 characters and description up to 1,000 characters.");
-      if(!Number.isFinite(start)||!Number.isFinite(end)||start<=Date.now()||end<=start||end-start>31*86400000) return fail("Choose a future start and an end within 31 days of the start.");
+      if(!Number.isFinite(start)||!Number.isFinite(end)||start<=Date.now()) return fail("Choose a valid future start time.");
       const {data:target,error:targetError}=await ctx.db.from("cybertrust_pi_competition_communities").select("id").eq("id",b).maybeSingle();
       if(targetError) throw targetError;
       if(!target) return fail("The challenged community could not be found.",404);
