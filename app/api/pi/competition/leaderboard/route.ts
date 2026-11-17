@@ -64,10 +64,11 @@ export async function GET(request: NextRequest) {
       const profileRow = Array.isArray(row.profile) ? row.profile[0] : row.profile;
       return profileRow?.pi_username || "";
     }).filter(Boolean))];
-    const { data: publicProfiles, error: publicProfilesError } = usernames.length
+    // Avatar lookup is optional: a profile-view permission issue must never
+    // make the core XP leaderboard unavailable.
+    const { data: publicProfiles } = usernames.length
       ? await db.from("community_public_profiles").select("username,avatar_url").in("username", usernames)
-      : { data: [], error: null };
-    if (publicProfilesError) throw publicProfilesError;
+      : { data: [] };
     const avatarByUsername = new Map((publicProfiles || []).map((profile) => [profile.username.toLowerCase(), profile.avatar_url]));
     const ranked = rows.map((row, index) => {
       const profileRow = Array.isArray(row.profile) ? row.profile[0] : row.profile;
@@ -83,7 +84,28 @@ export async function GET(request: NextRequest) {
         is_current_user: row.pi_uid === session.uid,
       };
     });
-    const currentPlayer = ranked.find(row => row.pi_uid === session.uid) || null;
+    let currentPlayer = ranked.find(row => row.pi_uid === session.uid) || null;
+    if (!currentPlayer) {
+      const { data: ownProgress, error: ownProgressError } = await db.from("cybertrust_pi_progress")
+        .select("pi_uid,total_xp,current_level,current_streak,profile:cybertrust_pi_profiles!inner(pi_username)")
+        .eq("pi_uid", session.uid).maybeSingle();
+      if (ownProgressError) throw ownProgressError;
+      if (ownProgress) {
+        const ownProfile = Array.isArray(ownProgress.profile) ? ownProgress.profile[0] : ownProgress.profile;
+        const username = ownProfile?.pi_username || session.username || "CyberTrust Pioneer";
+        currentPlayer = {
+          rank: ranked.length + 1,
+          pi_uid: session.uid,
+          username,
+          avatar_url: avatarByUsername.get(username.toLowerCase()) || null,
+          total_xp: Number(ownProgress.total_xp || 0),
+          current_level: Number(ownProgress.current_level || 1),
+          current_streak: Number(ownProgress.current_streak || 0),
+          is_current_user: true,
+        };
+        ranked.push(currentPlayer);
+      }
+    }
     return NextResponse.json({
       leaders: ranked.slice(0, 50),
       currentPlayer,
