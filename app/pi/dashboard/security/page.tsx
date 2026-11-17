@@ -1,3 +1,4 @@
+"use client";
 import Link from "next/link";
 import CyberTrustNavigation from "@/components/pi/CyberTrustNavigation";
 import {ArrowUpRight,BadgeCheck,Building2,ChevronRight,ClipboardCheck,Globe,LockKeyhole,MessageSquareWarning,Network,ShieldAlert,ShieldCheck,Smartphone,Wallet,UserRound,GraduationCap,Zap} from "lucide-react";
@@ -14,7 +15,6 @@ const areas=[
  {number:"09",title:"Identity Protection",description:"Protect identity documents and personal identifiers.",Icon:Globe,domain:"identity-protection"},
  {number:"10",title:"Incident Response & Recovery",description:"Respond to compromised accounts, lost devices, fraud and data exposure.",Icon:ShieldAlert,domain:"incident-response-recovery"}
 ];
-export const metadata={title:"My Security Clinic | CyberTrust",description:"Assess and strengthen your personal and business cybersecurity."};
 export default function PiSecurityCentrePage(){
  return <main className="ct-dashboard-app"><CyberTrustNavigation/><section className="ct-main-area">
   <header className="ct-dashboard-topbar"><div><span className="ct-breadcrumb-muted">Workspace</span><span className="ct-breadcrumb-divider">/</span><strong>My Security Clinic</strong></div><span className="ct-network-pill"><i/> PI NETWORK · TESTNET</span></header>
@@ -38,7 +38,7 @@ export default function PiSecurityCentrePage(){
    <section style={{marginTop:"2.5rem"}}>
     <div style={{marginBottom:"1.1rem"}}><span className="ct-eyebrow">PERSONAL SECURITY DOMAINS</span><h2 style={{color:"var(--ct-text,#eaf2f8)",margin:".45rem 0"}}>Explore your protection areas</h2><p style={{color:"var(--ct-muted,#a9bdcb)",maxWidth:"48rem",lineHeight:1.7}}>You can revisit individual security areas for guidance and targeted improvement after completing your baseline assessment.</p></div>
     <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,260px),1fr))",gap:"1rem"}}>
-     {areas.map(({number,title,description,Icon})=><Link href={`/pi/dashboard/security/personal?domain=${domain}`} key={number} className="ct-clinic-area-card"><div><span>DOMAIN {number}</span><i><Icon size={20}/></i></div><h3>{title}</h3><p>{description}</p><b>Explore guidance <ArrowUpRight size={14}/></b></Link>)}
+     {areas.map(({number,title,description,Icon,domain})=><Link href={`/pi/dashboard/security/personal?domain=${domain}`} key={number} className="ct-clinic-area-card"><div><span>DOMAIN {number}</span><i><Icon size={20}/></i></div><h3>{title}</h3><p>{description}</p><b>Explore guidance <ArrowUpRight size={14}/></b></Link>)}
     </div>
    </section>
    <section style={{marginTop:"2rem",padding:"1.5rem",borderRadius:"1rem",border:"1px solid rgba(232,184,91,.28)",background:"rgba(232,184,91,.06)"}}><strong style={{color:"#f0cb80"}}>A vital security rule</strong><p style={{color:"#c2d0d8",lineHeight:1.7,margin:".5rem 0 0"}}>Never share passwords, one-time codes, recovery phrases or private keys with anyone. CyberTrust will never ask you to disclose them. Verify requests through trusted, independently accessed channels.</p></section>
