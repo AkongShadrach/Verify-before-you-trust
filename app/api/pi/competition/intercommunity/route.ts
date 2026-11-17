@@ -65,7 +65,7 @@ export async function GET(request:NextRequest) {
     const pRows=players||[], uids=[...new Set(pRows.map(p=>p.pi_uid))];
     const [{data:profiles,error:profileError},{data:progress,error:progressError}] = await Promise.all([
       uids.length?ctx.db.from("cybertrust_pi_profiles").select("pi_uid,pi_username").in("pi_uid",uids):Promise.resolve({data:[],error:null}),
-      uids.length?ctx.db.from("cybertrust_pi_progress").select("pi_uid,current_level,current_streak").in("pi_uid",uids):Promise.resolve({data:[],error:null})
+      uids.length?ctx.db.from("cybertrust_pi_progress").select("pi_uid,total_xp,current_level,current_streak").in("pi_uid",uids):Promise.resolve({data:[],error:null})
     ]);
     if(profileError) throw profileError;
     if(progressError) throw progressError;
@@ -89,7 +89,7 @@ export async function GET(request:NextRequest) {
           const t=new Date(event.created_at).getTime();
           return event.pi_uid===p.pi_uid&&t>=startMs&&t<=scoreEnd?sum+Math.max(0,Number(event.xp_earned)||0):sum;
         },0);
-        return {...p,username:profileMap.get(p.pi_uid)?.pi_username||"Pioneer",total_xp:0,
+        return {...p,username:profileMap.get(p.pi_uid)?.pi_username||"Pioneer",total_xp:pr?.total_xp||0,
           event_xp:eventXp,current_level:pr?.current_level||1,current_streak:pr?.current_streak||0};
       });
       const team=(id:string)=>roster.filter(p=>p.community_id===id).sort((a,b)=>b.event_xp-a.event_xp);
