@@ -2,7 +2,7 @@
 import {useCallback,useEffect,useState} from "react";
 import Link from "next/link";
 import CyberTrustNavigation from "@/components/pi/CyberTrustNavigation";
-import {ArrowLeft,ChartNoAxesCombined,Clock3,RefreshCw,Trophy,Target,Medal,Swords} from "lucide-react";
+import {ArrowLeft,ChartNoAxesCombined,Clock3,RefreshCw,Trophy,Target,Medal,Swords,Users} from "lucide-react";
 type HistoryItem={id:string;opponent_username:string;outcome:"win"|"loss"|"draw";my_score:number;opponent_score:number;completed_at:string;completed_reason:string|null};
 type Stats={total_matches:number;wins:number;losses:number;draws:number;win_rate:number;total_xp:number;questions_answered:number;correct_answers:number;accuracy:number};
 type Achievement={id:string;title:string;description:string;category:string;rarity:string;icon:string;xp_reward:number;earned:boolean;earned_at:string|null};
@@ -35,7 +35,7 @@ return <main className="ct-dashboard-app ct-history-page"><CyberTrustNavigation/
  {!data.intercommunity_history?.length?<div className="ct-history-empty"><Users size={25}/><strong>No community challenge history yet</strong><p>When your community takes part in an inter-community competition, its team results will appear here.</p><Link href="/pi/dashboard/competition/intercommunity">Explore inter-community competitions <Swords size={15}/></Link></div>:data.intercommunity_history.map(m=><article className="ct-inter-history-row" key={m.id}>
   <div className="ct-inter-history-heading"><strong>{m.title}</strong><span className={"ct-inter-history-status "+m.status}>{m.status.replace("_"," ").toUpperCase()}</span></div>
   <div className="ct-inter-history-versus"><div><small>{m.community_a_name}</small><b>{m.team_a_xp.toLocaleString()} XP</b></div><em>VS</em><div><small>{m.community_b_name}</small><b>{m.team_b_xp.toLocaleString()} XP</b></div></div>
-  <footer><span>{new Date(m.starts_at).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"})} – {new Date(m.ends_at).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"})}</span><strong>{m.status==="completed"?(m.team_a_xp===m.team_b_xp?"Draw":m.team_a_xp>m.team_b_xp?(m.my_community_ids.includes(m.id)?"Team A won":"Team A won"):"Team B won"):m.status==="accepted"||m.status==="active"?"Competition in progress or scheduled":m.status}</strong><span>{m.participants} pioneers</span></footer>
+  <footer><span>{new Date(m.starts_at).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"})} – {new Date(m.ends_at).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"})}</span><strong>{m.status==="completed"?(m.team_a_xp===m.team_b_xp?"Draw":m.team_a_xp>m.team_b_xp?(m.community_a_name+" won"):m.community_b_name+" won"):m.status==="accepted"||m.status==="active"?"Competition in progress or scheduled":m.status}</strong><span>{m.participants} pioneers</span></footer>
  </article>)}
 </section>
 </>}
