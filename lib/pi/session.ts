@@ -48,9 +48,9 @@ export function getSafePiReturnPath(value?: string): string | null {
     if (
       !decoded.startsWith("/pi/dashboard") ||
       decoded.startsWith("//") ||
-      decoded.includes("\\\\") ||
-      decoded.includes("\\r") ||
-      decoded.includes("\\n")
+      decoded.includes("\\") ||
+      decoded.includes("\r") ||
+      decoded.includes("\n")
     ) return null;
     const parsed = new URL(decoded, "https://cybertrust.invalid");
     if (parsed.origin !== "https://cybertrust.invalid") return null;
