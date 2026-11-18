@@ -1461,3 +1461,45 @@
  .ct-landing-nav-cta{min-height:36px;padding:0 11px;font-size:.68rem}
  .ct-landing-hero-actions{align-items:flex-start;flex-direction:column;gap:11px}
 }
+
+
+/* CyberTrust landing — full platform ecosystem showcase */
+.ct-landing-ecosystem{margin-top:74px;scroll-margin-top:28px}
+.ct-landing-ecosystem-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-top:27px}
+.ct-landing-ecosystem-card{position:relative;isolation:isolate;overflow:hidden;min-height:245px;display:flex;flex-direction:column;align-items:flex-start;padding:23px;border:1px solid rgba(120,166,190,.19);border-radius:16px;background:linear-gradient(145deg,#112b3c 0%,#0b202e 78%);text-decoration:none;transition:transform .2s ease,border-color .2s ease,background .2s ease,box-shadow .2s ease}
+.ct-landing-ecosystem-card:before{content:"";position:absolute;z-index:-1;width:170px;height:170px;right:-80px;top:-95px;border-radius:50%;background:var(--ct-card-glow,rgba(83,198,189,.13));filter:blur(3px);transition:transform .25s ease}
+.ct-landing-ecosystem-card:hover{transform:translateY(-4px);border-color:rgba(112,213,202,.48);background:linear-gradient(145deg,#153649 0%,#0d2636 78%);box-shadow:0 16px 34px rgba(0,0,0,.16)}
+.ct-landing-ecosystem-card:hover:before{transform:scale(1.45)}
+.ct-landing-ecosystem-icon{width:48px;height:48px;display:grid;place-items:center;border:1px solid rgba(112,213,202,.25);border-radius:13px;background:rgba(83,198,189,.1);color:#80ded4}
+.ct-landing-ecosystem-kicker{margin-top:20px;color:#78d8ce;font-size:.58rem;font-weight:900;letter-spacing:.14em}
+.ct-landing-ecosystem-card h3{margin:7px 0 8px;color:#f4f8fa;font-size:1.08rem;letter-spacing:-.025em}
+.ct-landing-ecosystem-card p{margin:0;color:#9db2c0;font-size:.77rem;line-height:1.7}
+.ct-landing-ecosystem-link{display:flex;align-items:center;gap:7px;margin-top:auto;padding-top:17px;color:#91e1d8;font-size:.7rem;font-weight:850}
+.ct-ecosystem-simulations{--ct-card-glow:rgba(151,129,255,.17)}
+.ct-ecosystem-simulations .ct-landing-ecosystem-icon{border-color:rgba(170,154,255,.26);background:rgba(151,129,255,.11);color:#b4a5ff}
+.ct-ecosystem-simulations .ct-landing-ecosystem-kicker{color:#b4a5ff}
+.ct-ecosystem-simulations .ct-landing-ecosystem-link{color:#c1b6ff}
+.ct-ecosystem-adventure{--ct-card-glow:rgba(231,189,112,.15)}
+.ct-ecosystem-adventure .ct-landing-ecosystem-icon{border-color:rgba(231,189,112,.26);background:rgba(231,189,112,.1);color:#e9c77f}
+.ct-ecosystem-adventure .ct-landing-ecosystem-kicker{color:#e9c77f}
+.ct-ecosystem-adventure .ct-landing-ecosystem-link{color:#e9c77f}
+.ct-ecosystem-clinic{--ct-card-glow:rgba(83,198,189,.16)}
+.ct-ecosystem-competition{--ct-card-glow:rgba(231,189,112,.13)}
+.ct-ecosystem-competition .ct-landing-ecosystem-icon{border-color:rgba(231,189,112,.26);background:rgba(231,189,112,.1);color:#e9c77f}
+.ct-ecosystem-competition .ct-landing-ecosystem-kicker{color:#e9c77f}
+.ct-ecosystem-competition .ct-landing-ecosystem-link{color:#e9c77f}
+.ct-ecosystem-community{--ct-card-glow:rgba(151,129,255,.14)}
+.ct-ecosystem-community .ct-landing-ecosystem-icon{border-color:rgba(170,154,255,.26);background:rgba(151,129,255,.1);color:#b4a5ff}
+.ct-ecosystem-community .ct-landing-ecosystem-kicker{color:#b4a5ff}
+.ct-ecosystem-community .ct-landing-ecosystem-link{color:#c1b6ff}
+.ct-landing-ecosystem-note{display:flex;align-items:center;gap:8px;margin:18px 2px 0;color:#819cab;font-size:.69rem}
+.ct-landing-ecosystem-note svg{flex:0 0 auto;color:#7bd9d0}
+@media(max-width:900px){.ct-landing-ecosystem-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){
+ .ct-landing-ecosystem{margin-top:47px}
+ .ct-landing-ecosystem-grid{grid-template-columns:1fr;gap:11px;margin-top:19px}
+ .ct-landing-ecosystem-card{min-height:0;padding:19px}
+ .ct-landing-ecosystem-kicker{margin-top:15px}
+ .ct-landing-ecosystem-link{padding-top:14px}
+ .ct-landing-ecosystem-note{align-items:flex-start;line-height:1.55}
+}
