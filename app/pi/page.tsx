@@ -30,13 +30,6 @@ const focusAreas = [
   },
 ];
 
-const benefits = [
-  "Pi account and wallet protection",
-  "Cryptocurrency fraud awareness",
-  "Practical security exercises",
-  "Learning progress and achievements",
-];
-
 const journey = [
   { number: "01", icon: LockKeyhole, title: "Connect with Pi", description: "Sign in securely using your Pi Network identity." },
   { number: "02", icon: BookOpen, title: "Learn and practise", description: "Build knowledge through lessons and hands-on security challenges." },
