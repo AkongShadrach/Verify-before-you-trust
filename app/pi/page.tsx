@@ -1,6 +1,6 @@
 import "./pi.css";
 import PiSdkProvider from "@/components/pi/PiSdkProvider";
-import { ShieldCheck, Wallet, ScanEye, GraduationCap, BookOpen, Trophy, LockKeyhole, CheckCircle2, ArrowRight, ArrowUpRight, Compass, UsersRound, Stethoscope, Zap, Award, Activity, TrendingUp } from "lucide-react";
+import { ShieldCheck, Wallet, ScanEye, GraduationCap, BookOpen, Trophy, LockKeyhole, ArrowRight, ArrowUpRight, Compass, UsersRound, Stethoscope, Zap, Award, Activity, TrendingUp } from "lucide-react";
 import Image from "next/image";
 
 export const metadata = {
