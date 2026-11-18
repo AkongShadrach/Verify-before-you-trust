@@ -6,7 +6,7 @@ import CyberTrustNavigation from "@/components/pi/CyberTrustNavigation";
 import { useRouter } from "next/navigation";
 import {
   Activity, ArrowLeft, ArrowUpRight, Award, BookOpen, Building2, CheckCircle2,
-  ChevronDown, Clock3, Filter, FlaskConical, LoaderCircle, RefreshCw, ShieldCheck, Swords, UserRound, Zap,
+  ChevronDown, Clock3, Filter, FlaskConical, LoaderCircle, RefreshCw, ShieldCheck, Swords, Target, UserRound, Zap,
 } from "lucide-react";
 
 type ActivityRecord = {
