@@ -4,9 +4,31 @@ import { ShieldCheck, Wallet, ScanEye, GraduationCap, BookOpen, Trophy, LockKeyh
 import Image from "next/image";
 
 export const metadata = {
-  title: "CyberTrust | Stop. Verify. Stay Safe.",
+  title: "CyberTrust | Practical Cybersecurity Learning & Protection",
   description:
-    "Protect your Pi assets, recognise cryptocurrency fraud, and build practical cybersecurity skills with CyberTrust.",
+    "Build practical cybersecurity skills with CyberTrust. Explore guided learning, realistic security simulations, personal security reviews, interactive missions and community competitions.",
+  applicationName: "CyberTrust",
+  keywords: [
+    "CyberTrust",
+    "cybersecurity learning",
+    "Pi Network security awareness",
+    "cryptocurrency scam prevention",
+    "security simulations",
+    "digital safety",
+    "personal cybersecurity",
+  ],
+  openGraph: {
+    title: "CyberTrust | Stop. Verify. Stay Safe.",
+    description:
+      "Learn, practise and build safer digital habits through CyberTrust's connected cybersecurity experiences.",
+    type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: "CyberTrust | Stop. Verify. Stay Safe.",
+    description:
+      "Practical cybersecurity learning, realistic simulations and safer digital decisions.",
+  },
 };
 
 const focusAreas = [
@@ -67,7 +89,7 @@ export default function PiHomePage() {
           <div className="ct-landing-signin" id="join">
             <div className="ct-landing-signin-heading">
               <span className="ct-landing-lock"><LockKeyhole size={20} /></span>
-              <div><strong>Start your CyberTrust journey</strong><p>Secure access with your Pi Network account.</p></div>
+              <div><strong>Start your CyberTrust journey</strong><p>Sign in securely with Pi Network inside Pi Browser.</p></div>
             </div>
             <PiSdkProvider />
             <div className="ct-landing-secure-note"><ShieldCheck size={15} /> CyberTrust will never ask for your wallet passphrase or private keys.</div>
