@@ -80,6 +80,7 @@ export default function CyberTrustDashboardPage() {
       } catch {
         // The server-side signed-out marker remains authoritative.
       }
+      document.cookie = "cybertrust_pi_return_path=; Path=/; Max-Age=0; SameSite=Lax";
       router.replace("/pi");
     } catch (error) {
       window.localStorage.removeItem("cybertrust_pi_explicitly_signed_out");
