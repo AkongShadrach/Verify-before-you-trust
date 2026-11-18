@@ -96,7 +96,7 @@ export async function GET(request: NextRequest) {
       ...item, xp_earned: Math.max(0, Number(item.xp_earned) || 0),
     }));
     const activityByAttempt = new Set<string>();
-    const simulationById = new Map<string, (typeof simulationResult.data)[number]>();
+    const simulationById = new Map<string, any>();
     for (const attempt of simulationResult.data ?? []) simulationById.set(attempt.id, attempt);
 
     // The simulation completion ledger also powers Adventure. Reclassify those
@@ -119,14 +119,19 @@ export async function GET(request: NextRequest) {
     for (const attempt of simulationResult.data ?? []) {
       if (activityByAttempt.has(attempt.id)) continue;
       const adventure = attempt.scenario_category === "cybertrust_adventure";
+      const completed = attempt.status === "completed";
       rows.push({
-        id: `attempt-start:${attempt.id}`,
-        activity_type: adventure ? "adventure_episode_started" : "simulation_started",
-        title: adventure ? "Adventure episode started" : "Simulation started",
+        id: `attempt-ledger:${attempt.id}`,
+        activity_type: adventure
+          ? completed ? "adventure_episode_completed" : "adventure_episode_started"
+          : completed ? "simulation_completed" : "simulation_started",
+        title: adventure
+          ? completed ? "Adventure episode completed" : "Adventure episode started"
+          : completed ? "Simulation completed" : "Simulation started",
         description: attempt.scenario_title || "Cybersecurity scenario",
-        xp_earned: 0,
+        xp_earned: completed ? Math.max(0, Number(attempt.xp_awarded) || 0) : 0,
         metadata: { attempt_id: attempt.id, attempt_number: attempt.attempt_number, status: attempt.status },
-        created_at: attempt.started_at,
+        created_at: completed ? attempt.completed_at || attempt.started_at : attempt.started_at,
       });
     }
 
@@ -205,6 +210,33 @@ export async function GET(request: NextRequest) {
           xp_earned: 0,
           metadata: { competition_id: competition.id, status: competition.status, starts_at: competition.starts_at, ends_at: competition.ends_at },
           created_at: competition.responded_at || competition.created_at,
+        });
+      }
+      const { data: communityEvents, error: eventError } = await client
+        .from("cybertrust_pi_competition_community_events")
+        .select("id,community_id,title,description,status,starts_at,ends_at,created_at")
+        .or(`community_id.in.(${communityIds.join(",")}),created_by_pi_uid.eq.${session.uid}`)
+        .order("created_at", { ascending: false }).limit(fetchLimit);
+      if (eventError) throw eventError;
+      const joinedEventIds = new Set<string>();
+      const { data: eventParticipations, error: participationError } = await client
+        .from("cybertrust_pi_competition_community_event_players")
+        .select("event_id,joined_at")
+        .eq("pi_uid", session.uid).order("joined_at", { ascending: false }).limit(fetchLimit);
+      if (participationError) throw participationError;
+      for (const event of communityEvents ?? []) {
+        const joined = (eventParticipations ?? []).find((item) => item.event_id === event.id);
+        const createdByUser = (membershipResult.data ?? []).some((member) => member.community_id === event.community_id);
+        if (!joined && !createdByUser) continue;
+        joinedEventIds.add(event.id);
+        rows.push({
+          id: `community-event:${event.id}`,
+          activity_type: "community_competition_event",
+          title: `Community event: ${event.title}`,
+          description: event.description || `Community competition · ${event.status.replaceAll("_", " ")}`,
+          xp_earned: 0,
+          metadata: { event_id: event.id, status: event.status, starts_at: event.starts_at, ends_at: event.ends_at },
+          created_at: joined?.joined_at || event.created_at,
         });
       }
     }
