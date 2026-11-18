@@ -23,9 +23,14 @@ export async function proxy(request: NextRequest) {
   }
 
   if (isPiHost && pathname === "/") {
+    // Use a real redirect instead of an internal rewrite. A rewrite serves
+    // the /pi landing page while leaving the browser URL at "/", which can
+    // make Pi Browser appear to lose the active dashboard route on refresh.
+    // The /pi page then validates the Pi session and redirects to the saved
+    // dashboard destination when one is available.
     const destination = request.nextUrl.clone();
     destination.pathname = "/pi";
-    const response = NextResponse.rewrite(destination);
+    const response = NextResponse.redirect(destination);
     response.headers.delete("X-Frame-Options");
     return response;
   }
