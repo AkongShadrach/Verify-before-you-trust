@@ -144,6 +144,7 @@ export async function GET(request: NextRequest) {
       { data: moduleProgress, error: moduleProgressError },
       { data: completedSimulationAttempts, error: simulationsError },
       { data: startedSimulationAttempts, error: simulationsStartedError },
+      { data: completedAdventureAttempts, error: adventureEpisodesError },
     ] = await Promise.all([
       supabase
         .from("cybertrust_pi_progress")
@@ -176,11 +177,17 @@ export async function GET(request: NextRequest) {
         .eq("status", "completed"),
       supabase
         .from("cybertrust_pi_simulation_attempts")
-        .select("scenario_id")
+        .select("scenario_id,scenario_category")
         .eq("pi_uid", session.uid),
+      supabase
+        .from("cybertrust_pi_simulation_attempts")
+        .select("scenario_id,metadata")
+        .eq("pi_uid", session.uid)
+        .eq("scenario_category", "cybertrust_adventure")
+        .eq("status", "completed"),
     ]);
 
-    if (progressError || earnedError || activityError || individualLessonsError || moduleProgressError || simulationsError || simulationsStartedError) {
+    if (progressError || earnedError || activityError || individualLessonsError || moduleProgressError || simulationsError || simulationsStartedError || adventureEpisodesError) {
       console.error("[CyberTrust Pi Auth] Profile performance data read failed:", {
         progress: progressError?.message,
         achievements: earnedError?.message,
@@ -189,6 +196,7 @@ export async function GET(request: NextRequest) {
         moduleProgress: moduleProgressError?.message,
         simulations: simulationsError?.message,
         simulationsStarted: simulationsStartedError?.message,
+        adventureEpisodes: adventureEpisodesError?.message,
       });
       return NextResponse.json(
         { authenticated: false, error: "CyberTrust could not load your progress. Please try again." },
@@ -221,10 +229,15 @@ export async function GET(request: NextRequest) {
         lessons_completed: (individualLessons ?? []).filter((lesson) => lesson.status === "completed").length,
         modules_completed: (moduleProgress ?? []).filter((module) => Boolean(module.completed_at)).length,
         // Count unique scenarios, not attempts, so retries never inflate learner progress.
-        simulations_completed: new Set((completedSimulationAttempts ?? []).map((attempt) => attempt.scenario_id)).size,
+        // Adventure episodes are tracked separately so they do not inflate Simulation Lab totals.
+        simulations_completed: new Set((completedSimulationAttempts ?? []).filter((attempt) => attempt.scenario_category !== "cybertrust_adventure").map((attempt) => attempt.scenario_id)).size,
+        adventure_episodes_completed: new Set((completedAdventureAttempts ?? []).filter((attempt) => {
+          const metadata = attempt.metadata && typeof attempt.metadata === "object" ? attempt.metadata as Record<string, unknown> : {};
+          return metadata.source === "cybertrust_adventure" && typeof metadata.mission_id === "string";
+        }).map((attempt) => attempt.scenario_id)).size,
         simulations_total: CYBERTRUST_STARTER_SCENARIOS.length,
         // Count every persisted attempt, including in-progress attempts and retries.
-        simulations_started: new Set((startedSimulationAttempts ?? []).map((attempt) => attempt.scenario_id)).size,
+        simulations_started: new Set((startedSimulationAttempts ?? []).filter((attempt) => attempt.scenario_category !== "cybertrust_adventure").map((attempt) => attempt.scenario_id)).size,
       },
       achievements: earned ?? [],
       activity: activity ?? [],
