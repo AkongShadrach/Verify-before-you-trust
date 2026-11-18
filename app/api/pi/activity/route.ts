@@ -75,7 +75,7 @@ export async function GET(request: NextRequest) {
         .select("id,scenario_title,scenario_category,status,xp_awarded,attempt_number,started_at,completed_at,metadata")
         .eq("pi_uid", session.uid).order("last_activity_at", { ascending: false }).limit(fetchLimit),
       client.from("cybertrust_pi_competition_matches")
-        .select("id,player_one_pi_uid,player_two_pi_uid,status,winner_pi_uid,created_at,completed_at")
+        .select("id,player_one_pi_uid,player_two_pi_uid,status,created_at,completed_at")
         .or(`player_one_pi_uid.eq.${session.uid},player_two_pi_uid.eq.${session.uid}`)
         .order("created_at", { ascending: false }).limit(fetchLimit),
       client.from("cybertrust_pi_user_achievements")
@@ -181,15 +181,13 @@ export async function GET(request: NextRequest) {
 
     for (const match of matchResult.data ?? []) {
       const isCompleted = match.status === "completed";
-      const won = isCompleted && match.winner_pi_uid === session.uid;
-      const lost = isCompleted && match.winner_pi_uid && match.winner_pi_uid !== session.uid;
       rows.push({
         id: `competition-match:${match.id}`,
         activity_type: isCompleted ? "competition_match_completed" : "competition_match",
-        title: isCompleted ? (won ? "Competition match won" : lost ? "Competition match completed" : "Competition match ended in a draw") : "Competition match activity",
+        title: isCompleted ? "Competition match completed" : "Competition match activity",
         description: isCompleted ? "Your individual CyberTrust competition result was recorded." : `Match status: ${match.status.replaceAll("_", " ")}`,
         xp_earned: 0,
-        metadata: { match_id: match.id, status: match.status, outcome: won ? "win" : lost ? "loss" : isCompleted ? "draw" : null },
+        metadata: { match_id: match.id, status: match.status },
         created_at: match.completed_at || match.created_at,
       });
     }
