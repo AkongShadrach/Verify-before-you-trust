@@ -121,7 +121,7 @@ function setSessionCookie(response: NextResponse, value: string) {
   response.cookies.set(COOKIE_NAME, value, {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
+    sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
     path: "/",
     maxAge: SESSION_SECONDS,
   });
@@ -323,7 +323,7 @@ export async function POST(request: NextRequest) {
     response.cookies.set(SIGNED_OUT_COOKIE, "", {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
-      sameSite: "lax",
+      sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
       path: "/",
       maxAge: 0,
       expires: new Date(0),
@@ -362,7 +362,7 @@ export async function DELETE() {
   const cookieOptions = {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
-    sameSite: "lax" as const,
+    sameSite: (process.env.NODE_ENV === "production" ? "none" : "lax") as "none" | "lax",
     path: "/",
   };
 
