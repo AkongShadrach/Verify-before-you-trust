@@ -42,16 +42,11 @@ export function readPiSession(value?: string): PiSessionPayload | null {
 }
 
 export function getSafePiReturnPath(value?: string): string | null {
-  if (!value || value.length > 2048) return null;
+  if (!value || value.length > 4096) return null;
   try {
-    const decoded = decodeURIComponent(value);
-    if (
-      !decoded.startsWith("/pi/dashboard") ||
-      decoded.startsWith("//") ||
-      decoded.includes("\\") ||
-      decoded.includes("\r") ||
-      decoded.includes("\n")
-    ) return null;
+    // Decode a base64url UTF-8 path to avoid cookie percent-decoding differences.
+    const decoded = Buffer.from(value, "base64url").toString("utf8");
+    if (!decoded.startsWith("/pi/dashboard") || decoded.startsWith("//") || decoded.includes(String.fromCharCode(92)) || decoded.includes(String.fromCharCode(13)) || decoded.includes(String.fromCharCode(10))) return null;
     const parsed = new URL(decoded, "https://cybertrust.invalid");
     if (parsed.origin !== "https://cybertrust.invalid") return null;
     return parsed.pathname + parsed.search + parsed.hash;
