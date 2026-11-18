@@ -117,10 +117,10 @@ function DomainPerformance({ domains, emptyText }: { domains: PerformanceDomain[
     </div>
     <div className="ct-insight-grid">
       <div className="ct-insight-box"><span className="ct-insight-label">PRIORITY AREAS</span>
-        {weak.length ? weak.map((item) => <p key={item.id}><strong>{item.title}</strong><span>{item.score}%</span></p>) : <p>No critical domain score recorded.</p>}
+        {weak.length ? weak.map((item) => <p key={item.id}><strong>{item.title}</strong><span style={{ color: scoreColor(item.score) }}>{item.score}%</span></p>) : <p>No critical domain score recorded.</p>}
       </div>
       <div className="ct-insight-box"><span className="ct-insight-label">STRONGEST AREAS</span>
-        {strong.length ? strong.map((item) => <p key={item.id}><strong>{item.title}</strong><span>{item.score}%</span></p>) : <p>More assessment data is needed to identify strong areas.</p>}
+        {strong.length ? strong.map((item) => <p key={item.id}><strong>{item.title}</strong><span style={{ color: scoreColor(item.score) }}>{item.score}%</span></p>) : <p>More assessment data is needed to identify strong areas.</p>}
       </div>
     </div>
   </>;
