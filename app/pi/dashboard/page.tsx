@@ -5,10 +5,10 @@ import Link from "next/link";
 import Image from "next/image";
 import CyberTrustNavigation from "@/components/pi/CyberTrustNavigation";
 import { useRouter } from "next/navigation";
-import { Activity, Award, FlaskConical, GraduationCap, ShieldCheck, Trophy, UserRound, LayoutDashboard, Settings, Zap } from "lucide-react";
+import { Activity, Award, FlaskConical, Gamepad2, GraduationCap, ShieldCheck, Trophy, UserRound, LayoutDashboard, Settings, Zap } from "lucide-react";
 
 type PiUser = { uid: string; username: string };
-type PiProgress = { total_xp: number; current_level: number; lessons_started: number; lessons_completed: number; challenges_attempted: number; challenges_completed: number; simulations_started: number; simulations_completed: number };
+type PiProgress = { total_xp: number; current_level: number; lessons_started: number; lessons_completed: number; challenges_attempted: number; challenges_completed: number; simulations_started: number; simulations_completed: number; adventure_episodes_completed: number };
 type Achievement = { earned_at: string; achievement: { id: string; title: string; description: string; category: string; rarity: "common" | "rare" | "epic" | "legendary"; icon: string; xp_reward: number } | null };
 
 const navItems = [
@@ -53,7 +53,7 @@ export default function CyberTrustDashboardPage() {
         }
         if (active) {
           setUser(data.user);
-          setProgress(data.progress ?? { total_xp: 0, current_level: 1, lessons_started: 0, lessons_completed: 0, challenges_attempted: 0, challenges_completed: 0, simulations_started: 0, simulations_completed: 0 });
+          setProgress(data.progress ?? { total_xp: 0, current_level: 1, lessons_started: 0, lessons_completed: 0, challenges_attempted: 0, challenges_completed: 0, simulations_started: 0, simulations_completed: 0, adventure_episodes_completed: 0 });
           setAchievements(Array.isArray(data.achievements) ? data.achievements : []);
         }
       })
@@ -109,6 +109,7 @@ export default function CyberTrustDashboardPage() {
   const metricCards = [
     { label: "Lessons completed", value: progress?.lessons_completed ?? 0, detail: (progress?.lessons_started ?? 0) + " started", icon: GraduationCap, tone: "teal", href: "/pi/dashboard/academy" },
     { label: "Simulations completed", value: progress?.simulations_completed ?? 0, detail: (progress?.simulations_started ?? 0) + " started", icon: FlaskConical, tone: "blue", href: "/pi/dashboard/simulations" },
+    { label: "Adventure episodes", value: progress?.adventure_episodes_completed ?? 0, detail: "successfully completed", icon: Gamepad2, tone: "gold", href: "/pi/dashboard/adventure" },
   ];
   return (
     <main className="ct-dashboard-app ct-overview-v2">
