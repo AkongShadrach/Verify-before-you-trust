@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -61,13 +60,13 @@ export default function CyberTrustNavigation() {
 
   const links = (items: typeof sections) => items.map(({ label, href, Icon }) => {
     const active = href === "/pi/dashboard" ? pathname === href : pathname === href || pathname.startsWith(href + "/");
-    return <Link key={href} href={href} title={collapsed ? label : undefined}
+    return <a key={href} href={href} title={collapsed ? label : undefined}
       aria-current={active ? "page" : undefined}
       className={active ? "ct-nav-link active" : "ct-nav-link"}
       onClick={() => setMobileOpen(false)}>
       <span className="ct-nav-icon"><Icon size={20} strokeWidth={1.9}/></span>
       <span className="ct-nav-label">{label}</span>
-    </Link>;
+    </a>;
   });
 
   return <>
@@ -75,7 +74,7 @@ export default function CyberTrustNavigation() {
     {mobileOpen && <button className="ct-mobile-nav-backdrop" aria-label="Close navigation" onClick={() => setMobileOpen(false)}/>}
     <aside id="cybertrust-primary-navigation" aria-label="CyberTrust navigation" className={["ct-sidebar","ct-shared-sidebar",collapsed ? "is-collapsed" : "",mobileOpen ? "is-mobile-open" : ""].join(" ")}>
       <div className="ct-sidebar-heading">
-        <Link className="ct-logo" href="/pi/dashboard" aria-label="CyberTrust Command Centre"><span className="ct-logo-mark"><Image src="/cybertrust-shield-v2.webp" alt="" width={40} height={40} priority /></span><span className="ct-logo-word">Cyber<span>Trust</span></span></Link>
+        <a className="ct-logo" href="/pi/dashboard" aria-label="CyberTrust Command Centre"><span className="ct-logo-mark"><Image src="/cybertrust-shield-v2.webp" alt="" width={40} height={40} priority /></span><span className="ct-logo-word">Cyber<span>Trust</span></span></a>
         <button className="ct-sidebar-collapse" type="button" aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"} onClick={() => setCollapsed(v => !v)}>{collapsed ? <PanelLeftOpen size={19}/> : <PanelLeftClose size={19}/>}</button>
         <button className="ct-mobile-nav-close" type="button" aria-label="Close navigation" onClick={() => setMobileOpen(false)}><X size={21}/></button>
       </div>
@@ -99,22 +98,22 @@ export default function CyberTrustNavigation() {
             <ChevronDown className={academyExpanded ? "ct-academy-chevron is-open" : "ct-academy-chevron"} size={17} aria-hidden="true"/>
           </button>
           {academyExpanded && <div id="ct-academy-submenu" className="ct-academy-submenu">
-            <Link href="/pi/dashboard/academy" className={pathname === "/pi/dashboard/academy" || pathname.startsWith("/pi/dashboard/academy/") ? "ct-academy-subnav-link active" : "ct-academy-subnav-link"} aria-current={pathname === "/pi/dashboard/academy" || pathname.startsWith("/pi/dashboard/academy/") ? "page" : undefined} onClick={() => setMobileOpen(false)}>
+            <a href="/pi/dashboard/academy" className={pathname === "/pi/dashboard/academy" || pathname.startsWith("/pi/dashboard/academy/") ? "ct-academy-subnav-link active" : "ct-academy-subnav-link"} aria-current={pathname === "/pi/dashboard/academy" || pathname.startsWith("/pi/dashboard/academy/") ? "page" : undefined} onClick={() => setMobileOpen(false)}>
               <BookOpen size={17}/><span>Lessons</span>
-            </Link>
-            <Link href="/pi/dashboard/assessment" className={pathname === "/pi/dashboard/assessment" || pathname.startsWith("/pi/dashboard/assessment/") ? "ct-academy-subnav-link active" : "ct-academy-subnav-link"} aria-current={pathname === "/pi/dashboard/assessment" || pathname.startsWith("/pi/dashboard/assessment/") ? "page" : undefined} onClick={() => setMobileOpen(false)}>
+            </a>
+            <a href="/pi/dashboard/assessment" className={pathname === "/pi/dashboard/assessment" || pathname.startsWith("/pi/dashboard/assessment/") ? "ct-academy-subnav-link active" : "ct-academy-subnav-link"} aria-current={pathname === "/pi/dashboard/assessment" || pathname.startsWith("/pi/dashboard/assessment/") ? "page" : undefined} onClick={() => setMobileOpen(false)}>
               <ClipboardCheck size={17}/><span>Assessment</span>
-            </Link>
+            </a>
           </div>}
         </div>
         {links(sections.slice(1))}
-        {canModerate && <Link href="/pi/dashboard/community/moderation"
+        {canModerate && <a href="/pi/dashboard/community/moderation"
           aria-current={pathname.startsWith("/pi/dashboard/community/moderation") ? "page" : undefined}
           className={pathname.startsWith("/pi/dashboard/community/moderation") ? "ct-nav-link active" : "ct-nav-link"}
           onClick={() => setMobileOpen(false)}>
           <span className="ct-nav-icon"><ShieldAlert size={20} strokeWidth={1.9}/></span>
           <span className="ct-nav-label">Moderation Centre</span>
-        </Link>}
+        </a>}
       </nav>
       <div className="ct-nav-divider"/>
       <div className="ct-workspace-label ct-account-label">ACCOUNT</div>
