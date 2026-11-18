@@ -5,8 +5,8 @@ import Link from "next/link";
 import CyberTrustNavigation from "@/components/pi/CyberTrustNavigation";
 import { useRouter } from "next/navigation";
 import {
-  Activity, ArrowLeft, ArrowUpRight, Award, BookOpen, CheckCircle2,
-  ChevronDown, Clock3, Filter, LoaderCircle, RefreshCw, ShieldCheck, Target, Zap,
+  Activity, ArrowLeft, ArrowUpRight, Award, BookOpen, Building2, CheckCircle2,
+  ChevronDown, Clock3, Filter, FlaskConical, LoaderCircle, RefreshCw, ShieldCheck, Swords, UserRound, Zap,
 } from "lucide-react";
 
 type ActivityRecord = {
@@ -19,13 +19,17 @@ type ActivityRecord = {
   created_at: string;
 };
 
-type ActivityCategory = "all" | "learning" | "challenges" | "achievements" | "other";
+type ActivityCategory = "all" | "learning" | "simulations" | "adventure" | "personal_clinic" | "business_clinic" | "competitions" | "achievements" | "other";
 const PAGE_SIZE = 25;
 
 function categoryFor(type: string): Exclude<ActivityCategory, "all"> {
   const value = type.toLowerCase();
+  if (value.includes("personal_clinic") || value.includes("personal_security") || value.includes("personal-assessment")) return "personal_clinic";
+  if (value.includes("business_clinic") || value.includes("business_security") || value.includes("business-assessment")) return "business_clinic";
+  if (value.includes("adventure") || value.includes("episode")) return "adventure";
+  if (value.includes("competition") || value.includes("match")) return "competitions";
   if (value.includes("lesson") || value.includes("module") || value.includes("academy") || value.includes("learning")) return "learning";
-  if (value.includes("challenge") || value.includes("simulation") || value.includes("flag")) return "challenges";
+  if (value.includes("challenge") || value.includes("simulation") || value.includes("flag")) return "simulations";
   if (value.includes("achievement") || value.includes("badge") || value.includes("award")) return "achievements";
   return "other";
 }
@@ -33,7 +37,11 @@ function categoryFor(type: string): Exclude<ActivityCategory, "all"> {
 function iconFor(type: string) {
   const category = categoryFor(type);
   if (category === "learning") return BookOpen;
-  if (category === "challenges") return Target;
+  if (category === "simulations") return FlaskConical;
+  if (category === "adventure") return Target;
+  if (category === "personal_clinic") return UserRound;
+  if (category === "business_clinic") return Building2;
+  if (category === "competitions") return Swords;
   if (category === "achievements") return Award;
   return ShieldCheck;
 }
@@ -140,7 +148,11 @@ export default function CyberTrustActivityPage() {
   const categories: { value: ActivityCategory; label: string }[] = [
     { value: "all", label: "All activity" },
     { value: "learning", label: "Learning" },
-    { value: "challenges", label: "Challenges" },
+    { value: "simulations", label: "Simulation Lab" },
+    { value: "adventure", label: "Cyber Adventure" },
+    { value: "personal_clinic", label: "Personal Clinic" },
+    { value: "business_clinic", label: "Business Clinic" },
+    { value: "competitions", label: "Competitions" },
     { value: "achievements", label: "Achievements" },
     { value: "other", label: "Other" },
   ];
@@ -162,7 +174,7 @@ export default function CyberTrustActivityPage() {
             <div>
               <span className="ct-eyebrow">YOUR CYBERTRUST JOURNEY</span>
               <h1>Activity history</h1>
-              <p>A complete timeline of your learning, challenges and achievements across CyberTrust.</p>
+              <p>A complete timeline of your learning, simulations, Adventure missions, Security Clinic assessments and competitions across CyberTrust.</p>
             </div>
           </section>
 
