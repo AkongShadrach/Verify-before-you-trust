@@ -5,7 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import CyberTrustNavigation from "@/components/pi/CyberTrustNavigation";
 import { useRouter } from "next/navigation";
-import { LayoutDashboard, UserRound, GraduationCap, ShieldCheck, Zap, Activity, Settings, FlaskConical } from "lucide-react";
+import { Activity, Award, FlaskConical, GraduationCap, ShieldCheck, Trophy, UserRound, LayoutDashboard, Settings, Zap } from "lucide-react";
 
 type PiUser = { uid: string; username: string };
 type PiProgress = { total_xp: number; current_level: number; lessons_started: number; lessons_completed: number; challenges_attempted: number; challenges_completed: number; simulations_started: number; simulations_completed: number };
@@ -106,98 +106,102 @@ export default function CyberTrustDashboardPage() {
 
   const initial = user.username.slice(0, 1).toUpperCase();
 
+  const completedAchievements = achievements.filter((item) => item.achievement).slice(0, 3);
+  const metricCards = [
+    { label: "Lessons completed", value: progress?.lessons_completed ?? 0, detail: (progress?.lessons_started ?? 0) + " started", icon: GraduationCap, tone: "teal", href: "/pi/dashboard/academy" },
+    { label: "Challenges completed", value: progress?.challenges_completed ?? 0, detail: (progress?.challenges_attempted ?? 0) + " attempted", icon: Zap, tone: "gold", href: "/pi/dashboard/challenges" },
+    { label: "Simulations completed", value: progress?.simulations_completed ?? 0, detail: (progress?.simulations_started ?? 0) + " started", icon: FlaskConical, tone: "blue", href: "/pi/dashboard/simulations" },
+  ];
   return (
-    <main className="ct-dashboard-app">
+    <main className="ct-dashboard-app ct-overview-v2">
       <CyberTrustNavigation />
-
       <section className="ct-main-area">
         <header className="ct-dashboard-topbar">
-          <div><span className="ct-breadcrumb-muted">Workspace</span><span className="ct-breadcrumb-divider">/</span><strong>Overview</strong></div>
-          <div className="ct-topbar-user"><span className="ct-avatar">{initial}</span><span>{user.username}</span></div>
+          <div className="ct-overview-breadcrumb"><span className="ct-breadcrumb-muted">Workspace</span><span className="ct-breadcrumb-divider">/</span><strong>Command Centre</strong></div>
+          <Link href="/pi/dashboard/profile" className="ct-overview-user" aria-label="Open your profile"><span className="ct-avatar">{initial}</span><span>{user.username}</span></Link>
         </header>
-
-        <div className="ct-dashboard-content ct-home-content">
-          <section className="ct-home-hero">
-            <div className="ct-home-hero-copy">
-              <span className="ct-eyebrow">YOUR CYBERTRUST COMMAND CENTRE</span>
-              <h1>Welcome back,<br /><span>{user.username}</span></h1>
-              <p>Your security journey starts here. Learn to protect your Pi account, recognise crypto scams and make safer decisions online.</p>
-              <div className="ct-home-hero-actions">
-                <Link href="/pi/dashboard/academy" className="ct-home-primary-action"><GraduationCap size={18} /> Start learning <span>→</span></Link>
-                <Link href="/pi/dashboard/profile" className="ct-home-secondary-action"><UserRound size={17} /> View profile</Link>
+        <div className="ct-dashboard-content ct-overview-content">
+          <section className="ct-overview-hero">
+            <div className="ct-overview-hero-grid">
+              <div className="ct-overview-intro">
+                <span className="ct-overview-eyebrow"><span /> CYBERTRUST COMMAND CENTRE</span>
+                <h1>Good to have you back,<br /><span>{user.username}</span></h1>
+                <p>Your cybersecurity workspace. Monitor your development, strengthen your security posture and continue building practical skills for a safer digital life.</p>
+                <div className="ct-overview-actions">
+                  <Link href="/pi/dashboard/security/progress" className="ct-overview-primary"><Activity size={17} /> View performance report <span aria-hidden="true">→</span></Link>
+                  <Link href="/pi/dashboard/academy" className="ct-overview-secondary">Continue learning</Link>
+                </div>
               </div>
+              <aside className="ct-overview-identity" aria-label="Pi Network account">
+                <div className="ct-overview-identity-head"><span className="ct-overview-identity-icon"><ShieldCheck size={25} /></span><span className="ct-overview-status"><i /> ACCOUNT VERIFIED</span></div>
+                <span className="ct-overview-label">PI NETWORK IDENTITY</span><strong>{user.username}</strong>
+                <span className="ct-overview-identity-foot">Connected account</span>
+                <Link href="/pi/dashboard/profile">View account profile <span aria-hidden="true">↗</span></Link>
+              </aside>
             </div>
-            <div className="ct-home-identity-card">
-              <div className="ct-home-orbit"><ShieldCheck size={38} /></div>
-              <span className="ct-account-copy-label">PI NETWORK IDENTITY</span>
-              <strong>{user.username}</strong>
-              <span className="ct-home-verified"><i /> Verified account</span>
-              <span className="ct-home-network-tag">CONNECTED · TESTNET</span>
-            </div>
-          </section>
-
-          <section className="ct-home-stats" aria-label="Your CyberTrust progress">
-            <article className="ct-home-stat ct-stat-xp"><span className="ct-home-stat-icon"><Zap size={21}/></span><div><strong>Total experience</strong><span>Level {progress?.current_level ?? "—"}</span></div><b>{progress ? `${progress.total_xp.toLocaleString()} XP` : "—"}</b></article>
-            <article className="ct-home-stat ct-stat-learning"><span className="ct-home-stat-icon"><GraduationCap size={21}/></span><div><strong>Lessons completed</strong><span>{progress?.lessons_started ?? "—"} lessons started</span></div><b>{progress?.lessons_completed ?? "—"}</b></article>
-            <article className="ct-home-stat ct-stat-challenges"><span className="ct-home-stat-icon"><FlaskConical size={21}/></span><div><strong>Simulations completed</strong><span>{progress?.simulations_started ?? "—"} unique scenarios started</span></div><b>{progress?.simulations_completed ?? "—"}</b></article>
-          </section>
-
-          <section className="ct-home-section ct-home-achievements">
-            <div className="ct-home-section-heading">
-              <div><span className="ct-eyebrow">MILESTONES & RECOGNITION</span><h2>Competitive achievements</h2><p>Your earned competition badges, alongside the rest of your CyberTrust milestones.</p></div>
-              <Link href="/pi/dashboard/competition/history" className="ct-card-link">Competition record →</Link>
-            </div>
-            {achievements.filter((item) => item.achievement?.category === "competition").length ? (
-              <div className="ct-home-action-grid">
-                {achievements.filter((item) => item.achievement?.category === "competition").slice(0, 3).map((item) => {
-                  const badge = item.achievement!;
-                  return <article className={"ct-home-action-card ct-competition-badge rarity-" + badge.rarity} key={badge.id}>
-                    <span className="ct-action-icon"><span aria-hidden="true">{badge.icon === "trophy" ? "🏆" : badge.icon === "award" ? "✧" : "◇"}</span></span>
-                    <span className="ct-feature-kicker">{badge.rarity.toUpperCase()} ACHIEVEMENT</span>
-                    <h3>{badge.title}</h3>
-                    <p>{badge.description}</p>
-                    <span className="ct-card-link">Earned {new Intl.DateTimeFormat("en", { day: "numeric", month: "short", year: "numeric" }).format(new Date(item.earned_at))}</span>
-                  </article>;
-                })}
-              </div>
-            ) : (
-              <div className="ct-home-progress-card">
-                <h2>Your competitive journey starts here</h2>
-                <p>Complete head-to-head matches to unlock your first competition achievement. Your earned badges will appear here automatically.</p>
-                <Link href="/pi/dashboard/competition">Explore Competition Centre <span>→</span></Link>
-              </div>
-            )}
-          </section>
-
-          <section className="ct-home-section">
-            <div className="ct-home-section-heading"><div><span className="ct-eyebrow">TAKE YOUR NEXT STEP</span><h2>Build your security skills</h2><p>Explore the core areas of your CyberTrust journey.</p></div></div>
-            <div className="ct-home-action-grid">
-              <Link href="/pi/dashboard/academy" className="ct-home-action-card ct-action-academy"><span className="ct-action-icon"><GraduationCap size={25}/></span><span className="ct-feature-kicker">LEARN</span><h3>Learning academy</h3><p>Build practical knowledge in Pi protection, wallet safety and cryptocurrency security.</p><span className="ct-card-link">Explore academy <b>→</b></span></Link>
-              <Link href="/pi/dashboard/security" className="ct-home-action-card ct-action-security"><span className="ct-action-icon"><ShieldCheck size={25}/></span><span className="ct-feature-kicker">PROTECT</span><h3>Security centre</h3><p>Learn how to identify threats and protect your digital assets and accounts.</p><span className="ct-card-link">Explore protection <b>→</b></span></Link>
-              <Link href="/pi/dashboard/challenges" className="ct-home-action-card ct-action-challenges"><span className="ct-action-icon"><Zap size={25}/></span><span className="ct-feature-kicker">PRACTISE</span><h3>Security challenges</h3><p>Practise spotting phishing, impersonation and suspicious crypto activity.</p><span className="ct-card-link">View challenges <b>→</b></span></Link>
-              <Link href="/pi/dashboard/simulations" className="ct-home-action-card ct-action-simulations"><span className="ct-action-icon"><FlaskConical size={25}/></span><span className="ct-feature-kicker">INVESTIGATE</span><h3>Simulation Lab</h3><p>Enter realistic cybersecurity scenarios, investigate threats, make decisions and practise effective incident responses.</p><span className="ct-card-link">Enter Simulation Lab <b>→</b></span></Link>
+            <div className="ct-overview-hero-meta">
+              <span><ShieldCheck size={14} /> Practical cybersecurity development</span><span><Activity size={14} /> Personal progress tracking</span><span><FlaskConical size={14} /> Applied security practice</span>
             </div>
           </section>
-
-          <section className="ct-home-feature-row">
-            <div className="ct-home-threat-card">
-              <span className="ct-eyebrow">CYBER AWARENESS SPOTLIGHT</span>
-              <div className="ct-threat-icon"><ShieldCheck size={24}/></div>
-              <h2>Protect your Pi wallet</h2>
-              <p>Your wallet passphrase is the key to your funds. Never enter it into a website, form or message claiming to verify, unlock or migrate your Pi.</p>
-              <span className="ct-threat-reminder">CyberTrust will never ask for your passphrase.</span>
+          <section className="ct-overview-performance" aria-labelledby="ct-overview-performance-title">
+            <div className="ct-overview-section-head">
+              <div><span className="ct-overview-eyebrow">YOUR DEVELOPMENT</span><h2 id="ct-overview-performance-title">Performance at a glance</h2><p>A summary of your recorded learning and practical activity.</p></div>
+              <Link href="/pi/dashboard/security/progress" className="ct-overview-text-link">Full performance report <span aria-hidden="true">→</span></Link>
             </div>
-            <div className="ct-home-progress-card">
-              <span className="ct-eyebrow">YOUR JOURNEY</span>
-              <h2>Your journey is underway</h2>
-              <p>You have completed {progress?.lessons_completed ?? 0} lessons and started {progress?.simulations_started ?? 0} unique simulations. Keep learning and practising to build your CyberTrust record.</p>
-              <Link href="/pi/dashboard/profile">See your profile <span>→</span></Link>
+            <div className="ct-overview-metrics">
+              <article className="ct-overview-xp-card">
+                <div className="ct-overview-metric-top"><span className="ct-overview-metric-icon"><Zap size={19} /></span><span className="ct-overview-metric-tag">EXPERIENCE</span></div>
+                <span className="ct-overview-metric-label">Total experience points</span>
+                <strong>{progress ? progress.total_xp.toLocaleString() : "—"} <small>XP</small></strong>
+                <div className="ct-overview-level-line"><span>Current level</span><b>{progress?.current_level ?? "—"}</b></div>
+              </article>
+              {metricCards.map(({ label, value, detail, icon: Icon, tone, href }) => (
+                <Link href={href} className={"ct-overview-metric-card tone-" + tone} key={label}>
+                  <div className="ct-overview-metric-top"><span className="ct-overview-metric-icon"><Icon size={19} /></span><span className="ct-overview-metric-arrow" aria-hidden="true">↗</span></div>
+                  <span className="ct-overview-metric-label">{label}</span><strong>{value.toLocaleString()}</strong><span className="ct-overview-metric-detail">{detail}</span>
+                </Link>
+              ))}
             </div>
           </section>
-
+          <section className="ct-overview-workspace" aria-labelledby="ct-overview-workspace-title">
+            <div className="ct-overview-section-head"><div><span className="ct-overview-eyebrow">PLATFORM WORKSPACE</span><h2 id="ct-overview-workspace-title">Your security capabilities</h2><p>Access the core environments that support your cybersecurity development.</p></div></div>
+            <div className="ct-overview-modules">
+              <Link href="/pi/dashboard/security" className="ct-overview-module module-clinic"><span className="ct-overview-module-index">01</span><span className="ct-overview-module-icon"><ShieldCheck size={23} /></span><span className="ct-overview-module-kicker">ASSESS & STRENGTHEN</span><strong>Security Clinic</strong><span className="ct-overview-module-description">Assess your personal security posture, identify weaknesses and work through practical improvement priorities.</span><span className="ct-overview-module-link">Open Security Clinic <b>→</b></span></Link>
+              <Link href="/pi/dashboard/academy" className="ct-overview-module module-academy"><span className="ct-overview-module-index">02</span><span className="ct-overview-module-icon"><GraduationCap size={23} /></span><span className="ct-overview-module-kicker">LEARN & DEVELOP</span><strong>Learning Academy</strong><span className="ct-overview-module-description">Build structured knowledge across account protection, digital safety, fraud prevention and cryptocurrency security.</span><span className="ct-overview-module-link">Enter Learning Academy <b>→</b></span></Link>
+              <Link href="/pi/dashboard/simulations" className="ct-overview-module module-simulation"><span className="ct-overview-module-index">03</span><span className="ct-overview-module-icon"><FlaskConical size={23} /></span><span className="ct-overview-module-kicker">INVESTIGATE & RESPOND</span><strong>Simulation Lab</strong><span className="ct-overview-module-description">Work through realistic threat scenarios, evaluate evidence and practise sound security decisions.</span><span className="ct-overview-module-link">Enter Simulation Lab <b>→</b></span></Link>
+              <Link href="/pi/dashboard/adventure" className="ct-overview-module module-adventure"><span className="ct-overview-module-index">04</span><span className="ct-overview-module-icon"><Activity size={23} /></span><span className="ct-overview-module-kicker">APPLY & NAVIGATE</span><strong>Cyber Adventure</strong><span className="ct-overview-module-description">Apply your knowledge in guided missions involving real-world digital threats and incident decisions.</span><span className="ct-overview-module-link">Continue Adventure <b>→</b></span></Link>
+              <Link href="/pi/dashboard/challenges" className="ct-overview-module module-challenges"><span className="ct-overview-module-index">05</span><span className="ct-overview-module-icon"><Zap size={23} /></span><span className="ct-overview-module-kicker">TEST & IMPROVE</span><strong>Security Challenges</strong><span className="ct-overview-module-description">Test your ability to recognise suspicious activity and respond to common cybersecurity risks.</span><span className="ct-overview-module-link">Explore Challenges <b>→</b></span></Link>
+              <Link href="/pi/dashboard/competition" className="ct-overview-module module-competition"><span className="ct-overview-module-index">06</span><span className="ct-overview-module-icon"><Trophy size={23} /></span><span className="ct-overview-module-kicker">COLLABORATE & COMPETE</span><strong>Competition Centre</strong><span className="ct-overview-module-description">Participate in individual and community competitions, track matches and develop through collaboration.</span><span className="ct-overview-module-link">Open Competition Centre <b>→</b></span></Link>
+            </div>
+          </section>
+          <section className="ct-overview-lower-grid">
+            <div className="ct-overview-panel ct-overview-achievements">
+              <div className="ct-overview-panel-head"><div><span className="ct-overview-eyebrow">RECOGNITION</span><h2>Recent achievements</h2></div><Link href="/pi/dashboard/profile">View all <span aria-hidden="true">→</span></Link></div>
+              {completedAchievements.length ? (
+                <div className="ct-overview-achievement-list">
+                  {completedAchievements.map((item) => {
+                    const badge = item.achievement!;
+                    const earnedDate = new Date(item.earned_at);
+                    const validDate = !Number.isNaN(earnedDate.getTime());
+                    return <article className="ct-overview-achievement" key={badge.id + "-" + item.earned_at}>
+                      <span className="ct-overview-achievement-icon" aria-hidden="true">{badge.icon === "trophy" ? "🏆" : badge.icon === "award" ? "✧" : "◇"}</span>
+                      <span className="ct-overview-achievement-copy"><strong>{badge.title}</strong><span>{badge.description}</span><small>{badge.category.replaceAll("_", " ")} · {validDate ? new Intl.DateTimeFormat("en", { day: "numeric", month: "short", year: "numeric" }).format(earnedDate) : "Date unavailable"}</small></span>
+                      <span className={"ct-overview-rarity rarity-" + badge.rarity}>{badge.rarity}</span>
+                    </article>;
+                  })}
+                </div>
+              ) : (
+                <div className="ct-overview-empty"><span className="ct-overview-empty-icon"><Award size={22} /></span><strong>Your milestones will appear here</strong><p>As you complete lessons, assessments, simulations, missions and competitions, your earned achievements will be recorded here.</p></div>
+              )}
+            </div>
+            <div className="ct-overview-panel ct-overview-security-note">
+              <span className="ct-overview-eyebrow">SECURITY PRINCIPLE</span><span className="ct-overview-note-icon"><ShieldCheck size={24} /></span>
+              <h2>Verify before you trust.</h2><p>Never share your Pi wallet passphrase or private keys. No legitimate support agent, website or CyberTrust activity needs them.</p>
+              <div className="ct-overview-note-rule" /><span className="ct-overview-note-footer">STOP. VERIFY. STAY SAFE.</span>
+            </div>
+          </section>
           <footer className="ct-dashboard-footer"><span>CyberTrust</span><span>Built by Verify Before You Trust Ltd.</span><span>Stop. Verify. Stay Safe.</span></footer>
         </div>
       </section>
     </main>
   );
-}
