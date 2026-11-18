@@ -2,6 +2,9 @@ import "./pi.css";
 import PiSdkProvider from "@/components/pi/PiSdkProvider";
 import { ShieldCheck, Wallet, ScanEye, GraduationCap, BookOpen, Trophy, LockKeyhole, ArrowRight, ArrowUpRight, Compass, UsersRound, Stethoscope, Zap, Award, Activity, TrendingUp } from "lucide-react";
 import Image from "next/image";
+import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
+import { PI_RETURN_PATH_COOKIE, PI_SESSION_COOKIE, PI_SIGNED_OUT_COOKIE, getSafePiReturnPath, readPiSession } from "@/lib/pi/session";
 
 export const metadata = {
   title: "CyberTrust | Practical Cybersecurity Learning & Protection",
@@ -58,7 +61,15 @@ const journey = [
   { number: "03", icon: Trophy, title: "Practise and progress", description: "Build practical skills, complete eligible activities and follow your recorded progress over time." },
 ];
 
-export default function PiHomePage() {
+export default async function PiHomePage() {
+  const cookieStore = await cookies();
+  const signedOut = cookieStore.get(PI_SIGNED_OUT_COOKIE)?.value === "1";
+  const session = signedOut ? null : readPiSession(cookieStore.get(PI_SESSION_COOKIE)?.value);
+  if (session) {
+    const destination = getSafePiReturnPath(cookieStore.get(PI_RETURN_PATH_COOKIE)?.value) ?? "/pi/dashboard";
+    redirect(destination);
+  }
+
   return (
     <main className="cybertrust-shell ct-landing">
       <header className="cybertrust-topbar ct-landing-topbar">
