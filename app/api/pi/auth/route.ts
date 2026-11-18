@@ -172,7 +172,7 @@ export async function GET(request: NextRequest) {
         .eq("pi_uid", session.uid),
       supabase
         .from("cybertrust_pi_simulation_attempts")
-        .select("scenario_id")
+        .select("scenario_id,scenario_category")
         .eq("pi_uid", session.uid)
         .eq("status", "completed"),
       supabase
