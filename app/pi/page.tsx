@@ -207,18 +207,40 @@ export default function PiHomePage() {
         </div>
       </section>
 
-      <section className="ct-landing-why" id="why-cybertrust">
-        <div className="ct-landing-why-main">
+      <section className="ct-landing-trust" id="why-cybertrust" aria-labelledby="ct-trust-title">
+        <div className="ct-landing-trust-heading">
           <span className="ct-landing-eyebrow">WHY CYBERTRUST</span>
-          <h2>Cybersecurity knowledge that goes beyond theory.</h2>
-          <p>Knowing about threats is important. Knowing how to recognise them and respond safely is what makes the difference.</p>
-          <ul>
-            {benefits.map((benefit) => <li key={benefit}><CheckCircle2 size={17} />{benefit}</li>)}
-          </ul>
+          <h2 id="ct-trust-title">Build confidence through knowledge, practice and safer habits.</h2>
+          <p>Cybersecurity is not just about knowing the names of threats. It is about recognising warning signs, making informed decisions and knowing what to do next.</p>
         </div>
-        <div className="ct-landing-why-art" aria-hidden="true">
-          <div className="ct-landing-ring"><ShieldCheck size={66} /></div>
-          <span className="ct-landing-art-label">BUILT FOR SAFER DIGITAL DECISIONS</span>
+        <div className="ct-landing-trust-grid">
+          <article className="ct-landing-trust-card">
+            <span className="ct-landing-trust-icon"><BookOpen size={22} /></span>
+            <h3>Learn with structure</h3>
+            <p>Follow guided learning paths and practical lessons designed to build understanding step by step.</p>
+          </article>
+          <article className="ct-landing-trust-card">
+            <span className="ct-landing-trust-icon"><ScanEye size={22} /></span>
+            <h3>Practise real decisions</h3>
+            <p>Explore realistic security situations and practise identifying risks before deciding how to respond.</p>
+          </article>
+          <article className="ct-landing-trust-card">
+            <span className="ct-landing-trust-icon"><ShieldCheck size={22} /></span>
+            <h3>Put protection into action</h3>
+            <p>Use personal security reviews and learning activities to identify practical ways to strengthen your digital safety.</p>
+          </article>
+          <article className="ct-landing-trust-card">
+            <span className="ct-landing-trust-icon"><Activity size={22} /></span>
+            <h3>See your development</h3>
+            <p>Review your recorded progress, achievements and activity as you continue your CyberTrust journey.</p>
+          </article>
+        </div>
+        <div className="ct-landing-trust-note">
+          <span className="ct-landing-trust-note-icon"><LockKeyhole size={19} /></span>
+          <div>
+            <strong>Clear identity. Clear expectations.</strong>
+            <p>CyberTrust is developed by Verify Before You Trust Ltd. and offers Pi Network sign-in integration. It is an independent platform, not an official Pi Network security service or endorsement. CyberTrust will never ask you to disclose your wallet passphrase or private keys.</p>
+          </div>
         </div>
       </section>
 
