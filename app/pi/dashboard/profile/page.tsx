@@ -17,7 +17,6 @@ type Achievement = {
 type Activity = { id: string; activity_type: string; title: string; description: string | null; xp_earned: number; created_at: string };
 type Progress = {
   total_xp: number; current_level: number; lessons_started: number; lessons_completed: number;
-  challenges_attempted: number; challenges_completed: number; correct_challenges: number;
   simulations_completed: number; simulations_total: number; simulations_started: number;
   flags_found: number; current_streak: number; longest_streak: number; last_activity_at: string | null;
   modules_completed: number;
@@ -37,7 +36,6 @@ const nav = [
   { label: "My profile", href: "/pi/dashboard/profile", Icon: UserRound },
   { label: "Learning academy", href: "/pi/dashboard/academy", Icon: GraduationCap },
   { label: "Security centre", href: "/pi/dashboard/security", Icon: ShieldCheck },
-  { label: "Challenges", href: "/pi/dashboard/challenges", Icon: Zap },
   { label: "Pi activity", href: "/pi/dashboard/activity", Icon: Activity },
   { label: "Settings", href: "/pi/dashboard/settings", Icon: Settings },
 ];
@@ -87,7 +85,6 @@ export default function CyberTrustProfilePage() {
         profile: result.profile ?? null,
         progress: result.progress ?? {
           total_xp: 0, current_level: 1, lessons_started: 0, lessons_completed: 0,
-          challenges_attempted: 0, challenges_completed: 0, correct_challenges: 0,
           simulations_completed: 0, simulations_total: 0, simulations_started: 0, flags_found: 0, current_streak: 0, longest_streak: 0, last_activity_at: null, modules_completed: 0,
         },
         achievements: result.achievements ?? [],
@@ -105,8 +102,6 @@ export default function CyberTrustProfilePage() {
   const stats = useMemo(() => {
     if (!data) return null;
     const p = data.progress;
-    const challengeRate = p.challenges_attempted > 0
-      ? Math.round((p.correct_challenges / p.challenges_attempted) * 100) : 0;
     const lessonRate = p.lessons_started > 0
       ? Math.min(100, Math.round((p.lessons_completed / p.lessons_started) * 100)) : 0;
     const levelIndex = Math.max(0, Math.min(LEVEL_XP_THRESHOLDS.length - 1, p.current_level - 1));
@@ -115,7 +110,7 @@ export default function CyberTrustProfilePage() {
     const maxLevelReached = nextThreshold === undefined;
     const xpPerLevel = maxLevelReached ? 1 : nextThreshold - currentThreshold;
     const xpInLevel = maxLevelReached ? 1 : Math.max(0, Math.min(xpPerLevel, p.total_xp - currentThreshold));
-    return { challengeRate, lessonRate, xpPerLevel, xpInLevel, xpRemaining: maxLevelReached ? 0 : xpPerLevel - xpInLevel, maxLevelReached };
+    return { lessonRate, xpPerLevel, xpInLevel, xpRemaining: maxLevelReached ? 0 : xpPerLevel - xpInLevel, maxLevelReached };
   }, [data]);
 
   async function copyUid() {
@@ -188,9 +183,8 @@ export default function CyberTrustProfilePage() {
             <div className="ct-profile-section-title"><div><span className="ct-eyebrow">YOUR LEARNING JOURNEY</span><h2>Learning progress</h2></div><Link href="/pi/dashboard/academy">Open academy →</Link></div>
             <div className="ct-learning-progress-row"><div><span>Lessons completed</span><strong>{progress.lessons_completed} / {progress.lessons_started || 0}</strong></div><div className="ct-learning-track"><span style={{ width: stats.lessonRate + "%" }} /></div><small>{stats.lessonRate}%</small></div>
             <div className="ct-learning-progress-row"><div><span>Modules completed</span><strong>{progress.modules_completed}</strong></div><div className="ct-learning-track"><span style={{ width: Math.min(100, (progress.modules_completed / 40) * 100) + "%" }} /></div><small>{Math.round((progress.modules_completed / 40) * 100)}%</small></div>
-            <div className="ct-learning-progress-row"><div><span>Challenge accuracy</span><strong>{progress.correct_challenges} / {progress.challenges_attempted} correct</strong></div><div className="ct-learning-track violet"><span style={{ width: stats.challengeRate + "%" }} /></div><small>{stats.challengeRate}%</small></div>
             <div className="ct-learning-progress-row"><div><span>Simulations completed</span><strong>{progress.simulations_completed.toLocaleString()} / {progress.simulations_started.toLocaleString()}</strong></div><div className="ct-learning-track"><span style={{ width: (progress.simulations_started > 0 ? Math.min(100, (progress.simulations_completed / progress.simulations_started) * 100) : 0) + "%" }} /></div><small>{progress.simulations_started > 0 ? Math.round((progress.simulations_completed / progress.simulations_started) * 100) : 0}%</small></div>
-            <p className="ct-profile-data-note">Your progress updates as completed lessons, challenge results and simulation completions are recorded.</p>
+            <p className="ct-profile-data-note">Your progress updates as completed lessons, security assessments and simulation completions are recorded.</p>
           </section>
 
           <section className="ct-profile-section-v2">
@@ -198,12 +192,12 @@ export default function CyberTrustProfilePage() {
             {earnedCount ? <div className="ct-achievement-grid">{achievements.filter((item) => item.achievement).map((item) => {
               const badge = item.achievement!;
               return <article className={"ct-achievement-card rarity-" + badge.rarity} key={badge.id}><div className="ct-achievement-icon">{badgeIcon(badge.icon)}</div><strong>{badge.title}</strong><span>{badge.rarity.toUpperCase()}</span><small>Earned {formatDate(item.earned_at)}</small></article>;
-            })}</div> : <div className="ct-empty-achievements"><span>✧</span><div><strong>Your achievement locker is ready</strong><p>Complete lessons, security challenges and head-to-head competitions to earn your first badge. Your achievements will appear here automatically.</p></div></div>}
+            })}</div> : <div className="ct-empty-achievements"><span>✧</span><div><strong>Your achievement locker is ready</strong><p>Complete lessons, security assessments, simulations and head-to-head competitions to earn your first badge. Your achievements will appear here automatically.</p></div></div>}
           </section>
 
           <section className="ct-profile-section-v2">
             <div className="ct-profile-section-title"><div><span className="ct-eyebrow">RECENT ACTIVITY</span><h2>Your activity timeline</h2></div><Link href="/pi/dashboard/activity">View all →</Link></div>
-            {activity.length ? <div className="ct-activity-list">{activity.map((item) => <article className="ct-activity-item" key={item.id}><span className="ct-activity-dot">•</span><div><strong>{item.title}</strong><p>{item.description || item.activity_type}</p><small>{formatRelative(item.created_at)}</small></div>{item.xp_earned > 0 && <b>+{item.xp_earned} XP</b>}</article>)}</div> : <div className="ct-empty-activity"><span>◷</span><div><strong>Your journey starts here</strong><p>When you complete a lesson, challenge or security exercise, your activity will be recorded here.</p></div></div>}
+            {activity.length ? <div className="ct-activity-list">{activity.map((item) => <article className="ct-activity-item" key={item.id}><span className="ct-activity-dot">•</span><div><strong>{item.title}</strong><p>{item.description || item.activity_type}</p><small>{formatRelative(item.created_at)}</small></div>{item.xp_earned > 0 && <b>+{item.xp_earned} XP</b>}</article>)}</div> : <div className="ct-empty-activity"><span>◷</span><div><strong>Your journey starts here</strong><p>When you complete a lesson, security assessment or simulation, your activity will be recorded here.</p></div></div>}
           </section>
 
           <section className="ct-profile-section-v2">
