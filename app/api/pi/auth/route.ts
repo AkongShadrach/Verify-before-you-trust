@@ -1,12 +1,11 @@
-import { createHmac, timingSafeEqual } from "node:crypto";
+import { createHmac } from "node:crypto";
+import { PI_SESSION_COOKIE, PI_PI_SIGNED_OUT_COOKIE, readPiSession } from "@/lib/pi/session";
 import { createClient } from "@supabase/supabase-js";
 import { CYBERTRUST_STARTER_SCENARIOS } from "@/lib/cybertrust-simulations/starter-scenarios";
 import { NextRequest, NextResponse } from "next/server";
 
 export const runtime = "nodejs";
 
-const COOKIE_NAME = "cybertrust_pi_session";
-const SIGNED_OUT_COOKIE = "cybertrust_pi_signed_out";
 const SESSION_SECONDS = 60 * 60 * 24 * 7;
 
 type PiUser = { uid: string; username: string };
@@ -34,31 +33,6 @@ function createSession(user: PiUser) {
   return encoded + "." + sign(encoded, getSessionSecret());
 }
 
-function readSession(value?: string): SessionPayload | null {
-  if (!value) return null;
-  try {
-    const [encoded, signature] = value.split(".");
-    if (!encoded || !signature) return null;
-    const expected = sign(encoded, getSessionSecret());
-    const actualBuffer = Buffer.from(signature);
-    const expectedBuffer = Buffer.from(expected);
-    if (
-      actualBuffer.length !== expectedBuffer.length ||
-      !timingSafeEqual(actualBuffer, expectedBuffer)
-    ) return null;
-
-    const payload = JSON.parse(Buffer.from(encoded, "base64url").toString("utf8")) as SessionPayload;
-    if (
-      typeof payload.uid !== "string" ||
-      typeof payload.username !== "string" ||
-      typeof payload.exp !== "number" ||
-      payload.exp <= Math.floor(Date.now() / 1000)
-    ) return null;
-    return payload;
-  } catch {
-    return null;
-  }
-}
 
 function getSupabaseAdmin() {
   const url = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -118,7 +92,7 @@ async function upsertPiProfile(user: PiUser) {
 }
 
 function setSessionCookie(response: NextResponse, value: string) {
-  response.cookies.set(COOKIE_NAME, value, {
+  response.cookies.set(PI_SESSION_COOKIE, value, {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
     sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
@@ -131,14 +105,14 @@ export async function GET(request: NextRequest) {
   try {
     // A deliberate logout must win over any stale session cookie retained by
     // an embedded browser. Only a fresh, explicit Pi sign-in clears this marker.
-    if (request.cookies.get(SIGNED_OUT_COOKIE)?.value === "1") {
+    if (request.cookies.get(PI_SIGNED_OUT_COOKIE)?.value === "1") {
       const response = NextResponse.json({ authenticated: false, diagnostic: "explicitly_signed_out" });
       response.headers.set("Cache-Control", "no-store");
       return response;
     }
 
-    const cookieValue = request.cookies.get(COOKIE_NAME)?.value;
-    const session = readSession(cookieValue);
+    const cookieValue = request.cookies.get(PI_SESSION_COOKIE)?.value;
+    const session = readPiSession(cookieValue);
     if (!session) {
       const response = NextResponse.json({
         authenticated: false,
@@ -320,7 +294,7 @@ export async function POST(request: NextRequest) {
     });
     response.headers.set("Cache-Control", "no-store");
     setSessionCookie(response, cookieValue);
-    response.cookies.set(SIGNED_OUT_COOKIE, "", {
+    response.cookies.set(PI_SIGNED_OUT_COOKIE, "", {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
       sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
@@ -368,12 +342,12 @@ export async function DELETE() {
 
   // Expire the app session and set an explicit signed-out marker. This prevents
   // the landing page from restoring a stale cookie and silently signing back in.
-  response.cookies.set(COOKIE_NAME, "", {
+  response.cookies.set(PI_SESSION_COOKIE, "", {
     ...cookieOptions,
     maxAge: 0,
     expires: new Date(0),
   });
-  response.cookies.set(SIGNED_OUT_COOKIE, "1", {
+  response.cookies.set(PI_SIGNED_OUT_COOKIE, "1", {
     ...cookieOptions,
     maxAge: 60 * 60 * 24 * 365,
   });
