@@ -1,6 +1,6 @@
 import "./pi.css";
 import PiSdkProvider from "@/components/pi/PiSdkProvider";
-import { ShieldCheck, Wallet, ScanEye, GraduationCap, BookOpen, Trophy, LockKeyhole, CheckCircle2, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ShieldCheck, Wallet, ScanEye, GraduationCap, BookOpen, Trophy, LockKeyhole, CheckCircle2, ArrowRight, ArrowUpRight, Compass, UsersRound, Stethoscope } from "lucide-react";
 import Image from "next/image";
 
 export const metadata = {
@@ -110,6 +110,60 @@ export default function PiHomePage() {
             );
           })}
         </div>
+      </section>
+
+
+      <section className="ct-landing-ecosystem" aria-labelledby="ct-ecosystem-title">
+        <div className="ct-landing-section-head">
+          <span className="ct-landing-eyebrow">ONE CONNECTED EXPERIENCE</span>
+          <h2 id="ct-ecosystem-title">Explore the CyberTrust ecosystem.</h2>
+          <p>Move beyond reading about cybersecurity. Learn, practise, assess your protection and grow alongside a community.</p>
+        </div>
+        <div className="ct-landing-ecosystem-grid">
+          <a className="ct-landing-ecosystem-card ct-ecosystem-academy" href="/pi/dashboard/academy">
+            <span className="ct-landing-ecosystem-icon"><BookOpen size={23} /></span>
+            <span className="ct-landing-ecosystem-kicker">STRUCTURED LEARNING</span>
+            <h3>Learning Academy</h3>
+            <p>Build your knowledge through guided learning paths, practical lessons and knowledge checks.</p>
+            <span className="ct-landing-ecosystem-link">Explore learning <ArrowUpRight size={16} /></span>
+          </a>
+          <a className="ct-landing-ecosystem-card ct-ecosystem-simulations" href="/pi/dashboard/simulations">
+            <span className="ct-landing-ecosystem-icon"><ScanEye size={23} /></span>
+            <span className="ct-landing-ecosystem-kicker">PRACTISE YOUR DECISIONS</span>
+            <h3>Security Simulations</h3>
+            <p>Work through realistic scenarios, evaluate risks and practise choosing safer responses.</p>
+            <span className="ct-landing-ecosystem-link">Enter simulations <ArrowUpRight size={16} /></span>
+          </a>
+          <a className="ct-landing-ecosystem-card ct-ecosystem-adventure" href="/pi/dashboard/adventure">
+            <span className="ct-landing-ecosystem-icon"><Compass size={23} /></span>
+            <span className="ct-landing-ecosystem-kicker">IMMERSIVE MISSIONS</span>
+            <h3>Security Adventure</h3>
+            <p>Take on mission-based experiences that turn cybersecurity decisions into an interactive journey.</p>
+            <span className="ct-landing-ecosystem-link">Start an adventure <ArrowUpRight size={16} /></span>
+          </a>
+          <a className="ct-landing-ecosystem-card ct-ecosystem-clinic" href="/pi/dashboard/security/personal">
+            <span className="ct-landing-ecosystem-icon"><Stethoscope size={23} /></span>
+            <span className="ct-landing-ecosystem-kicker">PERSONAL PROTECTION</span>
+            <h3>Personal Security Clinic</h3>
+            <p>Review important areas of your digital safety and identify practical steps to strengthen your protection.</p>
+            <span className="ct-landing-ecosystem-link">Visit the clinic <ArrowUpRight size={16} /></span>
+          </a>
+          <a className="ct-landing-ecosystem-card ct-ecosystem-competition" href="/pi/dashboard/competition">
+            <span className="ct-landing-ecosystem-icon"><Trophy size={23} /></span>
+            <span className="ct-landing-ecosystem-kicker">CHALLENGE YOURSELF</span>
+            <h3>Competitions</h3>
+            <p>Test your knowledge, take part in challenges and compete with other learners and communities.</p>
+            <span className="ct-landing-ecosystem-link">Explore competitions <ArrowUpRight size={16} /></span>
+          </a>
+          <a className="ct-landing-ecosystem-card ct-ecosystem-community" href="/pi/dashboard/community">
+            <span className="ct-landing-ecosystem-icon"><UsersRound size={23} /></span>
+            <span className="ct-landing-ecosystem-kicker">LEARN TOGETHER</span>
+            <h3>Pioneer Community</h3>
+            <p>Connect with fellow Pioneers, exchange knowledge and take part in a growing security-minded community.</p>
+            <span className="ct-landing-ecosystem-link">Meet the community <ArrowUpRight size={16} /></span>
+          </a>
+        </div>
+        <p className="ct-landing-ecosystem-note"><LockKeyhole size={14} /> Sign in with Pi to access your personalised CyberTrust experience.</p>
       </section>
 
       <section className="ct-landing-why" id="why-cybertrust">
