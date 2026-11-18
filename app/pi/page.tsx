@@ -1,6 +1,6 @@
 import "./pi.css";
 import PiSdkProvider from "@/components/pi/PiSdkProvider";
-import { ShieldCheck, Wallet, ScanEye, GraduationCap, BookOpen, Trophy, LockKeyhole, CheckCircle2, ArrowRight, ArrowUpRight, Compass, UsersRound, Stethoscope } from "lucide-react";
+import { ShieldCheck, Wallet, ScanEye, GraduationCap, BookOpen, Trophy, LockKeyhole, CheckCircle2, ArrowRight, ArrowUpRight, Compass, UsersRound, Stethoscope, Zap, Award, Activity, TrendingUp } from "lucide-react";
 import Image from "next/image";
 
 export const metadata = {
@@ -164,6 +164,47 @@ export default function PiHomePage() {
           </a>
         </div>
         <p className="ct-landing-ecosystem-note"><LockKeyhole size={14} /> Sign in with Pi to access your personalised CyberTrust experience.</p>
+      </section>
+
+
+      <section className="ct-landing-progress" aria-labelledby="ct-progress-title">
+        <div className="ct-landing-progress-intro">
+          <span className="ct-landing-eyebrow">MAKE EVERY STEP COUNT</span>
+          <h2 id="ct-progress-title">See your progress. Celebrate your growth.</h2>
+          <p>CyberTrust brings your learning and security activities together, so you can recognise what you have achieved and see where to grow next.</p>
+          <a className="ct-landing-progress-cta" href="/pi/dashboard/profile">Explore your progress <ArrowUpRight size={16} /></a>
+        </div>
+        <div className="ct-landing-progress-grid">
+          <article className="ct-landing-progress-card ct-progress-xp">
+            <span className="ct-landing-progress-icon"><Zap size={22} /></span>
+            <span className="ct-landing-progress-kicker">EXPERIENCE & LEVELS</span>
+            <h3>Build momentum</h3>
+            <p>Follow your experience points and level progression as you take part in eligible CyberTrust activities.</p>
+          </article>
+          <article className="ct-landing-progress-card ct-progress-learning">
+            <span className="ct-landing-progress-icon"><TrendingUp size={22} /></span>
+            <span className="ct-landing-progress-kicker">LEARNING MILESTONES</span>
+            <h3>Measure what you complete</h3>
+            <p>Keep track of completed lessons and simulations, and monitor your progress through your learning journey.</p>
+          </article>
+          <article className="ct-landing-progress-card ct-progress-streak">
+            <span className="ct-landing-progress-icon"><Activity size={22} /></span>
+            <span className="ct-landing-progress-kicker">CONSISTENCY</span>
+            <h3>Build safer habits</h3>
+            <p>See your current activity streak and your personal best as you keep showing up to learn and practise.</p>
+          </article>
+          <article className="ct-landing-progress-card ct-progress-achievements">
+            <span className="ct-landing-progress-icon"><Award size={22} /></span>
+            <span className="ct-landing-progress-kicker">ACHIEVEMENTS</span>
+            <h3>Recognise your effort</h3>
+            <p>Unlock achievements through supported learning, challenges and participation across CyberTrust.</p>
+          </article>
+        </div>
+        <div className="ct-landing-progress-footer">
+          <span><ShieldCheck size={16} /> Your dashboard reflects your own recorded activity.</span>
+          <a href="/pi/dashboard/security/progress">View security progress <ArrowRight size={15} /></a>
+          <a href="/pi/dashboard/activity">See activity history <ArrowRight size={15} /></a>
+        </div>
       </section>
 
       <section className="ct-landing-why" id="why-cybertrust">
