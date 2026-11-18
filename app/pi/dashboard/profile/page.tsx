@@ -5,7 +5,7 @@ import Link from "next/link";
 import CyberTrustNavigation from "@/components/pi/CyberTrustNavigation";
 import CyberTrustLoading from "@/components/pi/CyberTrustLoading";
 import { useRouter } from "next/navigation";
-import { LayoutDashboard, UserRound, GraduationCap, ShieldCheck, Zap, Activity, Settings, FlaskConical } from "lucide-react";
+import { LayoutDashboard, UserRound, GraduationCap, ShieldCheck, Activity, Settings, FlaskConical, Gamepad2 } from "lucide-react";
 
 type Achievement = {
   earned_at: string;
@@ -17,7 +17,7 @@ type Achievement = {
 type Activity = { id: string; activity_type: string; title: string; description: string | null; xp_earned: number; created_at: string };
 type Progress = {
   total_xp: number; current_level: number; lessons_started: number; lessons_completed: number;
-  simulations_completed: number; simulations_total: number; simulations_started: number;
+  simulations_completed: number; simulations_total: number; simulations_started: number; adventure_episodes_completed: number;
   flags_found: number; current_streak: number; longest_streak: number; last_activity_at: string | null;
   modules_completed: number;
 };
@@ -85,7 +85,7 @@ export default function CyberTrustProfilePage() {
         profile: result.profile ?? null,
         progress: result.progress ?? {
           total_xp: 0, current_level: 1, lessons_started: 0, lessons_completed: 0,
-          simulations_completed: 0, simulations_total: 0, simulations_started: 0, flags_found: 0, current_streak: 0, longest_streak: 0, last_activity_at: null, modules_completed: 0,
+          simulations_completed: 0, simulations_total: 0, simulations_started: 0, adventure_episodes_completed: 0, flags_found: 0, current_streak: 0, longest_streak: 0, last_activity_at: null, modules_completed: 0,
         },
         achievements: result.achievements ?? [],
         activity: result.activity ?? [],
@@ -170,7 +170,7 @@ export default function CyberTrustProfilePage() {
             <article className="ct-profile-stat-card stat-teal"><span className="ct-stat-icon">◎</span><strong>{progress.lessons_completed}</strong><span>LESSONS COMPLETED</span><small>{progress.lessons_started} started</small></article>
             <article className="ct-profile-stat-card stat-violet"><span className="ct-stat-icon"><FlaskConical size={26} strokeWidth={2} aria-hidden="true" /></span><strong>{progress.simulations_completed}</strong><span>SIMULATIONS COMPLETED</span><small>{progress.simulations_started.toLocaleString()} started</small></article>
             <article className="ct-profile-stat-card stat-gold"><span className="ct-stat-icon">♨</span><strong>{progress.current_streak}</strong><span>DAY STREAK</span><small>Best: {progress.longest_streak} days</small></article>
-            <article className="ct-profile-stat-card stat-blue"><span className="ct-stat-icon">⚑</span><strong>{progress.flags_found}</strong><span>FLAGS FOUND</span><small>Security exercises</small></article>
+            <article className="ct-profile-stat-card stat-blue"><span className="ct-stat-icon"><Gamepad2 size={26} strokeWidth={2} aria-hidden="true" /></span><strong>{progress.adventure_episodes_completed}</strong><span>ADVENTURE EPISODES</span><small>Successfully completed</small></article>
           </section>
 
           <section className="ct-profile-progress-card">
