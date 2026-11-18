@@ -1610,7 +1610,7 @@
 .ct-overview-performance,.ct-overview-workspace{margin-top:34px}.ct-overview-section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px}
 .ct-overview-section-head h2{margin:7px 0 5px;color:#f0f5f7;font-size:22px;font-weight:850;letter-spacing:-.035em}.ct-overview-section-head p{margin:0;color:#9eb3bf;font-size:12px;line-height:1.65}
 .ct-overview-text-link{display:inline-flex;align-items:center;gap:8px;flex:0 0 auto;padding-bottom:3px;color:#82dcd2;text-decoration:none;font-size:11px;font-weight:800}
-.ct-overview-metrics{display:grid;grid-template-columns:1.15fr repeat(3,minmax(0,1fr));gap:12px;margin-top:17px}
+.ct-overview-metrics{display:grid;grid-template-columns:1.05fr repeat(4,minmax(0,1fr));gap:12px;margin-top:17px}
 .ct-overview-xp-card,.ct-overview-metric-card{min-width:0;min-height:158px;padding:17px;border:1px solid var(--ov-line);border-radius:12px;background:linear-gradient(145deg,#102a39,#0b202d);text-decoration:none}
 .ct-overview-xp-card{border-color:rgba(231,189,112,.25);background:radial-gradient(circle at 100% 0%,rgba(231,189,112,.1),transparent 45%),linear-gradient(145deg,#172b37,#0d202c)}
 .ct-overview-metric-top{display:flex;align-items:center;justify-content:space-between;gap:10px}.ct-overview-metric-icon{width:37px;height:37px;display:grid;place-items:center;border:1px solid rgba(101,209,197,.2);border-radius:9px;background:rgba(101,209,197,.09);color:#78d8ce}
