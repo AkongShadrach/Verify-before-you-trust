@@ -187,6 +187,7 @@ export default function PiSdkProvider() {
       } catch {
         // The server-side signed-out marker remains authoritative.
       }
+      document.cookie = `${RETURN_PATH_KEY}=; Path=/; Max-Age=0; SameSite=Lax`;
       setSession(null);
       setMessage("You have signed out of CyberTrust. Sign in with Pi whenever you are ready.");
     } catch (error) {
