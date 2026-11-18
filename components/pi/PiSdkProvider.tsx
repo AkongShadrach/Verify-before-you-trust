@@ -205,13 +205,11 @@ export default function PiSdkProvider() {
         onError={() => setStatus("error")}
       />
       <div className="pi-auth-controls">
-        <span className="pi-sdk-status" role="status" aria-live="polite">
-          {status === "ready"
-            ? "Pi SDK initialized"
-            : status === "error"
-              ? "Pi SDK could not be initialized. Open this page in Pi Browser and try again."
-              : "Loading Pi development tools…"}
-        </span>
+        {status === "error" && (
+          <span className="pi-sdk-status" role="alert">
+            Pi sign-in could not be loaded. Open this page in Pi Browser and try again.
+          </span>
+        )}
         {session ? (
           <div className="pi-authenticated">
             <p className="pi-auth-welcome">Signed in as <strong>{session.username}</strong></p>
