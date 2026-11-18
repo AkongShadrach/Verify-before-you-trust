@@ -1503,3 +1503,38 @@
  .ct-landing-ecosystem-link{padding-top:14px}
  .ct-landing-ecosystem-note{align-items:flex-start;line-height:1.55}
 }
+
+
+/* CyberTrust landing — learner progress and achievement showcase */
+.ct-landing-progress{display:grid;grid-template-columns:minmax(245px,.82fr) minmax(0,1.65fr);gap:26px 42px;align-items:center;margin-top:78px;padding:clamp(23px,3.5vw,42px);border:1px solid rgba(120,166,190,.2);border-radius:20px;background:radial-gradient(ellipse at 0 0,rgba(83,198,189,.1),transparent 46%),linear-gradient(145deg,#0d2635,#091c29)}
+.ct-landing-progress-intro h2{max-width:440px;margin:13px 0 12px;color:#f4f8fa;font-size:clamp(1.8rem,3.5vw,2.65rem);line-height:1.13;letter-spacing:-.05em}
+.ct-landing-progress-intro>p{max-width:440px;margin:0;color:#9db2c0;font-size:.84rem;line-height:1.8}
+.ct-landing-progress-cta{display:inline-flex;align-items:center;gap:8px;margin-top:22px;color:#8ce2d6;text-decoration:none;font-size:.76rem;font-weight:850}
+.ct-landing-progress-cta:hover{color:#c2fff5}
+.ct-landing-progress-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ct-landing-progress-card{min-height:178px;padding:18px;border:1px solid rgba(120,166,190,.16);border-radius:14px;background:rgba(255,255,255,.035)}
+.ct-landing-progress-icon{width:40px;height:40px;display:grid;place-items:center;border:1px solid rgba(112,213,202,.24);border-radius:11px;background:rgba(83,198,189,.09);color:#80ded4}
+.ct-landing-progress-kicker{display:block;margin-top:14px;color:#78d8ce;font-size:.55rem;font-weight:900;letter-spacing:.13em}
+.ct-landing-progress-card h3{margin:6px 0 6px;color:#f4f8fa;font-size:.96rem;letter-spacing:-.02em}
+.ct-landing-progress-card p{margin:0;color:#9db2c0;font-size:.72rem;line-height:1.65}
+.ct-progress-learning .ct-landing-progress-icon{border-color:rgba(170,154,255,.25);background:rgba(151,129,255,.1);color:#b8aaff}
+.ct-progress-learning .ct-landing-progress-kicker{color:#b8aaff}
+.ct-progress-streak .ct-landing-progress-icon{border-color:rgba(231,189,112,.25);background:rgba(231,189,112,.09);color:#e9c77f}
+.ct-progress-streak .ct-landing-progress-kicker{color:#e9c77f}
+.ct-progress-achievements .ct-landing-progress-icon{border-color:rgba(170,154,255,.25);background:rgba(151,129,255,.1);color:#b8aaff}
+.ct-progress-achievements .ct-landing-progress-kicker{color:#b8aaff}
+.ct-landing-progress-footer{grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:13px 24px;padding-top:17px;border-top:1px solid rgba(120,166,190,.14)}
+.ct-landing-progress-footer>span,.ct-landing-progress-footer>a{display:inline-flex;align-items:center;gap:7px;color:#8fa9b8;font-size:.68rem}
+.ct-landing-progress-footer>span{margin-right:auto}
+.ct-landing-progress-footer>span svg{color:#7bd9d0}
+.ct-landing-progress-footer>a{color:#9ce4db;text-decoration:none;font-weight:800}
+.ct-landing-progress-footer>a:hover{color:#d0fff7}
+@media(max-width:900px){.ct-landing-progress{grid-template-columns:1fr;gap:24px}.ct-landing-progress-intro h2,.ct-landing-progress-intro>p{max-width:650px}}
+@media(max-width:680px){
+ .ct-landing-progress{margin-top:48px;padding:21px 17px;border-radius:16px}
+ .ct-landing-progress-grid{grid-template-columns:1fr;gap:9px}
+ .ct-landing-progress-card{min-height:0;padding:16px}
+ .ct-landing-progress-card p{font-size:.76rem}
+ .ct-landing-progress-footer{align-items:flex-start;flex-direction:column;gap:12px}
+ .ct-landing-progress-footer>span{margin:0;line-height:1.5}
+}
