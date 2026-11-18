@@ -31,6 +31,9 @@ export default function PiSdkProvider() {
   const router = useRouter();
   const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
   const [session, setSession] = useState<AuthSession | null>(null);
+  // Keep the public landing page covered until the existing session check decides
+  // whether this visitor should see the landing page or return to the workspace.
+  const [sessionCheckPending, setSessionCheckPending] = useState(true);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
 
@@ -49,7 +52,10 @@ export default function PiSdkProvider() {
 
     try {
       const response = await fetch("/api/pi/auth", { method: "GET", cache: "no-store", credentials: "same-origin" });
-      if (!response.ok) return;
+      if (!response.ok) {
+        setSessionCheckPending(false);
+        return;
+      }
       const data = await response.json();
       if (data.authenticated && data.user) {
         setSession(data.user);
@@ -65,9 +71,11 @@ export default function PiSdkProvider() {
         router.replace(destination);
       } else {
         setSession(null);
+        setSessionCheckPending(false);
       }
     } catch {
       setMessage("We could not check your CyberTrust session. Please try again.");
+      setSessionCheckPending(false);
     }
   }, [router]);
 
@@ -199,6 +207,36 @@ export default function PiSdkProvider() {
 
   return (
     <>
+      {sessionCheckPending && (
+        <div
+          role="status"
+          aria-live="polite"
+          aria-label="Restoring your CyberTrust session"
+          style={{
+            position: "fixed",
+            inset: 0,
+            zIndex: 99999,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            flexDirection: "column",
+            gap: 16,
+            padding: 24,
+            background: "#061722",
+            color: "#F4F8FA",
+            textAlign: "center",
+          }}
+        >
+          <div style={{ fontSize: 13, fontWeight: 800, letterSpacing: "0.2em", color: "#65D3C7" }}>
+            CYBERTRUST
+          </div>
+          <div style={{ fontSize: 25, fontWeight: 800 }}>Restoring your workspace</div>
+          <div style={{ fontSize: 14, color: "#A9BEC8" }}>Checking your secure Pi session…</div>
+          <div style={{ width: "min(280px, 78vw)", height: 5, borderRadius: 99, background: "#183443", overflow: "hidden" }}>
+            <div style={{ width: "45%", height: "100%", borderRadius: 99, background: "#4CC4B8" }} />
+          </div>
+        </div>
+      )}
       <Script
         src="https://sdk.minepi.com/pi-sdk.js"
         strategy="afterInteractive"
