@@ -60,6 +60,7 @@ export async function GET(request: NextRequest) {
       matchResult,
       achievementResult,
       membershipResult,
+      invitationResult,
     ] = await Promise.all([
       client.from("cybertrust_pi_activity")
         .select("id,activity_type,title,description,xp_earned,metadata,created_at")
@@ -82,9 +83,13 @@ export async function GET(request: NextRequest) {
         .eq("pi_uid", session.uid).order("earned_at", { ascending: false }).limit(fetchLimit),
       client.from("cybertrust_pi_competition_community_members")
         .select("community_id").eq("pi_uid", session.uid),
+      client.from("cybertrust_pi_competition_invitations")
+        .select("id,inviter_pi_uid,invitee_pi_uid,status,created_at,responded_at")
+        .or(`inviter_pi_uid.eq.${session.uid},invitee_pi_uid.eq.${session.uid}`)
+        .order("created_at", { ascending: false }).limit(fetchLimit),
     ]);
 
-    for (const result of [activityResult, personalResult, businessResult, simulationResult, matchResult, achievementResult, membershipResult]) {
+    for (const result of [activityResult, personalResult, businessResult, simulationResult, matchResult, achievementResult, membershipResult, invitationResult]) {
       if (result.error) throw result.error;
     }
 
@@ -159,6 +164,21 @@ export async function GET(request: NextRequest) {
       });
     }
 
+    for (const invitation of invitationResult.data ?? []) {
+      const sent = invitation.inviter_pi_uid === session.uid;
+      rows.push({
+        id: `competition-invitation:${invitation.id}`,
+        activity_type: "competition_invitation",
+        title: sent
+          ? `Competition invitation ${invitation.status}`
+          : `Competition invitation ${invitation.status}`,
+        description: sent ? "You invited another CyberTrust Pioneer to compete." : "You received an invitation to a CyberTrust competition.",
+        xp_earned: 0,
+        metadata: { invitation_id: invitation.id, status: invitation.status, direction: sent ? "sent" : "received" },
+        created_at: invitation.responded_at || invitation.created_at,
+      });
+    }
+
     for (const match of matchResult.data ?? []) {
       const isCompleted = match.status === "completed";
       const won = isCompleted && match.winner_pi_uid === session.uid;
@@ -214,7 +234,7 @@ export async function GET(request: NextRequest) {
       }
       const { data: communityEvents, error: eventError } = await client
         .from("cybertrust_pi_competition_community_events")
-        .select("id,community_id,title,description,status,starts_at,ends_at,created_at")
+        .select("id,community_id,title,description,status,starts_at,ends_at,created_at,created_by_pi_uid")
         .or(`community_id.in.(${communityIds.join(",")}),created_by_pi_uid.eq.${session.uid}`)
         .order("created_at", { ascending: false }).limit(fetchLimit);
       if (eventError) throw eventError;
@@ -226,7 +246,7 @@ export async function GET(request: NextRequest) {
       if (participationError) throw participationError;
       for (const event of communityEvents ?? []) {
         const joined = (eventParticipations ?? []).find((item) => item.event_id === event.id);
-        const createdByUser = (membershipResult.data ?? []).some((member) => member.community_id === event.community_id);
+        const createdByUser = event.created_by_pi_uid === session.uid;
         if (!joined && !createdByUser) continue;
         joinedEventIds.add(event.id);
         rows.push({
