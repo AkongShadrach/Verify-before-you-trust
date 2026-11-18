@@ -16,7 +16,6 @@ const navItems = [
   { label: "My profile", href: "/pi/dashboard/profile", Icon: UserRound },
   { label: "Learning academy", href: "/pi/dashboard/academy", Icon: GraduationCap },
   { label: "Security centre", href: "/pi/dashboard/security", Icon: ShieldCheck },
-  { label: "Challenges", href: "/pi/dashboard/challenges", Icon: Zap },
   { label: "Pi activity", href: "/pi/dashboard/activity", Icon: Activity },
   { label: "Settings", href: "/pi/dashboard/settings", Icon: Settings },
 ];
@@ -109,7 +108,6 @@ export default function CyberTrustDashboardPage() {
   const completedAchievements = achievements.filter((item) => item.achievement).slice(0, 3);
   const metricCards = [
     { label: "Lessons completed", value: progress?.lessons_completed ?? 0, detail: (progress?.lessons_started ?? 0) + " started", icon: GraduationCap, tone: "teal", href: "/pi/dashboard/academy" },
-    { label: "Challenges completed", value: progress?.challenges_completed ?? 0, detail: (progress?.challenges_attempted ?? 0) + " attempted", icon: Zap, tone: "gold", href: "/pi/dashboard/challenges" },
     { label: "Simulations completed", value: progress?.simulations_completed ?? 0, detail: (progress?.simulations_started ?? 0) + " started", icon: FlaskConical, tone: "blue", href: "/pi/dashboard/simulations" },
   ];
   return (
@@ -170,8 +168,7 @@ export default function CyberTrustDashboardPage() {
               <Link href="/pi/dashboard/academy" className="ct-overview-module module-academy"><span className="ct-overview-module-index">02</span><span className="ct-overview-module-icon"><GraduationCap size={23} /></span><span className="ct-overview-module-kicker">LEARN & DEVELOP</span><strong>Learning Academy</strong><span className="ct-overview-module-description">Build structured knowledge across account protection, digital safety, fraud prevention and cryptocurrency security.</span><span className="ct-overview-module-link">Enter Learning Academy <b>→</b></span></Link>
               <Link href="/pi/dashboard/simulations" className="ct-overview-module module-simulation"><span className="ct-overview-module-index">03</span><span className="ct-overview-module-icon"><FlaskConical size={23} /></span><span className="ct-overview-module-kicker">INVESTIGATE & RESPOND</span><strong>Simulation Lab</strong><span className="ct-overview-module-description">Work through realistic threat scenarios, evaluate evidence and practise sound security decisions.</span><span className="ct-overview-module-link">Enter Simulation Lab <b>→</b></span></Link>
               <Link href="/pi/dashboard/adventure" className="ct-overview-module module-adventure"><span className="ct-overview-module-index">04</span><span className="ct-overview-module-icon"><Activity size={23} /></span><span className="ct-overview-module-kicker">APPLY & NAVIGATE</span><strong>Cyber Adventure</strong><span className="ct-overview-module-description">Apply your knowledge in guided missions involving real-world digital threats and incident decisions.</span><span className="ct-overview-module-link">Continue Adventure <b>→</b></span></Link>
-              <Link href="/pi/dashboard/challenges" className="ct-overview-module module-challenges"><span className="ct-overview-module-index">05</span><span className="ct-overview-module-icon"><Zap size={23} /></span><span className="ct-overview-module-kicker">TEST & IMPROVE</span><strong>Security Challenges</strong><span className="ct-overview-module-description">Test your ability to recognise suspicious activity and respond to common cybersecurity risks.</span><span className="ct-overview-module-link">Explore Challenges <b>→</b></span></Link>
-              <Link href="/pi/dashboard/competition" className="ct-overview-module module-competition"><span className="ct-overview-module-index">06</span><span className="ct-overview-module-icon"><Trophy size={23} /></span><span className="ct-overview-module-kicker">COLLABORATE & COMPETE</span><strong>Competition Centre</strong><span className="ct-overview-module-description">Participate in individual and community competitions, track matches and develop through collaboration.</span><span className="ct-overview-module-link">Open Competition Centre <b>→</b></span></Link>
+              <Link href="/pi/dashboard/competition" className="ct-overview-module module-competition"><span className="ct-overview-module-index">05</span><span className="ct-overview-module-icon"><Trophy size={23} /></span><span className="ct-overview-module-kicker">COLLABORATE & COMPETE</span><strong>Competition Centre</strong><span className="ct-overview-module-description">Participate in individual and community competitions, track matches and develop through collaboration.</span><span className="ct-overview-module-link">Open Competition Centre <b>→</b></span></Link>
             </div>
           </section>
           <section className="ct-overview-lower-grid">
