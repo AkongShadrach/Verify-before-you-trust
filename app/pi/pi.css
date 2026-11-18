@@ -1538,3 +1538,28 @@
  .ct-landing-progress-footer{align-items:flex-start;flex-direction:column;gap:12px}
  .ct-landing-progress-footer>span{margin:0;line-height:1.5}
 }
+
+
+/* CyberTrust landing — trust, purpose and platform credibility */
+.ct-landing-trust{margin-top:78px;scroll-margin-top:28px}
+.ct-landing-trust-heading{max-width:760px}
+.ct-landing-trust-heading h2{max-width:730px;margin:13px 0 12px;color:#f4f8fa;font-size:clamp(1.9rem,4vw,3rem);line-height:1.12;letter-spacing:-.055em}
+.ct-landing-trust-heading>p{max-width:680px;margin:0;color:#9db2c0;font-size:.88rem;line-height:1.8}
+.ct-landing-trust-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-top:29px}
+.ct-landing-trust-card{min-height:205px;padding:20px;border:1px solid rgba(120,166,190,.18);border-radius:15px;background:linear-gradient(145deg,#102a3a,#0a1e2b)}
+.ct-landing-trust-icon{width:43px;height:43px;display:grid;place-items:center;border:1px solid rgba(112,213,202,.25);border-radius:12px;background:rgba(83,198,189,.09);color:#80ded4}
+.ct-landing-trust-card h3{margin:19px 0 8px;color:#f2f7fa;font-size:.94rem;letter-spacing:-.02em}
+.ct-landing-trust-card p{margin:0;color:#9db2c0;font-size:.74rem;line-height:1.72}
+.ct-landing-trust-note{display:flex;align-items:flex-start;gap:14px;margin-top:17px;padding:19px 21px;border:1px solid rgba(231,189,112,.2);border-radius:14px;background:linear-gradient(110deg,rgba(231,189,112,.07),rgba(255,255,255,.018))}
+.ct-landing-trust-note-icon{width:39px;height:39px;flex:0 0 auto;display:grid;place-items:center;border:1px solid rgba(231,189,112,.25);border-radius:11px;color:#e9c77f}
+.ct-landing-trust-note strong{display:block;color:#f0d79f;font-size:.8rem}
+.ct-landing-trust-note p{margin:6px 0 0;color:#aabac4;font-size:.72rem;line-height:1.75}
+@media(max-width:950px){.ct-landing-trust-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){
+ .ct-landing-trust{margin-top:49px}
+ .ct-landing-trust-grid{grid-template-columns:1fr;gap:9px;margin-top:20px}
+ .ct-landing-trust-card{min-height:0;padding:17px}
+ .ct-landing-trust-card h3{margin-top:13px}
+ .ct-landing-trust-note{gap:11px;padding:16px}
+ .ct-landing-trust-note p{font-size:.7rem}
+}
