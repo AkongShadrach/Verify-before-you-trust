@@ -1430,3 +1430,34 @@
  .ct-adventure-hero .startGame{width:100%;min-height:68px;padding:13px 14px!important}
  .ct-adventure-page>.content{padding-top:22px!important}
 }
+
+
+/* CyberTrust public landing — navigation and hero refinement */
+.ct-landing-topbar{position:relative;gap:22px}
+.ct-landing-nav{display:flex;align-items:center;justify-content:center;gap:clamp(16px,2.5vw,34px);margin-left:auto}
+.ct-landing-nav a{color:#9fb5c2;text-decoration:none;font-size:.76rem;font-weight:700;transition:color .18s ease}
+.ct-landing-nav a:hover,.ct-landing-nav a:focus-visible{color:#8ce2d6}
+.ct-landing-nav-cta{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:39px;padding:0 14px;border:1px solid rgba(112,213,202,.38);border-radius:9px;background:rgba(83,198,189,.09);color:#a2e8df;text-decoration:none;font-size:.73rem;font-weight:850;white-space:nowrap;transition:background .18s ease,border-color .18s ease}
+.ct-landing-nav-cta:hover{background:rgba(83,198,189,.17);border-color:rgba(112,213,202,.65)}
+.ct-landing-hero{margin-top:22px}
+.ct-landing-hero h1 span{background:linear-gradient(100deg,#e7bd70 5%,#f1d59c 55%,#8ce2d6 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ct-landing-hero-actions{display:flex;align-items:center;flex-wrap:wrap;gap:15px;margin-top:21px}
+.ct-landing-explore-button{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:0 17px;border:1px solid rgba(140,226,214,.38);border-radius:10px;background:linear-gradient(110deg,#55bfb5,#3d9995);color:#06212b;text-decoration:none;font-size:.78rem;font-weight:900;box-shadow:0 10px 24px rgba(52,166,158,.16);transition:transform .18s ease,filter .18s ease}
+.ct-landing-explore-button:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.ct-landing-hero-actions>span{display:inline-flex;align-items:center;gap:7px;color:#8faeb9;font-size:.69rem}
+.ct-landing-hero-actions>span svg{color:#79d7cd;flex:0 0 auto}
+.ct-landing-signin{scroll-margin-top:25px}
+.ct-landing-focus,.ct-landing-why,.ct-landing-journey{scroll-margin-top:25px}
+@media(max-width:760px){
+ .ct-landing-topbar{flex-wrap:wrap;gap:12px;padding:12px 0}
+ .ct-landing-nav{order:3;width:100%;justify-content:flex-start;gap:22px;margin:0;padding:9px 0 2px;border-top:1px solid rgba(128,169,190,.1)}
+ .ct-landing-nav a{font-size:.7rem}
+ .ct-landing-nav-cta{margin-left:auto}
+ .ct-landing .cybertrust-network-label{display:none}
+}
+@media(max-width:420px){
+ .ct-landing-nav{gap:16px}
+ .ct-landing-nav a{font-size:.66rem}
+ .ct-landing-nav-cta{min-height:36px;padding:0 11px;font-size:.68rem}
+ .ct-landing-hero-actions{align-items:flex-start;flex-direction:column;gap:11px}
+}
