@@ -76,11 +76,16 @@ export default function PiWorkspaceAuth({ children }: { children: ReactNode }) {
   // refresh control reopens the app at the registered entry URL.
   useEffect(() => {
     if (state !== "allowed" || !pathname.startsWith("/pi/dashboard")) return;
+    const returnPath = pathname + window.location.search + window.location.hash;
     try {
-      window.sessionStorage.setItem(RETURN_PATH_KEY, pathname + window.location.search);
+      window.sessionStorage.setItem(RETURN_PATH_KEY, returnPath);
     } catch {
-      // The current URL still works even if browser storage is unavailable.
+      // The persistent return-path cookie below remains the primary fallback.
     }
+    // Pi Browser can reopen the registered app entry URL after refresh. Keep
+    // the last workspace destination in a non-sensitive, same-site cookie so
+    // the server can restore it before rendering the public landing page.
+    document.cookie = `${RETURN_PATH_KEY}=${encodeURIComponent(returnPath)}; Path=/; Max-Age=604800; SameSite=Lax${window.location.protocol === "https:" ? "; Secure" : ""}`;
   }, [pathname, state]);
 
   if (state !== "allowed") {
