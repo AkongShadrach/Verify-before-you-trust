@@ -1,5 +1,5 @@
 import { createHmac } from "node:crypto";
-import { PI_SESSION_COOKIE, PI_PI_SIGNED_OUT_COOKIE, readPiSession } from "@/lib/pi/session";
+import { PI_SESSION_COOKIE, PI_SIGNED_OUT_COOKIE, readPiSession } from "@/lib/pi/session";
 import { createClient } from "@supabase/supabase-js";
 import { CYBERTRUST_STARTER_SCENARIOS } from "@/lib/cybertrust-simulations/starter-scenarios";
 import { NextRequest, NextResponse } from "next/server";
