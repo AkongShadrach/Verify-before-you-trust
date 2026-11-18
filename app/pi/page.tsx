@@ -1,6 +1,6 @@
 import "./pi.css";
 import PiSdkProvider from "@/components/pi/PiSdkProvider";
-import { ShieldCheck, Wallet, ScanEye, GraduationCap, BookOpen, Target, Trophy, LockKeyhole, CheckCircle2, ArrowRight } from "lucide-react";
+import { ShieldCheck, Wallet, ScanEye, GraduationCap, BookOpen, Trophy, LockKeyhole, CheckCircle2, ArrowRight, ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 
 export const metadata = {
@@ -51,6 +51,12 @@ export default function PiHomePage() {
           <span className="cybertrust-brand-mark"><Image src="/cybertrust-shield-v2.webp" alt="" width={44} height={44} priority /></span>
           <span>Cyber<span>Trust</span></span>
         </a>
+        <nav className="ct-landing-nav" aria-label="Main navigation">
+          <a href="#experience">Platform</a>
+          <a href="#journey">How it works</a>
+          <a href="#why-cybertrust">Why CyberTrust</a>
+        </nav>
+        <a className="ct-landing-nav-cta" href="#join">Get started <ArrowUpRight size={15} /></a>
         <span className="cybertrust-network-label"><i /> PI NETWORK · TESTNET</span>
       </header>
 
@@ -59,9 +65,13 @@ export default function PiHomePage() {
           <span className="ct-landing-eyebrow"><i /> DIGITAL SAFETY STARTS HERE</span>
           <h1>Stop. Verify.<br /><span>Stay Safe.</span></h1>
           <p className="ct-landing-intro">
-            Protect your Pi assets. Recognise cryptocurrency fraud. Build the knowledge and confidence to stay safe online.
+            Build practical cybersecurity skills, make safer digital decisions and learn how to recognise and respond to real-world threats — including risks targeting Pi and cryptocurrency users.
           </p>
-          <div className="ct-landing-signin">
+          <div className="ct-landing-hero-actions">
+            <a className="ct-landing-explore-button" href="#experience">Explore the platform <ArrowRight size={17} /></a>
+            <span><ShieldCheck size={15} /> Practical learning. Real-world awareness.</span>
+          </div>
+          <div className="ct-landing-signin" id="join">
             <div className="ct-landing-signin-heading">
               <span className="ct-landing-lock"><LockKeyhole size={20} /></span>
               <div><strong>Start your CyberTrust journey</strong><p>Secure access with your Pi Network account.</p></div>
@@ -80,7 +90,7 @@ export default function PiHomePage() {
         </div>
       </section>
 
-      <section className="ct-landing-focus">
+      <section className="ct-landing-focus" id="experience">
         <div className="ct-landing-section-head">
           <span className="ct-landing-eyebrow">YOUR SECURITY JOURNEY</span>
           <h2>Knowledge that protects you.</h2>
@@ -102,7 +112,7 @@ export default function PiHomePage() {
         </div>
       </section>
 
-      <section className="ct-landing-why">
+      <section className="ct-landing-why" id="why-cybertrust">
         <div className="ct-landing-why-main">
           <span className="ct-landing-eyebrow">WHY CYBERTRUST</span>
           <h2>Cybersecurity knowledge that goes beyond theory.</h2>
@@ -117,7 +127,7 @@ export default function PiHomePage() {
         </div>
       </section>
 
-      <section className="ct-landing-journey">
+      <section className="ct-landing-journey" id="journey">
         <div className="ct-landing-section-head">
           <span className="ct-landing-eyebrow">SIMPLE TO GET STARTED</span>
           <h2>Your journey. Three steps.</h2>
