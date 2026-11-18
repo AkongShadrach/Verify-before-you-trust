@@ -85,7 +85,9 @@ export default function PiWorkspaceAuth({ children }: { children: ReactNode }) {
     // Pi Browser can reopen the registered app entry URL after refresh. Keep
     // the last workspace destination in a non-sensitive, same-site cookie so
     // the server can restore it before rendering the public landing page.
-    document.cookie = `${RETURN_PATH_KEY}=${encodeURIComponent(returnPath)}; Path=/; Max-Age=604800; SameSite=Lax${window.location.protocol === "https:" ? "; Secure" : ""}`;
+    const encodedReturnPath = btoa(Array.from(new TextEncoder().encode(returnPath), (byte) => String.fromCharCode(byte)).join(""))
+          .replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
+    document.cookie = `${RETURN_PATH_KEY}=${encodedReturnPath}; Path=/; Max-Age=604800; SameSite=Lax${window.location.protocol === "https:" ? "; Secure" : ""}`;
   }, [pathname, state]);
 
   if (state !== "allowed") {
