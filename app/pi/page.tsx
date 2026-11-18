@@ -80,7 +80,7 @@ export default function PiHomePage() {
           <span className="ct-landing-eyebrow"><i /> DIGITAL SAFETY STARTS HERE</span>
           <h1>Stop. Verify.<br /><span>Stay Safe.</span></h1>
           <p className="ct-landing-intro">
-            Build practical cybersecurity skills, make safer digital decisions and learn how to recognise and respond to real-world threats — including risks targeting Pi and cryptocurrency users.
+            Build practical cybersecurity skills, make safer digital decisions and learn how to recognise and respond to real-world threats, including risks targeting Pi and cryptocurrency users.
           </p>
           <div className="ct-landing-hero-actions">
             <a className="ct-landing-explore-button" href="#experience">Explore the platform <ArrowRight size={17} /></a>
