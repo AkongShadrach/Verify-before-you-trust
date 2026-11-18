@@ -31,9 +31,9 @@ const focusAreas = [
 ];
 
 const journey = [
-  { number: "01", icon: LockKeyhole, title: "Connect with Pi", description: "Sign in securely using your Pi Network identity." },
-  { number: "02", icon: BookOpen, title: "Learn and practise", description: "Build knowledge through lessons and hands-on security challenges." },
-  { number: "03", icon: Trophy, title: "Track your progress", description: "Earn progress through eligible activities and celebrate your achievements." },
+  { number: "01", icon: LockKeyhole, title: "Sign in with Pi", description: "Connect your Pi Network identity using the CyberTrust sign-in flow. Your wallet passphrase is never requested." },
+  { number: "02", icon: BookOpen, title: "Choose where to begin", description: "Start with a guided Academy lesson, explore a security simulation or review your personal security." },
+  { number: "03", icon: Trophy, title: "Practise and progress", description: "Build practical skills, complete eligible activities and follow your recorded progress over time." },
 ];
 
 export default function PiHomePage() {
@@ -239,9 +239,9 @@ export default function PiHomePage() {
 
       <section className="ct-landing-journey" id="journey">
         <div className="ct-landing-section-head">
-          <span className="ct-landing-eyebrow">SIMPLE TO GET STARTED</span>
-          <h2>Your journey. Three steps.</h2>
-          <p>From connecting your Pi identity to building stronger security habits.</p>
+          <span className="ct-landing-eyebrow">YOUR FIRST STEPS</span>
+          <h2>From visitor to active learner.</h2>
+          <p>Getting started is straightforward. Connect, choose an experience and keep building your skills.</p>
         </div>
         <div className="ct-landing-steps">
           {journey.map((step) => {
@@ -255,11 +255,15 @@ export default function PiHomePage() {
             );
           })}
         </div>
+        <div className="ct-landing-journey-action">
+          <div><strong>Ready to take your first step?</strong><span>Connect with Pi to enter your personalised CyberTrust workspace.</span></div>
+          <a href="#join">Sign in and get started <ArrowRight size={16} /></a>
+        </div>
       </section>
 
       <section className="ct-landing-final">
-        <div><span className="ct-landing-eyebrow">YOUR SECURITY JOURNEY STARTS HERE</span><h2>Stop. Verify. Stay Safe.</h2><p>Build the confidence to make safer decisions in the digital world.</p></div>
-        <a href="/pi" className="ct-landing-back-top">Return to top <ArrowRight size={17} /></a>
+        <div><span className="ct-landing-eyebrow">YOUR SECURITY JOURNEY STARTS HERE</span><h2>Make your next digital decision a safer one.</h2><p>Start learning, practise your response to threats and build stronger security habits with CyberTrust.</p></div>
+        <a href="#join" className="ct-landing-final-cta">Get started with CyberTrust <ArrowUpRight size={17} /></a>
       </section>
 
       <footer className="cybertrust-footer ct-landing-footer">
