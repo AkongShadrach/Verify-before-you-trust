@@ -129,7 +129,20 @@ export default function PiSdkProvider() {
       });
       const persisted = await sessionResponse.json().catch(() => ({}));
       if (!sessionResponse.ok || !persisted.authenticated || !persisted.user?.username) {
-        throw new Error("Pi identity was verified, but this browser did not retain the CyberTrust session. Please allow site cookies in Pi Browser and try again.");
+        const diagnostic = typeof persisted.diagnostic === "string" ? persisted.diagnostic : "session_check_failed";
+        const diagnosticMessages: Record<string, string> = {
+          cookie_not_received: "The sign-in request succeeded, but Pi Browser did not send the CyberTrust session cookie back. Check that cookies are enabled for this site in Pi Browser.",
+          cookie_present_but_invalid: "Pi Browser returned a session cookie, but CyberTrust could not validate it. This may indicate a session-secret mismatch between deployments.",
+          explicitly_signed_out: "CyberTrust still sees a signed-out marker after sign-in. The browser may be retaining an older sign-out cookie.",
+          session_check_failed: "The session verification request did not complete successfully. Please retry sign-in.",
+        };
+        console.error("[CyberTrust Pi Auth] Session persistence check failed:", {
+          httpStatus: sessionResponse.status,
+          diagnostic,
+          authenticated: Boolean(persisted.authenticated),
+          userReturned: Boolean(persisted.user?.username),
+        });
+        throw new Error(diagnosticMessages[diagnostic] || diagnosticMessages.session_check_failed);
       }
 
       window.localStorage.removeItem(SIGNED_OUT_KEY);
