@@ -205,3 +205,4 @@ export default function CyberTrustDashboardPage() {
       </section>
     </main>
   );
+}
