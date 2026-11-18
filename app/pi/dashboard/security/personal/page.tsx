@@ -23,7 +23,7 @@ export default function PersonalSecurityAssessmentPage(){
  const [scope,setScope]=useState<"full"|"domain">("full"),[domainId,setDomainId]=useState("account-security");
  const [answers,setAnswers]=useState<Record<string,Choice>>({}),[result,setResult]=useState<Attempt|null>(null),[recommendations,setRecommendations]=useState<Recommendation[]>([]);
  const resultCardRef=useRef<HTMLElement|null>(null);
- useEffect(()=>{if(!result)return;const frame=requestAnimationFrame(()=>resultCardRef.current?.scrollIntoView({behavior:"smooth",block:"start"}));return()=>cancelAnimationFrame(frame);},[result]);
+ useEffect(()=>{if(!result||loading)return;const frame=requestAnimationFrame(()=>{resultCardRef.current?.scrollIntoView({behavior:"smooth",block:"start"});});return()=>cancelAnimationFrame(frame);},[result,loading]);
  const load=useCallback(async()=>{setLoading(true);setError("");try{const r=await fetch("/api/pi/security/personal-assessment",{credentials:"same-origin",cache:"no-store"});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||"Could not load your Personal Security Clinic.");setDomains(d.questionBank||[]);setAttempts(d.attempts||[]);}catch(e){setError(e instanceof Error?e.message:"Could not load your assessment.");}finally{setLoading(false);}},[]);
  useEffect(()=>{void load();},[load]);
  useEffect(()=>{if(!domains.length)return;const requested=new URLSearchParams(window.location.search).get("domain");if(requested&&domains.some(d=>d.id===requested)){setDomainId(requested);setScope("domain");}},[domains]);
