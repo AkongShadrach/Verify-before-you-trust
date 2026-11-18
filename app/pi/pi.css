@@ -1563,3 +1563,22 @@
  .ct-landing-trust-note{gap:11px;padding:16px}
  .ct-landing-trust-note p{font-size:.7rem}
 }
+
+
+/* CyberTrust landing — clear visitor-to-learner conversion actions */
+.ct-landing-journey-action{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:22px;padding:19px 21px;border:1px solid rgba(112,213,202,.23);border-radius:14px;background:linear-gradient(105deg,rgba(83,198,189,.09),rgba(255,255,255,.025))}
+.ct-landing-journey-action>div{display:grid;gap:5px}
+.ct-landing-journey-action strong{color:#edf7f8;font-size:.88rem}
+.ct-landing-journey-action span{color:#9db2c0;font-size:.72rem;line-height:1.6}
+.ct-landing-journey-action>a,.ct-landing-final-cta{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:0 16px;border:1px solid rgba(112,213,202,.4);border-radius:10px;background:linear-gradient(110deg,#55bfb5,#3d9995);color:#06212b;text-decoration:none;font-size:.74rem;font-weight:900;white-space:nowrap;transition:transform .18s ease,filter .18s ease}
+.ct-landing-journey-action>a:hover,.ct-landing-final-cta:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.ct-landing-final{align-items:center}
+.ct-landing-final>div{max-width:700px}
+.ct-landing-final>div>p{max-width:610px}
+.ct-landing-final-cta{min-height:48px;padding:0 19px;flex:0 0 auto}
+@media(max-width:680px){
+ .ct-landing-journey-action{align-items:flex-start;flex-direction:column;padding:17px}
+ .ct-landing-journey-action>a{width:100%}
+ .ct-landing-final{align-items:flex-start;gap:19px}
+ .ct-landing-final-cta{width:100%}
+}
