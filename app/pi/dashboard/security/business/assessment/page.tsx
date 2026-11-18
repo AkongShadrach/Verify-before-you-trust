@@ -25,7 +25,7 @@ export default function BusinessSecurityAssessmentPage(){
  const [scope,setScope]=useState<"full"|"domain">("full"),[domainId,setDomainId]=useState("governance-risk"),[answers,setAnswers]=useState<Record<string,Answer>>({});
  const [result,setResult]=useState<Attempt|null>(null),[recommendations,setRecommendations]=useState<Recommendation[]>([]);
  const resultCardRef=useRef<HTMLElement|null>(null);
- useEffect(()=>{if(!result)return;const frame=requestAnimationFrame(()=>resultCardRef.current?.scrollIntoView({behavior:"smooth",block:"start"}));return()=>cancelAnimationFrame(frame);},[result]);
+ useEffect(()=>{if(!result||loading)return;const frame=requestAnimationFrame(()=>{resultCardRef.current?.scrollIntoView({behavior:"smooth",block:"start"});});return()=>cancelAnimationFrame(frame);},[result,loading]);
  const load=useCallback(async()=>{setLoading(true);setError("");try{const r=await fetch("/api/pi/security/business-assessment",{credentials:"same-origin",cache:"no-store"}),d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||"Could not load Business Security.");setDomains(d.questionBank||[]);setAttempts(d.attempts||[]);}catch(e){setError(e instanceof Error?e.message:"Could not load the assessment.");}finally{setLoading(false);}},[]);
  useEffect(()=>{void load();},[load]);
  const selected=useMemo(()=>scope==="full"?domains:domains.filter(d=>d.id===domainId),[domains,scope,domainId]);
