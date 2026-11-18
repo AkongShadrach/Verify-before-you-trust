@@ -44,6 +44,7 @@ export default function PiSdkProvider() {
     try {
       if (window.localStorage.getItem(SIGNED_OUT_KEY) === "1") {
         setSession(null);
+        setSessionCheckPending(false);
         return;
       }
     } catch {
