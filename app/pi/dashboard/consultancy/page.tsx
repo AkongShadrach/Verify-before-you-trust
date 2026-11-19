@@ -21,6 +21,7 @@ export default function CybaKongConsultancyPage() {
       email: String(data.get("email") || "").trim(),
       service: String(data.get("service") || ""),
       message: String(data.get("message") || "").trim(),
+      submission_channel: "cybakong_pi",
     };
 
     if (!payload.name || !payload.email || !payload.service || !payload.message) {
@@ -47,8 +48,20 @@ export default function CybaKongConsultancyPage() {
       setStatus("Your consultancy request has been received. Please check your email for confirmation.");
     } catch (error) {
       console.error("CybaKong consultancy request error:", error);
+      let message = "We could not send your request right now. Please check your connection and try again.";
+      const context = (error as { context?: unknown } | null)?.context;
+      if (context instanceof Response) {
+        try {
+          const responseBody = await context.clone().json() as { error?: unknown };
+          if (typeof responseBody.error === "string" && responseBody.error.trim()) {
+            message = responseBody.error;
+          }
+        } catch {
+          // Keep the fallback message when the server response is not JSON.
+        }
+      }
       setStatusType("error");
-      setStatus("We could not send your request right now. Please check your connection and try again.");
+      setStatus(message);
     } finally {
       setBusy(false);
     }
