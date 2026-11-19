@@ -129,7 +129,7 @@ export default function CyberTrustNavigation() {
             <ChevronDown className={toolsExpanded ? "ct-tools-chevron is-open" : "ct-tools-chevron"} size={17} aria-hidden="true"/>
           </button>
           {toolsExpanded && <div id="ct-tools-submenu" className="ct-tools-submenu">
-            <a href="/pi/dashboard/tools#scam-analyzer" className="ct-tools-subnav-link" onClick={() => setMobileOpen(false)}><ScanSearch size={17}/><span>Scam Analyzer</span></a>
+            <a href="/pi/dashboard/tools/scam-analyzer" className={pathname.startsWith("/pi/dashboard/tools/scam-analyzer") ? "ct-tools-subnav-link active" : "ct-tools-subnav-link"} aria-current={pathname.startsWith("/pi/dashboard/tools/scam-analyzer") ? "page" : undefined} onClick={() => setMobileOpen(false)}><ScanSearch size={17}/><span>Scam Analyzer</span></a>
             <a href="/pi/dashboard/tools#url-link-checker" className="ct-tools-subnav-link" onClick={() => setMobileOpen(false)}><Link2 size={17}/><span>URL &amp; Link Checker</span></a>
             <a href="/pi/dashboard/tools#message-email-analyzer" className="ct-tools-subnav-link" onClick={() => setMobileOpen(false)}><Mail size={17}/><span>Message &amp; Email Analyzer</span></a>
             <a href="/pi/dashboard/tools#crypto-pi-safety-checker" className="ct-tools-subnav-link" onClick={() => setMobileOpen(false)}><Wallet size={17}/><span>Crypto &amp; Pi Safety Checker</span></a>
