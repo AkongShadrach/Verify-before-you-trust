@@ -86,7 +86,7 @@ export default function CybaKongScamAnalyzerPage() {
           <section className="ct-scam-input-card">
             <label htmlFor="ct-scam-message">Suspicious message</label>
             <textarea id="ct-scam-message" value={message} maxLength={5000} rows={9} onChange={(event) => { setMessage(event.target.value); setAnalyzed(false); setAiResult(null); setError(""); }} placeholder="Paste the suspicious message here…"/>
-            <div className="ct-scam-input-meta"><span>{message.length.toLocaleString()} / 5,000 characters</span><span>Message content is not saved by this analyzer.</span></div>
+            <div className="ct-scam-input-meta"><span>{message.length.toLocaleString()} / 5,000 characters</span><span>Message content is not stored by CybaKong. When AI is enabled, the message is sent to the AI provider for analysis.</span></div>
             <div className="ct-scam-safety"><AlertTriangle size={16}/><span>Do not paste actual passwords, OTPs, PINs, recovery phrases, private keys or full payment-card details. Remove secrets before submitting.</span></div>
             <div className="ct-scam-actions">
               <button type="button" className="ct-scam-primary" onClick={() => void analyze()} disabled={message.trim().length < 10 || loading}>
