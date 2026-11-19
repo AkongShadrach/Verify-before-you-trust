@@ -63,7 +63,7 @@ export default function CyberTrustCommunityCompetitionsPage() {
   }
 
   return <div className="ct-communities-page"><CyberTrustNavigation/><main className="ct-communities-main"><div className="ct-communities-wrap">
-    <header className="ct-communities-hero"><div className="ct-communities-kicker"><Users size={16}/> CYBERTRUST · PIONEER NETWORK</div><h1>Community <span>Competitions</span></h1><p>Build a team of pioneers, grow cybersecurity skills together and represent your school, organisation or group in the CyberTrust network.</p><div className="ct-communities-hero-stats"><span><Users size={15}/> {data?.communities.length ?? "—"} communities joined</span><span><Trophy size={15}/> XP-powered team standings</span></div></header>
+    <header className="ct-communities-hero"><div className="ct-communities-kicker"><Users size={16}/> CYBAKONG · PIONEER NETWORK</div><h1>Community <span>Competitions</span></h1><p>Build a team of pioneers, grow cybersecurity skills together and represent your school, organisation or group in the CybaKong network.</p><div className="ct-communities-hero-stats"><span><Users size={15}/> {data?.communities.length ?? "—"} communities joined</span><span><Trophy size={15}/> XP-powered team standings</span></div></header>
 
     <section className="ct-community-navigation-grid" aria-label="Community services">
       <Link href="/pi/dashboard/competition/communities/discover"><span>PUBLIC DIRECTORY</span><strong>Discover communities</strong><small>Find publicly discoverable schools, organisations and pioneer groups.</small><b>Explore directory →</b></Link>
