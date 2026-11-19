@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 type PlanKey = "premium_monthly" | "premium_annual";
 
@@ -8,6 +8,14 @@ export default function PremiumCheckout({ onClose }: { onClose: () => void }) {
   const [busy, setBusy] = useState<PlanKey | null>(null);
   const [message, setMessage] = useState("");
   const [success, setSuccess] = useState(false);
+  const checkoutRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const frame = window.requestAnimationFrame(() => {
+      checkoutRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, []);
 
   async function startPayment(plan: PlanKey) {
     if (!window.Pi?.createPayment || busy) {
