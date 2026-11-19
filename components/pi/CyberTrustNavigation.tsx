@@ -12,7 +12,6 @@ import {
 
 const sections = [
   { label: "Command Centre", href: "/pi/dashboard", Icon: LayoutDashboard },
-  { label: "Consultancy", href: "/pi/dashboard/consultancy", Icon: Headset },
   { label: "My Security Clinic", href: "/pi/dashboard/security", Icon: Hospital },
   { label: "Simulation Lab", href: "/pi/dashboard/simulations", Icon: FlaskConical },
   { label: "Cyber Adventure", href: "/pi/dashboard/adventure", Icon: Gamepad2 },
@@ -138,6 +137,13 @@ export default function CyberTrustNavigation() {
           </div>}
         </div>
         {links(sections.slice(1))}
+        <a href="/pi/dashboard/consultancy"
+          aria-current={pathname.startsWith("/pi/dashboard/consultancy") ? "page" : undefined}
+          className={pathname.startsWith("/pi/dashboard/consultancy") ? "ct-nav-link active" : "ct-nav-link"}
+          onClick={() => setMobileOpen(false)}>
+          <span className="ct-nav-icon"><Headset size={20} strokeWidth={1.9}/></span>
+          <span className="ct-nav-label">Consultancy</span>
+        </a>
         {canModerate && <a href="/pi/dashboard/community/moderation"
           aria-current={pathname.startsWith("/pi/dashboard/community/moderation") ? "page" : undefined}
           className={pathname.startsWith("/pi/dashboard/community/moderation") ? "ct-nav-link active" : "ct-nav-link"}
