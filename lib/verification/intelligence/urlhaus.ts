@@ -32,6 +32,7 @@ export type UrlhausResult = {
   tags: string[];
   reference?: string;
   detail: string;
+  status?: "not-configured" | "unavailable";
 };
 
 export async function checkUrlhaus(
@@ -49,6 +50,7 @@ export async function checkUrlhaus(
       checked: false,
       matched: false,
       tags: [],
+      status: "not-configured",
       detail:
         "URLhaus is not configured because the Auth-Key is unavailable.",
     };
@@ -192,7 +194,9 @@ export const urlhausProvider: IntelligenceProvider = {
         label: "URLhaus",
         status: result.checked
           ? ("checked" as const)
-          : ("unavailable" as const),
+          : result.status === "not-configured"
+            ? ("not-checked" as const)
+            : ("unavailable" as const),
         result: result.matched
           ? ("positive" as const)
           : result.checked
@@ -207,7 +211,7 @@ export const urlhausProvider: IntelligenceProvider = {
       provider: "URLhaus",
       status: result.checked
         ? ("checked" as const)
-        : ("unavailable" as const),
+        : result.status ?? ("unavailable" as const),
       evidence,
       findings,
     };
