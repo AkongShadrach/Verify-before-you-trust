@@ -130,7 +130,7 @@ export default function CyberTrustNavigation() {
           </button>
           {toolsExpanded && <div id="ct-tools-submenu" className="ct-tools-submenu">
             <a href="/pi/dashboard/tools/scam-analyzer" className={pathname.startsWith("/pi/dashboard/tools/scam-analyzer") ? "ct-tools-subnav-link active" : "ct-tools-subnav-link"} aria-current={pathname.startsWith("/pi/dashboard/tools/scam-analyzer") ? "page" : undefined} onClick={() => setMobileOpen(false)}><ScanSearch size={17}/><span>Scam Analyzer</span></a>
-            <span className="ct-tools-subnav-link is-planned" aria-disabled="true"><Link2 size={17}/><span>URL &amp; Link Checker · Coming soon</span></span>
+            <a href="/pi/dashboard/tools/url-link-checker" className={pathname.startsWith("/pi/dashboard/tools/url-link-checker") ? "ct-tools-subnav-link active" : "ct-tools-subnav-link"} aria-current={pathname.startsWith("/pi/dashboard/tools/url-link-checker") ? "page" : undefined} onClick={() => setMobileOpen(false)}><Link2 size={17}/><span>URL &amp; Link Checker</span></a>
             <span className="ct-tools-subnav-link is-planned" aria-disabled="true"><Mail size={17}/><span>Message &amp; Email Analyzer · Coming soon</span></span>
             <span className="ct-tools-subnav-link is-planned" aria-disabled="true"><Wallet size={17}/><span>Crypto &amp; Pi Safety Checker · Coming soon</span></span>
             <span className="ct-tools-subnav-link is-planned" aria-disabled="true"><ToolShieldCheck size={17}/><span>Personal Security Checker · Coming soon</span></span>
