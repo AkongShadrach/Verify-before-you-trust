@@ -70,8 +70,8 @@ export default function CyberTrustAdventurePage() {
       <CyberTrustNavigation />
       <main className={`${styles.shell} ct-adventure-page`}>
       <header className="ct-dashboard-topbar">
-        <div><span className="ct-breadcrumb-muted">Workspace</span><span className="ct-breadcrumb-divider">/</span><strong>Cyber Adventure</strong></div>
-        <span className="ct-adventure-topbar-tag"><Gamepad2 size={15}/> CYBERTRUST ADVENTURE</span>
+        <div><span className="ct-breadcrumb-muted">Workspace</span><span className="ct-breadcrumb-divider">/</span><strong>CybaKong Adventure</strong></div>
+        <span className="ct-adventure-topbar-tag"><Gamepad2 size={15}/> CYBAKONG ADVENTURE</span>
       </header>
       <section className={`${styles.hero} ct-adventure-hero`}><div className={styles.heroInner}>
         <div className={styles.eyebrow}>CYBERTRUST ADVENTURE</div>
@@ -96,10 +96,10 @@ export default function CyberTrustAdventurePage() {
 
         {data && campaigns.length > 0 && <>
           <div className={styles.intro}>
-            <div><div className={styles.label}>STORY PROTOCOL</div><h2>One season at a time. One decision at a time.</h2><p>Complete each episode to unlock the next part of your CyberTrust journey. Your decisions and Pi XP are saved to your Pioneer profile.</p></div>
+            <div><div className={styles.label}>STORY PROTOCOL</div><h2>One season at a time. One decision at a time.</h2><p>Complete each episode to unlock the next part of your CybaKong journey. Your decisions and Pi XP are saved to your Pioneer profile.</p></div>
             <div className={styles.rule}><strong>Your progress</strong><span>{completedCount} of {episodes.length} episodes completed · {data.totals.totalXp.toLocaleString()} Pi XP earned.</span></div>
           </div>
-          <section className={styles.progressOverview} aria-label="Your CyberTrust Adventure progress">
+          <section className={styles.progressOverview} aria-label="Your CybaKong Adventure progress">
             <div className={styles.overviewHeading}><div><div className={styles.label}>FIELD RECORD</div><h2>Your progress at a glance</h2></div><span className={styles.savedIndicator}><CheckCircle2 size={14}/> Pi progress saved</span></div>
             <div className={styles.overviewStats}>
               <div className={styles.overviewStat}><span className={styles.statIcon}><CheckCircle2 size={18}/></span><strong>{completedCount}<small>/{episodes.length}</small></strong><span>Episodes completed</span></div>
@@ -132,7 +132,7 @@ export default function CyberTrustAdventurePage() {
           </div>
         </>}
       </section>
-      <footer className="ct-dashboard-footer"><span>CyberTrust</span><span>Built by Verify Before You Trust Ltd.</span><span>Stop. Verify. Stay Safe.</span></footer>
+      <footer className="ct-dashboard-footer"><span>CybaKong</span><span>Built by Verify Before You Trust Ltd.</span><span>Stop. Verify. Stay Safe.</span></footer>
       </main>
     </div>
   );
