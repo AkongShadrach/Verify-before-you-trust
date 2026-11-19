@@ -80,7 +80,7 @@ export default function CyberTrustAnnouncements() {
 
   return <section className="ct-announcements" aria-labelledby="ct-announcements-heading">
     <div className="ct-announcements-head">
-      <div><div className="ct-announcements-kicker"><Megaphone size={15}/> OFFICIAL COMMUNITY NOTICES</div><h2 id="ct-announcements-heading">Pioneer Announcements</h2><p>Updates and important notices from the CyberTrust community moderators.</p></div>
+      <div><div className="ct-announcements-kicker"><Megaphone size={15}/> OFFICIAL COMMUNITY NOTICES</div><h2 id="ct-announcements-heading">Pioneer Announcements</h2><p>Updates and important notices from the CybaKong community moderators.</p></div>
       <div className="ct-announcements-head-actions">
         <button type="button" className="ct-announcements-refresh" onClick={() => void load()} disabled={loading} aria-label="Refresh announcements"><RefreshCw size={15}/></button>
         {isModerator && <button type="button" className="ct-announcements-create" onClick={() => { setEditing(null); setTitle(""); setContent(""); setOpen(v => !v); }}><Plus size={16}/>{open && !editing ? "Close" : "Publish notice"}</button>}
@@ -97,7 +97,7 @@ export default function CyberTrustAnnouncements() {
     {loading ? <div className="ct-announcements-empty">Loading official announcements…</div> :
       items.length === 0 ? <div className="ct-announcements-empty"><ShieldCheck size={22}/><span>No official announcements yet.</span></div> :
       <div className="ct-announcements-list">{items.map(item => <article className={"ct-announcement-card" + (item.is_pinned ? " pinned" : "")} key={item.id}>
-        <div className="ct-announcement-meta"><span><ShieldCheck size={13}/> OFFICIAL CYBERTRUST NOTICE</span>{item.is_pinned && <b><Pin size={12}/> PINNED</b>}</div>
+        <div className="ct-announcement-meta"><span><ShieldCheck size={13}/> OFFICIAL CYBAKONG NOTICE</span>{item.is_pinned && <b><Pin size={12}/> PINNED</b>}</div>
         <h3>{item.title}</h3><p>{item.content}</p>
         <div className="ct-announcement-byline">Posted by <strong>{item.author_username}</strong> · {dateLabel(item.published_at)}</div>
         {isModerator && <div className="ct-announcement-moderator-actions">
