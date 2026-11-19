@@ -4,7 +4,7 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import {
-  LayoutDashboard, GraduationCap, ShieldCheck, FlaskConical, Gamepad2,
+  LayoutDashboard, GraduationCap, ShieldCheck, Hospital, FlaskConical, Gamepad2,
   Trophy, ChartNoAxesCombined, Users, UserRound, Settings, PanelLeftClose,
   PanelLeftOpen, Menu, X, LifeBuoy, Info, BookOpen, ChevronDown,
   ClipboardCheck, ShieldAlert, Wrench, ScanSearch, Link2, Mail, Wallet, ShieldCheck as ToolShieldCheck,
@@ -12,7 +12,7 @@ import {
 
 const sections = [
   { label: "Command Centre", href: "/pi/dashboard", Icon: LayoutDashboard },
-  { label: "My Security Clinic", href: "/pi/dashboard/security", Icon: ShieldCheck },
+  { label: "My Security Clinic", href: "/pi/dashboard/security", Icon: Hospital },
   { label: "Simulation Lab", href: "/pi/dashboard/simulations", Icon: FlaskConical },
   { label: "Cyber Adventure", href: "/pi/dashboard/adventure", Icon: Gamepad2 },
   { label: "Competitions", href: "/pi/dashboard/competition", Icon: Trophy },
