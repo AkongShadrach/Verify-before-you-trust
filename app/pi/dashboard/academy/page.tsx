@@ -128,7 +128,7 @@ export default function CyberTrustAcademyPage() {
         <div className="ct-dashboard-content ct-academy-content">
           <section className="ct-academy-hero">
             <div className="ct-academy-hero-copy">
-              <span className="ct-eyebrow"><Sparkles size={14}/> CYBERTRUST LEARNING ACADEMY</span>
+              <span className="ct-eyebrow"><Sparkles size={14}/> CYBAKONG LEARNING ACADEMY</span>
               <h1>Build knowledge.<br/><span>Strengthen your security.</span></h1>
               <p>Follow structured learning paths, understand real threats and build safer habits for your Pi account, digital assets and everyday online life.</p>
             </div>
