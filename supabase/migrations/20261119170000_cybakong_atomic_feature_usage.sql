@@ -137,7 +137,10 @@ begin
      and feature_key = p_feature_key
      and resource_key = p_resource_key
      and period_key = p_period_key
-     and usage_status in ('reserved', 'consumed')
+     and (
+       usage_status = 'reserved'
+       or (usage_status = 'consumed' and p_outcome = 'consume')
+     )
   returning usage_status into v_status;
 
   if v_status is null then
