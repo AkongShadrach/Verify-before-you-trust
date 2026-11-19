@@ -27,6 +27,27 @@ export default function PremiumCheckout({ onClose }: { onClose: () => void }) {
       const intent = await intentResponse.json().catch(() => ({}));
       if (!intentResponse.ok) throw new Error(intent.error || "Premium checkout could not be started.");
 
+      // A restored CybaKong web session does not prove that the current Pi SDK
+      // session has the payments permission. Re-authenticate immediately before
+      // opening the wallet so Pi can request any missing scope from the Pioneer.
+      let incompletePaymentFound = false;
+      const piAuth = await window.Pi.authenticate(
+        ["username", "payments"],
+        (payment) => {
+          incompletePaymentFound = true;
+          console.warn("Pi found an incomplete payment that must be resolved first.", payment);
+        },
+      );
+      if (!piAuth?.accessToken || !piAuth.user?.uid) {
+        throw new Error("Pi could not confirm payment permission. Please approve the payments permission and try again.");
+      }
+      if (piAuth.user.uid !== intent.uid) {
+        throw new Error("The active Pi account does not match your CybaKong session. Sign out and sign in with the same Pi account.");
+      }
+      if (incompletePaymentFound) {
+        throw new Error("Pi found an earlier payment that still needs verification. Please contact CybaKong support before starting another payment.");
+      }
+
       window.Pi.createPayment({
         amount: intent.amount,
         memo: intent.memo,
