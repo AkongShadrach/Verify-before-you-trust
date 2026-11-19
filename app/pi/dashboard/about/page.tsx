@@ -21,14 +21,14 @@ export default function CyberTrustAboutPage() {
       <CyberTrustNavigation />
       <section className="ct-main-area">
         <header className="ct-dashboard-topbar">
-          <div><span className="ct-breadcrumb-muted">Workspace</span><span className="ct-breadcrumb-divider">/</span><strong>About CyberTrust</strong></div>
+          <div><span className="ct-breadcrumb-muted">Workspace</span><span className="ct-breadcrumb-divider">/</span><strong>About CybaKong</strong></div>
         </header>
 
         <div className="ct-about-content">
           <section className="ct-about-hero">
-            <span className="ct-eyebrow">ABOUT CYBERTRUST</span>
+            <span className="ct-eyebrow">ABOUT CYBAKONG</span>
             <h1>Stop. Verify.<br /><span>Stay Safe.</span></h1>
-            <p>CyberTrust is a cybersecurity learning and awareness platform designed to help people understand digital threats, recognise scams, protect their accounts and make safer decisions online.</p>
+            <p>CybaKong is a cybersecurity learning and awareness platform designed to help people understand digital threats, recognise scams, protect their accounts and make safer decisions online.</p>
           </section>
 
           <section className="ct-about-section ct-about-copy">
@@ -36,7 +36,7 @@ export default function CyberTrustAboutPage() {
               <span className="ct-eyebrow">OUR STORY</span>
               <h2>Security knowledge should be practical and accessible.</h2>
             </div>
-            <p>Digital risks often arrive through familiar channels: a message, a payment request, a login prompt, a link or an offer that seems urgent. CyberTrust helps people slow down, understand the risk and verify before taking action.</p>
+            <p>Digital risks often arrive through familiar channels: a message, a payment request, a login prompt, a link or an offer that seems urgent. CybaKong helps people slow down, understand the risk and verify before taking action.</p>
             <p>The platform gives learners a place to build cybersecurity knowledge, practise recognising threats and strengthen safer digital habits. Its learning approach includes situations relevant to Pi users, cryptocurrency communities and everyday online life.</p>
           </section>
 
@@ -44,7 +44,7 @@ export default function CyberTrustAboutPage() {
             <div className="ct-about-section-heading">
               <span className="ct-eyebrow">WHAT WE DO</span>
               <h2>Learn it. Practise it. Apply it.</h2>
-              <p>CyberTrust brings together education and practical security activities.</p>
+              <p>CybaKong brings together education and practical security activities.</p>
             </div>
             <div className="ct-about-grid">
               {capabilities.map(({ icon: Icon, title, text }) => (
@@ -79,7 +79,7 @@ export default function CyberTrustAboutPage() {
           <section className="ct-about-section">
             <div className="ct-about-section-heading">
               <span className="ct-eyebrow">OUR VALUES</span>
-              <h2>What guides CyberTrust.</h2>
+              <h2>What guides CybaKong.</h2>
             </div>
             <div className="ct-about-values">
               {values.map((value) => <article className="ct-about-value" key={value.title}><strong>{value.title}</strong><span>{value.text}</span></article>)}
@@ -90,9 +90,9 @@ export default function CyberTrustAboutPage() {
             <div className="ct-about-contact">
               <div>
                 <h2>Need help or want to reach us?</h2>
-                <p>Contact the CyberTrust team at info@verifybeforeyoutrust.com.</p>
+                <p>Contact the CybaKong team at info@verifybeforeyoutrust.com.</p>
               </div>
-              <a href="mailto:info@verifybeforeyoutrust.com?subject=CyberTrust%20Enquiry"><Mail size={17}/> Email CyberTrust <ArrowRight size={16}/></a>
+              <a href="mailto:info@verifybeforeyoutrust.com?subject=CybaKong%20Enquiry"><Mail size={17}/> Email CybaKong <ArrowRight size={16}/></a>
             </div>
             <div className="ct-about-legal-links">
               <Link href="/pi/privacy">Privacy Policy</Link>
@@ -101,7 +101,7 @@ export default function CyberTrustAboutPage() {
           </section>
 
           <footer className="ct-dashboard-footer">
-            <span>CyberTrust</span>
+            <span>CybaKong</span>
             <span>Developed by Verify Before You Trust Limited.</span>
             <span>Stop. Verify. Stay Safe.</span>
           </footer>
