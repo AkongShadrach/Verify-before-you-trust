@@ -21,7 +21,7 @@ export default function PiSecurityCentrePage() {
         <div className="ct-dashboard-content ct-security-clinic-content">
           <div className="ct-security-clinic-shell">
           <section className="ct-security-clinic-hero">
-            <span className="ct-eyebrow">CYBERTRUST · SECURITY HEALTH &amp; IMPROVEMENT</span>
+            <span className="ct-eyebrow">CYBAKONG · SECURITY HEALTH &amp; IMPROVEMENT</span>
             <h1>My Security Clinic</h1>
             <p>
               Understand how well you protect your digital life. Assess your security habits,
@@ -74,7 +74,7 @@ export default function PiSecurityCentrePage() {
           </section>
 
           <footer className="ct-dashboard-footer">
-            <span>CyberTrust</span>
+            <span>CybaKong</span>
             <span>Built by Verify Before You Trust Ltd.</span>
             <span>Stop. Verify. Stay Safe.</span>
           </footer>
