@@ -58,7 +58,7 @@ export default function CyberTrustDashboardPage() {
         }
       })
       .catch(() => {
-        if (active) setLoadError("We could not reach CyberTrust. Your current page has been preserved; please try again.");
+        if (active) setLoadError("We could not reach CybaKong. Your current page has been preserved; please try again.");
       })
       .finally(() => { if (active) setLoading(false); });
     return () => { active = false; };
@@ -73,7 +73,7 @@ export default function CyberTrustDashboardPage() {
         credentials: "same-origin",
         cache: "no-store",
       });
-      if (!response.ok) throw new Error("CyberTrust could not complete sign-out. Please try again.");
+      if (!response.ok) throw new Error("CybaKong could not complete sign-out. Please try again.");
       try {
         window.sessionStorage.removeItem("cybertrust_pi_return_path");
       } catch {
@@ -92,8 +92,8 @@ export default function CyberTrustDashboardPage() {
   if (loading || !user) {
     return (
       <main className="ct-dashboard-loading" role="status" aria-live="polite">
-        <div className="ct-loading-mark"><Image src="/cybertrust-shield-v2.webp" alt="CyberTrust" width={88} height={88} priority /></div>
-        <p>{loading ? "Checking your CyberTrust session…" : loadError || "Returning to CyberTrust…"}</p>
+        <div className="ct-loading-mark"><Image src="/cybertrust-shield-v2.webp" alt="CybaKong" width={88} height={88} priority /></div>
+        <p>{loading ? "Checking your CybaKong session…" : loadError || "Returning to CybaKong…"}</p>
         {!loading && loadError && (
           <button type="button" className="pi-signin-button" onClick={() => setRetryCount((value) => value + 1)}>
             Try again
@@ -123,7 +123,7 @@ export default function CyberTrustDashboardPage() {
           <section className="ct-overview-hero">
             <div className="ct-overview-hero-grid">
               <div className="ct-overview-intro">
-                <span className="ct-overview-eyebrow"><span /> CYBERTRUST COMMAND CENTRE</span>
+                <span className="ct-overview-eyebrow"><span /> CYBAKONG COMMAND CENTRE</span>
                 <h1>Good to have you back,<br /><span>{user.username}</span></h1>
                 <p>Your cybersecurity workspace. Monitor your development, strengthen your security posture and continue building practical skills for a safer digital life.</p>
                 <div className="ct-overview-actions">
@@ -194,11 +194,11 @@ export default function CyberTrustDashboardPage() {
             </div>
             <div className="ct-overview-panel ct-overview-security-note">
               <span className="ct-overview-eyebrow">SECURITY PRINCIPLE</span><span className="ct-overview-note-icon"><ShieldCheck size={24} /></span>
-              <h2>Verify before you trust.</h2><p>Never share your Pi wallet passphrase or private keys. No legitimate support agent, website or CyberTrust activity needs them.</p>
+              <h2>Verify before you trust.</h2><p>Never share your Pi wallet passphrase or private keys. No legitimate support agent, website or CybaKong activity needs them.</p>
               <div className="ct-overview-note-rule" /><span className="ct-overview-note-footer">STOP. VERIFY. STAY SAFE.</span>
             </div>
           </section>
-          <footer className="ct-dashboard-footer"><span>CyberTrust</span><span>Built by Verify Before You Trust Ltd.</span><span>Stop. Verify. Stay Safe.</span></footer>
+          <footer className="ct-dashboard-footer"><span>CybaKong</span><span>Built by Verify Before You Trust Ltd.</span><span>Stop. Verify. Stay Safe.</span></footer>
         </div>
       </section>
     </main>
