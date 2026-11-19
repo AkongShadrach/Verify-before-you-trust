@@ -26,7 +26,7 @@ export default function PiSignInCallback() {
         if (active) {
           setFailed(true);
           setMessage(error === "access_denied"
-            ? "You cancelled Pi sign-in. You can return to CyberTrust and try again."
+            ? "You cancelled Pi sign-in. You can return to CybaKong and try again."
             : "Pi sign-in was not completed. Please return to CyberTrust and try again.");
         }
         return;
@@ -36,7 +36,7 @@ export default function PiSignInCallback() {
         sessionStorage.removeItem(STATE_KEY);
         if (active) {
           setFailed(true);
-          setMessage("We could not validate this Pi sign-in response. Please start again from CyberTrust.");
+          setMessage("We could not validate this Pi sign-in response. Please start again from CybaKong.");
         }
         return;
       }
@@ -51,7 +51,7 @@ export default function PiSignInCallback() {
         const result = await response.json();
         if (!response.ok) throw new Error(result.error || "Pi identity verification failed.");
         if (active) {
-          setMessage("Your Pi identity is verified. You are signed in to CyberTrust.");
+          setMessage("Your Pi identity is verified. You are signed in to CybaKong.");
           window.location.replace("/");
         }
       } catch (err) {
@@ -69,10 +69,10 @@ export default function PiSignInCallback() {
   return (
     <main className="cybertrust-shell">
       <section className="cybertrust-hero">
-        <div className="cybertrust-eyebrow">CYBERTRUST · PI SIGN-IN</div>
+        <div className="cybertrust-eyebrow">CYBAKONG · PI SIGN-IN</div>
         <h1>{failed ? "Sign-in paused." : "Verifying your identity."}</h1>
         <p className="cybertrust-intro" role="status" aria-live="polite">{message}</p>
-        {failed && <a className="pi-signin-button" href="/">Return to CyberTrust</a>}
+        {failed && <a className="pi-signin-button" href="/">Return to CybaKong</a>}
       </section>
     </main>
   );
