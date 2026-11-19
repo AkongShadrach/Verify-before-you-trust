@@ -169,7 +169,7 @@ export default function SecurityProgressPage() {
         readJson("/api/pi/adventure/campaigns"),
         readJson("/api/pi/auth"),
       ]);
-      if (!auth.authenticated || !auth.user) throw new Error("Your CyberTrust session has expired. Sign in with Pi again.");
+      if (!auth.authenticated || !auth.user) throw new Error("Your CybaKong session has expired. Sign in with Pi again.");
       const lessonRows = Array.isArray(learning.lessons) ? learning.lessons as LessonRow[] : [];
       const simulationRows = Array.isArray(simulations.attempts) ? simulations.attempts as SimulationAttempt[] : [];
       const totals = adventure.totals ?? {};
@@ -225,12 +225,12 @@ export default function SecurityProgressPage() {
   return <main className="ct-dashboard-app ct-clinic-app ct-progress-page">
     <CyberTrustNavigation/>
     <section className="ct-main-area">
-      <header className="ct-dashboard-topbar"><div><span className="ct-breadcrumb-muted">CyberTrust</span><span className="ct-breadcrumb-divider">/</span><strong>Progress &amp; Summary</strong></div>
+      <header className="ct-dashboard-topbar"><div><span className="ct-breadcrumb-muted">CybaKong</span><span className="ct-breadcrumb-divider">/</span><strong>Progress &amp; Summary</strong></div>
         <span className="ct-academy-top-label"><ChartNoAxesCombined size={16}/> PERFORMANCE INTELLIGENCE</span></header>
       <div className="ct-dashboard-content ct-security-progress-content">
         <section className="ct-progress-hero">
-          <span className="ct-eyebrow">CYBERTRUST · YOUR SECURITY JOURNEY</span>
-          <h1>My CyberTrust Journey</h1>
+          <span className="ct-eyebrow">CYBAKONG · YOUR SECURITY JOURNEY</span>
+          <h1>My CybaKong Journey</h1>
           <p>A detailed view of your security knowledge, practical performance, strengths and areas that need attention.</p>
           <div className="ct-progress-summary">
             <div><span>TOTAL EXPERIENCE</span><strong>{loading ? "—" : data.profile.total_xp.toLocaleString() + " XP"}</strong></div>
@@ -240,7 +240,7 @@ export default function SecurityProgressPage() {
         </section>
 
         {error && <div className="ct-progress-error" role="alert">{error}<button onClick={() => void load()}><RefreshCw size={14}/> Try again</button></div>}
-        {loading ? <div className="ct-progress-loading">Analysing your CyberTrust performance…</div> : <>
+        {loading ? <div className="ct-progress-loading">Analysing your CybaKong performance…</div> : <>
           <div className="ct-legend"><span><i className="good"/>Strong · 80–100%</span><span><i className="watch"/>Developing · 60–79%</span><span><i className="risk"/>Critical · 0–59%</span><span><i className="none"/>No recorded data</span></div>
 
           <div className="ct-performance-stack">
@@ -302,10 +302,10 @@ export default function SecurityProgressPage() {
             </section>
 
             <SectionHeading eyebrow="05 · CYBER ADVENTURE" title="Mission and decision progress"
-              description="Track mission coverage and completion across the CyberTrust Adventure campaigns."/>
+              description="Track mission coverage and completion across the CybaKong Adventure campaigns."/>
             <section className="ct-performance-card">
               <div className="ct-card-heading"><span className="ct-card-icon"><Gamepad2 size={21}/></span>
-                <div><span className="ct-kicker">APPLIED SECURITY MISSIONS</span><h3>Cyber Adventure</h3></div>
+                <div><span className="ct-kicker">APPLIED SECURITY MISSIONS</span><h3>CybaKong Adventure</h3></div>
                 <span className="ct-record-count">{data.adventure.campaigns} campaigns</span></div>
               {adventureRate === null ? <p className="ct-empty">Adventure mission data is not available yet.</p> : <>
                 <div className="ct-overall-row"><div><span>Episode completion</span><strong style={{ color: scoreColor(adventureRate) }}>{adventureRate}<small>%</small></strong></div>
@@ -313,7 +313,7 @@ export default function SecurityProgressPage() {
                 <div className="ct-track ct-overall-track"><i style={{ width: adventureRate + "%", background: scoreColor(adventureRate) }}/></div>
                 <p className="ct-context-note">This reflects mission completion only. Decision quality and evidence-handling scores are not inferred where the mission records do not provide them.</p>
               </>}
-              <Link href="/pi/dashboard/adventure" className="ct-section-link">Continue Cyber Adventure <ArrowRight size={15}/></Link>
+              <Link href="/pi/dashboard/adventure" className="ct-section-link">Continue CybaKong Adventure <ArrowRight size={15}/></Link>
             </section>
 
             <SectionHeading eyebrow="06 · COMPETITION" title="Competitive participation"
@@ -340,7 +340,7 @@ export default function SecurityProgressPage() {
             </section>
           </div>
         </>}
-        <footer className="ct-dashboard-footer"><span>CyberTrust</span><span>Built by Verify Before You Trust Ltd.</span><span>Stop. Verify. Stay Safe.</span></footer>
+        <footer className="ct-dashboard-footer"><span>CybaKong</span><span>Built by Verify Before You Trust Ltd.</span><span>Stop. Verify. Stay Safe.</span></footer>
       </div>
     </section>
     <style jsx global>{`
