@@ -23,8 +23,8 @@ const sections = [
 const account = [
   { label: "My Profile", href: "/pi/dashboard/profile", Icon: UserRound },
   { label: "Settings", href: "/pi/dashboard/settings", Icon: Settings },
-  { label: "Support", href: "mailto:info@verifybeforeyoutrust.com?subject=CyberTrust%20Support%20Request", Icon: LifeBuoy },
-  { label: "About CyberTrust", href: "/pi/dashboard/about", Icon: Info },
+  { label: "Support", href: "mailto:info@verifybeforeyoutrust.com?subject=CybaKong%20Support%20Request", Icon: LifeBuoy },
+  { label: "About CybaKong", href: "/pi/dashboard/about", Icon: Info },
 ];
 
 export default function CyberTrustNavigation() {
@@ -72,14 +72,14 @@ export default function CyberTrustNavigation() {
   return <>
     <button className="ct-mobile-menu-trigger" type="button" aria-label={mobileOpen ? "Close navigation" : "Open navigation"} aria-controls="cybertrust-primary-navigation" aria-expanded={mobileOpen} onClick={() => setMobileOpen((open) => !open)}><Menu size={22}/></button>
     {mobileOpen && <button className="ct-mobile-nav-backdrop" aria-label="Close navigation" onClick={() => setMobileOpen(false)}/>}
-    <aside id="cybertrust-primary-navigation" aria-label="CyberTrust navigation" className={["ct-sidebar","ct-shared-sidebar",collapsed ? "is-collapsed" : "",mobileOpen ? "is-mobile-open" : ""].join(" ")}>
+    <aside id="cybertrust-primary-navigation" aria-label="CybaKong navigation" className={["ct-sidebar","ct-shared-sidebar",collapsed ? "is-collapsed" : "",mobileOpen ? "is-mobile-open" : ""].join(" ")}>
       <div className="ct-sidebar-heading">
-        <a className="ct-logo" href="/pi/dashboard" aria-label="CyberTrust Command Centre"><span className="ct-logo-mark"><Image src="/cybertrust-shield-v2.webp" alt="" width={40} height={40} priority /></span><span className="ct-logo-word">Cyber<span>Trust</span></span></a>
+        <a className="ct-logo" href="/pi/dashboard" aria-label="CybaKong Command Centre"><span className="ct-logo-mark"><Image src="/cybertrust-shield-v2.webp" alt="" width={40} height={40} priority /></span><span className="ct-logo-word">Cyba<span>Kong</span></span></a>
         <button className="ct-sidebar-collapse" type="button" aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"} onClick={() => setCollapsed(v => !v)}>{collapsed ? <PanelLeftOpen size={19}/> : <PanelLeftClose size={19}/>}</button>
         <button className="ct-mobile-nav-close" type="button" aria-label="Close navigation" onClick={() => setMobileOpen(false)}><X size={21}/></button>
       </div>
       <div className="ct-workspace-label">WORKSPACE</div>
-      <nav className="ct-side-nav" aria-label="CyberTrust main navigation">
+      <nav className="ct-side-nav" aria-label="CybaKong main navigation">
         {links([sections[0]])}
         <div className={academyActive ? "ct-academy-nav-group is-active" : "ct-academy-nav-group"}>
           <button
