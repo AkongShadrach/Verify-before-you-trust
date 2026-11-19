@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import CyberTrustNavigation from "@/components/pi/CyberTrustNavigation";
 import { ScanSearch, Link2, Mail, Wallet, ShieldCheck, Wrench, ArrowUpRight } from "lucide-react";
 
@@ -25,12 +26,12 @@ export default function CybaKongToolsPage() {
           </section>
           <section className="ct-tools-grid" aria-label="Available security tools">
             {tools.map(({ id, title, description, Icon }, index) => (
-              <article className="ct-tools-card" id={id} key={id}>
+              <Link href={id === "scam-analyzer" ? "/pi/dashboard/tools/scam-analyzer" : "#" + id} className="ct-tools-card" id={id} key={id}>
                 <div className="ct-tools-card-top"><span className="ct-tools-icon"><Icon size={22}/></span><span className="ct-tools-number">0{index + 1}</span></div>
                 <h2>{title}</h2>
                 <p>{description}</p>
-                <span className="ct-tools-status">Tool workspace planned</span>
-              </article>
+                <span className="ct-tools-status">{id === "scam-analyzer" ? "Open Scam Analyzer ↗" : "Planned tool"}</span>
+              </Link>
             ))}
           </section>
           <footer className="ct-tools-footer"><span>CybaKong</span><span>Stop. Verify. Stay Safe.</span></footer>
@@ -48,8 +49,8 @@ export default function CybaKongToolsPage() {
         .ct-tools-hero h1{max-width:720px;margin:18px 0 12px;font-size:clamp(30px,4vw,48px);line-height:1.08;letter-spacing:-.04em}
         .ct-tools-hero p{max-width:720px;margin:0;color:#b2c8ce;font-size:16px;line-height:1.8}
         .ct-tools-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px}
-        .ct-tools-card{scroll-margin-top:20px;min-height:220px;padding:24px;border:1px solid #214653;border-radius:16px;background:linear-gradient(145deg,#102b38,#0b202b)}
-        .ct-tools-card-top{display:flex;align-items:center;justify-content:space-between}
+         .ct-tools-card{display:block;color:inherit;text-decoration:none;scroll-margin-top:20px;min-height:220px;padding:24px;border:1px solid #214653;border-radius:16px;background:linear-gradient(145deg,#102b38,#0b202b)}
+         .ct-tools-card:hover{border-color:#4b8990;transform:translateY(-2px)}.ct-tools-card{transition:transform .18s ease,border-color .18s ease}.ct-tools-card-top{display:flex;align-items:center;justify-content:space-between}
         .ct-tools-icon{width:44px;height:44px;display:grid;place-items:center;border:1px solid #28606a;border-radius:12px;background:#123b45;color:#80e1d5}
         .ct-tools-number{color:#567985;font-size:12px;font-weight:800;letter-spacing:.1em}
         .ct-tools-card h2{margin:20px 0 8px;font-size:20px}
