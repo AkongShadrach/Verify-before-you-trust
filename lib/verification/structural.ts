@@ -103,9 +103,11 @@ export async function analyzeUrlStructure(
       detail:
         result.status === "checked"
           ? `The ${result.provider} intelligence check completed successfully.`
-          : result.status === "billing-required"
-            ? `The ${result.provider} intelligence check requires billing-enabled access.`
-            : `The ${result.provider} intelligence check could not be completed.`,
+          : result.status === "not-configured"
+            ? `The ${result.provider} intelligence check is not configured.`
+            : result.status === "billing-required"
+              ? `The ${result.provider} intelligence check requires billing-enabled access.`
+              : `The ${result.provider} intelligence check could not be completed.`,
     };
   });
 
@@ -362,7 +364,11 @@ export async function analyzeUrlStructure(
   for (const result of intelligenceResults) {
     if (result.status !== "checked") {
       couldNotVerify.push(
-        `${result.provider} could not complete its intelligence check`
+        result.status === "not-configured"
+          ? `${result.provider} is not configured for this deployment`
+          : result.status === "billing-required"
+            ? `${result.provider} requires billing-enabled access`
+            : `${result.provider} could not complete its intelligence check`
       );
     }
   }
