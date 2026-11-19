@@ -149,7 +149,7 @@ export default function CyberTrustActivityPage() {
     { value: "all", label: "All activity" },
     { value: "learning", label: "Learning" },
     { value: "simulations", label: "Simulation Lab" },
-    { value: "adventure", label: "Cyber Adventure" },
+    { value: "adventure", label: "CybaKong Adventure" },
     { value: "personal_clinic", label: "Personal Clinic" },
     { value: "business_clinic", label: "Business Clinic" },
     { value: "competitions", label: "Competitions" },
@@ -172,9 +172,9 @@ export default function CyberTrustActivityPage() {
           <section className="ct-activity-hero">
             <div className="ct-activity-hero-icon"><Activity size={25}/></div>
             <div>
-              <span className="ct-eyebrow">YOUR CYBERTRUST JOURNEY</span>
+              <span className="ct-eyebrow">YOUR CYBAKONG JOURNEY</span>
               <h1>Activity history</h1>
-              <p>A complete timeline of your learning, simulations, Adventure missions, Security Clinic assessments and competitions across CyberTrust.</p>
+              <p>A complete timeline of your learning, simulations, Adventure missions, Security Clinic assessments and competitions across CybaKong.</p>
             </div>
           </section>
 
@@ -226,7 +226,7 @@ export default function CyberTrustActivityPage() {
             {!loading && !error && activities.length > 0 && <p className="ct-activity-result-count">Showing {filtered.length} matching events from {activities.length.toLocaleString()} loaded records · {total.toLocaleString()} total</p>}
           </section>
 
-          <footer className="ct-dashboard-footer"><span>CyberTrust</span><span>Built by Verify Before You Trust Ltd.</span><span>Stop. Verify. Stay Safe.</span></footer>
+          <footer className="ct-dashboard-footer"><span>CybaKong</span><span>Built by Verify Before You Trust Ltd.</span><span>Stop. Verify. Stay Safe.</span></footer>
         </div>
       </section>
     </main>
