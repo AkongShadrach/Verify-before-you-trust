@@ -149,7 +149,7 @@ export default function CybaKongUrlLinkCheckerPage() {
         .ct-url-recommendation,.ct-url-recommendation strong,.ct-url-recommendation p{color:#d5e6e9!important;opacity:1!important}
         .ct-url-recommendation strong{color:#8ce8dc!important}
         .ct-url-final-note,.ct-url-final-note p{color:#f0e4bd!important}
-@media(max-width:900px){.ct-url-main{margin-left:0}.ct-url-content{padding:28px 18px}.ct-url-topbar{padding:0 18px}}@media(max-width:600px){.ct-url-risk{flex-direction:column}.ct-url-score{text-align:left}.ct-url-finding-grid,.ct-url-coverage-grid{grid-template-columns:1fr}.ct-url-input-card,.ct-url-section{padding:18px}.ct-url-footer{flex-direction:column}}
+@media(max-width:900px){.ct-url-main{margin-left:0}.ct-url-content{padding:28px 18px}.ct-url-topbar{padding:0 12px;gap:8px}.ct-url-topbar span{flex:1;min-width:0;margin-left:92px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:9px;letter-spacing:.04em}.ct-url-topbar strong{flex:0 0 auto}}@media(max-width:600px){.ct-url-risk{flex-direction:column}.ct-url-score{text-align:left}.ct-url-finding-grid,.ct-url-coverage-grid{grid-template-columns:1fr}.ct-url-input-card,.ct-url-section{padding:18px}.ct-url-footer{flex-direction:column}}
       `}</style>
     </main>
   );
