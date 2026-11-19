@@ -176,6 +176,26 @@ export async function finalizeCybaKongFeatureUsage(
   }
 
   const result = data as { updated?: unknown; usage_status?: unknown };
+  if (result.updated !== true && input.outcome === "consume") {
+    // Grandfather an attempt that was already in progress before enforcement
+    // was enabled. Completion is authoritative, so its usage must still enter
+    // the ledger even when no reservation existed at start time.
+    const { error: reconcileError } = await client
+      .from("cybakong_pi_feature_usage")
+      .upsert({
+        pi_uid: input.piUid,
+        feature_key: input.feature,
+        resource_key: input.resourceKey,
+        period_key: periodKey,
+        usage_status: "consumed",
+        reservation_expires_at: null,
+        metadata: { source: "completion_reconciliation", grandfathered_in_progress: true },
+        updated_at: new Date().toISOString(),
+      }, { onConflict: "pi_uid,feature_key,resource_key,period_key" });
+    if (reconcileError) throw reconcileError;
+    return { updated: true, usageStatus: "consumed" };
+  }
+
   return {
     updated: result.updated === true,
     usageStatus: typeof result.usage_status === "string" ? result.usage_status : null,
