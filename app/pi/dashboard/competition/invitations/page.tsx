@@ -79,7 +79,7 @@ export default function CyberTrustCompetitionInvitationsPage() {
         <header className="ct-invite-hero">
           <span className="ct-invite-eyebrow"><Swords size={15}/> INDIVIDUAL COMPETITIONS</span>
           <h1>Challenge a <span>Friend</span></h1>
-          <p>Find another CyberTrust pioneer, send a head-to-head challenge and manage the invitations you receive.</p>
+          <p>Find another CybaKong pioneer, send a head-to-head challenge and manage the invitations you receive.</p>
           <div className="ct-invite-trust"><Trophy size={16}/> Private invitations · Verified Pi identities</div>
         </header>
 
@@ -92,9 +92,9 @@ export default function CyberTrustCompetitionInvitationsPage() {
             <input value={query} onChange={e => setQuery(e.target.value)} placeholder="Search by Pi username" aria-label="Search by Pi username" maxLength={60}/>
             <button type="submit" disabled={searching}><Search size={16}/>{searching ? "Searching…" : "Search"}</button>
           </form>
-          <p className="ct-invite-hint">Search for an existing CyberTrust member by their Pi username.</p>
+          <p className="ct-invite-hint">Search for an existing CybaKong member by their Pi username.</p>
           {players.length > 0 && <div className="ct-invite-list">{players.map(player => <article className="ct-invite-player" key={player.pi_uid}>
-            <span className="ct-invite-avatar">{player.username.slice(0,1).toUpperCase()}</span><div className="ct-invite-person"><strong>@{player.username}</strong><small>CyberTrust Pioneer</small></div>
+            <span className="ct-invite-avatar">{player.username.slice(0,1).toUpperCase()}</span><div className="ct-invite-person"><strong>@{player.username}</strong><small>CybaKong Pioneer</small></div>
             <button className="ct-invite-send" onClick={() => void act("send",player)} disabled={busy === player.pi_uid}><Send size={15}/>{busy === player.pi_uid ? "Sending…" : "Invite"}</button>
           </article>)}</div>}
         </section>
