@@ -34,7 +34,7 @@ export default function PiDashboard({ user, onSignOut, busy = false }: PiDashboa
     <section className="cybertrust-dashboard">
       <div className="cybertrust-dashboard-heading">
         <div>
-          <div className="cybertrust-eyebrow">YOUR CYBERTRUST SPACE</div>
+          <div className="cybertrust-eyebrow">YOUR CYBAKONG SPACE</div>
           <h1>Welcome, <span>{user.username}</span></h1>
           <p>Your account is connected to Pi Network. Your cybersecurity journey starts here.</p>
         </div>
@@ -66,7 +66,7 @@ export default function PiDashboard({ user, onSignOut, busy = false }: PiDashboa
         </div>
       </div>
       <p className="cybertrust-dashboard-note">
-        CyberTrust will never ask for your Pi wallet passphrase or private keys.
+        CybaKong will never ask for your Pi wallet passphrase or private keys.
       </p>
     </section>
   );
