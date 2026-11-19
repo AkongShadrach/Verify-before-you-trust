@@ -59,12 +59,11 @@ export function getSignals(text: string): Signal[] {
   // Distinguish a sender supplying their own payment destination from asking
   // the recipient to disclose their account details.
   const paymentDestinationInstruction =
-    /\\b(?:send|transfer|pay|deposit)\\b.{0,120}\\b(?:to|into)\\b.{0,80}\\b(?:the\\s+)?(?:account number|bank account|account details)\\b/i.test(text) ||
-    /\\b(?:account number|bank account|account details)\\b.{0,40}\\b(?:below|above|provided|listed)\\b/i.test(text);
+    /\b(?:send|transfer|pay|deposit)\b.{0,120}\b(?:to|into)\b.{0,80}\b(?:the\s+)?(?:account number|bank account|account details)\b/i.test(text) ||
+    /\b(?:account number|bank account|account details)\b.{0,40}\b(?:below|above|provided|listed)\b/i.test(text);
   const requestedSensitiveDetails = sensitive.filter((term) => {
     if (/account number|bank details?/i.test(term) && paymentDestinationInstruction) return false;
-    return hasRequestFor(text, term.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\\\  const sensitive = matchedEvidence(text, ["\\b(card details?|card number|debit card|credit card|atm card|bvn|nin|account number|bank details?|date of birth|identity number)\\b"]);
-  if (sensitive.length && hasRequestFor(text, sensitiveWords)) add("sensitive_info", sensitive);"));
+    return hasRequestFor(text, term);
   });
   if (requestedSensitiveDetails.length) add("sensitive_info", requestedSensitiveDetails);
 
