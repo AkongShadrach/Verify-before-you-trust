@@ -133,7 +133,7 @@ export default function CyberTrustSettingsPage() {
         credentials: "same-origin",
         cache: "no-store",
       });
-      if (!response.ok) throw new Error("CyberTrust could not end this session. Please try again.");
+      if (!response.ok) throw new Error("CybaKong could not end this session. Please try again.");
       // Clear the remembered workspace route. The server also sets an explicit
       // signed-out cookie so the landing page cannot restore a stale session.
       try {
@@ -148,7 +148,7 @@ export default function CyberTrustSettingsPage() {
     }
   }
 
-  if (authLoading || !authAllowed) return <CyberTrustLoading message="Loading your CyberTrust settings…" />;
+  if (authLoading || !authAllowed) return <CyberTrustLoading message="Loading your CybaKong settings…" />;
 
   return (
     <main className="ct-dashboard-app ct-settings-app">
@@ -163,11 +163,11 @@ export default function CyberTrustSettingsPage() {
           <div className="ct-settings-intro">
             <span className="ct-eyebrow">PREFERENCES & ACCOUNT</span>
             <h1>Settings</h1>
-            <p>Manage your CyberTrust preferences, Pi account security and session.</p>
+            <p>Manage your CybaKong preferences, Pi account security and session.</p>
           </div>
 
           <section className="ct-settings-section">
-            <div className="ct-settings-section-heading"><span className="ct-eyebrow">REGIONAL EXPERIENCE</span><p>Choose where CyberTrust should centre regional examples, scam patterns and learning scenarios.</p></div>
+            <div className="ct-settings-section-heading"><span className="ct-eyebrow">REGIONAL EXPERIENCE</span><p>Choose where CybaKong should centre regional examples, scam patterns and learning scenarios.</p></div>
             <form className="ct-settings-group ct-region-settings-form" onSubmit={saveLocation}>
               <label className="ct-region-settings-field">
                 <span><Globe2 size={17}/> Country or territory</span>
@@ -187,7 +187,7 @@ export default function CyberTrustSettingsPage() {
           </section>
 
           <section className="ct-settings-section">
-            <div className="ct-settings-section-heading"><span className="ct-eyebrow">NOTIFICATIONS</span><p>Choose the updates you would like CyberTrust to prepare for you.</p></div>
+            <div className="ct-settings-section-heading"><span className="ct-eyebrow">NOTIFICATIONS</span><p>Choose the updates you would like CybaKong to prepare for you.</p></div>
             <div className="ct-settings-group">
               <PreferenceToggle disabled={!loaded} label="General notifications" description="Product updates and important account information." icon={Bell} tone="gold" checked={preferences.general} onChange={(value) => updatePreference("general", value)} />
               <PreferenceToggle disabled={!loaded} label="Cybersecurity alerts" description="Important scam warnings, threat notices and security guidance." icon={ShieldAlert} tone="teal" checked={preferences.security} onChange={(value) => updatePreference("security", value)} />
@@ -196,11 +196,11 @@ export default function CyberTrustSettingsPage() {
           </section>
 
           <section className="ct-settings-section">
-            <div className="ct-settings-section-heading"><span className="ct-eyebrow">PI ACCOUNT & SECURITY</span><p>Your CyberTrust identity is authenticated through Pi Network.</p></div>
+            <div className="ct-settings-section-heading"><span className="ct-eyebrow">PI ACCOUNT & SECURITY</span><p>Your CybaKong identity is authenticated through Pi Network.</p></div>
             <div className="ct-settings-group">
               <div className="ct-settings-row">
                 <span className="ct-settings-icon tone-teal"><Wallet size={22}/></span>
-                <span className="ct-settings-row-copy"><strong>Pi Network sign-in</strong><small>Pi is your sign-in method. CyberTrust does not store a separate password.</small></span>
+                <span className="ct-settings-row-copy"><strong>Pi Network sign-in</strong><small>Pi is your sign-in method. CybaKong does not store a separate password.</small></span>
                 <span className="ct-settings-status"><i/> Connected</span>
               </div>
               <div className="ct-settings-row">
@@ -212,7 +212,7 @@ export default function CyberTrustSettingsPage() {
           </section>
 
           <section className="ct-settings-section">
-            <div className="ct-settings-section-heading"><span className="ct-eyebrow">CYBERTRUST SERVICES</span><p>Additional account services will appear here as they become available.</p></div>
+            <div className="ct-settings-section-heading"><span className="ct-eyebrow">CYBERTRUST SERVICES</span><p>Additional CybaKong account services will appear here as they become available.</p></div>
             <div className="ct-settings-group">
               <div className="ct-settings-row">
                 <span className="ct-settings-icon tone-violet"><CreditCard size={22}/></span>
@@ -228,19 +228,19 @@ export default function CyberTrustSettingsPage() {
           </section>
 
           <section className="ct-settings-section">
-            <div className="ct-settings-section-heading"><span className="ct-eyebrow">LEGAL & SUPPORT</span><p>Understand how CyberTrust handles your account and information.</p></div>
+            <div className="ct-settings-section-heading"><span className="ct-eyebrow">LEGAL & SUPPORT</span><p>Understand how CybaKong handles your account and information.</p></div>
             <div className="ct-settings-group">
               <a className="ct-settings-row ct-settings-anchor" href="/privacy" target="_blank" rel="noreferrer">
                 <span className="ct-settings-icon tone-violet"><ShieldCheck size={22}/></span><span className="ct-settings-row-copy"><strong>Privacy policy</strong><small>How information is handled and protected.</small></span><ExternalLink size={19} className="ct-settings-trailing-icon"/>
               </a>
               <a className="ct-settings-row ct-settings-anchor" href="/terms" target="_blank" rel="noreferrer">
-                <span className="ct-settings-icon tone-teal"><Info size={22}/></span><span className="ct-settings-row-copy"><strong>Terms of service</strong><small>Terms governing use of CyberTrust.</small></span><ExternalLink size={19} className="ct-settings-trailing-icon"/>
+                <span className="ct-settings-icon tone-teal"><Info size={22}/></span><span className="ct-settings-row-copy"><strong>Terms of service</strong><small>Terms governing use of CybaKong.</small></span><ExternalLink size={19} className="ct-settings-trailing-icon"/>
               </a>
             </div>
           </section>
 
           <section className="ct-settings-signout-section">
-            <div><span className="ct-eyebrow">YOUR SESSION</span><h2>Ready to leave CyberTrust?</h2><p>Signing out ends this CyberTrust session on this device. You can return and sign in again with Pi.</p></div>
+            <div><span className="ct-eyebrow">YOUR SESSION</span><h2>Ready to leave CybaKong?</h2><p>Signing out ends this CybaKong session on this device. You can return and sign in again with Pi.</p></div>
             {!confirmSignOut ? (
               <button type="button" className="ct-settings-signout" onClick={() => setConfirmSignOut(true)}><LogOut size={18}/> Sign out</button>
             ) : (
@@ -251,7 +251,7 @@ export default function CyberTrustSettingsPage() {
             )}
           </section>
           {error && <p className="ct-settings-error" role="alert">{error}</p>}
-          <footer className="ct-dashboard-footer"><span>CyberTrust</span><span>Built by Verify Before You Trust Ltd.</span><span>Stop. Verify. Stay Safe.</span></footer>
+          <footer className="ct-dashboard-footer"><span>CybaKong</span><span>Built by Verify Before You Trust Ltd.</span><span>Stop. Verify. Stay Safe.</span></footer>
         </div>
       </section>
     </main>
