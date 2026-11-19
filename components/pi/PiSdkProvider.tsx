@@ -75,7 +75,7 @@ export default function PiSdkProvider() {
         setSessionCheckPending(false);
       }
     } catch {
-      setMessage("We could not check your CyberTrust session. Please try again.");
+      setMessage("We could not check your CybaKong session. Please try again.");
       setSessionCheckPending(false);
     }
   }, [router]);
@@ -127,7 +127,7 @@ export default function PiSdkProvider() {
       });
       const result = await response.json().catch(() => ({}));
       if (!response.ok || !result.authenticated || !result.user?.username) {
-        throw new Error(result.error || "CyberTrust could not verify your Pi identity.");
+        throw new Error(result.error || "CybaKong could not verify your Pi identity.");
       }
 
       // Confirm the browser accepted and returned the HTTP-only session cookie.
@@ -140,9 +140,9 @@ export default function PiSdkProvider() {
       if (!sessionResponse.ok || !persisted.authenticated || !persisted.user?.username) {
         const diagnostic = typeof persisted.diagnostic === "string" ? persisted.diagnostic : "session_check_failed";
         const diagnosticMessages: Record<string, string> = {
-          cookie_not_received: "The sign-in request succeeded, but Pi Browser did not send the CyberTrust session cookie back. Check that cookies are enabled for this site in Pi Browser.",
-          cookie_present_but_invalid: "Pi Browser returned a session cookie, but CyberTrust could not validate it. This may indicate a session-secret mismatch between deployments.",
-          explicitly_signed_out: "CyberTrust still sees a signed-out marker after sign-in. The browser may be retaining an older sign-out cookie.",
+          cookie_not_received: "The sign-in request succeeded, but Pi Browser did not send the CybaKong session cookie back. Check that cookies are enabled for this site in Pi Browser.",
+          cookie_present_but_invalid: "Pi Browser returned a session cookie, but CybaKong could not validate it. This may indicate a session-secret mismatch between deployments.",
+          explicitly_signed_out: "CybaKong still sees a signed-out marker after sign-in. The browser may be retaining an older sign-out cookie.",
           session_check_failed: "The session verification request did not complete successfully. Please retry sign-in.",
         };
         console.error("[CyberTrust Pi Auth] Session persistence check failed:", {
@@ -198,7 +198,7 @@ export default function PiSdkProvider() {
       }
       document.cookie = `${RETURN_PATH_KEY}=; Path=/; Max-Age=0; SameSite=Lax`;
       setSession(null);
-      setMessage("You have signed out of CyberTrust. Sign in with Pi whenever you are ready.");
+      setMessage("You have signed out of CybaKong. Sign in with Pi whenever you are ready.");
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "Sign-out could not be completed. Please try again.");
     } finally {
@@ -212,7 +212,7 @@ export default function PiSdkProvider() {
         <div
           role="status"
           aria-live="polite"
-          aria-label="Restoring your CyberTrust session"
+          aria-label="Restoring your CybaKong session"
           style={{
             position: "fixed",
             inset: 0,
@@ -229,7 +229,7 @@ export default function PiSdkProvider() {
           }}
         >
           <div style={{ fontSize: 13, fontWeight: 800, letterSpacing: "0.2em", color: "#65D3C7" }}>
-            CYBERTRUST
+            CYBAKONG
           </div>
           <div style={{ fontSize: 25, fontWeight: 800 }}>Restoring your workspace</div>
           <div style={{ fontSize: 14, color: "#A9BEC8" }}>Checking your secure Pi session…</div>
@@ -253,7 +253,7 @@ export default function PiSdkProvider() {
         {session ? (
           <div className="pi-authenticated">
             <p className="pi-auth-welcome">Signed in as <strong>{session.username}</strong></p>
-            <button className="pi-signin-button" type="button" onClick={() => router.push("/pi/dashboard")}>Open CyberTrust dashboard</button>
+            <button className="pi-signin-button" type="button" onClick={() => router.push("/pi/dashboard")}>Open CybaKong dashboard</button>
             <button className="pi-signin-button pi-signout-button" type="button" onClick={signOut} disabled={busy}>Sign out</button>
           </div>
         ) : (
