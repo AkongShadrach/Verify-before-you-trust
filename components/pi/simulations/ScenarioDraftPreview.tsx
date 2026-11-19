@@ -437,7 +437,13 @@ export default function ScenarioDraftPreview({ draft, categoryLabel, nextScenari
             }}>
               <div style={{ display: "flex", justifyContent: "space-between", gap: "12px", fontSize: "13px", marginBottom: "10px" }}>
                 <span style={{ color: "#BDD0D8" }}>Free scenarios used</span>
-                <strong>2 of 2</strong>
+                <strong style={{
+                  color: "#F5D58B", fontSize: "14px", fontWeight: 850,
+                  letterSpacing: ".02em", padding: "3px 9px",
+                  borderRadius: "7px", background: "rgba(245, 213, 139, .14)",
+                  border: "1px solid rgba(245, 213, 139, .32)",
+                  textShadow: "0 1px 8px rgba(0,0,0,.25)",
+                }}>2 of 2</strong>
               </div>
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "6px" }}>
                 <span style={{ height: "7px", borderRadius: "99px", background: "#55D2BD" }}/>
