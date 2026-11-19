@@ -5,13 +5,14 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import {
   LayoutDashboard, GraduationCap, ShieldCheck, Hospital, FlaskConical, Gamepad2,
-  Trophy, ChartNoAxesCombined, Users, UserRound, Settings, PanelLeftClose,
+  Trophy, ChartNoAxesCombined, Users, UserRound, Settings, Headset, PanelLeftClose,
   PanelLeftOpen, Menu, X, LifeBuoy, Info, BookOpen, ChevronDown,
   ClipboardCheck, ShieldAlert, Wrench, ScanSearch, Link2, Mail, Wallet, ShieldCheck as ToolShieldCheck,
 } from "lucide-react";
 
 const sections = [
   { label: "Command Centre", href: "/pi/dashboard", Icon: LayoutDashboard },
+  { label: "Consultancy", href: "/pi/dashboard/consultancy", Icon: Headset },
   { label: "My Security Clinic", href: "/pi/dashboard/security", Icon: Hospital },
   { label: "Simulation Lab", href: "/pi/dashboard/simulations", Icon: FlaskConical },
   { label: "Cyber Adventure", href: "/pi/dashboard/adventure", Icon: Gamepad2 },
