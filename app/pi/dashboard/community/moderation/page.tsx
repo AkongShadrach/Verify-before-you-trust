@@ -181,7 +181,7 @@ export default function PioneerCommunityModerationPage() {
           }
         </section> : <section className="ct-mod-panel">
           <div className="ct-mod-toolbar">
-            <div><h2>Moderation activity</h2><p>Recent actions performed by authorized CyberTrust moderators.</p></div>
+            <div><h2>Moderation activity</h2><p>Recent actions performed by authorized CybaKong moderators.</p></div>
             <button className="ct-mod-refresh" onClick={() => void loadHistory()} disabled={historyLoading}><RefreshCw size={15}/> Refresh</button>
           </div>
           {error && <div className="ct-mod-message error" role="alert">{error}</div>}
