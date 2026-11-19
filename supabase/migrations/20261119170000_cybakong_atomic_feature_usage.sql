@@ -18,6 +18,7 @@ as $$
 declare
   v_existing public.cybakong_pi_feature_usage%rowtype;
   v_used integer;
+  v_has_existing boolean := false;
 begin
   if p_pi_uid is null or length(trim(p_pi_uid)) = 0
     or p_feature_key is null or length(trim(p_feature_key)) = 0
@@ -41,7 +42,9 @@ begin
      and period_key = p_period_key
    for update;
 
-  if found and v_existing.usage_status in ('reserved', 'consumed') then
+  v_has_existing := found;
+
+  if v_has_existing and v_existing.usage_status in ('reserved', 'consumed') then
     select count(*)::integer
       into v_used
       from public.cybakong_pi_feature_usage
@@ -77,7 +80,7 @@ begin
     );
   end if;
 
-  if found then
+  if v_has_existing then
     update public.cybakong_pi_feature_usage
        set usage_status = 'reserved',
            metadata = coalesce(p_metadata, '{}'::jsonb),
@@ -121,7 +124,7 @@ begin
     or p_feature_key is null or length(trim(p_feature_key)) = 0
     or p_resource_key is null or length(trim(p_resource_key)) = 0
     or p_period_key is null or length(trim(p_period_key)) = 0
-    or p_outcome not in ('consume', 'release') then
+    or p_outcome is null or p_outcome not in ('consume', 'release') then
     raise exception 'Invalid CybaKong usage finalization arguments.';
   end if;
 
