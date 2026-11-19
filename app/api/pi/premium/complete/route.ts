@@ -66,7 +66,6 @@ export async function POST(request: NextRequest) {
     const { data: active, error: activeError } = await db.from("cybakong_pi_subscriptions")
       .select("id,starts_at,expires_at,payment_id")
       .eq("pi_uid", session.uid).eq("status", "active")
-      .gt("expires_at", now.toISOString())
       .order("expires_at", { ascending: false }).limit(1).maybeSingle();
     if (activeError) throw activeError;
 
@@ -75,15 +74,15 @@ export async function POST(request: NextRequest) {
       subscriptionId = active.id;
     } else {
       const plan = CYBAKONG_PREMIUM_PLANS[intent.plan];
-      const startsAt = active?.expires_at && new Date(active.expires_at) > now
-        ? new Date(active.expires_at)
-        : now;
-      const expiresAt = new Date(startsAt.getTime() + plan.durationDays * 24 * 60 * 60 * 1000);
+      const activePeriodIsCurrent = Boolean(active?.expires_at && new Date(active.expires_at) > now);
+      const periodStart = activePeriodIsCurrent && active?.expires_at ? new Date(active.expires_at) : now;
+      const subscriptionStartsAt = activePeriodIsCurrent && active?.starts_at ? active.starts_at : now.toISOString();
+      const expiresAt = new Date(periodStart.getTime() + plan.durationDays * 24 * 60 * 60 * 1000);
       if (active) {
         const { data: updated, error: updateSubscriptionError } = await db.from("cybakong_pi_subscriptions")
           .update({
             plan_key: intent.plan,
-            starts_at: active.starts_at,
+            starts_at: subscriptionStartsAt,
             expires_at: expiresAt.toISOString(),
             payment_id: paymentId,
             updated_at: now.toISOString(),
@@ -123,12 +122,15 @@ export async function POST(request: NextRequest) {
       .eq("pi_payment_id", paymentId).eq("pi_uid", session.uid);
     if (paymentUpdateError) throw paymentUpdateError;
 
-    await db.from("cybakong_pi_entitlement_events").insert({
-      pi_uid: session.uid,
-      event_type: "premium_activated",
-      subscription_id: subscriptionId,
-      details: { paymentId, plan: intent.plan, transactionId: txid },
-    });
+    if (ledger.status !== "verified") {
+      const { error: eventError } = await db.from("cybakong_pi_entitlement_events").insert({
+        pi_uid: session.uid,
+        event_type: "premium_activated",
+        subscription_id: subscriptionId,
+        details: { paymentId, plan: intent.plan, transactionId: txid },
+      });
+      if (eventError) throw eventError;
+    }
 
     return NextResponse.json({ completed: true, premium: true, plan: intent.plan, subscriptionId }, {
       headers: { "Cache-Control": "no-store" },
