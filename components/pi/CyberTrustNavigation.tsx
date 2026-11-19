@@ -7,7 +7,7 @@ import {
   LayoutDashboard, GraduationCap, ShieldCheck, FlaskConical, Gamepad2,
   Trophy, ChartNoAxesCombined, Users, UserRound, Settings, PanelLeftClose,
   PanelLeftOpen, Menu, X, LifeBuoy, Info, BookOpen, ChevronDown,
-  ClipboardCheck, ShieldAlert,
+  ClipboardCheck, ShieldAlert, Wrench, ScanSearch, Link2, Mail, Wallet, ShieldCheck as ToolShieldCheck,
 } from "lucide-react";
 
 const sections = [
@@ -37,10 +37,16 @@ export default function CyberTrustNavigation() {
     pathname === "/pi/dashboard/assessment" ||
     pathname.startsWith("/pi/dashboard/assessment/");
   const [academyExpanded, setAcademyExpanded] = useState(academyActive);
+  const toolsActive = pathname === "/pi/dashboard/tools" || pathname.startsWith("/pi/dashboard/tools/");
+  const [toolsExpanded, setToolsExpanded] = useState(toolsActive);
 
   useEffect(() => {
     if (academyActive) setAcademyExpanded(true);
   }, [academyActive]);
+
+  useEffect(() => {
+    if (toolsActive) setToolsExpanded(true);
+  }, [toolsActive]);
 
   useEffect(() => {
     let active = true;
@@ -106,6 +112,30 @@ export default function CyberTrustNavigation() {
             </a>
           </div>}
         </div>
+        <div className={toolsActive ? "ct-tools-nav-group is-active" : "ct-tools-nav-group"}>
+          <button
+            type="button"
+            className={toolsActive ? "ct-nav-link ct-tools-nav-trigger active" : "ct-nav-link ct-tools-nav-trigger"}
+            title={collapsed ? "Tools" : undefined}
+            aria-expanded={toolsExpanded}
+            aria-controls="ct-tools-submenu"
+            onClick={() => {
+              if (collapsed) setCollapsed(false);
+              setToolsExpanded((expanded) => !expanded);
+            }}
+          >
+            <span className="ct-nav-icon"><Wrench size={20} strokeWidth={1.9}/></span>
+            <span className="ct-nav-label">Tools</span>
+            <ChevronDown className={toolsExpanded ? "ct-tools-chevron is-open" : "ct-tools-chevron"} size={17} aria-hidden="true"/>
+          </button>
+          {toolsExpanded && <div id="ct-tools-submenu" className="ct-tools-submenu">
+            <a href="/pi/dashboard/tools#scam-analyzer" className="ct-tools-subnav-link" onClick={() => setMobileOpen(false)}><ScanSearch size={17}/><span>Scam Analyzer</span></a>
+            <a href="/pi/dashboard/tools#url-link-checker" className="ct-tools-subnav-link" onClick={() => setMobileOpen(false)}><Link2 size={17}/><span>URL &amp; Link Checker</span></a>
+            <a href="/pi/dashboard/tools#message-email-analyzer" className="ct-tools-subnav-link" onClick={() => setMobileOpen(false)}><Mail size={17}/><span>Message &amp; Email Analyzer</span></a>
+            <a href="/pi/dashboard/tools#crypto-pi-safety-checker" className="ct-tools-subnav-link" onClick={() => setMobileOpen(false)}><Wallet size={17}/><span>Crypto &amp; Pi Safety Checker</span></a>
+            <a href="/pi/dashboard/tools#personal-security-checker" className="ct-tools-subnav-link" onClick={() => setMobileOpen(false)}><ToolShieldCheck size={17}/><span>Personal Security Checker</span></a>
+          </div>}
+        </div>
         {links(sections.slice(1))}
         {canModerate && <a href="/pi/dashboard/community/moderation"
           aria-current={pathname.startsWith("/pi/dashboard/community/moderation") ? "page" : undefined}
@@ -121,6 +151,19 @@ export default function CyberTrustNavigation() {
       <div className="ct-sidebar-bottom"><div className="ct-network-pill"><i/> PI NETWORK · TESTNET</div><p>Stop. Verify. Stay Safe.</p></div>
     </aside>
     <style jsx>{`
+      .ct-tools-nav-group{width:100%}
+      .ct-tools-nav-trigger{width:100%;min-height:45px;padding:0 12px;border:1px solid transparent;border-radius:9px;background:transparent;text-align:left;cursor:pointer;font:inherit;display:flex;align-items:center;gap:12px;box-sizing:border-box}
+      .ct-tools-nav-trigger .ct-tools-chevron{flex:0 0 auto;margin-left:auto;opacity:1!important;transition:transform .2s ease,color .2s ease;color:#83e2d8!important;stroke:#83e2d8!important}
+      .ct-tools-nav-trigger .ct-tools-chevron.is-open{transform:rotate(180deg)}
+      .ct-tools-submenu{display:grid;gap:6px;padding:7px 10px 10px 52px;box-sizing:border-box}
+      .ct-tools-subnav-link{display:flex;align-items:center;gap:9px;min-height:44px;padding:7px 10px;border:1px solid #214653;border-radius:9px;background:#0e2937;color:#b5cbd2;text-decoration:none;font-size:13px;font-weight:600;transition:background .18s ease,color .18s ease}
+      .ct-tools-subnav-link:hover{background:#153b47;color:#e8ffff}
+      .ct-tools-subnav-link:focus-visible,.ct-tools-nav-trigger:focus-visible{outline:2px solid #78ddd4;outline-offset:3px}
+      .ct-tools-subnav-link svg{flex:0 0 auto}
+      .ct-sidebar.is-collapsed .ct-tools-nav-trigger .ct-tools-chevron{display:none}
+      .ct-sidebar.is-collapsed .ct-tools-submenu{padding-left:8px;padding-right:8px}
+      .ct-sidebar.is-collapsed .ct-tools-subnav-link{justify-content:center;padding:10px 4px;font-size:0}
+      .ct-sidebar.is-collapsed .ct-tools-subnav-link svg{width:19px;height:19px}
       .ct-academy-nav-group{width:100%}
       .ct-academy-nav-trigger{width:100%;min-height:45px;padding:0 12px;border:1px solid transparent;border-radius:9px;background:transparent;text-align:left;cursor:pointer;font:inherit;display:flex;align-items:center;gap:12px;box-sizing:border-box}
       .ct-academy-nav-trigger .ct-academy-chevron{flex:0 0 auto;margin-left:auto;opacity:1!important;transition:transform .2s ease,color .2s ease;color:#83e2d8!important;stroke:#83e2d8!important}
