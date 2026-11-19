@@ -3,6 +3,7 @@ import { createClient } from "@supabase/supabase-js";
 import { NextRequest, NextResponse } from "next/server";
 import { CYBERTRUST_STARTER_SCENARIOS } from "@/lib/cybertrust-simulations/starter-scenarios";
 import { applySimulationRiskDelta, SIMULATION_STARTING_RISK } from "@/lib/cybertrust-simulations/risk-engine";
+import { finalizeCybaKongFeatureUsage } from "@/lib/pi/entitlement-guard";
 
 export const runtime = "nodejs";
 const COOKIE_NAME = "cybertrust_pi_session";
@@ -63,11 +64,22 @@ export async function POST(request: NextRequest) {
     if (!profile) return fail("Your Pi profile could not be verified. Please sign in again.", 403);
 
     const { data: attempt, error: attemptError } = await client.from("cybertrust_pi_simulation_attempts")
-      .select("id,scenario_id,status,risk_score,xp_awarded,metadata")
+      .select("id,scenario_id,scenario_category,status,risk_score,xp_awarded,metadata")
       .eq("id", input.attemptId).eq("pi_uid", session.uid).maybeSingle();
     if (attemptError) throw attemptError;
     if (!attempt) return fail("Simulation attempt was not found.", 404);
     if (attempt.status === "completed") {
+      if (attempt.scenario_category !== "cybertrust_adventure") {
+        // Idempotently repair a reservation if completion succeeded but the
+        // previous request ended before usage finalization.
+        await finalizeCybaKongFeatureUsage(client, {
+          piUid: session.uid,
+          feature: "simulation_scenarios",
+          resourceKey: attempt.scenario_id,
+          periodKey: "lifetime",
+          outcome: "consume",
+        });
+      }
       const savedOutcomeId = attempt.metadata && typeof attempt.metadata === "object"
         ? (attempt.metadata as Record<string, unknown>).completionStageId
         : null;
@@ -159,6 +171,19 @@ export async function POST(request: NextRequest) {
       .eq("pi_uid", session.uid)
       .eq("status", "completed");
     if (stageUpdateError) throw stageUpdateError;
+
+    if (attempt.scenario_category !== "cybertrust_adventure") {
+      // Finalize only after the authoritative completion RPC succeeds. If this
+      // write fails, the request returns retryable 503; the completed-attempt
+      // branch above repairs it idempotently on the learner's next retry.
+      await finalizeCybaKongFeatureUsage(client, {
+        piUid: session.uid,
+        feature: "simulation_scenarios",
+        resourceKey: attempt.scenario_id,
+        periodKey: "lifetime",
+        outcome: "consume",
+      });
+    }
 
     const awardedXp = completed && typeof completed === "object" && typeof completed.xpAwarded === "number"
       ? completed.xpAwarded
