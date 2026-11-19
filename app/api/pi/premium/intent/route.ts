@@ -25,6 +25,7 @@ export async function POST(request: NextRequest) {
     const intent = createPremiumPaymentIntent(session.uid, plan);
     const response = NextResponse.json({
       plan,
+      uid: session.uid,
       amount: selected.amount,
       durationDays: selected.durationDays,
       memo: `CybaKong ${selected.label} (${selected.durationDays} days)`,
