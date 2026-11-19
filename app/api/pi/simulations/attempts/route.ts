@@ -119,7 +119,6 @@ export async function POST(request: NextRequest) {
         .eq("pi_uid", session.uid)
         .eq("scenario_id", scenarioId.trim())
         .eq("status", "in_progress")
-        .neq("scenario_category", "cybertrust_adventure")
         .limit(1)
         .maybeSingle();
       if (resumableError) throw resumableError;
