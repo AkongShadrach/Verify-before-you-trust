@@ -33,7 +33,7 @@ function isPrivateOrReservedHost(hostname: string): boolean {
   }
 
   if (isIP(host) === 6) {
-    const mappedIpv4 = host.match(/(?:^|:)ffff:(\\d+\\.\\d+\\.\\d+\\.\\d+)$/)?.[1];
+    const mappedIpv4 = host.match(/(?:^|:)ffff:(\d+\.\d+\.\d+\.\d+)$/)?.[1];
     if (mappedIpv4) return isPrivateOrReservedHost(mappedIpv4);
     const first = Number.parseInt(host.split(":")[0] || "0", 16);
     return host === "::" || host === "::1" ||
