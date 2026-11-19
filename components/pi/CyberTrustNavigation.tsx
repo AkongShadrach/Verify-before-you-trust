@@ -158,8 +158,9 @@ export default function CyberTrustNavigation() {
       .ct-tools-submenu{display:grid;gap:6px;padding:7px 10px 10px 52px;box-sizing:border-box}
       .ct-tools-subnav-link{display:flex;align-items:center;gap:9px;min-height:44px;padding:7px 10px;border:1px solid #214653;border-radius:9px;background:#0e2937;color:#b5cbd2;text-decoration:none;font-size:13px;font-weight:600;transition:background .18s ease,color .18s ease}
       .ct-tools-subnav-link:hover{background:#153b47;color:#e8ffff}
-      .ct-tools-subnav-link:focus-visible,.ct-tools-nav-trigger:focus-visible{outline:2px solid #78ddd4;outline-offset:3px}
+      .ct-tools-subnav-link.active{background:#174c54;border-color:#28636a;color:#83e2d8;box-shadow:inset 2px 0 #63d6ca}
       .ct-tools-subnav-link svg{flex:0 0 auto}
+      .ct-tools-nav-trigger:focus-visible,.ct-tools-subnav-link:focus-visible{outline:2px solid #78ddd4;outline-offset:3px}
       .ct-sidebar.is-collapsed .ct-tools-nav-trigger .ct-tools-chevron{display:none}
       .ct-sidebar.is-collapsed .ct-tools-submenu{padding-left:8px;padding-right:8px}
       .ct-sidebar.is-collapsed .ct-tools-subnav-link{justify-content:center;padding:10px 4px;font-size:0}
