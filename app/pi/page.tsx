@@ -4,12 +4,12 @@ import { ShieldCheck, Wallet, ScanEye, GraduationCap, BookOpen, Trophy, LockKeyh
 import Image from "next/image";
 
 export const metadata = {
-  title: "CyberTrust | Practical Cybersecurity Learning & Protection",
+  title: "CybaKong | Practical Cybersecurity Learning & Protection",
   description:
-    "Build practical cybersecurity skills with CyberTrust. Explore guided learning, realistic security simulations, personal security reviews, interactive missions and community competitions.",
-  applicationName: "CyberTrust",
+    "Build practical cybersecurity skills with CybaKong. Explore guided learning, realistic security simulations, personal security reviews, interactive missions and community competitions.",
+  applicationName: "CybaKong",
   keywords: [
-    "CyberTrust",
+    "CybaKong",
     "cybersecurity learning",
     "Pi Network security awareness",
     "cryptocurrency scam prevention",
@@ -18,14 +18,14 @@ export const metadata = {
     "personal cybersecurity",
   ],
   openGraph: {
-    title: "CyberTrust | Stop. Verify. Stay Safe.",
+    title: "CybaKong | Stop. Verify. Stay Safe.",
     description:
-      "Learn, practise and build safer digital habits through CyberTrust's connected cybersecurity experiences.",
+      "Learn, practise and build safer digital habits through CybaKong's connected cybersecurity experiences.",
     type: "website",
   },
   twitter: {
     card: "summary",
-    title: "CyberTrust | Stop. Verify. Stay Safe.",
+    title: "CybaKong | Stop. Verify. Stay Safe.",
     description:
       "Practical cybersecurity learning, realistic simulations and safer digital decisions.",
   },
@@ -53,7 +53,7 @@ const focusAreas = [
 ];
 
 const journey = [
-  { number: "01", icon: LockKeyhole, title: "Sign in with Pi", description: "Connect your Pi Network identity using the CyberTrust sign-in flow. Your wallet passphrase is never requested." },
+  { number: "01", icon: LockKeyhole, title: "Sign in with Pi", description: "Connect your Pi Network identity using the CybaKong sign-in flow. Your wallet passphrase is never requested." },
   { number: "02", icon: BookOpen, title: "Choose where to begin", description: "Start with a guided Academy lesson, explore a security simulation or review your personal security." },
   { number: "03", icon: Trophy, title: "Practise and progress", description: "Build practical skills, complete eligible activities and follow your recorded progress over time." },
 ];
@@ -62,14 +62,14 @@ export default function PiHomePage() {
   return (
     <main className="cybertrust-shell ct-landing">
       <header className="cybertrust-topbar ct-landing-topbar">
-        <a className="cybertrust-brand" href="/pi" aria-label="CyberTrust home">
+        <a className="cybertrust-brand" href="/pi" aria-label="CybaKong home">
           <span className="cybertrust-brand-mark"><Image src="/cybertrust-shield-v2.webp" alt="" width={44} height={44} priority /></span>
           <span>Cyber<span>Trust</span></span>
         </a>
         <nav className="ct-landing-nav" aria-label="Main navigation">
           <a href="#experience">Platform</a>
           <a href="#journey">How it works</a>
-          <a href="#why-cybertrust">Why CyberTrust</a>
+          <a href="#why-cybertrust">Why CybaKong</a>
         </nav>
         <a className="ct-landing-nav-cta" href="#join">Get started <ArrowUpRight size={15} /></a>
         <span className="cybertrust-network-label"><i /> PI NETWORK · TESTNET</span>
@@ -89,10 +89,10 @@ export default function PiHomePage() {
           <div className="ct-landing-signin" id="join">
             <div className="ct-landing-signin-heading">
               <span className="ct-landing-lock"><LockKeyhole size={20} /></span>
-              <div><strong>Start your CyberTrust journey</strong><p>Sign in securely with Pi Network inside Pi Browser.</p></div>
+              <div><strong>Start your CybaKong journey</strong><p>Sign in securely with Pi Network inside Pi Browser.</p></div>
             </div>
             <PiSdkProvider />
-            <div className="ct-landing-secure-note"><ShieldCheck size={15} /> CyberTrust will never ask for your wallet passphrase or private keys.</div>
+            <div className="ct-landing-secure-note"><ShieldCheck size={15} /> CybaKong will never ask for your wallet passphrase or private keys.</div>
           </div>
         </div>
         <div className="ct-landing-visual" aria-hidden="true">
@@ -131,7 +131,7 @@ export default function PiHomePage() {
       <section className="ct-landing-ecosystem" aria-labelledby="ct-ecosystem-title">
         <div className="ct-landing-section-head">
           <span className="ct-landing-eyebrow">ONE CONNECTED EXPERIENCE</span>
-          <h2 id="ct-ecosystem-title">Explore the CyberTrust ecosystem.</h2>
+          <h2 id="ct-ecosystem-title">Explore the CybaKong ecosystem.</h2>
           <p>Move beyond reading about cybersecurity. Learn, practise, assess your protection and grow alongside a community.</p>
         </div>
         <div className="ct-landing-ecosystem-grid">
@@ -178,7 +178,7 @@ export default function PiHomePage() {
             <span className="ct-landing-ecosystem-link">Meet the community <ArrowUpRight size={16} /></span>
           </a>
         </div>
-        <p className="ct-landing-ecosystem-note"><LockKeyhole size={14} /> Sign in with Pi to access your personalised CyberTrust experience.</p>
+        <p className="ct-landing-ecosystem-note"><LockKeyhole size={14} /> Sign in with Pi to access your personalised CybaKong experience.</p>
       </section>
 
 
@@ -186,7 +186,7 @@ export default function PiHomePage() {
         <div className="ct-landing-progress-intro">
           <span className="ct-landing-eyebrow">MAKE EVERY STEP COUNT</span>
           <h2 id="ct-progress-title">See your progress. Celebrate your growth.</h2>
-          <p>CyberTrust brings your learning and security activities together, so you can recognise what you have achieved and see where to grow next.</p>
+          <p>CybaKong brings your learning and security activities together, so you can recognise what you have achieved and see where to grow next.</p>
           <a className="ct-landing-progress-cta" href="/pi/dashboard/profile">Explore your progress <ArrowUpRight size={16} /></a>
         </div>
         <div className="ct-landing-progress-grid">
@@ -194,7 +194,7 @@ export default function PiHomePage() {
             <span className="ct-landing-progress-icon"><Zap size={22} /></span>
             <span className="ct-landing-progress-kicker">EXPERIENCE & LEVELS</span>
             <h3>Build momentum</h3>
-            <p>Follow your experience points and level progression as you take part in eligible CyberTrust activities.</p>
+            <p>Follow your experience points and level progression as you take part in eligible CybaKong activities.</p>
           </article>
           <article className="ct-landing-progress-card ct-progress-learning">
             <span className="ct-landing-progress-icon"><TrendingUp size={22} /></span>
@@ -212,7 +212,7 @@ export default function PiHomePage() {
             <span className="ct-landing-progress-icon"><Award size={22} /></span>
             <span className="ct-landing-progress-kicker">ACHIEVEMENTS</span>
             <h3>Recognise your effort</h3>
-            <p>Unlock achievements through supported learning, challenges and participation across CyberTrust.</p>
+            <p>Unlock achievements through supported learning, challenges and participation across CybaKong.</p>
           </article>
         </div>
         <div className="ct-landing-progress-footer">
@@ -247,14 +247,14 @@ export default function PiHomePage() {
           <article className="ct-landing-trust-card">
             <span className="ct-landing-trust-icon"><Activity size={22} /></span>
             <h3>See your development</h3>
-            <p>Review your recorded progress, achievements and activity as you continue your CyberTrust journey.</p>
+            <p>Review your recorded progress, achievements and activity as you continue your CybaKong journey.</p>
           </article>
         </div>
         <div className="ct-landing-trust-note">
           <span className="ct-landing-trust-note-icon"><LockKeyhole size={19} /></span>
           <div>
             <strong>Clear identity. Clear expectations.</strong>
-            <p>CyberTrust is developed by Verify Before You Trust Ltd. and offers Pi Network sign-in integration. It is an independent platform, not an official Pi Network security service or endorsement. CyberTrust will never ask you to disclose your wallet passphrase or private keys.</p>
+            <p>CybaKong is developed by Verify Before You Trust Ltd. and offers Pi Network sign-in integration. It is an independent platform, not an official Pi Network security service or endorsement. CybaKong will never ask you to disclose your wallet passphrase or private keys.</p>
           </div>
         </div>
       </section>
@@ -278,18 +278,18 @@ export default function PiHomePage() {
           })}
         </div>
         <div className="ct-landing-journey-action">
-          <div><strong>Ready to take your first step?</strong><span>Connect with Pi to enter your personalised CyberTrust workspace.</span></div>
+          <div><strong>Ready to take your first step?</strong><span>Connect with Pi to enter your personalised CybaKong workspace.</span></div>
           <a href="#join">Sign in and get started <ArrowRight size={16} /></a>
         </div>
       </section>
 
       <section className="ct-landing-final">
-        <div><span className="ct-landing-eyebrow">YOUR SECURITY JOURNEY STARTS HERE</span><h2>Make your next digital decision a safer one.</h2><p>Start learning, practise your response to threats and build stronger security habits with CyberTrust.</p></div>
-        <a href="#join" className="ct-landing-final-cta">Get started with CyberTrust <ArrowUpRight size={17} /></a>
+        <div><span className="ct-landing-eyebrow">YOUR SECURITY JOURNEY STARTS HERE</span><h2>Make your next digital decision a safer one.</h2><p>Start learning, practise your response to threats and build stronger security habits with CybaKong.</p></div>
+        <a href="#join" className="ct-landing-final-cta">Get started with CybaKong <ArrowUpRight size={17} /></a>
       </section>
 
       <footer className="cybertrust-footer ct-landing-footer">
-        <strong>CyberTrust</strong>
+        <strong>CybaKong</strong>
         <span>Built by Verify Before You Trust Ltd.</span>
         <span>Account identity is verified by Pi Network.</span>
         <span className="ct-landing-footer-tag">STOP. VERIFY. STAY SAFE.</span>
