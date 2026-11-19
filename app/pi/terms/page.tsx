@@ -6,39 +6,39 @@ const sections = [
   {
     title: "1. About these Terms",
     paragraphs: [
-      "These Terms of Service govern your access to and use of CyberTrust, including its website experience, learning materials, security guidance, assessments, simulations and other features made available through the application (the “Services”).",
-      "CyberTrust is operated by Verify Before You Trust Limited (“we”, “us” or “our”), a company registered in Nigeria. CyberTrust is an independent application for the Pi ecosystem and the wider cryptocurrency community. It is not an official Pi Network product and is not endorsed by Pi Network.",
-      "By accessing or using the Services, you agree to these Terms. If you do not agree, do not use CyberTrust."
+      "These Terms of Service govern your access to and use of CybaKong, including its website experience, learning materials, security guidance, assessments, simulations and other features made available through the application (the “Services”).",
+      "CybaKong is operated by Verify Before You Trust Limited (“we”, “us” or “our”), a company registered in Nigeria. CybaKong is an independent application for the Pi ecosystem and the wider cryptocurrency community. It is not an official Pi Network product and is not endorsed by Pi Network.",
+      "By accessing or using the Services, you agree to these Terms. If you do not agree, do not use CybaKong."
     ]
   },
   {
     title: "2. Eligibility and Pi account access",
     paragraphs: [
-      "You must be at least 18 years old to create or use a CyberTrust account. By using the Services, you confirm that you meet this minimum age requirement and that you are legally able to accept these Terms.",
-      "CyberTrust sign-in is designed to use Pi Network authentication. Your Pi identity and use of Pi Browser or other Pi services remain subject to Pi Network’s own terms, policies and technical requirements. We do not control Pi Network and cannot guarantee that its authentication services will always be available.",
-      "You are responsible for protecting access to your Pi account and device. CyberTrust will never ask you to provide your Pi wallet passphrase, recovery phrase, private key, PIN or one-time password (OTP). Do not send these secrets to us or enter them into a CyberTrust form."
+      "You must be at least 18 years old to create or use a CybaKong account. By using the Services, you confirm that you meet this minimum age requirement and that you are legally able to accept these Terms.",
+      "CybaKong sign-in is designed to use Pi Network authentication. Your Pi identity and use of Pi Browser or other Pi services remain subject to Pi Network’s own terms, policies and technical requirements. We do not control Pi Network and cannot guarantee that its authentication services will always be available.",
+      "You are responsible for protecting access to your Pi account and device. CybaKong will never ask you to provide your Pi wallet passphrase, recovery phrase, private key, PIN or one-time password (OTP). Do not send these secrets to us or enter them into a CybaKong form."
     ]
   },
   {
     title: "3. Educational purpose and no guarantee",
     paragraphs: [
-      "CyberTrust provides cybersecurity education, awareness information, practical exercises and general security guidance. The Services are educational and informational; they are not a substitute for professional cybersecurity incident response, legal advice, financial advice, investment advice or law-enforcement assistance.",
-      "Threat information, examples, automated checks, assessments and other content may be incomplete, delayed or inaccurate. A result or status shown by CyberTrust is not a guarantee that a person, message, website, application, wallet, transaction, smart contract or digital asset is safe or unsafe.",
-      "We do not guarantee that using CyberTrust will prevent fraud, stop every attack, identify every malicious activity, recover lost cryptocurrency or protect you from all security incidents. You remain responsible for independently verifying important decisions and seeking qualified assistance when necessary."
+      "CybaKong provides cybersecurity education, awareness information, practical exercises and general security guidance. The Services are educational and informational; they are not a substitute for professional cybersecurity incident response, legal advice, financial advice, investment advice or law-enforcement assistance.",
+      "Threat information, examples, automated checks, assessments and other content may be incomplete, delayed or inaccurate. A result or status shown by CybaKong is not a guarantee that a person, message, website, application, wallet, transaction, smart contract or digital asset is safe or unsafe.",
+      "We do not guarantee that using CybaKong will prevent fraud, stop every attack, identify every malicious activity, recover lost cryptocurrency or protect you from all security incidents. You remain responsible for independently verifying important decisions and seeking qualified assistance when necessary."
     ]
   },
   {
     title: "4. Simulations, laboratories and responsible use",
     paragraphs: [
       "Simulations, scenarios, laboratories and challenges are intended for controlled learning and authorized practice. Unless a feature expressly states otherwise, you must not use them to access, probe, disrupt, exploit or interfere with real systems, accounts, networks, devices or data without the owner’s clear authorization.",
-      "You must not use CyberTrust to commit fraud, impersonate another person, distribute malware, phish users, harass or threaten others, evade security controls, infringe intellectual property, or facilitate unlawful activity.",
+      "You must not use CybaKong to commit fraud, impersonate another person, distribute malware, phish users, harass or threaten others, evade security controls, infringe intellectual property, or facilitate unlawful activity.",
       "You must not upload or submit passwords, authentication codes, wallet recovery phrases, private keys, payment credentials or another person’s confidential information. You must have the rights and permissions necessary for any material you submit."
     ]
   },
   {
     title: "5. Pi Network and third-party services",
     paragraphs: [
-      "CyberTrust may rely on Pi Network authentication, Pi Browser and other third-party products or infrastructure. Those services are operated independently and are governed by their own terms and privacy notices. We are not responsible for third-party services, their availability, security, decisions, outages or changes.",
+      "CybaKong may rely on Pi Network authentication, Pi Browser and other third-party products or infrastructure. Those services are operated independently and are governed by their own terms and privacy notices. We are not responsible for third-party services, their availability, security, decisions, outages or changes.",
       "References to Pi Network, Pi, Pioneers or related services are descriptive only and do not imply sponsorship, partnership, certification or endorsement unless we expressly state otherwise in a written agreement."
     ]
   },
@@ -53,7 +53,7 @@ const sections = [
   {
     title: "7. Learning records, points and achievements",
     paragraphs: [
-      "CyberTrust may record learning progress, assessment results, activity, points, levels, badges or other achievements to operate the Services and show your progress.",
+      "CybaKong may record learning progress, assessment results, activity, points, levels, badges or other achievements to operate the Services and show your progress.",
       "Unless a specific written offer expressly says otherwise, points, XP, levels, badges, rankings and achievements are virtual engagement indicators only. They are not Pi, cryptocurrency, money, property, an investment, or a promise of financial reward. We may correct scoring or display errors and adjust learning systems where reasonably necessary."
     ]
   },
@@ -68,14 +68,14 @@ const sections = [
   {
     title: "9. Intellectual property",
     paragraphs: [
-      "Unless otherwise stated, CyberTrust’s software, design, branding, original text, learning materials, graphics and other content are owned by or licensed to Verify Before You Trust Limited and are protected by applicable intellectual property laws.",
+      "Unless otherwise stated, CybaKong’s software, design, branding, original text, learning materials, graphics and other content are owned by or licensed to Verify Before You Trust Limited and are protected by applicable intellectual property laws.",
       "You may access and use the Services for personal learning and other expressly authorized purposes. You must not copy, sell, commercially exploit, modify, redistribute or publicly republish protected materials except with our permission or where the law allows."
     ]
   },
   {
     title: "10. Privacy and personal information",
     paragraphs: [
-      "Our CyberTrust Privacy Policy explains how we collect, use, store and disclose personal information in connection with the Services. It forms part of the information governing your use of CyberTrust and should be read alongside these Terms.",
+      "Our CybaKong Privacy Policy explains how we collect, use, store and disclose personal information in connection with the Services. It forms part of the information governing your use of CybaKong and should be read alongside these Terms.",
       "The Privacy Policy is available at /pi/privacy. Questions about privacy or these Terms may be sent to info@verifybeforeyoutrust.com. Do not include passwords, OTPs, wallet recovery phrases or private keys in support messages."
     ]
   },
@@ -105,27 +105,27 @@ const sections = [
   {
     title: "14. Contact",
     paragraphs: [
-      "CyberTrust is operated by Verify Before You Trust Limited. For questions about these Terms, contact info@verifybeforeyoutrust.com.",
+      "CybaKong is operated by Verify Before You Trust Limited. For questions about these Terms, contact info@verifybeforeyoutrust.com.",
       "For your security, never send authentication secrets, wallet passphrases, private keys or OTPs in a message to us."
     ]
   }
 ];
 
 export const metadata = {
-  title: "CyberTrust Terms of Service",
-  description: "Terms governing access to and use of CyberTrust.",
+  title: "CybaKong Terms of Service",
+  description: "Terms governing access to and use of CybaKong.",
 };
 
 export default function CyberTrustTermsPage() {
   return (
     <main className="ct-legal-shell">
       <header className="ct-legal-header">
-        <Link href="/pi/dashboard/about" className="ct-legal-brand"><span className="ct-legal-mark"><Image src="/cybertrust-shield-v2.webp" alt="" width={40} height={40} priority /></span><span className="ct-legal-wordmark">Cyber<span>Trust</span></span></Link>
+        <Link href="/pi/dashboard/about" className="ct-legal-brand"><span className="ct-legal-mark"><Image src="/cybertrust-shield-v2.webp" alt="" width={40} height={40} priority /></span><span className="ct-legal-wordmark">Cyba<span>Kong</span></span></Link>
       </header>
       <section className="ct-legal-hero">
-        <span className="ct-legal-eyebrow">CYBERTRUST · LEGAL</span>
+        <span className="ct-legal-eyebrow">CYBAKONG · LEGAL</span>
         <h1>Terms of <span>Service.</span></h1>
-        <p>The rules for using CyberTrust responsibly and understanding what the service does—and does not—promise.</p>
+        <p>The rules for using CybaKong responsibly and understanding what the service does—and does not—promise.</p>
         <div className="ct-legal-meta"><span>Effective date: 9 November 2026</span><span>Minimum age: 18+</span></div>
       </section>
       <section className="ct-legal-notice" role="note">
@@ -133,10 +133,10 @@ export default function CyberTrustTermsPage() {
         <p>This is a working draft prepared for product review. It should be reviewed by qualified Nigerian counsel and checked against the final production features before publication.</p>
       </section>
       <section className="ct-legal-content">
-        <div className="ct-legal-intro"><strong>Developed and operated by Verify Before You Trust Limited</strong><p>CyberTrust is developed and operated by Verify Before You Trust Limited. It is an independent application and is not an official Pi Network product.</p></div>
+        <div className="ct-legal-intro"><strong>Developed and operated by Verify Before You Trust Limited</strong><p>CybaKong is developed and operated by Verify Before You Trust Limited. It is an independent application and is not an official Pi Network product.</p></div>
         {sections.map((section) => <article className="ct-legal-section" key={section.title}><h2>{section.title}</h2>{section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</article>)}
       </section>
-      <footer className="ct-legal-footer"><span>CyberTrust is developed and operated by Verify Before You Trust Limited.</span><span>Stop. Verify. Stay Safe.</span><span>Questions? <a href="mailto:info@verifybeforeyoutrust.com">info@verifybeforeyoutrust.com</a></span><span>© {new Date().getFullYear()} Verify Before You Trust Limited</span></footer>
+      <footer className="ct-legal-footer"><span>CybaKong is developed and operated by Verify Before You Trust Limited.</span><span>Stop. Verify. Stay Safe.</span><span>Questions? <a href="mailto:info@verifybeforeyoutrust.com">info@verifybeforeyoutrust.com</a></span><span>© {new Date().getFullYear()} Verify Before You Trust Limited</span></footer>
     </main>
   );
 }
