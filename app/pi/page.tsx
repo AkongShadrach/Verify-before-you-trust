@@ -64,7 +64,7 @@ export default function PiHomePage() {
       <header className="cybertrust-topbar ct-landing-topbar">
         <a className="cybertrust-brand" href="/pi" aria-label="CybaKong home">
           <span className="cybertrust-brand-mark"><Image src="/cybertrust-shield-v2.webp" alt="" width={44} height={44} priority /></span>
-          <span>Cyber<span>Trust</span></span>
+          <span>Cyba<span>Kong</span></span>
         </a>
         <nav className="ct-landing-nav" aria-label="Main navigation">
           <a href="#experience">Platform</a>
@@ -224,7 +224,7 @@ export default function PiHomePage() {
 
       <section className="ct-landing-trust" id="why-cybertrust" aria-labelledby="ct-trust-title">
         <div className="ct-landing-trust-heading">
-          <span className="ct-landing-eyebrow">WHY CYBERTRUST</span>
+          <span className="ct-landing-eyebrow">WHY CYBAKONG</span>
           <h2 id="ct-trust-title">Build confidence through knowledge, practice and safer habits.</h2>
           <p>Cybersecurity is not just about knowing the names of threats. It is about recognising warning signs, making informed decisions and knowing what to do next.</p>
         </div>
