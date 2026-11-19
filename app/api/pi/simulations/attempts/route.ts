@@ -94,6 +94,11 @@ export async function POST(request: NextRequest) {
   if (scenarioCategory !== null && !validText(scenarioCategory, 120)) {
     return fail("The simulation category is invalid.", 400);
   }
+  // Adventure missions have their own API and entitlement allowance. Do not
+  // let a browser-supplied category bypass the Simulation Lab guard here.
+  if (scenarioCategory === "cybertrust_adventure") {
+    return fail("Adventure missions must be started through the Adventure experience.", 400);
+  }
 
   try {
     const client = admin();
@@ -102,7 +107,6 @@ export async function POST(request: NextRequest) {
     if (profileError) throw profileError;
     if (!profile) return fail("Your Pi profile could not be verified. Please sign in again.", 403);
 
-    const isAdventure = scenarioCategory === "cybertrust_adventure";
     let reservation: Awaited<ReturnType<typeof reserveCybaKongFeature>> | null = null;
 
     // An existing in-progress attempt is a resume, not a new free-tier use.
@@ -122,7 +126,7 @@ export async function POST(request: NextRequest) {
       hasResumableAttempt = Boolean(resumable);
     }
 
-    if (!isAdventure && !hasResumableAttempt) {
+    if (!hasResumableAttempt) {
       reservation = await reserveCybaKongFeature(client, {
         piUid: session.uid,
         feature: "simulation_scenarios",
