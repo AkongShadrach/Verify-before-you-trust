@@ -25,6 +25,12 @@ export type CybaKongAccessSnapshot = {
   access: Record<CybaKongFeature, FeatureDecision>;
 };
 
+type PersonalClinicRow = {
+  assessment_scope: string | null;
+  domain_id: string | null;
+  domain_scores: unknown;
+};
+
 function uniqueStrings(values: Array<string | null | undefined>): string[] {
   return [...new Set(values.filter((value): value is string =>
     typeof value === "string" && value.length > 0
@@ -35,13 +41,19 @@ function utcMonthKey(now: Date): string {
   return now.toISOString().slice(0, 7);
 }
 
+function addSavedDomainScores(target: Set<string>, value: unknown) {
+  if (!Array.isArray(value)) return;
+  for (const item of value) {
+    if (!item || typeof item !== "object") continue;
+    const id = (item as Record<string, unknown>).domainId;
+    if (typeof id === "string" && id.trim()) target.add(id);
+  }
+}
+
 /**
- * Reads usage from the existing learner ledgers. This function is deliberately
- * read-only: opening a feature does not consume an allowance.
- *
- * The caller must still enforce access at the action endpoint. Atomic usage
- * reservations are a separate step and must be implemented before concurrent
- * requests are allowed to consume limited resources.
+ * Reads usage from the existing learner ledgers. This function is read-only:
+ * opening a feature does not consume an allowance. It is suitable for account
+ * summaries and preflight checks, not concurrent enforcement by itself.
  */
 export async function getCybaKongUsageSnapshot(
   client: SupabaseClient,
@@ -65,17 +77,20 @@ export async function getCybaKongUsageSnapshot(
     client.from("cybertrust_pi_simulation_attempts")
       .select("scenario_id,scenario_category,status")
       .eq("pi_uid", piUid)
-      .eq("status", "completed"),
+      .eq("status", "completed")
+      .neq("scenario_category", "cybertrust_adventure"),
     client.from("cybertrust_assessment_attempts")
       .select("id", { count: "exact", head: true })
       .eq("pi_uid", piUid)
       .eq("status", "submitted"),
     client.from("cybertrust_pi_personal_security_attempts")
-      .select("assessment_scope,domain_id")
-      .eq("pi_uid", piUid),
+      .select("assessment_scope,domain_id,domain_scores,completed_at")
+      .eq("pi_uid", piUid)
+      .not("completed_at", "is", null),
     client.from("cybertrust_pi_business_security_attempts")
       .select("id", { count: "exact", head: true })
-      .eq("pi_uid", piUid),
+      .eq("pi_uid", piUid)
+      .not("completed_at", "is", null),
     client.from("cybakong_pi_feature_usage")
       .select("id", { count: "exact", head: true })
       .eq("pi_uid", piUid)
@@ -99,30 +114,28 @@ export async function getCybaKongUsageSnapshot(
   const failed = results.find((result) => result.error);
   if (failed?.error) throw failed.error;
 
-  const moduleRows = moduleResult.data ?? [];
-  const simulationRows = simulationResult.data ?? [];
-  const personalRows = personalClinicResult.data ?? [];
-  const adventureRows = adventureResult.data ?? [];
+  const personalDomainIds = new Set<string>();
+  let hasFullPersonalAssessment = false;
+  for (const row of (personalClinicResult.data ?? []) as PersonalClinicRow[]) {
+    if (row.assessment_scope === "domain" && row.domain_id) {
+      personalDomainIds.add(row.domain_id);
+    }
+    if (row.assessment_scope === "full") hasFullPersonalAssessment = true;
+    addSavedDomainScores(personalDomainIds, row.domain_scores);
+  }
 
-  // A full personal clinic assessment covers every domain. Count all domains
-  // represented by its saved domain_id list where available; otherwise keep
-  // the full assessment identifiable without fabricating individual domains.
-  const personalDomainIds = uniqueStrings(personalRows.map((row) => row.domain_id));
-  const hasFullPersonalAssessment = personalRows.some((row) => row.assessment_scope === "full");
   const completedSimulationIds = uniqueStrings(
-    simulationRows
-      .filter((row) => row.scenario_category !== "cybertrust_adventure")
-      .map((row) => row.scenario_id),
+    (simulationResult.data ?? []).map((row) => row.scenario_id),
   );
   const completedAdventureMissionIds = uniqueStrings(
-    adventureRows.map((row) => row.scenario_id?.replace(/^adventure:/, "")),
+    (adventureResult.data ?? []).map((row) => row.scenario_id?.replace(/^adventure:/, "")),
   );
 
   return {
-    academyModulesCompleted: uniqueStrings(moduleRows.map((row) => row.module_slug)).length,
+    academyModulesCompleted: uniqueStrings((moduleResult.data ?? []).map((row) => row.module_slug)).length,
     completedSimulationIds,
     submittedAssessmentAttempts: assessmentResult.count ?? 0,
-    personalClinicDomainIds,
+    personalClinicDomainIds: [...personalDomainIds],
     hasFullPersonalAssessment,
     businessClinicAssessmentsCompleted: businessClinicResult.count ?? 0,
     securityToolChecksThisMonth: toolUsageResult.count ?? 0,
@@ -157,10 +170,5 @@ export async function getCybaKongAccessSnapshot(
     decideFeatureAccess(entitlement.plan, feature, used),
   ])) as Record<CybaKongFeature, FeatureDecision>;
 
-  return {
-    plan: entitlement.plan,
-    subscription: entitlement.subscription,
-    usage,
-    access,
-  };
+  return { plan: entitlement.plan, subscription: entitlement.subscription, usage, access };
 }
