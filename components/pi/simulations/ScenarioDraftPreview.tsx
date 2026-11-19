@@ -16,10 +16,28 @@ type Props = {
 type Attempt = { id: string; status: "in_progress" | "completed" | "abandoned"; risk_score: number; current_stage_id: string | null; xp_awarded?: number | null };
 type SavedEvent = { event_type: string; stage_id: string | null; option_id: string | null; risk_score: number | null; payload: Record<string, unknown> | null };
 
+class ApiRequestError extends Error {
+  code: string | null;
+  status: number;
+
+  constructor(message: string, status: number, code: string | null = null) {
+    super(message);
+    this.name = "ApiRequestError";
+    this.status = status;
+    this.code = code;
+  }
+}
+
 async function requestJson(url: string, init?: RequestInit) {
   const response = await fetch(url, { ...init, credentials: "same-origin", headers: { "Content-Type": "application/json", ...(init?.headers ?? {}) } });
   const body = await response.json().catch(() => ({}));
-  if (!response.ok) throw new Error(typeof body.error === "string" ? body.error : "Your simulation could not be saved. Please try again.");
+  if (!response.ok) {
+    throw new ApiRequestError(
+      typeof body.error === "string" ? body.error : "Your simulation could not be saved. Please try again.",
+      response.status,
+      typeof body.code === "string" ? body.code : null,
+    );
+  }
   return body;
 }
 
@@ -43,6 +61,8 @@ export default function ScenarioDraftPreview({ draft, categoryLabel, nextScenari
   const [error, setError] = useState<string | null>(null);
   const [xpAwarded, setXpAwarded] = useState<number | null>(null);
   const [completionFailed, setCompletionFailed] = useState(false);
+  const [premiumRequired, setPremiumRequired] = useState(false);
+  const [premiumNotice, setPremiumNotice] = useState(false);
   const current = previewStages.find((stage) => stage.id === currentStageId) ?? entry ?? null;
   const isTerminal = current?.type === "outcome";
 
@@ -147,7 +167,12 @@ export default function ScenarioDraftPreview({ draft, categoryLabel, nextScenari
       }
       await createFreshAttempt();
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : "We could not start this simulation.");
+      if (cause instanceof ApiRequestError && cause.status === 402 && cause.code === "PREMIUM_REQUIRED") {
+        setPremiumRequired(true);
+        setError(null);
+      } else {
+        setError(cause instanceof Error ? cause.message : "We could not start this simulation.");
+      }
     } finally {
       setLoading(false);
     }
@@ -374,6 +399,79 @@ export default function ScenarioDraftPreview({ draft, categoryLabel, nextScenari
 
   return (
     <section className="ct-sim-preview" aria-label="Scenario learner experience">
+      {premiumRequired && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="cybakong-premium-title"
+          style={{
+            position: "fixed", inset: 0, zIndex: 1000, display: "grid",
+            placeItems: "center", padding: "20px",
+            background: "rgba(3, 13, 22, 0.82)", backdropFilter: "blur(8px)",
+          }}
+        >
+          <div style={{
+            width: "min(100%, 460px)", borderRadius: "24px", padding: "28px 24px",
+            color: "#EAF4F7", background: "linear-gradient(160deg, #102B3B 0%, #091B29 100%)",
+            border: "1px solid rgba(83, 207, 190, 0.38)",
+            boxShadow: "0 28px 90px rgba(0,0,0,.48)",
+          }}>
+            <div style={{
+              display: "inline-flex", alignItems: "center", gap: "8px",
+              padding: "7px 11px", borderRadius: "999px", marginBottom: "18px",
+              color: "#F5D58B", background: "rgba(213,174,85,.13)",
+              border: "1px solid rgba(213,174,85,.35)", fontSize: "11px",
+              fontWeight: 800, letterSpacing: ".12em",
+            }}>
+              <ShieldCheck size={14}/> PREMIUM ACCESS
+            </div>
+            <div style={{ fontSize: "30px", lineHeight: 1.18, fontWeight: 850, letterSpacing: "-.035em" }} id="cybakong-premium-title">
+              You've completed your free simulations.
+            </div>
+            <p style={{ color: "#B8CBD4", lineHeight: 1.7, margin: "14px 0 20px", fontSize: "14px" }}>
+              You've used your two free Simulation Lab scenarios. Upgrade to Premium to unlock more scenarios and continue practising.
+            </p>
+            <div style={{
+              borderRadius: "14px", padding: "15px 16px", marginBottom: "20px",
+              background: "rgba(76, 128, 145, .15)", border: "1px solid rgba(112, 168, 181, .2)",
+            }}>
+              <div style={{ display: "flex", justifyContent: "space-between", gap: "12px", fontSize: "13px", marginBottom: "10px" }}>
+                <span style={{ color: "#BDD0D8" }}>Free scenarios used</span>
+                <strong>2 of 2</strong>
+              </div>
+              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "6px" }}>
+                <span style={{ height: "7px", borderRadius: "99px", background: "#55D2BD" }}/>
+                <span style={{ height: "7px", borderRadius: "99px", background: "#55D2BD" }}/>
+              </div>
+              <div style={{ color: "#83D9C9", fontSize: "12px", marginTop: "10px" }}>Your existing progress and rewards are safe.</div>
+            </div>
+            <button type="button" onClick={() => setPremiumNotice(true)} style={{
+              width: "100%", minHeight: "52px", border: 0, borderRadius: "12px",
+              background: "linear-gradient(100deg, #E7C36E, #F2D99B)", color: "#172631",
+              fontSize: "15px", fontWeight: 800, cursor: "pointer",
+            }}>
+              Unlock Premium
+            </button>
+            {premiumNotice && (
+              <p role="status" style={{
+                margin: "12px 0 0", padding: "11px 12px", borderRadius: "10px",
+                color: "#F4DCA6", background: "rgba(213,174,85,.10)",
+                border: "1px solid rgba(213,174,85,.25)", fontSize: "12px", lineHeight: 1.55,
+              }}>
+                Premium checkout with Pi is not available yet. Your progress is safe; you can return to the Simulation Lab.
+              </p>
+            )}
+            <button type="button" onClick={onReturnToLab} style={{
+              width: "100%", minHeight: "48px", marginTop: "12px",
+              border: "1px solid rgba(157,190,202,.35)", borderRadius: "12px",
+              background: "transparent", color: "#D9E8ED", fontSize: "14px",
+              fontWeight: 650, cursor: "pointer",
+            }}>
+              Return to Simulation Lab
+            </button>
+          </div>
+        </div>
+      )}
       <div className="ct-sim-preview-header">
         <div>
           <span className="ct-sim-preview-eyebrow"><Eye size={14}/><span className="ct-sim-preview-eyebrow-text">INTERACTIVE SIMULATION <span aria-hidden="true">·</span> {categoryLabel}</span></span>
@@ -388,7 +486,7 @@ export default function ScenarioDraftPreview({ draft, categoryLabel, nextScenari
       </div>
       {error && <div className="ct-sim-preview-error" role="alert">
         {error}
-        {!attemptIdRef.current && <button type="button" onClick={() => void startOrResume()} disabled={loading}>Retry loading saved progress</button>}
+        {!attemptIdRef.current && !premiumRequired && <button type="button" onClick={() => void startOrResume()} disabled={loading}>Retry loading saved progress</button>}
       </div>}
       {saving && <p role="status" aria-live="polite">Saving your progress…</p>}
 
