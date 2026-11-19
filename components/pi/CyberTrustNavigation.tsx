@@ -130,10 +130,10 @@ export default function CyberTrustNavigation() {
           </button>
           {toolsExpanded && <div id="ct-tools-submenu" className="ct-tools-submenu">
             <a href="/pi/dashboard/tools/scam-analyzer" className={pathname.startsWith("/pi/dashboard/tools/scam-analyzer") ? "ct-tools-subnav-link active" : "ct-tools-subnav-link"} aria-current={pathname.startsWith("/pi/dashboard/tools/scam-analyzer") ? "page" : undefined} onClick={() => setMobileOpen(false)}><ScanSearch size={17}/><span>Scam Analyzer</span></a>
-            <a href="/pi/dashboard/tools#url-link-checker" className="ct-tools-subnav-link" onClick={() => setMobileOpen(false)}><Link2 size={17}/><span>URL &amp; Link Checker</span></a>
-            <a href="/pi/dashboard/tools#message-email-analyzer" className="ct-tools-subnav-link" onClick={() => setMobileOpen(false)}><Mail size={17}/><span>Message &amp; Email Analyzer</span></a>
-            <a href="/pi/dashboard/tools#crypto-pi-safety-checker" className="ct-tools-subnav-link" onClick={() => setMobileOpen(false)}><Wallet size={17}/><span>Crypto &amp; Pi Safety Checker</span></a>
-            <a href="/pi/dashboard/tools#personal-security-checker" className="ct-tools-subnav-link" onClick={() => setMobileOpen(false)}><ToolShieldCheck size={17}/><span>Personal Security Checker</span></a>
+            <span className="ct-tools-subnav-link is-planned" aria-disabled="true"><Link2 size={17}/><span>URL &amp; Link Checker · Coming soon</span></span>
+            <span className="ct-tools-subnav-link is-planned" aria-disabled="true"><Mail size={17}/><span>Message &amp; Email Analyzer · Coming soon</span></span>
+            <span className="ct-tools-subnav-link is-planned" aria-disabled="true"><Wallet size={17}/><span>Crypto &amp; Pi Safety Checker · Coming soon</span></span>
+            <span className="ct-tools-subnav-link is-planned" aria-disabled="true"><ToolShieldCheck size={17}/><span>Personal Security Checker · Coming soon</span></span>
           </div>}
         </div>
         {links(sections.slice(1))}
@@ -157,7 +157,7 @@ export default function CyberTrustNavigation() {
       .ct-tools-nav-trigger .ct-tools-chevron.is-open{transform:rotate(180deg)}
       .ct-tools-submenu{display:grid;gap:6px;padding:7px 10px 10px 52px;box-sizing:border-box}
       .ct-tools-subnav-link{display:flex;align-items:center;gap:9px;min-height:44px;padding:7px 10px;border:1px solid #214653;border-radius:9px;background:#0e2937;color:#b5cbd2;text-decoration:none;font-size:13px;font-weight:600;transition:background .18s ease,color .18s ease}
-      .ct-tools-subnav-link:hover{background:#153b47;color:#e8ffff}
+      .ct-tools-subnav-link:hover{background:#153b47;color:#e8ffff}.ct-tools-subnav-link.is-planned{opacity:.55;cursor:default}
       .ct-tools-subnav-link.active{background:#174c54;border-color:#28636a;color:#83e2d8;box-shadow:inset 2px 0 #63d6ca}
       .ct-tools-subnav-link svg{flex:0 0 auto}
       .ct-tools-nav-trigger:focus-visible,.ct-tools-subnav-link:focus-visible{outline:2px solid #78ddd4;outline-offset:3px}
