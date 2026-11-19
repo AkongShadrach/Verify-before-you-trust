@@ -3,7 +3,7 @@ import { PI_SESSION_COOKIE, readPiSession } from "@/lib/pi/session";
 
 export const runtime = "nodejs";
 
-const MAX_MESSAGE_LENGTH = 5000;
+const MAX_MESSAGE_LENGTH = 6000;
 const RATE_WINDOW_MS = 60_000;
 const RATE_LIMIT = 8;
 const requestLog = new Map<string, number[]>();
@@ -107,6 +107,7 @@ export async function POST(request: NextRequest) {
     "Do not declare a message definitely fraudulent or definitely safe. Explain observable patterns, context, uncertainty and safe next steps.",
     "A legitimate emergency request, third-party payment, government programme, job offer or investment can exist; distinguish a warning sign from proof.",
     "Pay attention to Nigerian and African contexts, including naira, BVN, NIN, bank transfers, POS, WhatsApp, grants, impersonation and cryptocurrency/Pi claims, without assuming that local references are fraudulent.",
+    "When the supplied content identifies an email, consider the sender address, display-name mismatch, lookalike domains, subject-line pressure, reply-to details if supplied, unexpected attachments and requests to bypass normal processes. Do not claim to have checked SPF, DKIM, DMARC, message headers, attachment contents or sender-domain ownership unless those technical records were actually supplied and verified.",
     "Never ask for passwords, OTPs, PINs, recovery phrases, private keys or full financial credentials. If any appear, advise the user to protect them.",
     "The deterministic analyzer has already identified these warning patterns: " + (signals.length ? signals.join(", ") : "none detected") + ". Add contextual interpretation; do not simply repeat the list.",
     "Return only valid JSON with these fields: summary (string), contextualRisk (low|moderate|high|critical), contextNotes (string array), additionalWarningSigns (string array), possibleLegitimateExplanations (string array), recommendedActions (string array), limitations (string array). Keep each array to at most five concise items.",
