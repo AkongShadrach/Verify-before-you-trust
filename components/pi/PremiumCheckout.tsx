@@ -92,11 +92,18 @@ export default function PremiumCheckout({ onClose }: { onClose: () => void }) {
       </div>
       <p style={{ color: "#B8CBD4", fontSize: 12, lineHeight: 1.5 }}>One-time Pi payment. Your plan starts after Pi confirms payment completion. Renewal is manual.</p>
       <div style={{ display: "grid", gap: 9 }}>
-        <button type="button" onClick={() => void startPayment("premium_monthly")} disabled={Boolean(busy) || success} style={{ minHeight: 48, borderRadius: 10, border: "1px solid rgba(245,213,139,.5)", background: "rgba(245,213,139,.12)", color: "#F5D58B", fontWeight: 800, cursor: "pointer" }}>
-          {busy === "premium_monthly" ? "Opening Pi checkout…" : "Monthly · 5 Pi · 30 days"}
+        <button type="button" onClick={() => void startPayment("premium_monthly")} disabled={Boolean(busy) || success} style={{ minHeight: 82, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 4, borderRadius: 10, border: "1px solid rgba(245,213,139,.5)", background: "rgba(245,213,139,.12)", color: "#F5D58B", fontWeight: 800, cursor: "pointer" }}>
+          {busy === "premium_monthly" ? <span>Opening Pi checkout…</span> : <>
+            <strong style={{ fontSize: 17 }}>Monthly</strong>
+            <span style={{ fontSize: 14, fontWeight: 700 }}>5 Pi (30 days)</span>
+          </>}
         </button>
-        <button type="button" onClick={() => void startPayment("premium_annual")} disabled={Boolean(busy) || success} style={{ minHeight: 48, borderRadius: 10, border: "1px solid rgba(245,213,139,.5)", background: "linear-gradient(100deg,#E7C36E,#F2D99B)", color: "#172631", fontWeight: 850, cursor: "pointer" }}>
-          {busy === "premium_annual" ? "Opening Pi checkout…" : "Annual · 50 Pi · 365 days · Save 10 Pi"}
+        <button type="button" onClick={() => void startPayment("premium_annual")} disabled={Boolean(busy) || success} style={{ minHeight: 96, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 4, borderRadius: 10, border: "1px solid rgba(245,213,139,.5)", background: "linear-gradient(100deg,#E7C36E,#F2D99B)", color: "#172631", fontWeight: 850, cursor: "pointer" }}>
+          {busy === "premium_annual" ? <span>Opening Pi checkout…</span> : <>
+            <strong style={{ fontSize: 17 }}>Annual</strong>
+            <span style={{ fontSize: 14, fontWeight: 750 }}>50 Pi (365 days)</span>
+            <span style={{ fontSize: 12, fontWeight: 850 }}>Save 10 Pi</span>
+          </>}
         </button>
       </div>
       {message && <p role="status" aria-live="polite" style={{ margin: "12px 0 0", color: success ? "#83D9C9" : "#F4DCA6", fontSize: 12, lineHeight: 1.55 }}>{message}</p>}
