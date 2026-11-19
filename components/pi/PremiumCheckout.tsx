@@ -12,7 +12,7 @@ export default function PremiumCheckout({ onClose }: { onClose: () => void }) {
 
   useEffect(() => {
     const frame = window.requestAnimationFrame(() => {
-      checkoutRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      checkoutRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
     });
     return () => window.cancelAnimationFrame(frame);
   }, []);
