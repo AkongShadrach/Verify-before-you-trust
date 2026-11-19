@@ -27,7 +27,7 @@ export default function InterCommunityPage(){
  const viewTitle={received:"Received invitations",sent:"Sent invitations",ongoing:"Ongoing competitions",history:"Competition history"};
  return <div className="ct-inter-app"><CyberTrustNavigation/><main className="ct-inter-main"><div className="ct-inter-wrap">
  <Link href="/pi/dashboard/competition" className="ct-inter-back"><ArrowLeft size={16}/> Competition Centre</Link>
- <header className="ct-inter-hero"><span><Medal size={16}/> CYBERTRUST · TEAM CHALLENGES</span><div><div><h1>Inter-Community <b>Competitions</b></h1><p>Challenge another CyberTrust community, assemble your pioneer team and compete through XP earned during the scheduled challenge.</p></div><Swords size={60}/></div></header>
+ <header className="ct-inter-hero"><span><Medal size={16}/> CYBAKONG · TEAM CHALLENGES</span><div><div><h1>Inter-Community <b>Competitions</b></h1><p>Challenge another CybaKong community, assemble your pioneer team and compete through XP earned during the scheduled challenge.</p></div><Swords size={60}/></div></header>
  {error&&<p className="ct-inter-alert">{error}</p>}{notice&&<p className="ct-inter-notice">{notice}</p>}
  <section className="ct-inter-panel"><span className="ct-inter-kicker">ISSUE A CHALLENGE</span><h2>Challenge another community</h2><p className="ct-inter-muted">Only an owner or admin can send a challenge on behalf of a community.</p>
  <div className="ct-inter-form">
