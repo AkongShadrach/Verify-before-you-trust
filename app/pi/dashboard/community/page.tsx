@@ -99,7 +99,7 @@ function PioneerCommunityContent() {
     <section className="ct-main-area">
     <div className="ct-community-shell">
       <header className="ct-community-hero">
-        <div className="ct-community-eyebrow"><UsersIcon /> CYBERTRUST · PIONEER NETWORK</div>
+        <div className="ct-community-eyebrow"><UsersIcon /> CYBAKONG · PIONEER NETWORK</div>
         <h1>Pioneer <span>Community</span></h1>
         <p>Connect with fellow pioneers, exchange cybersecurity knowledge, discuss Pi safety and help build a more secure community.</p>
         <div className="ct-community-hero-actions">
@@ -140,7 +140,7 @@ function PioneerCommunityContent() {
         </article>)}</div>}
         {totalPages > 1 && <nav className="ct-community-pagination" aria-label="Discussion pages"><button disabled={page <= 1} onClick={() => updateFilters({ page: String(page - 1) })}><ChevronLeft size={17}/> Previous</button><span>Page {page} of {totalPages}</span><button disabled={page >= totalPages} onClick={() => updateFilters({ page: String(page + 1) })}>Next <ChevronRight size={17}/></button></nav>}
       </section>
-      <footer className="ct-community-footer"><strong>CyberTrust</strong><span>Built by Verify Before You Trust Ltd.</span><span>Stop. Verify. Stay Safe.</span></footer>
+      <footer className="ct-community-footer"><strong>CybaKong</strong><span>Built by Verify Before You Trust Ltd.</span><span>Stop. Verify. Stay Safe.</span></footer>
     </div>
     </section>
     <style jsx global>{`
@@ -172,5 +172,5 @@ function PioneerCommunityContent() {
 function UsersIcon() { return <MessageCircle size={17} aria-hidden="true"/>; }
 
 export default function PioneerCommunityPage() {
-  return <Suspense fallback={<main className="ct-community-empty">Loading CyberTrust Pioneer Community...</main>}><PioneerCommunityContent/></Suspense>;
+  return <Suspense fallback={<main className="ct-community-empty">Loading CybaKong Pioneer Community...</main>}><PioneerCommunityContent/></Suspense>;
 }
