@@ -1150,6 +1150,37 @@
     border-color:rgba(91,207,195,.55)!important;
     background:linear-gradient(145deg,rgba(29,82,88,.88),rgba(16,53,66,.98))!important;
   }
+  .ct-shared-sidebar .ct-tools-nav-trigger{
+    width:100%!important;min-height:62px!important;height:62px!important;
+    display:flex!important;flex-direction:row!important;align-items:center!important;
+    justify-content:flex-start!important;gap:13px!important;padding:8px 12px!important;
+    border:1px solid rgba(111,190,190,.16)!important;border-radius:14px!important;
+    background:linear-gradient(145deg,rgba(19,49,64,.96),rgba(12,34,48,.96))!important;
+    color:#e5f0f4!important;font-size:.96rem!important;font-weight:750!important;
+    box-shadow:inset 0 1px rgba(255,255,255,.025),0 3px 10px rgba(0,0,0,.08)!important;
+    box-sizing:border-box!important;
+  }
+  .ct-shared-sidebar .ct-tools-nav-trigger.active{
+    border-color:rgba(91,207,195,.55)!important;
+    background:linear-gradient(145deg,rgba(29,82,88,.88),rgba(16,53,66,.98))!important;
+  }
+  .ct-shared-sidebar .ct-tools-nav-trigger .ct-nav-icon{
+    width:42px!important;height:42px!important;min-width:42px!important;
+    flex:0 0 42px!important;display:grid!important;place-items:center!important;
+    border:1px solid rgba(95,207,195,.16)!important;border-radius:12px!important;
+    background:rgba(83,198,189,.12)!important;color:#72d8ce!important;
+  }
+  .ct-shared-sidebar .ct-tools-nav-trigger .ct-nav-icon svg{
+    width:22px!important;height:22px!important;stroke-width:2!important;
+  }
+  .ct-shared-sidebar .ct-tools-nav-trigger .ct-nav-label{
+    flex:1 1 auto!important;min-width:0!important;text-align:left!important;
+    color:#e5f0f4!important;font-size:.96rem!important;line-height:1.3!important;font-weight:750!important;
+  }
+  .ct-shared-sidebar .ct-tools-nav-trigger .ct-tools-chevron{
+    width:19px!important;height:19px!important;flex:0 0 19px!important;
+    margin-left:auto!important;color:#72d8ce!important;stroke:#72d8ce!important;
+  }
   .ct-shared-sidebar .ct-academy-nav-trigger .ct-nav-icon{
     width:42px!important;height:42px!important;min-width:42px!important;
     flex:0 0 42px!important;display:grid!important;place-items:center!important;
