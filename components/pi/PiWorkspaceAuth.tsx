@@ -93,13 +93,13 @@ export default function PiWorkspaceAuth({ children }: { children: ReactNode }) {
   if (state !== "allowed") {
     return (
       <main className="ct-dashboard-loading" role="status" aria-live="polite">
-        <div className="ct-loading-mark"><Image src="/cybertrust-shield-v2.webp" alt="CyberTrust" width={88} height={88} priority /></div>
+        <div className="ct-loading-mark"><Image src="/cybertrust-shield-v2.webp" alt="CybaKong" width={88} height={88} priority /></div>
         <p>
           {state === "checking"
-            ? "Checking your CyberTrust session…"
+            ? "Checking your CybaKong session…"
             : state === "error"
               ? "We could not verify your session because of a temporary connection problem. Your page has been preserved."
-              : "Returning to CyberTrust…"}
+              : "Returning to CybaKong…"}
         </p>
         {state === "error" && (
           <button type="button" className="pi-signin-button" onClick={() => { setState("checking"); setRetry((value) => value + 1); }}>
