@@ -76,10 +76,11 @@ export default function ScenarioDraftPreview({ draft, categoryLabel, nextScenari
         const dialog = premiumDialogRef.current;
         const plans = premiumPlansRef.current;
         if (!dialog || !plans) return;
-        const dialogTop = dialog.getBoundingClientRect().top;
-        const plansTop = plans.getBoundingClientRect().top;
+        // The scrollable element is the inner dialog card, not the fixed overlay.
+        // Move that card all the way to its bottom so both plan buttons and the
+        // return action are visible after Unlock Premium is tapped.
         dialog.scrollTo({
-          top: dialog.scrollTop + plansTop - dialogTop - 16,
+          top: dialog.scrollHeight,
           behavior: "smooth",
         });
       });
@@ -427,7 +428,6 @@ export default function ScenarioDraftPreview({ draft, categoryLabel, nextScenari
     <section className="ct-sim-preview" aria-label="Scenario learner experience">
       {premiumRequired && (
         <div
-          ref={premiumDialogRef}
           role="dialog"
           aria-modal="true"
           aria-labelledby="cybakong-premium-title"
@@ -438,7 +438,7 @@ export default function ScenarioDraftPreview({ draft, categoryLabel, nextScenari
             background: "rgba(3, 13, 22, 0.82)", backdropFilter: "blur(8px)",
           }}
         >
-          <div style={{
+          <div ref={premiumDialogRef} style={{
             width: "min(100%, 460px)", maxHeight: "calc(100dvh - 32px)", overflowY: "auto",
             overscrollBehavior: "contain", WebkitOverflowScrolling: "touch", margin: "auto 0",
             borderRadius: "24px", padding: "28px 24px",
