@@ -11,6 +11,7 @@ export type CybaKongUsageSnapshot = {
   completedSimulationIds: string[];
   submittedAssessmentAttempts: number;
   personalClinicDomainIds: string[];
+  hasFullPersonalAssessment: boolean;
   businessClinicAssessmentsCompleted: number;
   securityToolChecksThisMonth: number;
   completedAdventureMissionIds: string[];
@@ -121,9 +122,8 @@ export async function getCybaKongUsageSnapshot(
     academyModulesCompleted: uniqueStrings(moduleRows.map((row) => row.module_slug)).length,
     completedSimulationIds,
     submittedAssessmentAttempts: assessmentResult.count ?? 0,
-    personalClinicDomainIds: hasFullPersonalAssessment
-      ? [...personalDomainIds, "__full_assessment__"]
-      : personalDomainIds,
+    personalClinicDomainIds,
+    hasFullPersonalAssessment,
     businessClinicAssessmentsCompleted: businessClinicResult.count ?? 0,
     securityToolChecksThisMonth: toolUsageResult.count ?? 0,
     completedAdventureMissionIds,
@@ -145,7 +145,7 @@ export async function getCybaKongAccessSnapshot(
     ["academy_modules", usage.academyModulesCompleted],
     ["simulation_scenarios", usage.completedSimulationIds.length],
     ["assessment_attempts", usage.submittedAssessmentAttempts],
-    ["personal_clinic_domains", usage.personalClinicDomainIds.length],
+    ["personal_clinic_domains", usage.hasFullPersonalAssessment ? 3 : usage.personalClinicDomainIds.length],
     ["business_clinic_assessments", usage.businessClinicAssessmentsCompleted],
     ["security_tool_checks", usage.securityToolChecksThisMonth],
     ["adventure_missions", usage.completedAdventureMissionIds.length],
