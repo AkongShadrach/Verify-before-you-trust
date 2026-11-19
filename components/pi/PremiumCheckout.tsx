@@ -2,22 +2,6 @@
 
 import { useState } from "react";
 
-declare global {
-  interface Window {
-    Pi?: {
-      createPayment: (
-        paymentData: { amount: number; memo: string; metadata: Record<string, unknown> },
-        callbacks: {
-          onReadyForServerApproval: (paymentId: string) => void;
-          onReadyForServerCompletion: (paymentId: string, txid: string) => void;
-          onCancel: (paymentId: string) => void;
-          onError: (error: Error, payment?: unknown) => void;
-        },
-      ) => void;
-    };
-  }
-}
-
 type PlanKey = "premium_monthly" | "premium_annual";
 
 export default function PremiumCheckout({ onClose }: { onClose: () => void }) {
