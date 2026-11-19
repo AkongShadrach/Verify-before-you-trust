@@ -4,7 +4,7 @@ export type Signal = { key: SignalKey; title: string; explanation: string; examp
 const signalInfo: Record<SignalKey, Omit<Signal, "evidence">> = {
   urgency: { key: "urgency", title: "Urgency or pressure", explanation: "The message creates pressure to act quickly rather than giving you time to verify the request independently.", example: "Act now, today, or right now.", action: "Pause. A deadline in a message should never replace independent verification.", weight: 15 },
   credential: { key: "credential", title: "Request for authentication secrets", explanation: "The message asks for an OTP, PIN, password, recovery phrase, private key or another secret used to access an account.", example: "A supposed bank agent asks for the OTP sent to your phone.", action: "Never disclose authentication secrets because a message asks for them. Use the organisation's official channel instead.", weight: 40 },
-  sensitive_info: { key: "sensitive_info", title: "Request for sensitive personal or financial information", explanation: "The message asks you to send payment-card, BVN, NIN, account or other sensitive information.", example: "A sender asks for your card number to process a refund.", action: "Do not send sensitive financial or identity information through an unsolicited message. Verify independently.", weight: 35 },
+  sensitive_info: { key: "sensitive_info", title: "Request for sensitive personal or financial information", explanation: "The message asks you to disclose sensitive information such as payment-card details, BVN, NIN, or your own bank details. A bank account supplied by the sender as a payment destination is not treated as a request for your information.", example: "A sender asks for your card number to process a refund.", action: "Do not send sensitive financial or identity information through an unsolicited message. Verify independently.", weight: 35 },
   link: { key: "link", title: "Link or external-action request", explanation: "The message directs you to use a link, website or other external action as part of the request.", example: "Your account will be blocked unless you verify through this link.", action: "Do not use the supplied link as your proof of legitimacy. Open the official app or known website yourself.", weight: 15 },
   financial: { key: "financial", title: "Financial request", explanation: "The message asks you to send money, transfer funds, pay a fee, invest, lend money, or provide financial account information.", example: "Please transfer ₦20,000 to this account.", action: "Verify the recipient, amount and reason through an independent trusted channel before paying or lending.", weight: 20 },
   impersonation: { key: "impersonation", title: "Possible impersonation", explanation: "The message invokes a bank, government agency, company, support team, official or trusted person in a way that should be independently verified.", example: "A message claims to be from your bank's security department.", action: "Do not rely on the identity presented in the message. Contact the organisation or person using trusted contact information.", weight: 15 },
@@ -56,7 +56,17 @@ export function getSignals(text: string): Signal[] {
   if (credential.length && hasRequestFor(text, secretWords)) add("credential", credential);
 
   const sensitive = matchedEvidence(text, ["\\b(card details?|card number|debit card|credit card|atm card|bvn|nin|account number|bank details?|date of birth|identity number)\\b"]);
-  if (sensitive.length && hasRequestFor(text, sensitiveWords)) add("sensitive_info", sensitive);
+  // Distinguish a sender supplying their own payment destination from asking
+  // the recipient to disclose their account details.
+  const paymentDestinationInstruction =
+    /\\b(?:send|transfer|pay|deposit)\\b.{0,120}\\b(?:to|into)\\b.{0,80}\\b(?:the\\s+)?(?:account number|bank account|account details)\\b/i.test(text) ||
+    /\\b(?:account number|bank account|account details)\\b.{0,40}\\b(?:below|above|provided|listed)\\b/i.test(text);
+  const requestedSensitiveDetails = sensitive.filter((term) => {
+    if (/account number|bank details?/i.test(term) && paymentDestinationInstruction) return false;
+    return hasRequestFor(text, term.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\\\  const sensitive = matchedEvidence(text, ["\\b(card details?|card number|debit card|credit card|atm card|bvn|nin|account number|bank details?|date of birth|identity number)\\b"]);
+  if (sensitive.length && hasRequestFor(text, sensitiveWords)) add("sensitive_info", sensitive);"));
+  });
+  if (requestedSensitiveDetails.length) add("sensitive_info", requestedSensitiveDetails);
 
   const link = matchedEvidence(text, ["https?://[^\\s<>\"']+", "www\\.[^\\s<>\"']+", "\\b(use|click|tap|open|visit|follow|go to|verify|confirm|check|apply|register)\\b.{0,80}\\b(the )?link\\b", "\\blink\\b.{0,80}\\b(verify|confirm|login|log in|sign in|restore|access|update)\\b"]);
   if (link.length) add("link", link);
