@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import CyberTrustNavigation from "@/components/pi/CyberTrustNavigation";
 import type { VerificationResult } from "@/lib/verification/types";
-import { AlertTriangle, ArrowUp, CheckCircle2, ExternalLink, Fingerprint, Globe, LoaderCircle, Link2, ShieldAlert, ShieldCheck } from "lucide-react";
+import { AlertTriangle, CheckCircle2, Fingerprint, LoaderCircle, Link2, ShieldAlert, ShieldCheck } from "lucide-react";
 
 function statusLabel(status: string) {
   if (status === "checked") return "Checked";
@@ -106,7 +106,7 @@ export default function CybaKongUrlLinkCheckerPage() {
                 <span className="ct-url-kicker">VERIFICATION RESULT</span>
                 <h2>{riskLabel}</h2>
                 <p className="ct-url-domain">{result.domain}</p>
-                <p>{result.overallRisk === "high" ? "The available checks found serious warning signs. Do not open or interact with this destination." : result.overallRisk === "medium" ? "The checker found warning signs that deserve attention. Verify the destination independently before trusting it." : coverageIncomplete ? "No high-risk structural finding was produced, but one or more intelligence checks could not complete. This is not a clean bill of health." : "The connected checks did not identify a known threat or major structural warning sign. This does not prove the website is safe or legitimate."}</p>
+                <p>{result.overallRisk === "high" ? "The available checks found serious warning signs. Do not open or interact with this destination." : result.overallRisk === "medium" ? "The checker found warning signs that deserve attention. Verify the destination independently before trusting it." : coverageIncomplete ? "No high-risk structural finding was produced, but one or more intelligence checks could not complete. This is not a clean bill of health." : result.findings.length ? "Only lower-severity structural observations were found, and no known threat-list match was identified. Verify the destination independently." : "The connected checks did not identify a known threat or major structural warning sign. This does not prove the website is safe or legitimate."}</p>
               </div>
               <div className="ct-url-score"><strong>{result.overallScore}</strong><span>Risk score / 100</span><small>Evidence confidence: {result.confidence}%</small></div>
             </div>
@@ -119,7 +119,7 @@ export default function CybaKongUrlLinkCheckerPage() {
             <section className="ct-url-section">
               <div className="ct-url-section-title"><Fingerprint size={20}/><div><span>CHECK COVERAGE</span><h2>What was checked?</h2></div></div>
               <div className="ct-url-coverage-grid">{result.intelligenceCoverage.map((item) => <article className="ct-url-coverage" key={item.provider}><div><strong>{item.provider}</strong><span className={"ct-url-status ct-url-status-" + item.status}>{statusLabel(item.status)}</span></div><p>{item.detail}</p></article>)}</div>
-              {result.evidence.map((item, index) => <div className="ct-url-evidence" key={item.label + index}><div><strong>{item.label}</strong><span>{item.status === "checked" ? item.result === "positive" ? "Threat signal found" : "No match found" : statusLabel(item.status)}</span></div><p>{item.detail}</p>{item.source && <small>Source: {item.source}</small>}</div>)}
+              {result.evidence.map((item, index) => <div className="ct-url-evidence" key={item.label + index}><div><strong>{item.label}</strong><span>{item.status === "checked" ? item.result === "positive" ? "Warning signal found" : "No warning signal found" : statusLabel(item.status)}</span></div><p>{item.detail}</p>{item.source && <small>Source: {item.source}</small>}</div>)}
             </section>
 
             <section className="ct-url-section">
