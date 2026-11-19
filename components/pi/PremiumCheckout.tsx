@@ -94,15 +94,15 @@ export default function PremiumCheckout({ onClose }: { onClose: () => void }) {
       <div style={{ display: "grid", gap: 9 }}>
         <button type="button" onClick={() => void startPayment("premium_monthly")} disabled={Boolean(busy) || success} style={{ minHeight: 82, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 4, borderRadius: 10, border: "1px solid rgba(245,213,139,.5)", background: "rgba(245,213,139,.12)", color: "#F5D58B", fontWeight: 800, cursor: "pointer" }}>
           {busy === "premium_monthly" ? <span>Opening Pi checkout…</span> : <>
-            <strong style={{ fontSize: 17 }}>Monthly</strong>
-            <span style={{ fontSize: 14, fontWeight: 700 }}>5 Pi (30 days)</span>
+            <strong style={{ color: "#F5D58B", fontSize: 17, fontWeight: 850, lineHeight: 1.2 }}>Monthly</strong>
+            <span style={{ color: "#F5D58B", fontSize: 14, fontWeight: 750, lineHeight: 1.25 }}>5 Pi (30 days)</span>
           </>}
         </button>
         <button type="button" onClick={() => void startPayment("premium_annual")} disabled={Boolean(busy) || success} style={{ minHeight: 96, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 4, borderRadius: 10, border: "1px solid rgba(245,213,139,.5)", background: "linear-gradient(100deg,#E7C36E,#F2D99B)", color: "#172631", fontWeight: 850, cursor: "pointer" }}>
           {busy === "premium_annual" ? <span>Opening Pi checkout…</span> : <>
-            <strong style={{ fontSize: 17 }}>Annual</strong>
-            <span style={{ fontSize: 14, fontWeight: 750 }}>50 Pi (365 days)</span>
-            <span style={{ fontSize: 12, fontWeight: 850 }}>Save 10 Pi</span>
+            <strong style={{ color: "#172631", fontSize: 17, fontWeight: 900, lineHeight: 1.2 }}>Annual</strong>
+            <span style={{ color: "#172631", fontSize: 14, fontWeight: 800, lineHeight: 1.25 }}>50 Pi (365 days)</span>
+            <span style={{ color: "#172631", fontSize: 12, fontWeight: 900, lineHeight: 1.2 }}>Save 10 Pi</span>
           </>}
         </button>
       </div>
