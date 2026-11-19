@@ -1068,7 +1068,7 @@ export default function InteractiveExperiencePage() {
           credentials: "same-origin", cache: "no-store",
         });
         const episode = await episodeResponse.json().catch(() => ({}));
-        if (!episodeResponse.ok) throw new Error(episode.error ?? "Unable to load this CyberTrust episode.");
+        if (!episodeResponse.ok) throw new Error(episode.error ?? "Unable to load this CybaKong episode.");
         if (!active) return;
 
         let episodeChallenges = Array.isArray(episode.challenges) ? episode.challenges as Challenge[] : [];
@@ -1084,18 +1084,18 @@ export default function InteractiveExperiencePage() {
             body: JSON.stringify({ missionSlug: requestedMissionSlug }),
           });
           const started = await startResponse.json().catch(() => ({}));
-          if (!startResponse.ok) throw new Error(started.error ?? "Unable to start this CyberTrust episode.");
+          if (!startResponse.ok) throw new Error(started.error ?? "Unable to start this CybaKong episode.");
           attempt = started.attempt;
           resumedExistingAttempt = started.resumed === true;
           episodeChallenges = Array.isArray(started.challenges) ? started.challenges as Challenge[] : episodeChallenges;
           episodeMission = (started.mission || episodeMission) as Mission;
         }
-        if (!attempt?.id) throw new Error("The CyberTrust attempt could not be confirmed.");
+        if (!attempt?.id) throw new Error("The CybaKong attempt could not be confirmed.");
         if (!episodeChallenges.length) throw new Error("This episode has no active challenges.");
 
         setMission(episodeMission);
         setChallenges(episodeChallenges);
-        setSeasonTitle(episode.campaign?.title || "CyberTrust Adventure");
+        setSeasonTitle(episode.campaign?.title || "CybaKong Adventure");
         setSeasonNumber(1);
         setAttemptId(attempt.id);
         setSignedIn(true);
@@ -1104,7 +1104,7 @@ export default function InteractiveExperiencePage() {
           credentials: "same-origin", cache: "no-store",
         });
         const saved = await eventsResponse.json().catch(() => ({}));
-        if (!eventsResponse.ok) throw new Error(saved.error ?? "Unable to restore CyberTrust progress.");
+        if (!eventsResponse.ok) throw new Error(saved.error ?? "Unable to restore CybaKong progress.");
         if (!active) return;
 
         const challengeIds = new Set(episodeChallenges.map((item) => item.id));
@@ -1347,7 +1347,7 @@ export default function InteractiveExperiencePage() {
         body: JSON.stringify({ missionSlug, retry: true }),
       });
       const payload = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error(payload.error ?? "Unable to start a fresh CyberTrust replay.");
+      if (!response.ok) throw new Error(payload.error ?? "Unable to start a fresh CybaKong replay.");
       // The newly-created attempt has its own immutable event history. Reloading
       // lets the normal loader restore that new attempt without touching the old report.
       window.location.reload();
@@ -1406,7 +1406,7 @@ export default function InteractiveExperiencePage() {
         body: JSON.stringify({ challengeId: currentChallenge.id, selectedIndex }),
       });
       const payload = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error(payload.error ?? "Unable to save your CyberTrust decision.");
+      if (!response.ok) throw new Error(payload.error ?? "Unable to save your CybaKong decision.");
       const answer = payload.answer || {};
       const result: Outcome = {
         correct: answer.isCorrect === true,
@@ -1433,12 +1433,12 @@ export default function InteractiveExperiencePage() {
   }
 
   async function completePiEpisode() {
-    if (!attemptId) throw new Error("The CyberTrust attempt is missing.");
+    if (!attemptId) throw new Error("The CybaKong attempt is missing.");
     const response = await fetch(`/api/pi/adventure/attempts/${attemptId}/complete`, {
       method: "POST", credentials: "same-origin",
     });
     const payload = await response.json().catch(() => ({}));
-    if (!response.ok) throw new Error(payload.error ?? "Unable to complete this CyberTrust episode.");
+    if (!response.ok) throw new Error(payload.error ?? "Unable to complete this CybaKong episode.");
     if (!retryMode) setSessionXp(Math.max(0, Number(payload.completion?.xp_awarded ?? payload.completion?.xpAwarded ?? 0)));
     return payload;
   }
@@ -1584,7 +1584,7 @@ export default function InteractiveExperiencePage() {
     <main className={styles.page}>
       <header className={styles.topbar}>
         <Link href="/pi/dashboard/adventure" className={styles.back}><ArrowLeft size={16} /> Mission Center</Link>
-        <div className={styles.brand}><span className={styles.brandIcon}><ShieldCheck size={19} /></span><span>CyberTrust<small>INTERACTIVE CYBER ADVENTURE</small></span></div>
+        <div className={styles.brand}><span className={styles.brandIcon}><ShieldCheck size={19} /></span><span>CybaKong<small>INTERACTIVE CYBER ADVENTURE</small></span></div>
         <button className={styles.soundButton} onClick={() => { if (!soundOn) unlockGameAudio(); else setGameAudioEnabled(false); setSoundOn((value) => !value); }} aria-pressed={soundOn} title={soundOn ? "Sound on" : "Sound off"}>{soundOn ? <Volume2 size={18} /> : <VolumeX size={18} />}<span>{soundOn ? "Sound on" : "Sound off"}</span></button>
       </header>
 
@@ -1653,7 +1653,7 @@ export default function InteractiveExperiencePage() {
           <div className={styles.completeScene}>
             <div className={styles.completeBadge}><LockKeyhole size={32}/></div><p className={styles.kicker}>SAVE YOUR JOURNEY</p>
             <h1>Sign in to enter Episode {missionNumberLabel}.</h1>
-            <p className={styles.completeLead}>Sign in with Pi Network to save your investigation, decisions, and CyberTrust progression.</p>
+            <p className={styles.completeLead}>Sign in with Pi Network to save your investigation, decisions, and CybaKong progression.</p>
             <div className={styles.outcomeActions}><Link href={`/pi?next=${encodeURIComponent(`/pi/dashboard/adventure/${missionSlug}`)}`} className={styles.primaryButton}>Sign in to continue <ArrowRight size={18}/></Link><button className={styles.secondaryButton} onClick={() => setStage("intro")}>Back to story</button></div>
           </div>
         )}
