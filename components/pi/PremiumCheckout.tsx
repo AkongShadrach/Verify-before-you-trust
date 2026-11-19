@@ -1,0 +1,122 @@
+"use client";
+
+import { useState } from "react";
+
+declare global {
+  interface Window {
+    Pi?: {
+      createPayment: (
+        paymentData: { amount: number; memo: string; metadata: Record<string, unknown> },
+        callbacks: {
+          onReadyForServerApproval: (paymentId: string) => void;
+          onReadyForServerCompletion: (paymentId: string, txid: string) => void;
+          onCancel: (paymentId: string) => void;
+          onError: (error: Error, payment?: unknown) => void;
+        },
+      ) => void;
+    };
+  }
+}
+
+type PlanKey = "premium_monthly" | "premium_annual";
+
+export default function PremiumCheckout({ onClose }: { onClose: () => void }) {
+  const [busy, setBusy] = useState<PlanKey | null>(null);
+  const [message, setMessage] = useState("");
+  const [success, setSuccess] = useState(false);
+
+  async function startPayment(plan: PlanKey) {
+    if (!window.Pi?.createPayment || busy) {
+      setMessage("Open CybaKong in Pi Browser and try again.");
+      return;
+    }
+    setBusy(plan);
+    setMessage("");
+    try {
+      const intentResponse = await fetch("/api/pi/premium/intent", {
+        method: "POST",
+        credentials: "same-origin",
+        cache: "no-store",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ plan }),
+      });
+      const intent = await intentResponse.json().catch(() => ({}));
+      if (!intentResponse.ok) throw new Error(intent.error || "Premium checkout could not be started.");
+
+      window.Pi.createPayment({
+        amount: intent.amount,
+        memo: intent.memo,
+        metadata: intent.metadata,
+      }, {
+        onReadyForServerApproval: async (paymentId) => {
+          try {
+            const response = await fetch("/api/pi/premium/approve", {
+              method: "POST",
+              credentials: "same-origin",
+              cache: "no-store",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ paymentId }),
+            });
+            const result = await response.json().catch(() => ({}));
+            if (!response.ok) throw new Error(result.error || "Pi payment approval failed.");
+          } catch (error) {
+            setMessage(error instanceof Error ? error.message : "Pi payment approval failed. Please retry.");
+            setBusy(null);
+          }
+        },
+        onReadyForServerCompletion: async (paymentId, txid) => {
+          try {
+            const response = await fetch("/api/pi/premium/complete", {
+              method: "POST",
+              credentials: "same-origin",
+              cache: "no-store",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ paymentId, txid }),
+            });
+            const result = await response.json().catch(() => ({}));
+            if (!response.ok || result.premium !== true) {
+              throw new Error(result.error || "Payment is complete but Premium activation is still being verified. Please retry.");
+            }
+            setSuccess(true);
+            setMessage("Payment verified. CybaKong Premium is now active.");
+          } catch (error) {
+            setMessage(error instanceof Error ? error.message : "Premium activation is pending. Please retry without paying again.");
+          } finally {
+            setBusy(null);
+          }
+        },
+        onCancel: () => {
+          setBusy(null);
+          setMessage("Payment cancelled. You have not been charged.");
+        },
+        onError: (error) => {
+          setBusy(null);
+          setMessage(error?.message || "Pi checkout encountered an error.");
+        },
+      });
+    } catch (error) {
+      setBusy(null);
+      setMessage(error instanceof Error ? error.message : "Premium checkout could not be started.");
+    }
+  }
+
+  return (
+    <div style={{ marginTop: 16, padding: 16, borderRadius: 14, background: "rgba(5,16,27,.72)", border: "1px solid rgba(245,213,139,.25)" }}>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12 }}>
+        <strong style={{ color: "#F5D58B", fontSize: 14 }}>Choose your Premium plan</strong>
+        {!success && <button type="button" onClick={onClose} disabled={Boolean(busy)} style={{ background: "transparent", color: "#B8CBD4", border: 0, cursor: "pointer" }}>Close</button>}
+      </div>
+      <p style={{ color: "#B8CBD4", fontSize: 12, lineHeight: 1.5 }}>One-time Pi payment. Your plan starts after Pi confirms payment completion. Renewal is manual.</p>
+      <div style={{ display: "grid", gap: 9 }}>
+        <button type="button" onClick={() => void startPayment("premium_monthly")} disabled={Boolean(busy) || success} style={{ minHeight: 48, borderRadius: 10, border: "1px solid rgba(245,213,139,.5)", background: "rgba(245,213,139,.12)", color: "#F5D58B", fontWeight: 800, cursor: "pointer" }}>
+          {busy === "premium_monthly" ? "Opening Pi checkout…" : "Monthly · 5 Pi · 30 days"}
+        </button>
+        <button type="button" onClick={() => void startPayment("premium_annual")} disabled={Boolean(busy) || success} style={{ minHeight: 48, borderRadius: 10, border: "1px solid rgba(245,213,139,.5)", background: "linear-gradient(100deg,#E7C36E,#F2D99B)", color: "#172631", fontWeight: 850, cursor: "pointer" }}>
+          {busy === "premium_annual" ? "Opening Pi checkout…" : "Annual · 50 Pi · 365 days · Save 10 Pi"}
+        </button>
+      </div>
+      {message && <p role="status" aria-live="polite" style={{ margin: "12px 0 0", color: success ? "#83D9C9" : "#F4DCA6", fontSize: 12, lineHeight: 1.55 }}>{message}</p>}
+      {success && <button type="button" onClick={() => window.location.reload()} style={{ width: "100%", marginTop: 12, minHeight: 44, borderRadius: 10, border: 0, background: "#55D2BD", color: "#08202B", fontWeight: 850 }}>Refresh Premium access</button>}
+    </div>
+  );
+}

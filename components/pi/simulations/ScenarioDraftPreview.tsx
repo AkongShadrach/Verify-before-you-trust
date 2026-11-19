@@ -5,6 +5,7 @@ import { ArrowRight, Eye, FlaskConical, RotateCcw, ShieldCheck, Sparkles } from 
 import type { CyberTrustScenarioDraft } from "@/lib/cybertrust-simulations/scenario-draft";
 import { toScenarioPreviewStages } from "@/lib/cybertrust-simulations/scenario-draft";
 import { applySimulationRiskDelta, SIMULATION_STARTING_RISK } from "@/lib/cybertrust-simulations/risk-engine";
+import PremiumCheckout from "@/components/pi/PremiumCheckout";
 
 type Props = {
   draft: CyberTrustScenarioDraft;
@@ -458,15 +459,7 @@ export default function ScenarioDraftPreview({ draft, categoryLabel, nextScenari
             }}>
               Unlock Premium
             </button>
-            {premiumNotice && (
-              <p role="status" style={{
-                margin: "12px 0 0", padding: "11px 12px", borderRadius: "10px",
-                color: "#F4DCA6", background: "rgba(213,174,85,.10)",
-                border: "1px solid rgba(213,174,85,.25)", fontSize: "12px", lineHeight: 1.55,
-              }}>
-                Premium checkout with Pi is not available yet. Your progress is safe; you can return to the Simulation Lab.
-              </p>
-            )}
+            {premiumNotice && <PremiumCheckout onClose={() => setPremiumNotice(false)} />}
             <button type="button" onClick={onReturnToLab} style={{
               width: "100%", minHeight: "48px", marginTop: "12px",
               border: "1px solid rgba(157,190,202,.35)", borderRadius: "12px",
