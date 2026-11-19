@@ -31,9 +31,9 @@ function redactExplicitSecrets(value: string) {
     .replace(/\b(recovery phrase|seed phrase|private key|secret key)\s*(?:is|:|=)\s*["']?([^\n"']{8,})["']?/gi, "$1: [REDACTED]");
 }
 
-function getClientKey(request: NextRequest, uid: string) {
-  const forwarded = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
-  return forwarded ? uid + ":" + forwarded : uid;
+function getClientKey(_request: NextRequest, uid: string) {
+  // Rate-limit by the authenticated Pi identity; do not trust client-supplied IP headers.
+  return uid;
 }
 
 function isRateLimited(key: string) {
