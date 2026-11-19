@@ -151,7 +151,8 @@ export default function CybaKongConsultancyPage() {
         .ct-consultancy-info>p,.ct-consultancy-form-heading p{margin:0;color:#b9cbd5;font-size:.9rem;line-height:1.85}
         .ct-consultancy-services{margin-top:28px;padding:20px;border:1px solid rgba(116,205,200,.24);border-radius:15px;background:rgba(9,31,43,.48)}
         .ct-consultancy-services h3{margin:0 0 12px;color:#eaf5f7;font-size:1rem;font-weight:800}
-        .ct-consultancy-services ul{display:grid;gap:10px;margin:0;padding-left:20px;color:#c2d5dc;font-size:.87rem;line-height:1.6}
+        .ct-consultancy-services ul{display:grid;gap:10px;margin:0;padding-left:20px;color:#d2e2e8!important;font-size:.9rem;line-height:1.7}
+        .ct-consultancy-services li{color:#d2e2e8!important}
         .ct-consultancy-services li::marker{color:#83e2d8}
         .ct-consultancy-note{display:flex;gap:12px;margin-top:18px;padding:17px;border:1px solid rgba(230,195,109,.35);border-radius:14px;background:rgba(73,57,25,.42);color:#e6c36d}
         .ct-consultancy-note svg{flex:0 0 auto;margin-top:2px}
