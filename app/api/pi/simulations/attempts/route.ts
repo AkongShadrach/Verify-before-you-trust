@@ -1,6 +1,7 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { createClient } from "@supabase/supabase-js";
 import { NextRequest, NextResponse } from "next/server";
+import { finalizeCybaKongFeatureUsage, reserveCybaKongFeature } from "@/lib/pi/entitlement-guard";
 
 export const runtime = "nodejs";
 const COOKIE_NAME = "cybertrust_pi_session";
@@ -101,6 +102,47 @@ export async function POST(request: NextRequest) {
     if (profileError) throw profileError;
     if (!profile) return fail("Your Pi profile could not be verified. Please sign in again.", 403);
 
+    const isAdventure = scenarioCategory === "cybertrust_adventure";
+    let reservation: Awaited<ReturnType<typeof reserveCybaKongFeature>> | null = null;
+
+    // An existing in-progress attempt is a resume, not a new free-tier use.
+    // Let the existing start RPC retain ownership of its resume semantics.
+    let hasResumableAttempt = false;
+    if (!forceNew) {
+      const { data: resumable, error: resumableError } = await client
+        .from("cybertrust_pi_simulation_attempts")
+        .select("id")
+        .eq("pi_uid", session.uid)
+        .eq("scenario_id", scenarioId.trim())
+        .eq("status", "in_progress")
+        .neq("scenario_category", "cybertrust_adventure")
+        .limit(1)
+        .maybeSingle();
+      if (resumableError) throw resumableError;
+      hasResumableAttempt = Boolean(resumable);
+    }
+
+    if (!isAdventure && !hasResumableAttempt) {
+      reservation = await reserveCybaKongFeature(client, {
+        piUid: session.uid,
+        feature: "simulation_scenarios",
+        resourceKey: scenarioId.trim(),
+        metadata: { source: "simulation_centre", scenarioSlug: scenarioSlug.trim() },
+      });
+      if (!reservation.allowed) {
+        const exhausted = reservation.reason === "allowance_exhausted";
+        return NextResponse.json({
+          error: exhausted
+            ? "You have used your two free Simulation Lab scenarios. Upgrade to Premium to unlock more scenarios."
+            : "This scenario is already being opened. Please wait a moment and try again.",
+          code: exhausted ? "PREMIUM_REQUIRED" : "USAGE_IN_PROGRESS",
+          used: reservation.used,
+          limit: reservation.limit,
+          feature: "simulation_scenarios",
+        }, { status: exhausted ? 402 : 409, headers: { "Cache-Control": "no-store" } });
+      }
+    }
+
     const { data, error } = await client.rpc("start_cybertrust_pi_simulation_attempt", {
       p_pi_uid: session.uid,
       p_scenario_id: scenarioId.trim(),
@@ -110,11 +152,31 @@ export async function POST(request: NextRequest) {
       p_metadata: { source: "simulation_centre" },
       p_force_new: forceNew,
     });
-    if (error) throw error;
+    if (error) {
+      if (reservation?.allowed && reservation.plan === "free" && reservation.reservationRequired && reservation.reservationState === "reserved") {
+        await finalizeCybaKongFeatureUsage(client, {
+          piUid: session.uid,
+          feature: "simulation_scenarios",
+          resourceKey: scenarioId.trim(),
+          periodKey: reservation.periodKey,
+          outcome: "release",
+        });
+      }
+      throw error;
+    }
     // The RPC returns { attempt: <row> }; unwrap it here so the API
     // response matches the shape consumed by ScenarioDraftPreview.
     const attempt = data && typeof data === "object" && "attempt" in data ? data.attempt : data;
     if (!attempt || typeof attempt !== "object" || !("id" in attempt) || !("status" in attempt)) {
+      if (reservation?.allowed && reservation.plan === "free" && reservation.reservationRequired && reservation.reservationState === "reserved") {
+        await finalizeCybaKongFeatureUsage(client, {
+          piUid: session.uid,
+          feature: "simulation_scenarios",
+          resourceKey: scenarioId.trim(),
+          periodKey: reservation.periodKey,
+          outcome: "release",
+        });
+      }
       throw new Error("Simulation attempt response was incomplete.");
     }
     return NextResponse.json({ attempt }, { status: 201, headers: { "Cache-Control": "no-store" } });
