@@ -74,7 +74,7 @@ export default function CyberTrustAdventurePage() {
         <span className="ct-adventure-topbar-tag"><Gamepad2 size={15}/> CYBAKONG ADVENTURE</span>
       </header>
       <section className={`${styles.hero} ct-adventure-hero`}><div className={styles.heroInner}>
-        <div className={styles.eyebrow}>CYBERTRUST ADVENTURE</div>
+        <div className={styles.eyebrow}>CYBAKONG ADVENTURE</div>
         <h1>Your Security Adventure</h1>
         <p>Progress through story-driven seasons that turn cybersecurity knowledge into decisions you can make under pressure.</p>
         <div className={styles.meta}>
