@@ -190,7 +190,7 @@ export default function PiSdkProvider() {
         credentials: "same-origin",
         cache: "no-store",
       });
-      if (!response.ok) throw new Error("CyberTrust could not complete sign-out. Please try again.");
+      if (!response.ok) throw new Error("CybaKong could not complete sign-out. Please try again.");
       try {
         window.sessionStorage.removeItem(RETURN_PATH_KEY);
       } catch {
