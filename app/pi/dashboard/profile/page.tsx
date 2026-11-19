@@ -123,7 +123,7 @@ export default function CyberTrustProfilePage() {
   }
 
   if (loading || !data || !stats) {
-    return <CyberTrustLoading message="Loading your CyberTrust profile…" />;
+    return <CyberTrustLoading message="Loading your CybaKong profile…" />;
   }
 
   const { user, profile, progress, achievements, activity } = data;
@@ -145,7 +145,7 @@ export default function CyberTrustProfilePage() {
           <section className="ct-profile-hero">
             <div className="ct-profile-orbit"><div className="ct-profile-avatar-xl">{initial}</div><span className="ct-level-chip">LVL {progress.current_level}</span></div>
             <div className="ct-profile-hero-copy">
-              <span className="ct-eyebrow">YOUR CYBERTRUST IDENTITY</span>
+              <span className="ct-eyebrow">YOUR CYBAKONG IDENTITY</span>
               <h1>{user.username}</h1>
               <div className="ct-profile-rank"><span>◎</span> CYBERSECURITY LEARNER</div>
               <div className="ct-profile-hero-actions">
@@ -162,11 +162,11 @@ export default function CyberTrustProfilePage() {
 
           <section className="ct-xp-feature">
             <div className="ct-xp-symbol">ϟ</div>
-            <div className="ct-xp-copy"><span>TOTAL EXPERIENCE POINTS</span><strong>{progress.total_xp.toLocaleString()}</strong><small>XP earned through CyberTrust activity</small></div>
+            <div className="ct-xp-copy"><span>TOTAL EXPERIENCE POINTS</span><strong>{progress.total_xp.toLocaleString()}</strong><small>XP earned through CybaKong activity</small></div>
             <div className="ct-xp-level">LEVEL <b>{progress.current_level}</b></div>
           </section>
 
-          <section className="ct-profile-stat-grid" aria-label="CyberTrust performance statistics">
+          <section className="ct-profile-stat-grid" aria-label="CybaKong performance statistics">
             <article className="ct-profile-stat-card stat-teal"><span className="ct-stat-icon">◎</span><strong>{progress.lessons_completed}</strong><span>LESSONS COMPLETED</span><small>{progress.lessons_started} started</small></article>
             <article className="ct-profile-stat-card stat-violet"><span className="ct-stat-icon"><FlaskConical size={26} strokeWidth={2} aria-hidden="true" /></span><strong>{progress.simulations_completed}</strong><span>SIMULATIONS COMPLETED</span><small>{progress.simulations_started.toLocaleString()} started</small></article>
             <article className="ct-profile-stat-card stat-gold"><span className="ct-stat-icon">♨</span><strong>{progress.current_streak}</strong><span>DAY STREAK</span><small>Best: {progress.longest_streak} days</small></article>
@@ -188,7 +188,7 @@ export default function CyberTrustProfilePage() {
           </section>
 
           <section className="ct-profile-section-v2">
-            <div className="ct-profile-section-title"><div><span className="ct-eyebrow">COLLECT AND UNLOCK</span><h2>Achievement locker</h2><p>Milestones earned on your CyberTrust journey.</p></div><span className="ct-achievement-count">{earnedCount} EARNED</span></div>
+            <div className="ct-profile-section-title"><div><span className="ct-eyebrow">COLLECT AND UNLOCK</span><h2>Achievement locker</h2><p>Milestones earned on your CybaKong journey.</p></div><span className="ct-achievement-count">{earnedCount} EARNED</span></div>
             {earnedCount ? <div className="ct-achievement-grid">{achievements.filter((item) => item.achievement).map((item) => {
               const badge = item.achievement!;
               return <article className={"ct-achievement-card rarity-" + badge.rarity} key={badge.id}><div className="ct-achievement-icon">{badgeIcon(badge.icon)}</div><strong>{badge.title}</strong><span>{badge.rarity.toUpperCase()}</span><small>Earned {formatDate(item.earned_at)}</small></article>;
@@ -215,8 +215,8 @@ export default function CyberTrustProfilePage() {
             </div>
           </section>
 
-          <section className="ct-profile-security-note"><span className="ct-security-symbol">◇</span><div><strong>Protect your Pi identity</strong><p>CyberTrust will never request your wallet passphrase, private keys or recovery phrase. Keep those credentials private.</p></div></section>
-          <footer className="ct-dashboard-footer"><span>CyberTrust</span><span>Built by Verify Before You Trust Ltd.</span><span>Account identity verified by Pi Network.</span></footer>
+          <section className="ct-profile-security-note"><span className="ct-security-symbol">◇</span><div><strong>Protect your Pi identity</strong><p>CybaKong will never request your wallet passphrase, private keys or recovery phrase. Keep those credentials private.</p></div></section>
+          <footer className="ct-dashboard-footer"><span>CybaKong</span><span>Built by Verify Before You Trust Ltd.</span><span>Account identity verified by Pi Network.</span></footer>
         </div>
       </section>
     </main>
