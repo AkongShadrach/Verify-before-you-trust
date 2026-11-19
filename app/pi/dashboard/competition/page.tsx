@@ -10,7 +10,7 @@ type PiProgress = { total_xp: number; current_level: number; current_streak?: nu
 type Leader = { rank: number; pi_uid: string; username: string; avatar_url?: string | null; total_xp: number; current_level: number; current_streak: number; is_current_user: boolean };
 
 const competitionAreas = [
-  { title: "Challenge a Friend", description: "Find another CyberTrust pioneer, send a competition invitation and compete head-to-head.", href: "/pi/dashboard/competition/invitations", label: "Find a competitor", Icon: Swords, tag: "INDIVIDUAL" },
+  { title: "Challenge a Friend", description: "Find another CybaKong pioneer, send a competition invitation and compete head-to-head.", href: "/pi/dashboard/competition/invitations", label: "Find a competitor", Icon: Swords, tag: "INDIVIDUAL" },
   { title: "My Competitions", description: "Open your preparation rooms, check match readiness, follow active matches and review final results.", href: "/pi/dashboard/competition/matches", label: "View my matches", Icon: Trophy, tag: "MATCH CENTRE" },
   { title: "Competition Record", description: "Review your wins, losses, draws, competition XP, answer accuracy and completed match history.", href: "/pi/dashboard/competition/history", label: "View performance", Icon: ChartNoAxesCombined, tag: "PERFORMANCE" },
   { title: "Community Competitions", description: "Create or join a school, organisation or group, organise events and follow community standings.", href: "/pi/dashboard/competition/communities", label: "Explore communities", Icon: Users, tag: "TEAM COMPETITION" },
@@ -33,7 +33,7 @@ export default function CyberTrustCompetitionPage() {
     try {
       const response = await fetch("/api/pi/auth", { method: "GET", credentials: "same-origin", cache: "no-store" });
       const data = await response.json().catch(() => ({}));
-      if (!response.ok || !data.authenticated || !data.user?.uid) throw new Error(data.error || "Your CyberTrust session could not be verified.");
+      if (!response.ok || !data.authenticated || !data.user?.uid) throw new Error(data.error || "Your CybaKong session could not be verified.");
       setUser(data.user);
       setProgress(data.progress ?? null);
     } catch (err) {
@@ -66,7 +66,7 @@ export default function CyberTrustCompetitionPage() {
     <main className="ct-competition-main">
       <div className="ct-competition-wrap">
         <header className="ct-competition-hero">
-          <div className="ct-competition-kicker"><Trophy size={16}/> CYBERTRUST · PIONEER NETWORK</div>
+          <div className="ct-competition-kicker"><Trophy size={16}/> CYBAKONG · PIONEER NETWORK</div>
           <div className="ct-competition-hero-grid">
             <div>
               <h1>Competition <span>Centre</span></h1>
@@ -94,7 +94,7 @@ export default function CyberTrustCompetitionPage() {
 
         {error && <div className="ct-competition-error" role="alert"><span>{error}</span><button onClick={() => void load()}><RefreshCw size={15}/> Retry</button></div>}
 
-        <div className="ct-competition-section-head"><div><span>COMPETE YOUR WAY</span><h2>Competition pathways</h2><p>Choose how you want to compete in the CyberTrust network.</p></div></div>
+        <div className="ct-competition-section-head"><div><span>COMPETE YOUR WAY</span><h2>Competition pathways</h2><p>Choose how you want to compete in the CybaKong network.</p></div></div>
         <section className="ct-competition-grid">
           {competitionAreas.map(({title,description,href,label,Icon,tag})=><article className="ct-competition-card" key={title}>
             <div className="ct-competition-card-top"><span className="ct-competition-card-icon"><Icon size={23}/></span><span className="ct-competition-tag">{tag}</span></div>
@@ -111,7 +111,7 @@ export default function CyberTrustCompetitionPage() {
             </div>
             {leaderboardLoading ? <div className="ct-pi-leader-state">Loading pioneer rankings…</div> :
               leaderboardError ? <div className="ct-pi-leader-state"><strong>Rankings are temporarily unavailable.</strong><span>{leaderboardError}</span><button type="button" onClick={() => void loadLeaderboard()}>Try again</button></div> :
-              leaders.length === 0 ? <div className="ct-pi-leader-state"><strong>The leaderboard is ready for its first pioneers.</strong><span>Complete CyberTrust learning and security activities to earn XP and appear here.</span></div> : <>
+              leaders.length === 0 ? <div className="ct-pi-leader-state"><strong>The leaderboard is ready for its first pioneers.</strong><span>Complete CybaKong learning and security activities to earn XP and appear here.</span></div> : <>
                 <div className={`ct-pi-podium ${leaders.length === 1 ? "single-player" : leaders.length === 2 ? "two-players" : ""}`}>
                   {leaders.slice(0,3).map((leader,index)=><article className={`ct-pi-podium-card place-${index+1}`} key={leader.pi_uid}>
                     <div className="ct-pi-podium-avatar">{leader.avatar_url ? <img src={leader.avatar_url} alt={leader.username}/> : <UserRound size={34}/>}</div>
@@ -129,7 +129,7 @@ export default function CyberTrustCompetitionPage() {
                   <strong className="ct-pi-leader-xp">{leader.total_xp.toLocaleString()} <small>XP</small></strong>
                 </article>)}</div>
               </>}
-            <p className="ct-pi-leader-foot">{leaders.length ? `Showing top ${leaders.length} pioneers · ${myRank ? "Your position is highlighted." : "Your rank will appear after your first XP activity."}` : "XP rankings refresh from CyberTrust progress records."}</p>
+            <p className="ct-pi-leader-foot">{leaders.length ? `Showing top ${leaders.length} pioneers · ${myRank ? "Your position is highlighted." : "Your rank will appear after your first XP activity."}` : "XP rankings refresh from CybaKong progress records."}</p>
           </div>
         </section>
       </div>
