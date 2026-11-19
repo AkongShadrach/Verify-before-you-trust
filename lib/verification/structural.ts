@@ -21,6 +21,32 @@ function riskFromScore(score: number) {
   return "low" as const;
 }
 
+function sanitizeUrlForThreatIntelligence(parsed: URL): { url: string; redacted: boolean } {
+  const safe = new URL(parsed.href);
+  let redacted = false;
+
+  if (safe.username || safe.password) {
+    safe.username = "";
+    safe.password = "";
+    redacted = true;
+  }
+
+  if (safe.hash) {
+    safe.hash = "";
+    redacted = true;
+  }
+
+  const sensitiveParameter = /^(access_token|auth|authorization|code|email|key|otp|password|phone|pin|secret|session|signature|sig|token|verification_code)$/i;
+  for (const key of Array.from(safe.searchParams.keys())) {
+    if (sensitiveParameter.test(key)) {
+      safe.searchParams.delete(key);
+      redacted = true;
+    }
+  }
+
+  return { url: safe.href, redacted };
+}
+
 export async function analyzeUrlStructure(
   input: string
 ): Promise<VerificationResult> {
@@ -32,6 +58,7 @@ export async function analyzeUrlStructure(
   const hostname = parsed.hostname
   .toLowerCase()
   .replace(/\.$/, "");
+  const intelligenceInput = sanitizeUrlForThreatIntelligence(parsed);
   /*
    * DOMAIN / EXTERNAL INTELLIGENCE
    *
@@ -43,7 +70,7 @@ export async function analyzeUrlStructure(
   const [domainCheck, intelligenceResults] = await Promise.all([
     checkDomainExists(hostname),
     runIntelligenceProviders(
-      parsed.href,
+      intelligenceInput.url,
       intelligenceProviders
     ),
   ]);
@@ -323,6 +350,9 @@ export async function analyzeUrlStructure(
     "Independent reputation outside the intelligence sources currently connected",
     "Whether the organisation represented by the site is genuine",
     "Whether the destination content is safe",
+    ...(intelligenceInput.redacted
+      ? ["Sensitive URL credentials, fragments or query parameters were removed before external threat-intelligence checks."]
+      : []),
   ];
 
   /*
