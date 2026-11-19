@@ -64,6 +64,31 @@ export default function ScenarioDraftPreview({ draft, categoryLabel, nextScenari
   const [completionFailed, setCompletionFailed] = useState(false);
   const [premiumRequired, setPremiumRequired] = useState(false);
   const [premiumNotice, setPremiumNotice] = useState(false);
+  const premiumDialogRef = useRef<HTMLDivElement | null>(null);
+  const premiumPlansRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (!premiumNotice) return;
+    let firstFrame = 0;
+    let secondFrame = 0;
+    firstFrame = window.requestAnimationFrame(() => {
+      secondFrame = window.requestAnimationFrame(() => {
+        const dialog = premiumDialogRef.current;
+        const plans = premiumPlansRef.current;
+        if (!dialog || !plans) return;
+        const dialogTop = dialog.getBoundingClientRect().top;
+        const plansTop = plans.getBoundingClientRect().top;
+        dialog.scrollTo({
+          top: dialog.scrollTop + plansTop - dialogTop - 16,
+          behavior: "smooth",
+        });
+      });
+    });
+    return () => {
+      window.cancelAnimationFrame(firstFrame);
+      window.cancelAnimationFrame(secondFrame);
+    };
+  }, [premiumNotice]);
   const current = previewStages.find((stage) => stage.id === currentStageId) ?? entry ?? null;
   const isTerminal = current?.type === "outcome";
 
@@ -402,6 +427,7 @@ export default function ScenarioDraftPreview({ draft, categoryLabel, nextScenari
     <section className="ct-sim-preview" aria-label="Scenario learner experience">
       {premiumRequired && (
         <div
+          ref={premiumDialogRef}
           role="dialog"
           aria-modal="true"
           aria-labelledby="cybakong-premium-title"
@@ -462,7 +488,11 @@ export default function ScenarioDraftPreview({ draft, categoryLabel, nextScenari
             }}>
               Unlock Premium
             </button>
-            {premiumNotice && <PremiumCheckout onClose={() => setPremiumNotice(false)} />}
+            {premiumNotice && (
+              <div ref={premiumPlansRef}>
+                <PremiumCheckout onClose={() => setPremiumNotice(false)} />
+              </div>
+            )}
             <button type="button" onClick={onReturnToLab} style={{
               width: "100%", minHeight: "48px", marginTop: "12px",
               border: "1px solid rgba(157,190,202,.35)", borderRadius: "12px",
