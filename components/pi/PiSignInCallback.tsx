@@ -27,7 +27,7 @@ export default function PiSignInCallback() {
           setFailed(true);
           setMessage(error === "access_denied"
             ? "You cancelled Pi sign-in. You can return to CybaKong and try again."
-            : "Pi sign-in was not completed. Please return to CyberTrust and try again.");
+            : "Pi sign-in was not completed. Please return to CybaKong and try again.");
         }
         return;
       }
