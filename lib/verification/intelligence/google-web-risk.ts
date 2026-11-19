@@ -41,6 +41,7 @@ export async function checkGoogleWebRisk(
       checked: false,
       matched: false,
       threatTypes: [],
+      status: "not-configured",
       detail:
         "Google Web Risk is not configured because the API key is unavailable.",
     };
@@ -167,7 +168,7 @@ export const googleWebRiskProvider: IntelligenceProvider = {
       provider: "Google Web Risk",
       status: result.checked
         ? ("checked" as const)
-        : ("unavailable" as const),
+        : result.status ?? ("unavailable" as const),
       matched: result.matched,
       threatTypes: result.threatTypes,
       evidence: [
@@ -176,8 +177,10 @@ export const googleWebRiskProvider: IntelligenceProvider = {
           label: "Google Web Risk",
           status: result.checked
             ? ("checked" as const)
-            : ("unavailable" as const),
-          result: result.matched ? "negative" : "positive",
+            : result.status === "not-configured"
+              ? ("not-checked" as const)
+              : ("unavailable" as const),
+          result: result.matched ? "positive" : result.checked ? "negative" : "inconclusive",
           detail: result.detail,
           source: "Google Web Risk",
         },
