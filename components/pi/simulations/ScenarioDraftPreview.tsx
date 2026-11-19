@@ -407,12 +407,15 @@ export default function ScenarioDraftPreview({ draft, categoryLabel, nextScenari
           aria-labelledby="cybakong-premium-title"
           style={{
             position: "fixed", inset: 0, zIndex: 1000, display: "grid",
-            placeItems: "center", padding: "20px",
+            placeItems: "center", padding: "max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom))",
+            overflowY: "auto", overscrollBehavior: "contain", WebkitOverflowScrolling: "touch",
             background: "rgba(3, 13, 22, 0.82)", backdropFilter: "blur(8px)",
           }}
         >
           <div style={{
-            width: "min(100%, 460px)", borderRadius: "24px", padding: "28px 24px",
+            width: "min(100%, 460px)", maxHeight: "calc(100dvh - 32px)", overflowY: "auto",
+            overscrollBehavior: "contain", WebkitOverflowScrolling: "touch", margin: "auto 0",
+            borderRadius: "24px", padding: "28px 24px",
             color: "#EAF4F7", background: "linear-gradient(160deg, #102B3B 0%, #091B29 100%)",
             border: "1px solid rgba(83, 207, 190, 0.38)",
             boxShadow: "0 28px 90px rgba(0,0,0,.48)",
