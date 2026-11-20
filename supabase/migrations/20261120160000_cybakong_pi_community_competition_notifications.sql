@@ -119,7 +119,7 @@ begin
         'intercommunity_competition_invitation_received',
         'New inter-community competition invitation',
         coalesce(v_a_name, 'A community') || ' has challenged ' || coalesce(v_b_name, 'your community') || ': ' || new.title,
-        jsonb_build_object('competition_id', new.id, 'href', '/pi/dashboard/competition/communities/intercommunity'),
+        jsonb_build_object('competition_id', new.id, 'href', '/pi/dashboard/competition/intercommunity'),
         'pi-intercommunity:invitation:' || new.id::text || ':' || v_recipient.pi_uid
       );
     end loop;
@@ -128,7 +128,7 @@ begin
       'intercommunity_competition_invitation_sent',
       'Inter-community challenge sent',
       'Your challenge to ' || coalesce(v_b_name, 'the other community') || ' has been sent.',
-      jsonb_build_object('competition_id', new.id, 'href', '/pi/dashboard/competition/communities/intercommunity'),
+      jsonb_build_object('competition_id', new.id, 'href', '/pi/dashboard/competition/intercommunity'),
       'pi-intercommunity:sent:' || new.id::text || ':' || new.proposed_by_pi_uid
     );
   elsif old.status = 'pending' and new.status in ('accepted', 'declined') then
@@ -146,7 +146,7 @@ begin
     loop
       perform public.cybakong_pi_emit_notification(
         v_recipient.pi_uid, v_type, v_title, v_body,
-        jsonb_build_object('competition_id', new.id, 'status', new.status, 'href', '/pi/dashboard/competition/communities/intercommunity'),
+        jsonb_build_object('competition_id', new.id, 'status', new.status, 'href', '/pi/dashboard/competition/intercommunity'),
         'pi-intercommunity:response:' || new.id::text || ':' || new.status || ':' || v_recipient.pi_uid
       );
     end loop;
@@ -159,7 +159,7 @@ begin
       perform public.cybakong_pi_emit_notification(
         v_recipient.pi_uid, 'intercommunity_competition_cancelled', 'Inter-community competition cancelled',
         'The competition between ' || coalesce(v_a_name, 'one community') || ' and ' || coalesce(v_b_name, 'the other community') || ' has been cancelled.',
-        jsonb_build_object('competition_id', new.id, 'href', '/pi/dashboard/competition/communities/intercommunity'),
+        jsonb_build_object('competition_id', new.id, 'href', '/pi/dashboard/competition/intercommunity'),
         'pi-intercommunity:cancelled:' || new.id::text || ':' || v_recipient.pi_uid
       );
     end loop;
@@ -213,7 +213,7 @@ begin
 
   select c.name into v_community_name
   from public.cybertrust_pi_competition_communities c where c.id = v_community_id;
-  v_href := '/pi/dashboard/competition/communities/intercommunity';
+  v_href := '/pi/dashboard/competition/intercommunity';
 
   perform public.cybakong_pi_emit_notification(
     v_pi_uid,
