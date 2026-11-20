@@ -134,20 +134,37 @@ export async function POST(request: NextRequest) {
       // grandfathered; modules first opened during Premium must not remain
       // unlocked after that subscription expires.
       const moduleAliases = [module.slug, ...module.legacySlugs];
-      const { data: existingUsageRows, error: existingUsageError } = await client
-        .from("cybakong_pi_feature_usage")
-        .select("resource_key,usage_status")
-        .eq("pi_uid", session.uid)
-        .eq("feature_key", "academy_modules")
-        .eq("period_key", "lifetime")
-        .in("resource_key", moduleAliases)
-        .in("usage_status", ["reserved", "consumed"])
-        .limit(1);
-      if (existingUsageError) throw existingUsageError;
+      const [existingUsageResult, moduleProgressResult] = await Promise.all([
+        client.from("cybakong_pi_feature_usage")
+          .select("resource_key,usage_status")
+          .eq("pi_uid", session.uid)
+          .eq("feature_key", "academy_modules")
+          .eq("period_key", "lifetime")
+          .in("resource_key", moduleAliases)
+          .in("usage_status", ["reserved", "consumed"])
+          .limit(1),
+        client.from(TABLE).select("lesson_id")
+          .eq("pi_uid", session.uid).in("module_slug", moduleAliases).limit(1),
+      ]);
+      if (existingUsageResult.error || moduleProgressResult.error) {
+        throw existingUsageResult.error ?? moduleProgressResult.error;
+      }
 
-      const existingUsage = existingUsageRows?.[0];
+      const existingUsage = existingUsageResult.data?.[0];
+      const moduleHasSavedProgress = Boolean(moduleProgressResult.data?.length);
       if (existingUsage?.usage_status === "reserved") {
-        return error("This module is already being opened. Please wait a moment and try again.", 409);
+        if (!moduleHasSavedProgress) {
+          return error("This module is already being opened. Please wait a moment and try again.", 409);
+        }
+        // A previous request saved lesson progress but did not finish the
+        // usage-ledger write. Repair it before allowing the learner to resume.
+        await finalizeCybaKongFeatureUsage(client, {
+          piUid: session.uid,
+          feature: "academy_modules",
+          resourceKey: existingUsage.resource_key,
+          periodKey: "lifetime",
+          outcome: "consume",
+        });
       }
 
       let reservation: Awaited<ReturnType<typeof reserveCybaKongFeature>> | null = null;
