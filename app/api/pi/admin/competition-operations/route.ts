@@ -178,3 +178,59 @@ export async function GET(request: NextRequest) {
     return responseError("Competition operations could not be loaded. Please try again.", 503);
   }
 }
+
+
+export async function POST(request: NextRequest) {
+  const origin = request.headers.get("origin");
+  if (origin && origin !== request.nextUrl.origin) {
+    return responseError("Request origin was not accepted.", 403);
+  }
+  try {
+    const auth = await authorizeRootAdmin(request);
+    if ("error" in auth) return auth.error;
+
+    const body = await request.json().catch(() => null) as Record<string, unknown> | null;
+    if (!body || typeof body.action !== "string" || typeof body.competition_id !== "string") {
+      return responseError("A valid competition action and competition ID are required.", 400);
+    }
+    const allowed = new Set(["mark_unavailable", "select_replacement", "submit_roster"]);
+    if (!allowed.has(body.action)) {
+      return responseError("Unsupported Root Admin roster action.", 400);
+    }
+    const communityId = typeof body.community_id === "string" ? body.community_id : null;
+    const subjectUid = typeof body.subject_pi_uid === "string" ? body.subject_pi_uid : null;
+    const replacementUid = typeof body.replacement_pi_uid === "string" ? body.replacement_pi_uid : null;
+    const reason = typeof body.reason === "string" ? body.reason.trim().slice(0, 500) : null;
+
+    if (body.action === "mark_unavailable" && (!communityId || !subjectUid)) {
+      return responseError("Select the affected community and unavailable participant.", 400);
+    }
+    if (body.action === "select_replacement" && (!communityId || !subjectUid || !replacementUid)) {
+      return responseError("Select the affected community, unavailable participant and replacement.", 400);
+    }
+    if (body.action === "submit_roster" && !communityId) {
+      return responseError("Select the community roster to submit.", 400);
+    }
+
+    const { data, error } = await auth.db.rpc("cybakong_pi_root_roster_action", {
+      p_action: body.action,
+      p_competition_id: body.competition_id,
+      p_community_id: communityId,
+      p_subject_pi_uid: subjectUid,
+      p_replacement_pi_uid: replacementUid,
+      p_actor_pi_uid: auth.uid,
+      p_reason: reason,
+    });
+    if (error) {
+      const status = error.code === "P0002" ? 404
+        : error.code === "42501" ? 403
+        : error.code === "23505" || error.code === "55000" ? 409
+        : error.code === "22023" ? 400 : 503;
+      return responseError(error.message || "The roster operation could not be completed.", status);
+    }
+    return NextResponse.json(data || { success: true }, { headers: { "Cache-Control": "private, no-store" } });
+  } catch (error) {
+    console.error("[CybaKong Root Admin] Roster action failed:", error);
+    return responseError("The roster operation could not be completed. Please try again.", 503);
+  }
+}
