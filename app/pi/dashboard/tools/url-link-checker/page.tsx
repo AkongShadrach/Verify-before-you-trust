@@ -103,6 +103,8 @@ export default function CybaKongUrlLinkCheckerPage() {
             {error && <p className="ct-url-error" role="alert">{error}</p>}
           </section>
 
+          {premiumRequired && <SecurityToolPremiumCard cardRef={premiumCardRef} onClose={() => setPremiumRequired(false)} onSuccess={() => { setPremiumRequired(false); void checkLink(); }} />}
+
           {result && <section ref={resultRef} className="ct-url-results" aria-live="polite">
             <div className={"ct-url-risk ct-url-risk-" + riskClass}>
               <div className="ct-url-risk-copy">
