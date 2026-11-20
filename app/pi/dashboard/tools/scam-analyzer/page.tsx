@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import CyberTrustNavigation from "@/components/pi/CyberTrustNavigation";
+import SecurityToolPremiumCard, { useSecurityToolPremiumGate } from "@/components/pi/SecurityToolPremiumGate";
 import { getConfidence, getNextSteps, getRiskDetails, getRiskScore, getSignals, type Signal } from "@/lib/pi/scam-analyzer";
 import { AlertTriangle, BrainCircuit, CheckCircle2, LoaderCircle, ShieldAlert, ShieldCheck, Sparkles } from "lucide-react";
 
@@ -20,6 +21,7 @@ type AiResult = {
 };
 
 export default function CybaKongScamAnalyzerPage() {
+  const { premiumRequired, setPremiumRequired, premiumCardRef } = useSecurityToolPremiumGate();
   const [message, setMessage] = useState("");
   const messageInputRef = useRef<HTMLTextAreaElement>(null);
   const resultsRef = useRef<HTMLElement>(null);
@@ -54,6 +56,7 @@ export default function CybaKongScamAnalyzerPage() {
       });
       const data = await response.json().catch(() => ({}));
       if (!response.ok) {
+        if (response.status === 402 && data.code === "PREMIUM_REQUIRED") { setPremiumRequired(true); setAnalyzed(false); return; }
         setError(typeof data.error === "string" ? data.error : "The AI analysis request could not be completed.");
       } else if (data.ai) {
         setAiResult(data.ai as AiResult);
