@@ -93,7 +93,9 @@ export default function CybaKongPersonalSecurityCheckerPage() {
             {answeredCount===totalQuestions&&<button type="button" className="ct-psc-view-results" onClick={()=>setShowResults(true)}>View my security summary</button>}
           </section>
 
-          {showResults&&<section className="ct-psc-results" aria-live="polite">
+          {premiumRequired && <SecurityToolPremiumCard cardRef={premiumCardRef} onClose={() => setPremiumRequired(false)} onSuccess={() => { setPremiumRequired(false); void revealResults(); }} />}
+
+           {showResults&&<section className="ct-psc-results" aria-live="polite">
             <div className="ct-psc-result-hero"><div><span>YOUR QUICK CHECK SUMMARY</span><h2>{score>=80?"Good security foundations":score>=55?"Some important gaps to address":"Your protection needs attention"}</h2><p>This score reflects your answers to the twenty self-check controls. It is an awareness indicator, not a technical security rating.</p></div><div className="ct-psc-score"><strong>{score}</strong><small>Self-check score / 100</small></div></div>
             <div className="ct-psc-results-grid">{results.map((domain)=><article key={domain.id}><div><strong>{domain.title}</strong><b>{domain.score}/100</b></div><div className="ct-psc-mini-track"><i style={{width:(domain.score??0)+"%"}}/></div><small>{domain.gaps.length} improvement point(s) identified</small></article>)}</div>
             <div className="ct-psc-priorities"><h3>Areas to work on</h3>{overall?results.flatMap((domain)=>domain.gaps).map((gap)=><article key={gap.id}><span>{gap.domainTitle}</span><strong>{gap.title}</strong><p>{gap.recommendation}</p></article>):<p>You marked all twenty controls as in place. Keep reviewing them as your devices, accounts and online activities change.</p>}</div>
