@@ -102,7 +102,7 @@ export default function AcademyLessonPage() {
               <h2>Unlock the full Learning Academy.</h2>
               <p>Your free Learning Academy module has been used. Upgrade to Premium to continue through the remaining modules while keeping all your saved learning progress.</p>
               <PremiumCheckout
-                onClose={() => setAccessError("Premium is required to open this lesson. You can return to the module overview at any time.")}
+                onClose={() => { setPremiumRequired(false); setAccessError("Premium is required to open this lesson. You can return to the module overview at any time."); }}
                 onSuccess={() => { void startLesson(); }}
               />
               {accessError && <p role="status">{accessError}</p>}
