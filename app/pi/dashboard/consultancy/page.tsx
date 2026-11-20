@@ -1,14 +1,17 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import CyberTrustNavigation from "@/components/pi/CyberTrustNavigation";
 import { supabase } from "@/lib/supabase";
 import { ArrowRight, Headset, ShieldAlert } from "lucide-react";
+import PremiumAccessGate, { usePremiumAccessGate } from "@/components/pi/PremiumAccessGate";
 
 export default function CybaKongConsultancyPage() {
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState("");
   const [statusType, setStatusType] = useState<"success" | "error" | "">("");
+  const formRef = useRef<HTMLFormElement>(null);
+  const { premiumRequired, setPremiumRequired, premiumCardRef } = usePremiumAccessGate();
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -35,6 +38,17 @@ export default function CybaKongConsultancyPage() {
     setStatusType("");
 
     try {
+      const accessResponse = await fetch("/api/pi/consultancy/access", {
+        method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify({}),
+      });
+      const access = await accessResponse.json().catch(() => ({}));
+      if (accessResponse.status === 402 && access.code === "PREMIUM_REQUIRED") {
+        setPremiumRequired(true);
+        setStatusType("error");
+        setStatus("Your free consultancy request has been used. Upgrade to Premium to send another request.");
+        return;
+      }
+      if (!accessResponse.ok) throw new Error(access.error || "We could not verify your consultancy access.");
       if (!supabase) throw new Error("Consultation service is not configured.");
 
       const { error } = await supabase.functions.invoke("consultation-notification", {
@@ -112,7 +126,8 @@ export default function CybaKongConsultancyPage() {
                 </div>
               </section>
 
-              <form className="ct-consultancy-form" onSubmit={submit}>
+              <form ref={formRef} className="ct-consultancy-form" onSubmit={submit}>
+                {premiumRequired && <PremiumAccessGate cardRef={premiumCardRef} title="Continue with CybaKong Premium" description="Your free consultancy request has been used. Upgrade to Premium to submit additional consultancy requests and get continued access to professional assistance." onClose={() => setPremiumRequired(false)} onSuccess={() => { setPremiumRequired(false); formRef.current?.requestSubmit(); }} />}
                 <div className="ct-consultancy-form-heading">
                   <span>REQUEST PROFESSIONAL ASSISTANCE</span>
                   <h2>Tell us how we can help.</h2>
