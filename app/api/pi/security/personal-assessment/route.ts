@@ -86,7 +86,7 @@ export async function POST(request:NextRequest){
   const overallScore=Math.round(applicable.reduce((n,a)=>n+Number(a.points)*a.weight,0)/totalWeight);
   const improvementAreas=domainScores.filter(d=>d.score!==null&&d.score<70).sort((a,b)=>(a.score??0)-(b.score??0));
   const strengths=domainScores.filter(d=>d.score!==null&&d.score>=80).sort((a,b)=>(b.score??0)-(a.score??0));
-  let client;
+  let client: ReturnType<typeof db> | null = null;
   const reservations:{resourceKey:string;periodKey:string;reservation:CybaKongReservation}[]=[];
   try{
     client=db();
@@ -105,7 +105,7 @@ export async function POST(request:NextRequest){
       }
     }
     const {data:profile,error:profileError}=await client.from("cybertrust_pi_profiles").select("pi_uid").eq("pi_uid",session.uid).maybeSingle();
-    if(profileError)throw profileError;if(!profile)return fail("Your Pi profile could not be verified.",403);
+    if(profileError)throw profileError;if(!profile)throw new Error("Your Pi profile could not be verified.");
     const {data:attempt,error:attemptError}=await client.from("cybertrust_pi_personal_security_attempts").insert({
       pi_uid:session.uid,assessment_version:"1.0.0",assessment_scope:scope,domain_id:scope==="domain"?domainId:null,
       question_count:questions.length,answered_count:questions.length,applicable_count:applicable.length,overall_score:overallScore,
