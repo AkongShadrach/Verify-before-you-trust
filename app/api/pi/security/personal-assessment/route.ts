@@ -1,7 +1,10 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { createClient } from "@supabase/supabase-js";
 import { NextRequest, NextResponse } from "next/server";
+import { randomUUID } from "node:crypto";
 import { PERSONAL_SECURITY_DOMAINS } from "@/lib/cybertrust-security/personal-assessment";
+import { finalizeCybaKongFeatureUsage, reserveCybaKongFeature, type CybaKongReservation } from "@/lib/pi/entitlement-guard";
+import { getCybaKongEntitlement } from "@/lib/pi/entitlements";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -83,8 +86,24 @@ export async function POST(request:NextRequest){
   const overallScore=Math.round(applicable.reduce((n,a)=>n+Number(a.points)*a.weight,0)/totalWeight);
   const improvementAreas=domainScores.filter(d=>d.score!==null&&d.score<70).sort((a,b)=>(a.score??0)-(b.score??0));
   const strengths=domainScores.filter(d=>d.score!==null&&d.score>=80).sort((a,b)=>(b.score??0)-(a.score??0));
+  let client;
+  const reservations:{resourceKey:string;periodKey:string;reservation:CybaKongReservation}[]=[];
   try{
-    const client=db();
+    client=db();
+    const entitlement=await getCybaKongEntitlement(client,session.uid);
+    if(entitlement.plan==="free"){
+      const selectedIds=scope==="full"?PERSONAL_SECURITY_DOMAINS.map(d=>d.id):[String(domainId)];
+      for(const selectedId of selectedIds){
+        const resourceKey=randomUUID();
+        const reservation=await reserveCybaKongFeature(client,{piUid:session.uid,feature:"personal_clinic_domains",resourceKey,metadata:{source:"personal_security_clinic",domainId:selectedId,scope}});
+        if(!reservation.allowed){
+          for(const item of reservations)await finalizeCybaKongFeatureUsage(client,{piUid:session.uid,feature:"personal_clinic_domains",resourceKey:item.resourceKey,periodKey:item.periodKey,outcome:"release"});
+          const exhausted=reservation.reason==="allowance_exhausted";
+          return NextResponse.json({error:exhausted?"You have completed your two free Personal Security Clinic domains. Upgrade to Premium to assess additional domains.":"A domain assessment is already being processed. Please wait and try again.",code:exhausted?"PREMIUM_REQUIRED":"USAGE_IN_PROGRESS",used:reservation.used,limit:reservation.limit},{status:exhausted?402:409,headers:{"Cache-Control":"no-store"}});
+        }
+        if(reservation.plan==="free"&&reservation.reservationRequired&&reservation.reservationState==="reserved")reservations.push({resourceKey,periodKey:reservation.periodKey,reservation});
+      }
+    }
     const {data:profile,error:profileError}=await client.from("cybertrust_pi_profiles").select("pi_uid").eq("pi_uid",session.uid).maybeSingle();
     if(profileError)throw profileError;if(!profile)return fail("Your Pi profile could not be verified.",403);
     const {data:attempt,error:attemptError}=await client.from("cybertrust_pi_personal_security_attempts").insert({
