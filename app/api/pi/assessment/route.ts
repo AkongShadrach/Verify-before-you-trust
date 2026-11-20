@@ -119,25 +119,13 @@ export async function POST(request: NextRequest) {
     }
     const selected = shuffled.slice(0, questionCount as number);
     const attemptId = randomUUID();
-    const { data: attempt, error: attemptError } = await client.from("cybertrust_assessment_attempts").insert({
-      id: attemptId,
-      pi_uid: session.uid,
-      assessment_mode: mode,
-      module_number: mode === "module" ? moduleNumber : null,
-      primary_domain: mode === "domain" ? (primaryDomain as string).trim() : null,
-      question_count: selected.length,
-      status: "in_progress",
-    }).select("id,assessment_mode,module_number,primary_domain,question_count,started_at").single();
-    if (attemptError || !attempt) throw attemptError ?? new Error("Assessment attempt could not be created.");
-
     const reservation = await reserveCybaKongFeature(client, {
       piUid: session.uid,
       feature: "assessment_attempts",
-      resourceKey: attempt.id,
+      resourceKey: attemptId,
       metadata: { source: "assessment_centre", mode, questionCount: selected.length },
     });
     if (!reservation.allowed) {
-      await client.from("cybertrust_assessment_attempts").delete().eq("id", attempt.id).eq("pi_uid", session.uid);
       const exhausted = reservation.reason === "allowance_exhausted";
       return NextResponse.json({
         error: exhausted
@@ -148,6 +136,28 @@ export async function POST(request: NextRequest) {
         limit: reservation.limit,
         feature: "assessment_attempts",
       }, { status: exhausted ? 402 : 409, headers: { "Cache-Control": "no-store" } });
+    }
+
+    const { data: attempt, error: attemptError } = await client.from("cybertrust_assessment_attempts").insert({
+      id: attemptId,
+      pi_uid: session.uid,
+      assessment_mode: mode,
+      module_number: mode === "module" ? moduleNumber : null,
+      primary_domain: mode === "domain" ? (primaryDomain as string).trim() : null,
+      question_count: selected.length,
+      status: "in_progress",
+    }).select("id,assessment_mode,module_number,primary_domain,question_count,started_at").single();
+    if (attemptError || !attempt) {
+      if (reservation.allowed && reservation.plan === "free" && reservation.reservationRequired && reservation.reservationState === "reserved") {
+        await finalizeCybaKongFeatureUsage(client, {
+          piUid: session.uid,
+          feature: "assessment_attempts",
+          resourceKey: attemptId,
+          periodKey: reservation.periodKey,
+          outcome: "release",
+        }).catch(() => undefined);
+      }
+      throw attemptError ?? new Error("Assessment attempt could not be created.");
     }
 
     const attemptQuestionRows = selected.map((question, index) => {
