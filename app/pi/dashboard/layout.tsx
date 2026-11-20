@@ -1,5 +1,6 @@
 import "../pi.css";
 import PiWorkspaceAuth from "@/components/pi/PiWorkspaceAuth";
+import PiSdkLoader from "@/components/pi/PiSdkLoader";
 
 // Always resolve the requested dashboard URL on the server. This prevents a
 // cached dashboard route payload from being reused for a different workspace
@@ -8,5 +9,10 @@ export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
 export default function PiDashboardLayout({ children }: { children: React.ReactNode }) {
-  return <PiWorkspaceAuth>{children}</PiWorkspaceAuth>;
+  return (
+    <>
+      <PiSdkLoader />
+      <PiWorkspaceAuth>{children}</PiWorkspaceAuth>
+    </>
+  );
 }
