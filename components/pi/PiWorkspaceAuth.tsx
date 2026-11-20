@@ -3,6 +3,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import Image from "next/image";
+import PiNotificationCenter from "@/components/pi/PiNotificationCenter";
 
 type GateState = "checking" | "allowed" | "redirecting" | "error";
 
@@ -110,5 +111,5 @@ export default function PiWorkspaceAuth({ children }: { children: ReactNode }) {
     );
   }
 
-  return <>{children}</>;
+  return <>{children}<PiNotificationCenter /></>;
 }
