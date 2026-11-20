@@ -59,6 +59,10 @@ const config: NextConfig = {
             type: "host",
             value: "verify-before-you-trust-pi.vercel.app",
           },
+          {
+            type: "host",
+            value: "pi\\.verifybeforeyoutrust\\.com",
+          },
         ],
         headers: [{ key: "X-Frame-Options", value: "DENY" }],
       },
