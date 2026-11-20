@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import PiNotificationCenter from "@/components/pi/PiNotificationCenter";
 import {
   LayoutDashboard, GraduationCap, ShieldCheck, Hospital, FlaskConical, Gamepad2,
   Trophy, ChartNoAxesCombined, Users, UserRound, Settings, Headset, PanelLeftClose,
@@ -32,6 +33,7 @@ export default function CyberTrustNavigation() {
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [canModerate, setCanModerate] = useState(false);
+  const [unreadNotifications, setUnreadNotifications] = useState(0);
   const academyActive = pathname === "/pi/dashboard/academy" ||
     pathname.startsWith("/pi/dashboard/academy/") ||
     pathname === "/pi/dashboard/assessment" ||
@@ -76,7 +78,7 @@ export default function CyberTrustNavigation() {
   });
 
   return <>
-    <button className="ct-mobile-menu-trigger" type="button" aria-label={mobileOpen ? "Close navigation" : "Open navigation"} aria-controls="cybertrust-primary-navigation" aria-expanded={mobileOpen} onClick={() => setMobileOpen((open) => !open)}><Menu size={22}/></button>
+    <button className="ct-mobile-menu-trigger" type="button" aria-label={mobileOpen ? "Close navigation" : unreadNotifications ? `Open navigation, ${unreadNotifications} unread notifications` : "Open navigation"} aria-controls="cybertrust-primary-navigation" aria-expanded={mobileOpen} onClick={() => setMobileOpen((open) => !open)}><Menu size={22}/>{unreadNotifications > 0 && <span className="ct-menu-unread-badge">{unreadNotifications > 99 ? "99+" : unreadNotifications}</span>}</button>
     {mobileOpen && <button className="ct-mobile-nav-backdrop" aria-label="Close navigation" onClick={() => setMobileOpen(false)}/>}
     <aside id="cybertrust-primary-navigation" aria-label="CybaKong navigation" className={["ct-sidebar","ct-shared-sidebar",collapsed ? "is-collapsed" : "",mobileOpen ? "is-mobile-open" : ""].join(" ")}>
       <div className="ct-sidebar-heading">
@@ -84,6 +86,7 @@ export default function CyberTrustNavigation() {
         <button className="ct-sidebar-collapse" type="button" aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"} onClick={() => setCollapsed(v => !v)}>{collapsed ? <PanelLeftOpen size={19}/> : <PanelLeftClose size={19}/>}</button>
         <button className="ct-mobile-nav-close" type="button" aria-label="Close navigation" onClick={() => setMobileOpen(false)}><X size={21}/></button>
       </div>
+      <div className="ct-sidebar-notifications"><PiNotificationCenter onUnreadCountChange={setUnreadNotifications} /></div>
       <div className="ct-workspace-label">WORKSPACE</div>
       <nav className="ct-side-nav" aria-label="CybaKong main navigation">
         {links([sections[0]])}
@@ -158,6 +161,9 @@ export default function CyberTrustNavigation() {
       <div className="ct-sidebar-bottom"><div className="ct-network-pill"><i/> PI NETWORK · TESTNET</div><p>Stop. Verify. Stay Safe.</p></div>
     </aside>
     <style jsx>{`
+      .ct-sidebar-notifications{display:flex;justify-content:flex-end;padding:12px 18px 0;position:relative;z-index:60}
+      .ct-menu-unread-badge{position:absolute;top:-5px;right:-7px;min-width:18px;height:18px;padding:0 4px;display:grid;place-items:center;border:2px solid #071c28;border-radius:999px;background:#ff6378;color:#fff;font-size:9px;font-weight:900;line-height:1}
+      .ct-mobile-menu-trigger{position:relative}
       .ct-tools-nav-group{width:100%}
       .ct-tools-nav-trigger{width:100%;min-height:45px;padding:0 12px;border:1px solid transparent;border-radius:9px;background:transparent;text-align:left;cursor:pointer;font:inherit;display:flex;align-items:center;gap:12px;box-sizing:border-box}
       .ct-tools-nav-trigger .ct-tools-chevron{flex:0 0 auto;margin-left:auto;opacity:1!important;transition:transform .2s ease,color .2s ease;color:#83e2d8!important;stroke:#83e2d8!important}
