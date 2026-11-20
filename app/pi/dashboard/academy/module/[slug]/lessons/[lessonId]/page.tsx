@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { ArrowLeft, GraduationCap } from "lucide-react";
 import CyberTrustNavigation from "@/components/pi/CyberTrustNavigation";
 import { ACADEMY_MODULES, getAcademyLesson, getAcademyLessonContent } from "@/lib/academy";
@@ -14,7 +14,7 @@ type IndividualLessonProgress = { lesson_id: string; status: "started" | "comple
 
 export default function AcademyLessonPage() {
   const params = useParams<{ slug: string; lessonId: string }>();
-  const record = getAcademyLesson(params.lessonId);
+  const record = useMemo(() => getAcademyLesson(params.lessonId), [params.lessonId]);
   const [completed, setCompleted] = useState(false);
   const [progressLoading, setProgressLoading] = useState(true);
   const [lessonAccessReady, setLessonAccessReady] = useState(false);
