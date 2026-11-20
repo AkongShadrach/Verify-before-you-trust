@@ -236,7 +236,7 @@ begin
     perform public.cybakong_pi_emit_notification(
       v_author_uid, 'community_topic_reply', 'Someone replied to your community post',
       coalesce(new.pi_username, 'A CybaKong member') || ' replied to "' || coalesce(v_topic_title, 'your post') || '".',
-      jsonb_build_object('topic_id', new.topic_id, 'reply_id', new.id, 'href', '/pi/dashboard/community/topics/' || new.topic_id::text),
+      jsonb_build_object('topic_id', new.topic_id, 'reply_id', new.id, 'href', '/pi/dashboard/community/' || new.topic_id::text),
       'pi-community-reply:' || new.id::text || ':' || v_author_uid
     );
   end if;
@@ -318,7 +318,7 @@ begin
   perform public.cybakong_pi_emit_notification(
     new.pi_uid, v_type, v_title, v_body,
     jsonb_build_object('payment_id', new.id, 'plan_key', new.plan_key, 'status', new.status,
-      'href', '/pi/dashboard/settings/premium'),
+      'href', '/pi/dashboard/settings'),
     'pi-premium-payment:' || new.id::text || ':' || new.status
   );
   return new;
@@ -366,7 +366,7 @@ begin
   perform public.cybakong_pi_emit_notification(
     new.pi_uid, v_type, v_title, v_body,
     jsonb_build_object('subscription_id', new.id, 'plan_key', new.plan_key,
-      'expires_at', new.expires_at, 'href', '/pi/dashboard/settings/premium'),
+      'expires_at', new.expires_at, 'href', '/pi/dashboard/settings'),
     'pi-premium-subscription:' || new.id::text || ':' || new.status
   );
   return new;
