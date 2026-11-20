@@ -161,8 +161,8 @@ export default function CyberTrustNavigation() {
       <div className="ct-sidebar-bottom"><div className="ct-network-pill"><i/> PI NETWORK · TESTNET</div><p>Stop. Verify. Stay Safe.</p></div>
     </aside>
     <style jsx>{`
-      .ct-topbar-notifications{position:fixed;top:9px;right:20px;z-index:190;display:flex;align-items:center}
-      @media(max-width:600px){.ct-topbar-notifications{top:9px;right:20px}}
+      .ct-topbar-notifications{position:fixed;top:9px;right:2px;z-index:190;display:flex;align-items:center}
+      @media(max-width:600px){.ct-topbar-notifications{top:9px;right:2px}}
       .ct-menu-unread-badge{position:absolute;top:-5px;right:-7px;min-width:18px;height:18px;padding:0 4px;display:grid;place-items:center;border:2px solid #071c28;border-radius:999px;background:#ff6378;color:#fff;font-size:9px;font-weight:900;line-height:1}
       .ct-mobile-menu-trigger{position:relative}
       .ct-tools-nav-group{width:100%}
