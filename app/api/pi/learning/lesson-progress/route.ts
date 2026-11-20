@@ -3,6 +3,7 @@ import { createClient } from "@supabase/supabase-js";
 import { NextRequest, NextResponse } from "next/server";
 import { getAcademyLesson, getAcademyLessonContent } from "@/lib/academy";
 import type { LessonKnowledgeCheckQuestion } from "@/lib/academy/lesson-content";
+import { finalizeCybaKongFeatureUsage, reserveCybaKongFeature } from "@/lib/pi/entitlement-guard";
 
 export const runtime = "nodejs";
 const COOKIE_NAME = "cybertrust_pi_session";
@@ -128,36 +129,105 @@ export async function POST(request: NextRequest) {
     if (readError) throw readError;
 
     if (action === "start") {
-      if (!existing) {
-        const { error: insertError } = await client.from(TABLE).insert({
-          pi_uid: session.uid,
-          lesson_id: lesson.id,
-          module_slug: module.slug,
-          module_number: module.number,
-          lesson_sequence: lesson.sequence,
-          status: "started",
-          started_at: now,
-          last_opened_at: now,
+      // Existing module progress is grandfathered and reconciled into the
+      // usage ledger. A learner can always resume work already started.
+      const [moduleLessonRows, legacyModuleRows] = await Promise.all([
+        client.from(TABLE).select("lesson_id").eq("pi_uid", session.uid).eq("module_slug", module.slug).limit(1),
+        client.from("cybertrust_pi_lesson_progress").select("module_slug").eq("pi_uid", session.uid).eq("module_slug", module.slug).limit(1),
+      ]);
+      if (moduleLessonRows.error || legacyModuleRows.error) {
+        throw moduleLessonRows.error ?? legacyModuleRows.error;
+      }
+      const moduleAlreadyStarted = Boolean(moduleLessonRows.data?.length || legacyModuleRows.data?.length);
+      let reservation: Awaited<ReturnType<typeof reserveCybaKongFeature>> | null = null;
+
+      if (!moduleAlreadyStarted) {
+        reservation = await reserveCybaKongFeature(client, {
+          piUid: session.uid,
+          feature: "academy_modules",
+          resourceKey: module.slug,
+          metadata: { source: "learning_academy", moduleNumber: module.number, lessonId: lesson.id },
         });
-        if (insertError && insertError.code === "23505") {
-          const { error: retryError } = await client.from(TABLE)
+        if (!reservation.allowed) {
+          const exhausted = reservation.reason === "allowance_exhausted";
+          return NextResponse.json({
+            error: exhausted
+              ? "You have used your free Learning Academy module. Upgrade to Premium to unlock the rest of the curriculum."
+              : "This module is already being opened. Please wait a moment and try again.",
+            code: exhausted ? "PREMIUM_REQUIRED" : "USAGE_IN_PROGRESS",
+            used: reservation.used,
+            limit: reservation.limit,
+            feature: "academy_modules",
+          }, { status: exhausted ? 402 : 409, headers: { "Cache-Control": "no-store" } });
+        }
+      }
+
+      try {
+        if (!existing) {
+          const { error: insertError } = await client.from(TABLE).insert({
+            pi_uid: session.uid,
+            lesson_id: lesson.id,
+            module_slug: module.slug,
+            module_number: module.number,
+            lesson_sequence: lesson.sequence,
+            status: "started",
+            started_at: now,
+            last_opened_at: now,
+          });
+          if (insertError && insertError.code === "23505") {
+            const { error: retryError } = await client.from(TABLE)
+              .update({ last_opened_at: now, updated_at: now })
+              .eq("pi_uid", session.uid)
+              .eq("lesson_id", lessonId);
+            if (retryError) throw retryError;
+          } else if (insertError) throw insertError;
+        } else {
+          const { error: updateError } = await client.from(TABLE)
             .update({ last_opened_at: now, updated_at: now })
             .eq("pi_uid", session.uid)
             .eq("lesson_id", lessonId);
-          if (retryError) throw retryError;
-        } else if (insertError) throw insertError;
-      } else {
-        const { error: updateError } = await client.from(TABLE)
-          .update({ last_opened_at: now, updated_at: now })
-          .eq("pi_uid", session.uid)
-          .eq("lesson_id", lessonId);
-        if (updateError) throw updateError;
+          if (updateError) throw updateError;
+        }
+
+        // Finalize only after the lesson is safely recorded. Existing work is
+        // also reconciled so historical in-progress modules remain accessible.
+        if (moduleAlreadyStarted || (
+          reservation?.allowed &&
+          reservation.plan === "free" &&
+          reservation.reservationRequired &&
+          reservation.reservationState === "reserved"
+        )) {
+          await finalizeCybaKongFeatureUsage(client, {
+            piUid: session.uid,
+            feature: "academy_modules",
+            resourceKey: module.slug,
+            periodKey: "lifetime",
+            outcome: "consume",
+          });
+        }
+
+        const { error: streakError } = await client.rpc("record_cybertrust_pi_learning_day", {
+          p_pi_uid: session.uid,
+        });
+        if (streakError) throw streakError;
+        return NextResponse.json({ success: true, started: true, completed: existing?.status === "completed" }, { headers: { "Cache-Control": "no-store" } });
+      } catch (cause) {
+        if (
+          reservation?.allowed &&
+          reservation.plan === "free" &&
+          reservation.reservationRequired &&
+          reservation.reservationState === "reserved"
+        ) {
+          await finalizeCybaKongFeatureUsage(client, {
+            piUid: session.uid,
+            feature: "academy_modules",
+            resourceKey: module.slug,
+            periodKey: reservation.periodKey,
+            outcome: "release",
+          }).catch(() => undefined);
+        }
+        throw cause;
       }
-      const { error: streakError } = await client.rpc("record_cybertrust_pi_learning_day", {
-        p_pi_uid: session.uid,
-      });
-      if (streakError) throw streakError;
-      return NextResponse.json({ success: true, started: true, completed: existing?.status === "completed" }, { headers: { "Cache-Control": "no-store" } });
     }
 
     const rawAnswers = input.answers;
