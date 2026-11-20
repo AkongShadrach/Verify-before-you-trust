@@ -137,7 +137,9 @@ export default function CybaKongMessageEmailAnalyzerPage() {
             {error && <p className="ct-mea-error" role="alert">{error}</p>}
           </section>
 
-          {premiumRequired && <SecurityToolPremiumCard cardRef={premiumCardRef} onClose={() => setPremiumRequired(false)} onSuccess={() => { setPremiumRequired(false); void analyze(); }} />}\n\n          {analyzed && <section ref={resultsRef} className="ct-mea-results" aria-live="polite">
+          {premiumRequired && <SecurityToolPremiumCard cardRef={premiumCardRef} onClose={() => setPremiumRequired(false)} onSuccess={() => { setPremiumRequired(false); void analyze(); }} />}
+
+          {analyzed && <section ref={resultsRef} className="ct-mea-results" aria-live="polite">
             <div className={"ct-mea-risk ct-mea-risk-" + risk.className}>
               <div><span className="ct-mea-kicker">WARNING-PATTERN RESULT</span><h2>{risk.label}</h2><p>{risk.title}</p><small>{risk.description}</small></div>
               <div className="ct-mea-score"><strong>{riskScore}</strong><span>Risk score / 100</span><small>Pattern confidence: {confidence}%</small></div>
