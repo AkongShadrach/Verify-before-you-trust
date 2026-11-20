@@ -246,7 +246,7 @@ $function$;
 revoke all on function public.cybakong_pi_notify_community_reply() from public, anon, authenticated;
 drop trigger if exists cybakong_pi_community_reply_notification on public.cybertrust_pi_community_replies;
 create trigger cybakong_pi_community_reply_notification
-after insert on public.cybertrust_pi_community_replies
+after insert or update of status on public.cybertrust_pi_community_replies
 for each row execute function public.cybakong_pi_notify_community_reply();
 
 create or replace function public.cybakong_pi_notify_community_announcement()
@@ -280,7 +280,7 @@ $function$;
 revoke all on function public.cybakong_pi_notify_community_announcement() from public, anon, authenticated;
 drop trigger if exists cybakong_pi_community_announcement_notification on public.cybertrust_pi_community_announcements;
 create trigger cybakong_pi_community_announcement_notification
-after insert on public.cybertrust_pi_community_announcements
+after insert or update of status on public.cybertrust_pi_community_announcements
 for each row execute function public.cybakong_pi_notify_community_announcement();
 
 create or replace function public.cybakong_pi_notify_premium_payment()
