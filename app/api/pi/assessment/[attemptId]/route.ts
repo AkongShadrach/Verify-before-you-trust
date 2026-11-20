@@ -91,6 +91,27 @@ export async function POST(request: NextRequest, context: Context) {
 
   try {
     const client = admin();
+    const { data: existingAttempt, error: existingAttemptError } = await client
+      .from("cybertrust_assessment_attempts")
+      .select("id,status")
+      .eq("id", attemptId)
+      .eq("pi_uid", session.uid)
+      .maybeSingle();
+    if (existingAttemptError) throw existingAttemptError;
+    if (!existingAttempt) return fail("Assessment attempt was not found.", 404);
+    if (existingAttempt.status === "submitted") {
+      // Repair a usage-ledger write if the original submission succeeded but
+      // the request ended before its free allowance was finalized.
+      await finalizeCybaKongFeatureUsage(client, {
+        piUid: session.uid,
+        feature: "assessment_attempts",
+        resourceKey: attemptId,
+        periodKey: "lifetime",
+        outcome: "consume",
+      });
+      return fail("This assessment has already been submitted. Refresh to view your result.", 409);
+    }
+
     const { error: submitError } = await client.rpc("submit_cybertrust_assessment_attempt", {
       p_attempt_id: attemptId,
       p_pi_uid: session.uid,
