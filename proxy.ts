@@ -6,9 +6,12 @@ const protectedRoutes = ["/security-hub", "/assessment", "/admin"];
 export async function proxy(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
   const configuredPiHost = process.env.PI_APP_HOST?.trim().toLowerCase();
+  // Keep the production Pi hostname explicit as a safe fallback. This avoids
+  // serving the general homepage if PI_APP_HOST is missing in a Vercel
+  // environment, while still allowing the configured host to be overridden.
   const isPiHost =
-    Boolean(configuredPiHost) &&
-    request.nextUrl.hostname.toLowerCase() === configuredPiHost;
+    request.nextUrl.hostname.toLowerCase() ===
+    (configuredPiHost || "pi.verifybeforeyoutrust.com");
   const isPiLegalPath = pathname === "/terms" || pathname === "/privacy";
   const isPiAppPath = pathname === "/" || pathname === "/pi" || pathname.startsWith("/pi/");
   const isPiAuthApi = pathname.startsWith("/api/pi/auth");
@@ -23,14 +26,13 @@ export async function proxy(request: NextRequest) {
   }
 
   if (isPiHost && pathname === "/") {
-    // Use a real redirect instead of an internal rewrite. A rewrite serves
-    // the /pi landing page while leaving the browser URL at "/", which can
-    // make Pi Browser appear to lose the active dashboard route on refresh.
-    // The /pi page then validates the Pi session and redirects to the saved
-    // dashboard destination when one is available.
+    // Serve the CybaKong landing page at the clean Pi subdomain root.
+    // This is an internal rewrite: visitors stay on pi.verifybeforeyoutrust.com
+    // while Next.js renders the existing /pi page. The general domain's root
+    // remains mapped to app/page.tsx.
     const destination = request.nextUrl.clone();
     destination.pathname = "/pi";
-    const response = NextResponse.redirect(destination);
+    const response = NextResponse.rewrite(destination);
     response.headers.delete("X-Frame-Options");
     return response;
   }
