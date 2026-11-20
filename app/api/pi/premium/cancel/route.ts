@@ -1,7 +1,8 @@
 import { createClient } from "@supabase/supabase-js";
 import { NextRequest, NextResponse } from "next/server";
 import { PI_SESSION_COOKIE, PI_SIGNED_OUT_COOKIE, readPiSession } from "@/lib/pi/session";
-import { assertExpectedPremiumPayment, requestPiPayment } from "@/lib/pi/premium-payments";
+import { requestPiPayment, verifyPremiumPaymentIntent } from "@/lib/pi/premium-payments";
+import { CYBAKONG_PREMIUM_PLANS } from "@/lib/pi/premium-plans";
 
 export const runtime = "nodejs";
 
@@ -43,8 +44,10 @@ export async function POST(request: NextRequest) {
     }
 
     let payment = await requestPiPayment(encodeURIComponent(paymentId), "GET");
-    const intent = assertExpectedPremiumPayment(payment, session.uid);
-    if (intent.plan !== ledger.plan_key || payment.identifier !== paymentId) {
+    const intent = verifyPremiumPaymentIntent(payment.metadata?.cybakongPremiumIntent, session.uid);
+    if (!intent || intent.plan !== ledger.plan_key || payment.identifier !== paymentId ||
+        payment.user_uid !== session.uid || payment.direction !== "user_to_app" ||
+        payment.amount !== CYBAKONG_PREMIUM_PLANS[intent.plan].amount) {
       return NextResponse.json({ error: "The Pi payment does not match this Premium order." }, { status: 409 });
     }
     if (payment.transaction?.txid || payment.status?.transaction_verified || payment.status?.developer_completed) {
