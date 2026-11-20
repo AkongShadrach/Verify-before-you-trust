@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Bell, CheckCheck, X } from "lucide-react";
 
@@ -23,7 +23,7 @@ function safeDestination(item: PiNotification): string | null {
     : null;
 }
 
-export default function PiNotificationCenter() {
+export default function PiNotificationCenter({ onUnreadCountChange }: { onUnreadCountChange?: (count: number) => void }) {
   const router = useRouter();
   const [items, setItems] = useState<PiNotification[]>([]);
   const [unreadCount, setUnreadCount] = useState(0);
@@ -31,6 +31,10 @@ export default function PiNotificationCenter() {
   const [loading, setLoading] = useState(true);
   const [updating, setUpdating] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const [panelPosition, setPanelPosition] = useState<{ top: number; right: number } | null>(null);
+
+  useEffect(() => { onUnreadCountChange?.(unreadCount); }, [unreadCount, onUnreadCountChange]);
 
   const load = useCallback(async () => {
     try {
@@ -129,7 +133,7 @@ export default function PiNotificationCenter() {
         className="cybakong-notification-trigger"
         aria-label={unreadCount ? `Notifications, ${unreadCount} unread` : "Notifications"}
         aria-expanded={open}
-        onClick={() => setOpen((value) => !value)}
+        onClick={toggleNotifications}
       >
         <Bell size={20} />
         {unreadCount > 0 && <span className="cybakong-notification-count">{unreadCount > 99 ? "99+" : unreadCount}</span>}
@@ -138,7 +142,7 @@ export default function PiNotificationCenter() {
       {open && (
         <>
           <button className="cybakong-notification-backdrop" type="button" aria-label="Close notifications" onClick={() => setOpen(false)} />
-          <section className="cybakong-notification-panel" aria-label="Notifications">
+          <section className="cybakong-notification-panel" aria-label="Notifications" style={panelPosition ? { top: panelPosition.top, right: panelPosition.right } : undefined}>
             <header className="cybakong-notification-header">
               <div><strong>Notifications</strong><small>{unreadCount ? `${unreadCount} unread` : "You're all caught up"}</small></div>
               <div className="cybakong-notification-actions">
@@ -170,14 +174,14 @@ export default function PiNotificationCenter() {
       )}
 
       <style jsx global>{`
-        .cybakong-notification-center{position:fixed;top:16px;right:20px;z-index:180;display:flex;align-items:center}
+        .cybakong-notification-center{position:relative;z-index:190;display:flex;align-items:center}
         .cybakong-notification-trigger{position:relative;display:grid;place-items:center;width:44px;height:44px;border:1px solid rgba(112,220,211,.32);border-radius:13px;background:rgba(5,27,38,.96);color:#a5f0e4;box-shadow:0 8px 28px rgba(0,0,0,.24);cursor:pointer}
         .cybakong-notification-trigger:hover{background:#123b47;border-color:rgba(112,220,211,.7)}
         .cybakong-notification-count{position:absolute;top:-6px;right:-6px;min-width:19px;height:19px;padding:0 4px;display:grid;place-items:center;border:2px solid #071c28;border-radius:999px;background:#ff6378;color:#fff;font-size:10px;font-weight:900}
         .cybakong-notification-backdrop{position:fixed;inset:0;z-index:180;border:0;background:transparent}
-        .cybakong-notification-panel{position:fixed;top:68px;right:20px;z-index:181;width:min(410px,calc(100vw - 24px));max-height:min(72vh,620px);display:flex;flex-direction:column;overflow:hidden;border:1px solid rgba(112,220,211,.28);border-radius:16px;background:#071c28;color:#e9f8fb;box-shadow:0 22px 70px rgba(0,0,0,.52)}
+        .cybakong-notification-panel{position:fixed;top:120px;right:20px;z-index:191;width:min(410px,calc(100vw - 24px));max-height:min(72vh,620px);display:flex;flex-direction:column;overflow:hidden;border:1px solid rgba(112,220,211,.28);border-radius:16px;background:#071c28;color:#e9f8fb;box-shadow:0 22px 70px rgba(0,0,0,.52)}
         .cybakong-notification-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-bottom:1px solid rgba(140,204,211,.15);background:#0b2938}
-        .cybakong-notification-header strong{display:block;font-size:14px}.cybakong-notification-header small{display:block;margin-top:3px;color:#8eb4bf;font-size:11px}
+        .cybakong-notification-header strong{display:block;color:#f4fbff;font-size:15px;font-weight:850;letter-spacing:.01em}.cybakong-notification-header small{display:block;margin-top:3px;color:#8eb4bf;font-size:11px}
         .cybakong-notification-actions{display:flex;gap:5px}.cybakong-notification-actions button{display:grid;place-items:center;width:32px;height:32px;border:1px solid rgba(112,220,211,.2);border-radius:8px;background:rgba(255,255,255,.04);color:#b9f5ec;cursor:pointer}.cybakong-notification-actions button:disabled{opacity:.5;cursor:wait}
         .cybakong-notification-error{margin:0;padding:9px 13px;border-bottom:1px solid rgba(255,110,110,.2);background:rgba(255,110,110,.08);color:#ffc0c0;font-size:11px;line-height:1.45}
         .cybakong-notification-list{display:grid;gap:6px;overflow:auto;padding:8px}
@@ -189,7 +193,7 @@ export default function PiNotificationCenter() {
         .cybakong-notification-item time{color:#789da8;font-size:10px}
         .cybakong-notification-empty{margin:0;padding:30px 16px;text-align:center;color:#91b1bc;font-size:12px;line-height:1.55}
         .cybakong-notification-footer{padding:10px 13px;border-top:1px solid rgba(140,204,211,.13);color:#779ca8;font-size:10px}
-        @media(max-width:600px){.cybakong-notification-center{top:12px;right:12px}.cybakong-notification-panel{top:62px;right:12px;max-height:68vh}}
+        @media(max-width:600px){.cybakong-notification-panel{max-height:68vh}}
       `}</style>
     </div>
   );
