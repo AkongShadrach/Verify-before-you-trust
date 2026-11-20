@@ -139,13 +139,6 @@ export default function CyberTrustNavigation() {
           </div>}
         </div>
         {links(sections.slice(1))}
-        <a href="/pi/dashboard/consultancy"
-          aria-current={pathname.startsWith("/pi/dashboard/consultancy") ? "page" : undefined}
-          className={pathname.startsWith("/pi/dashboard/consultancy") ? "ct-nav-link active" : "ct-nav-link"}
-          onClick={() => setMobileOpen(false)}>
-          <span className="ct-nav-icon"><Headset size={20} strokeWidth={1.9}/></span>
-          <span className="ct-nav-label">Consultancy</span>
-        </a>
         {canModerate && <a href="/pi/dashboard/community/moderation"
           aria-current={pathname.startsWith("/pi/dashboard/community/moderation") ? "page" : undefined}
           className={pathname.startsWith("/pi/dashboard/community/moderation") ? "ct-nav-link active" : "ct-nav-link"}
@@ -153,6 +146,13 @@ export default function CyberTrustNavigation() {
           <span className="ct-nav-icon"><ShieldAlert size={20} strokeWidth={1.9}/></span>
           <span className="ct-nav-label">Moderation Centre</span>
         </a>}
+        <a href="/pi/dashboard/consultancy"
+          aria-current={pathname.startsWith("/pi/dashboard/consultancy") ? "page" : undefined}
+          className={pathname.startsWith("/pi/dashboard/consultancy") ? "ct-nav-link active" : "ct-nav-link"}
+          onClick={() => setMobileOpen(false)}>
+          <span className="ct-nav-icon"><Headset size={20} strokeWidth={1.9}/></span>
+          <span className="ct-nav-label">Consultancy</span>
+        </a>
       </nav>
       <div className="ct-nav-divider"/>
       <div className="ct-workspace-label ct-account-label">ACCOUNT</div>
