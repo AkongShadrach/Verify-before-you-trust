@@ -131,14 +131,21 @@ export async function POST(request: NextRequest) {
     if (action === "start") {
       // Existing module progress is grandfathered and reconciled into the
       // usage ledger. A learner can always resume work already started.
-      const [moduleLessonRows, legacyModuleRows] = await Promise.all([
-        client.from(TABLE).select("lesson_id").eq("pi_uid", session.uid).eq("module_slug", module.slug).limit(1),
-        client.from("cybertrust_pi_lesson_progress").select("module_slug").eq("pi_uid", session.uid).eq("module_slug", module.slug).limit(1),
+      const moduleAliases = [module.slug, ...module.legacySlugs];
+      const [moduleLessonRows, legacyModuleRows, existingUsageRows] = await Promise.all([
+        client.from(TABLE).select("lesson_id").eq("pi_uid", session.uid).in("module_slug", moduleAliases).limit(1),
+        client.from("cybertrust_pi_lesson_progress").select("module_slug").eq("pi_uid", session.uid).in("module_slug", moduleAliases).limit(1),
+        client.from("cybakong_pi_feature_usage").select("resource_key,usage_status")
+          .eq("pi_uid", session.uid).eq("feature_key", "academy_modules")
+          .eq("period_key", "lifetime").in("resource_key", moduleAliases)
+          .in("usage_status", ["reserved", "consumed"]).limit(1),
       ]);
-      if (moduleLessonRows.error || legacyModuleRows.error) {
-        throw moduleLessonRows.error ?? legacyModuleRows.error;
+      if (moduleLessonRows.error || legacyModuleRows.error || existingUsageRows.error) {
+        throw moduleLessonRows.error ?? legacyModuleRows.error ?? existingUsageRows.error;
       }
-      const moduleAlreadyStarted = Boolean(moduleLessonRows.data?.length || legacyModuleRows.data?.length);
+      const moduleHasProgress = Boolean(moduleLessonRows.data?.length || legacyModuleRows.data?.length);
+      const moduleHasUsage = Boolean(existingUsageRows.data?.length);
+      const moduleAlreadyStarted = moduleHasProgress || moduleHasUsage;
       let reservation: Awaited<ReturnType<typeof reserveCybaKongFeature>> | null = null;
 
       if (!moduleAlreadyStarted) {
@@ -191,7 +198,7 @@ export async function POST(request: NextRequest) {
 
         // Finalize only after the lesson is safely recorded. Existing work is
         // also reconciled so historical in-progress modules remain accessible.
-        if (moduleAlreadyStarted || (
+        if ((moduleHasProgress && !moduleHasUsage) || (
           reservation?.allowed &&
           reservation.plan === "free" &&
           reservation.reservationRequired &&
