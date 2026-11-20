@@ -5,7 +5,7 @@ import PremiumCheckout from "@/components/pi/PremiumCheckout";
 
 export function useSecurityToolPremiumGate() {
   const [premiumRequired, setPremiumRequired] = useState(false);
-  const premiumCardRef = useRef<HTMLDivElement>(null);
+  const premiumCardRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     if (!premiumRequired) return;
@@ -23,7 +23,7 @@ export default function SecurityToolPremiumCard({
   onClose,
   onSuccess,
 }: {
-  cardRef: React.RefObject<HTMLDivElement | null>;
+  cardRef: React.RefObject<HTMLElement | null>;
   onClose: () => void;
   onSuccess: () => void;
 }) {
