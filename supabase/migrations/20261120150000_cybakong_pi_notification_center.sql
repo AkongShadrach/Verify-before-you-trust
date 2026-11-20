@@ -191,7 +191,7 @@ begin
       case when new.player_one_ready then 'Your opponent is ready' else 'Your opponent changed readiness' end,
       case when new.player_one_ready then 'Your opponent has confirmed readiness. Confirm yours to start the countdown.' else 'Your opponent is no longer marked as ready.' end,
       jsonb_build_object('match_id', new.id, 'href', v_href),
-      'pi-competition-match:readiness:' || new.id::text || ':player-one:' || new.player_one_ready_at::text || ':' || new.player_two_pi_uid
+      'pi-competition-match:readiness:' || new.id::text || ':player-one:' || coalesce(new.player_one_ready_at::text, transaction_timestamp()::text) || ':' || new.player_two_pi_uid
     );
   end if;
 
@@ -202,7 +202,7 @@ begin
       case when new.player_two_ready then 'Your opponent is ready' else 'Your opponent changed readiness' end,
       case when new.player_two_ready then 'Your opponent has confirmed readiness. Confirm yours to start the countdown.' else 'Your opponent is no longer marked as ready.' end,
       jsonb_build_object('match_id', new.id, 'href', v_href),
-      'pi-competition-match:readiness:' || new.id::text || ':player-two:' || new.player_two_ready_at::text || ':' || new.player_one_pi_uid
+      'pi-competition-match:readiness:' || new.id::text || ':player-two:' || coalesce(new.player_two_ready_at::text, transaction_timestamp()::text) || ':' || new.player_one_pi_uid
     );
   end if;
 
