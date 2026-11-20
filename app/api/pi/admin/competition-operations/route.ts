@@ -105,8 +105,15 @@ export async function GET(request: NextRequest) {
     if (profilesError) throw profilesError;
     if (membershipsError) throw membershipsError;
 
+    const candidateUids = [...new Set((memberships || []).map((member) => member.pi_uid).filter(Boolean))];
+    const missingCandidateUids = candidateUids.filter((uid) => !participantUids.includes(uid));
+    const { data: candidateProfiles, error: candidateProfilesError } = missingCandidateUids.length
+      ? await auth.db.from("cybertrust_pi_profiles").select("pi_uid,pi_username").in("pi_uid", missingCandidateUids)
+      : { data: [], error: null };
+    if (candidateProfilesError) throw candidateProfilesError;
+
     const communityMap = new Map((communities || []).map((community) => [community.id, community]));
-    const profileMap = new Map((profiles || []).map((profile) => [profile.pi_uid, profile]));
+    const profileMap = new Map([...(profiles || []), ...(candidateProfiles || [])].map((profile) => [profile.pi_uid, profile]));
     const membershipRows = memberships || [];
     const now = Date.now();
 
