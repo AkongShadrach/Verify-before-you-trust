@@ -54,15 +54,11 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Pi shows a submitted or completed transaction. The payment cannot safely be marked as cancelled." }, { status: 409 });
     }
 
-    if (!payment.status?.cancelled && !payment.status?.user_cancelled) {
-      payment = await requestPiPayment(`${encodeURIComponent(paymentId)}/cancel`, "POST");
-    }
-    if (payment.identifier !== paymentId || (!payment.status?.cancelled && !payment.status?.user_cancelled)) {
-      payment = await requestPiPayment(encodeURIComponent(paymentId), "GET");
-    }
+    // Pi checkout's onCancel callback is the cancellation signal. Do not
+    // call a server-side payment cancellation or reversal endpoint.
     if (payment.identifier !== paymentId || (!payment.status?.cancelled && !payment.status?.user_cancelled) ||
         payment.transaction?.txid || payment.status?.developer_completed) {
-      return NextResponse.json({ error: "Pi has not confirmed that this payment was cancelled. Please refresh shortly." }, { status: 409 });
+      return NextResponse.json({ error: "Pi has not yet confirmed the cancelled payment status. Please refresh shortly." }, { status: 409 });
     }
 
     const { data: updated, error: updateError } = await db.from("cybakong_pi_payments")
