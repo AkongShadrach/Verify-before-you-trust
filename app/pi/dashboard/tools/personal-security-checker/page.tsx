@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import CyberTrustNavigation from "@/components/pi/CyberTrustNavigation";
+import SecurityToolPremiumCard, { useSecurityToolPremiumGate } from "@/components/pi/SecurityToolPremiumGate";
 import { PERSONAL_SECURITY_DOMAINS } from "@/lib/cybertrust-security/personal-assessment";
 import { AlertTriangle, ArrowRight, CheckCircle2, ClipboardCheck, ShieldCheck, Target } from "lucide-react";
 
@@ -18,6 +19,7 @@ const answerOptions: { value: Answer; label: string; description: string }[] = [
 ];
 
 export default function CybaKongPersonalSecurityCheckerPage() {
+  const { premiumRequired, setPremiumRequired, premiumCardRef } = useSecurityToolPremiumGate();
   const [answers, setAnswers] = useState<Record<string, Answer>>({});
   const [activeDomain, setActiveDomain] = useState(quickDomains[0].id);
   const [showResults, setShowResults] = useState(false);
@@ -46,6 +48,28 @@ export default function CybaKongPersonalSecurityCheckerPage() {
     setExpanded(null);
   }
 
+  async function revealResults() {
+    try {
+      const response = await fetch("/api/pi/tools/personal-security-checker", {
+        method: "POST",
+        credentials: "same-origin",
+        cache: "no-store",
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        if (response.status === 402 && data.code === "PREMIUM_REQUIRED") {
+          setPremiumRequired(true);
+          return;
+        }
+        throw new Error(typeof data.error === "string" ? data.error : "Your security check could not be recorded.");
+      }
+      setPremiumRequired(false);
+      setShowResults(true);
+    } catch (cause) {
+      console.error(cause);
+    }
+  }
+
   return (
     <main className="ct-psc-app">
       <CyberTrustNavigation />
@@ -65,7 +89,7 @@ export default function CybaKongPersonalSecurityCheckerPage() {
             <div className="ct-psc-domain-tabs">{quickDomains.map((domain,index)=><button type="button" key={domain.id} className={activeDomain===domain.id?"active":""} onClick={()=>setActiveDomain(domain.id)}><span>{String(index+1).padStart(2,"0")}</span><strong>{domain.title}</strong><small>{domain.questions.filter((question)=>answers[question.id]).length}/2</small></button>)}</div>
             <div className="ct-psc-domain-heading"><div><span>AREA {String(active.order).padStart(2,"0")} OF 10</span><h3>{active.title}</h3><p>{active.description}</p></div><div className="ct-psc-domain-count">{domainProgress}/2</div></div>
             <div className="ct-psc-questions">{active.questions.map((question,index)=><article className="ct-psc-question" key={question.id}><div className="ct-psc-question-top"><span>CHECK {index+1}</span>{answers[question.id]&&<CheckCircle2 size={17}/>}</div><h4>{question.prompt}</h4><p>{question.why}</p><div className="ct-psc-options">{answerOptions.map((option)=><button type="button" key={option.value} onClick={()=>setAnswer(question.id,option.value)} className={answers[question.id]===option.value?"selected":""}><strong>{option.label}</strong><small>{option.description}</small></button>)}</div>{answers[question.id]&&answers[question.id]!=="yes"&&<div className="ct-psc-recommendation"><Target size={16}/><span><strong>Suggested improvement:</strong> {question.recommendation}</span></div>}</article>)}</div>
-            <div className="ct-psc-navigation"><button type="button" className="ct-psc-back" disabled={active.order===1} onClick={()=>setActiveDomain(quickDomains[active.order-2].id)}>Previous area</button>{active.order<10?<button type="button" className="ct-psc-next" onClick={()=>setActiveDomain(quickDomains[active.order].id)}>Next area <ArrowRight size={16}/></button>:<button type="button" className="ct-psc-next" onClick={()=>setShowResults(true)} disabled={answeredCount!==totalQuestions}>View my results <ArrowRight size={16}/></button>}</div>
+            <div className="ct-psc-navigation"><button type="button" className="ct-psc-back" disabled={active.order===1} onClick={()=>setActiveDomain(quickDomains[active.order-2].id)}>Previous area</button>{active.order<10?<button type="button" className="ct-psc-next" onClick={()=>setActiveDomain(quickDomains[active.order].id)}>Next area <ArrowRight size={16}/></button>:<button type="button" className="ct-psc-next" onClick={()=>void revealResults()} disabled={answeredCount!==totalQuestions}>View my results <ArrowRight size={16}/></button>}</div>
             {answeredCount===totalQuestions&&<button type="button" className="ct-psc-view-results" onClick={()=>setShowResults(true)}>View my security summary</button>}
           </section>
 
