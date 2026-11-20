@@ -51,7 +51,9 @@ export default async function Layout({
 }) {
   const requestHeaders = await headers();
   const hostname = (requestHeaders.get("host") ?? "").split(":")[0].toLowerCase();
-  const isCyberTrustPiHost = hostname === "verify-before-you-trust-pi.vercel.app";
+  const isCyberTrustPiHost =
+    hostname === "verify-before-you-trust-pi.vercel.app" ||
+    hostname === "pi.verifybeforeyoutrust.com";
 
   return (
     <html lang="en">
@@ -66,7 +68,7 @@ export default async function Layout({
           </>
         )}
         {children}
-        <BackToTop />
+        {!isCyberTrustPiHost && <BackToTop />}
         {!isCyberTrustPiHost && <RouteAwareFooter />}
         {!isCyberTrustPiHost && <Analytics />}
       </body>
