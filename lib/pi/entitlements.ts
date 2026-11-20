@@ -34,7 +34,7 @@ export const CYBAKONG_FREE_LIMITS: Record<CybaKongFeature, number> = {
   academy_modules: 1,
   simulation_scenarios: 2,
   assessment_attempts: 2,
-  personal_clinic_domains: 3,
+  personal_clinic_domains: 2,
   business_clinic_assessments: 1,
   security_tool_checks: 3,
   adventure_missions: 1,
