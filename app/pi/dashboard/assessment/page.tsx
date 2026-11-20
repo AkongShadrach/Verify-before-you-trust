@@ -165,7 +165,7 @@ export default function CyberTrustAssessmentPage() {
   useEffect(() => {
     if (!premiumRequired) return;
     const frame = window.requestAnimationFrame(() => {
-      premiumCardRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+      premiumCardRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
     });
     return () => window.cancelAnimationFrame(frame);
   }, [premiumRequired]);
@@ -231,7 +231,7 @@ export default function CyberTrustAssessmentPage() {
                   <label className="ct-assessment-field">Number of questions<select value={questionCount} onChange={(event) => setQuestionCount(event.target.value)}>{questionCountOptions.map((count) => <option key={count} value={count}>{count} questions</option>)}</select></label>
                   <div className="ct-assessment-start-row"><span>{eligibleCount} published questions match your selection</span><button type="button" onClick={startAssessment} disabled={busy || eligibleCount < 1 || Number(questionCount) > eligibleCount}>{busy ? <Loader2 className="ct-spin" size={17}/> : "Start assessment"} <ChevronRight size={17}/></button></div>
                   {premiumRequired && (
-                    <div className="ct-assessment-review-note" role="status" ref={premiumCardRef}>
+                    <div className="ct-assessment-review-note" role="status" ref={premiumCardRef} style={{ scrollMarginTop: "100px" }}>
                       <span className="ct-eyebrow">CYBAKONG PREMIUM</span>
                       <h3>Unlock unlimited assessments.</h3>
                       <p>You have used your two free assessment attempts. Upgrade to Premium to continue, with your saved learning progress and assessment history preserved.</p>
