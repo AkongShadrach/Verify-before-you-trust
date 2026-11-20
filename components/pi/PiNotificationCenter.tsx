@@ -126,6 +126,17 @@ export default function PiNotificationCenter({ onUnreadCountChange }: { onUnread
     if (href) router.push(href);
   }
 
+  function toggleNotifications() {
+    if (!open && triggerRef.current) {
+      const rect = triggerRef.current.getBoundingClientRect();
+      setPanelPosition({
+        top: Math.min(rect.bottom + 9, window.innerHeight - 180),
+        right: Math.max(12, window.innerWidth - rect.right),
+      });
+    }
+    setOpen((value) => !value);
+  }
+
   return (
     <div className="cybakong-notification-center">
       <button
