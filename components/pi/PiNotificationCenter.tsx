@@ -130,7 +130,7 @@ export default function PiNotificationCenter({ onUnreadCountChange }: { onUnread
     if (!open && triggerRef.current) {
       const rect = triggerRef.current.getBoundingClientRect();
       setPanelPosition({
-        top: Math.min(rect.bottom + 9, window.innerHeight - 180),
+        top: rect.bottom,
         right: Math.max(12, window.innerWidth - rect.right),
       });
     }
