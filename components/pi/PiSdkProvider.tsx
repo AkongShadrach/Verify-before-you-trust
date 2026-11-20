@@ -9,6 +9,7 @@ type AuthSession = { uid: string; username: string; expiresAt: number };
 
 declare global {
   interface Window {
+    __cybakongPiSdkInitialized?: boolean;
     Pi?: {
       init: (config: { version: "2.0"; sandbox?: boolean }) => void;
       authenticate: (
@@ -96,10 +97,17 @@ export default function PiSdkProvider() {
   function initializePiSdk() {
     try {
       if (!window.Pi) throw new Error("Pi SDK did not expose its browser interface.");
-      window.Pi.init({
-        version: "2.0",
-        sandbox: process.env.NEXT_PUBLIC_PI_SANDBOX !== "false",
-      });
+      if (!window.__cybakongPiSdkInitialized) {
+        window.Pi.init({
+          version: "2.0",
+          sandbox: process.env.NEXT_PUBLIC_PI_SANDBOX !== "false",
+        });
+        window.__cybakongPiSdkInitialized = true;
+      }
+      if (typeof window.Pi.createPayment !== "function") {
+        throw new Error("Pi payment functions are not available.");
+      }
+      window.dispatchEvent(new Event("cybakong:pi-sdk-ready"));
       setStatus("ready");
     } catch {
       setStatus("error");
