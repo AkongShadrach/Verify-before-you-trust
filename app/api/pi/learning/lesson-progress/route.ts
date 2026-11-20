@@ -199,14 +199,13 @@ export async function POST(request: NextRequest) {
           if (updateError) throw updateError;
         }
 
-        // Finalize only after the lesson is safely recorded. Existing work is
-        // also reconciled so historical in-progress modules remain accessible.
+        // Consume the module allowance only after the lesson start is saved.
         if (
           reservation?.allowed &&
           reservation.plan === "free" &&
           reservation.reservationRequired &&
           reservation.reservationState === "reserved"
-        )) {
+        ) {
           await finalizeCybaKongFeatureUsage(client, {
             piUid: session.uid,
             feature: "academy_modules",
