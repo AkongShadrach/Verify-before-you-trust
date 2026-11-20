@@ -14,16 +14,47 @@ type PiNotification = {
   created_at: string;
 };
 
-function safeDestination(item: PiNotification): string | null {
-  const href = item.data?.href;
-  return typeof href === "string" &&
-    href.startsWith("/pi/dashboard") &&
-    !href.startsWith("//")
-    ? href
-    : null;
+function dataString(data: Record<string, unknown> | null, key: string): string | null {
+  const value = data?.[key];
+  return typeof value === "string" && value.length > 0 && !value.includes("/") && !value.includes("..") ? value : null;
 }
 
-export default function PiNotificationCenter({ onUnreadCountChange }: { onUnreadCountChange?: (count: number) => void }) {
+function safeDestination(item: PiNotification): string | null {
+  const data = item.data;
+  const scenario = dataString(data, "scenario_slug");
+  const moduleSlug = dataString(data, "module_slug");
+  const lessonId = dataString(data, "lesson_id");
+  const matchId = dataString(data, "match_id");
+  const communityId = dataString(data, "community_id");
+
+  // Prefer a feature-specific destination, using identifiers emitted with the event.
+  if (item.type === "simulation_completed" && scenario) return `/pi/dashboard/simulations/${encodeURIComponent(scenario)}`;
+  if (item.type === "adventure_episode_completed" && scenario) return `/pi/dashboard/adventure/${encodeURIComponent(scenario)}`;
+  if (item.type === "academy_lesson_completed" && moduleSlug && lessonId) {
+    return `/pi/dashboard/academy/module/${encodeURIComponent(moduleSlug)}/lessons/${encodeURIComponent(lessonId)}`;
+  }
+  if (item.type === "academy_module_completed" && moduleSlug) return `/pi/dashboard/academy/module/${encodeURIComponent(moduleSlug)}`;
+  if (item.type.startsWith("competition_match_") || item.type === "competition_opponent_ready" || item.type === "competition_opponent_unready" || item.type === "competition_countdown_started" || item.type === "competition_started" || item.type === "competition_completed") {
+    if (matchId) return `/pi/dashboard/competition/matches/${encodeURIComponent(matchId)}`;
+  }
+  if (item.type.startsWith("competition_invitation_")) return "/pi/dashboard/competition/invitations";
+  if (item.type.startsWith("community_connection_")) return "/pi/dashboard/competition/communities/connections";
+  if (item.type.startsWith("intercommunity_competition_")) return "/pi/dashboard/competition/intercommunity";
+  if (item.type.startsWith("community_competition_event_") || item.type === "community_competition_event_created") {
+    if (communityId) return `/pi/dashboard/competition/communities/${encodeURIComponent(communityId)}/events`;
+    return "/pi/dashboard/competition/communities";
+  }
+  if (item.type === "academy_assessment_submitted") return "/pi/dashboard/assessment";
+  if (item.type === "security_clinic_personal_completed") return "/pi/dashboard/security/personal";
+  if (item.type === "security_clinic_business_completed") return "/pi/dashboard/security/business/assessment";
+  if (item.type === "achievement_unlocked" || item.type === "level_up") return "/pi/dashboard/security/progress";
+  if (item.type.startsWith("premium_")) return "/pi/dashboard/settings";
+
+  const href = data?.href;
+  return typeof href === "string" && href.startsWith("/pi/dashboard") && !href.startsWith("//") ? href : null;
+}
+
+export default function PiNotificationCenter() {
   const router = useRouter();
   const [items, setItems] = useState<PiNotification[]>([]);
   const [unreadCount, setUnreadCount] = useState(0);
@@ -34,7 +65,6 @@ export default function PiNotificationCenter({ onUnreadCountChange }: { onUnread
   const triggerRef = useRef<HTMLButtonElement>(null);
   const [panelPosition, setPanelPosition] = useState<{ top: number; right: number } | null>(null);
 
-  useEffect(() => { onUnreadCountChange?.(unreadCount); }, [unreadCount, onUnreadCountChange]);
 
   const load = useCallback(async () => {
     try {
@@ -193,14 +223,14 @@ export default function PiNotificationCenter({ onUnreadCountChange }: { onUnread
         .cybakong-notification-backdrop{position:fixed;inset:0;z-index:180;border:0;background:transparent}
         .cybakong-notification-panel{position:fixed;top:120px;right:20px;z-index:191;width:min(410px,calc(100vw - 24px));max-height:min(72vh,620px);display:flex;flex-direction:column;overflow:hidden;border:1px solid rgba(112,220,211,.28);border-radius:16px;background:#071c28;color:#e9f8fb;box-shadow:0 22px 70px rgba(0,0,0,.52)}
         .cybakong-notification-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-bottom:1px solid rgba(140,204,211,.15);background:#0b2938}
-        .cybakong-notification-header strong{display:block;color:#f4fbff;font-size:15px;font-weight:850;letter-spacing:.01em}.cybakong-notification-header small{display:block;margin-top:3px;color:#8eb4bf;font-size:11px}
+        .cybakong-notification-header strong{display:block!important;color:#f4fbff!important;-webkit-text-fill-color:#f4fbff!important;font-size:15px;font-weight:850;letter-spacing:.01em}.cybakong-notification-header small{display:block;margin-top:3px;color:#8eb4bf;font-size:11px}
         .cybakong-notification-actions{display:flex;gap:5px}.cybakong-notification-actions button{display:grid;place-items:center;width:32px;height:32px;border:1px solid rgba(112,220,211,.2);border-radius:8px;background:rgba(255,255,255,.04);color:#b9f5ec;cursor:pointer}.cybakong-notification-actions button:disabled{opacity:.5;cursor:wait}
         .cybakong-notification-error{margin:0;padding:9px 13px;border-bottom:1px solid rgba(255,110,110,.2);background:rgba(255,110,110,.08);color:#ffc0c0;font-size:11px;line-height:1.45}
         .cybakong-notification-list{display:grid;gap:6px;overflow:auto;padding:8px}
         .cybakong-notification-item{display:grid;gap:6px;width:100%;padding:12px;text-align:left;border:1px solid transparent;border-radius:10px;background:rgba(255,255,255,.025);color:#eaf7fa;cursor:pointer}
         .cybakong-notification-item.is-unread{border-color:rgba(112,220,211,.18);background:rgba(67,180,168,.09)}
         .cybakong-notification-item:hover{background:rgba(67,180,168,.15)}
-        .cybakong-notification-item-title{display:flex;align-items:center;justify-content:space-between;gap:8px}.cybakong-notification-item-title strong{font-size:12px}.cybakong-notification-item-title i{width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:#66e4d4}
+        .cybakong-notification-item-title{display:flex;align-items:center;justify-content:space-between;gap:8px}.cybakong-notification-item-title strong{color:#eaf7fa!important;-webkit-text-fill-color:#eaf7fa!important;font-size:12px;font-weight:800}.cybakong-notification-item-title i{width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:#66e4d4}
         .cybakong-notification-body{color:#b8d1d8;font-size:11px;line-height:1.5;overflow-wrap:anywhere}
         .cybakong-notification-item time{color:#789da8;font-size:10px}
         .cybakong-notification-empty{margin:0;padding:30px 16px;text-align:center;color:#91b1bc;font-size:12px;line-height:1.55}
