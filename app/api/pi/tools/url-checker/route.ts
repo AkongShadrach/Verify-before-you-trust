@@ -2,6 +2,7 @@ import { isIP } from "node:net";
 import { NextRequest, NextResponse } from "next/server";
 import { PI_SESSION_COOKIE, readPiSession } from "@/lib/pi/session";
 import { analyzeUrlStructure } from "@/lib/verification/structural";
+import { beginSecurityToolCheck, finishSecurityToolCheck } from "@/lib/pi/security-tool-usage";
 
 export const runtime = "nodejs";
 
@@ -90,8 +91,25 @@ export async function POST(request: NextRequest) {
       return json({ error: "Private, local, loopback or reserved network addresses cannot be checked." }, 400);
     }
 
-    const result = await analyzeUrlStructure(input);
-    return json(result);
+    const usageCheck = await beginSecurityToolCheck(session.uid, "url_link_checker");
+    if (!usageCheck.reservation.allowed) {
+      const exhausted = usageCheck.reservation.reason === "allowance_exhausted";
+      return json({
+        error: exhausted ? "You have used your three free security tool checks for this month. Upgrade to Premium to continue using the security tools." : "A security check is already being prepared. Please wait and try again.",
+        code: exhausted ? "PREMIUM_REQUIRED" : "USAGE_IN_PROGRESS",
+        used: usageCheck.reservation.used,
+        limit: usageCheck.reservation.limit,
+        feature: "security_tool_checks",
+      }, exhausted ? 402 : 409);
+    }
+    try {
+      const result = await analyzeUrlStructure(input);
+      await finishSecurityToolCheck(usageCheck, "consume");
+      return json(result);
+    } catch (cause) {
+      await finishSecurityToolCheck(usageCheck, "release");
+      throw cause;
+    }
   } catch {
     return json({ error: "We could not interpret that value as a valid website link. Check it and try again." }, 400);
   }
