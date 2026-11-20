@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import CyberTrustNavigation from "@/components/pi/CyberTrustNavigation";
+import SecurityToolPremiumCard, { useSecurityToolPremiumGate } from "@/components/pi/SecurityToolPremiumGate";
 import type { VerificationResult } from "@/lib/verification/types";
 import { AlertTriangle, CheckCircle2, Fingerprint, LoaderCircle, Link2, ShieldAlert, ShieldCheck } from "lucide-react";
 
@@ -14,6 +15,7 @@ function statusLabel(status: string) {
 }
 
 export default function CybaKongUrlLinkCheckerPage() {
+  const { premiumRequired, setPremiumRequired, premiumCardRef } = useSecurityToolPremiumGate();
   const [url, setUrl] = useState("");
   const [result, setResult] = useState<VerificationResult | null>(null);
   const [loading, setLoading] = useState(false);
@@ -37,6 +39,7 @@ export default function CybaKongUrlLinkCheckerPage() {
       });
       const data = await response.json().catch(() => ({}));
       if (!response.ok) {
+        if (response.status === 402 && data.code === "PREMIUM_REQUIRED") { setPremiumRequired(true); return; }
         setError(typeof data.error === "string" ? data.error : "The link could not be checked.");
         return;
       }
