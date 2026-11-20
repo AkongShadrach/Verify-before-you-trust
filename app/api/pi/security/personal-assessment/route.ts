@@ -119,6 +119,10 @@ export async function POST(request:NextRequest){
       questionId:q.id,title:q.title,domainId:q.domainId,domainTitle:q.domainTitle,response:input[q.id],
       recommendation:q.recommendation,lessonSlug:q.lessonSlug,why:q.why
     }));
+    for(const item of reservations)await finalizeCybaKongFeatureUsage(client,{piUid:session.uid,feature:"personal_clinic_domains",resourceKey:item.resourceKey,periodKey:item.periodKey,outcome:"consume"});
     return NextResponse.json({attempt,recommendations,score:overallScore,domainScores,strengths,improvementAreas},{status:201,headers:{"Cache-Control":"private,no-store"}});
-  }catch(error){console.error("[Security Clinic] Submission failed:",error);return fail("Your assessment could not be saved. Please try again.",503);}
+  }catch(error){
+    if(client)for(const item of reservations)await finalizeCybaKongFeatureUsage(client,{piUid:session.uid,feature:"personal_clinic_domains",resourceKey:item.resourceKey,periodKey:item.periodKey,outcome:"release"}).catch(()=>undefined);
+    console.error("[Security Clinic] Submission failed:",error);return fail("Your assessment could not be saved. Please try again.",503);
+  }
 }
