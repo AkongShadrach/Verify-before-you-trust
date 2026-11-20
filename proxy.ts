@@ -9,9 +9,10 @@ export async function proxy(request: NextRequest) {
   // Keep the production Pi hostname explicit as a safe fallback. This avoids
   // serving the general homepage if PI_APP_HOST is missing in a Vercel
   // environment, while still allowing the configured host to be overridden.
+  const requestHost = request.nextUrl.hostname.toLowerCase();
   const isPiHost =
-    request.nextUrl.hostname.toLowerCase() ===
-    (configuredPiHost || "pi.verifybeforeyoutrust.com");
+    requestHost === "pi.verifybeforeyoutrust.com" ||
+    (Boolean(configuredPiHost) && requestHost === configuredPiHost);
   const isPiLegalPath = pathname === "/terms" || pathname === "/privacy";
   const isPiAppPath = pathname === "/" || pathname === "/pi" || pathname.startsWith("/pi/");
   const isPiAuthApi = pathname.startsWith("/api/pi/auth");
