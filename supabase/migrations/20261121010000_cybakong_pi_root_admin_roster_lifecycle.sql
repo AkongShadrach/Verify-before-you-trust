@@ -44,10 +44,6 @@ create table if not exists public.cybertrust_pi_intercommunity_player_status (
     foreign key (competition_id, pi_uid)
     references public.cybertrust_pi_intercommunity_competition_players(competition_id, pi_uid)
     on delete cascade,
-  constraint cybertrust_pi_intercommunity_player_status_replacement_fk
-    foreign key (competition_id, replacement_for_pi_uid)
-    references public.cybertrust_pi_intercommunity_competition_players(competition_id, pi_uid)
-    on delete set null
 );
 
 create index if not exists cybertrust_pi_intercommunity_player_status_team_idx
