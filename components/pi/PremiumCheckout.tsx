@@ -1,17 +1,30 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 type PlanKey = "premium_monthly" | "premium_annual";
 
 export default function PremiumCheckout({ onClose, onSuccess }: { onClose: () => void; onSuccess: () => void }) {
   const [busy, setBusy] = useState<PlanKey | null>(null);
+  const [sdkReady, setSdkReady] = useState(false);
+
+  useEffect(() => {
+    const checkReady = () => setSdkReady(Boolean(window.Pi && typeof window.Pi.createPayment === "function"));
+    checkReady();
+    window.addEventListener("cybakong:pi-sdk-ready", checkReady);
+    window.addEventListener("focus", checkReady);
+    return () => {
+      window.removeEventListener("cybakong:pi-sdk-ready", checkReady);
+      window.removeEventListener("focus", checkReady);
+    };
+  }, []);
   const [message, setMessage] = useState("");
   const [success, setSuccess] = useState(false);
 
   async function startPayment(plan: PlanKey) {
-    if (!window.Pi?.createPayment || busy) {
-      setMessage("Open CybaKong in Pi Browser and try again.");
+    if (busy) return;
+    if (!window.Pi?.createPayment) {
+      setMessage("Pi checkout is still preparing. Please wait a moment and try again.");
       return;
     }
     setBusy(plan);
@@ -114,14 +127,14 @@ export default function PremiumCheckout({ onClose, onSuccess }: { onClose: () =>
       </div>
       <p style={{ color: "#B8CBD4", fontSize: 12, lineHeight: 1.5 }}>One-time Pi payment. Your plan starts after Pi confirms payment completion. Renewal is manual.</p>
       <div style={{ display: "grid", gap: 9 }}>
-        <button type="button" onClick={() => void startPayment("premium_monthly")} disabled={Boolean(busy) || success} style={{ minHeight: 82, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 4, borderRadius: 10, border: "1px solid rgba(245,213,139,.5)", background: "rgba(245,213,139,.12)", color: "#F5D58B", fontWeight: 800, cursor: "pointer" }}>
-          {busy === "premium_monthly" ? <span>Opening Pi checkout…</span> : <>
+        <button type="button" onClick={() => void startPayment("premium_monthly")} disabled={Boolean(busy) || success || !sdkReady} style={{ minHeight: 82, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 4, borderRadius: 10, border: "1px solid rgba(245,213,139,.5)", background: "rgba(245,213,139,.12)", color: "#F5D58B", fontWeight: 800, cursor: "pointer" }}>
+          {busy === "premium_monthly" ? <span>Opening Pi checkout…</span> : !sdkReady ? <span>Preparing Pi checkout…</span> : <>
             <strong style={{ color: "#F5D58B", fontSize: 17, fontWeight: 850, lineHeight: 1.2 }}>Monthly</strong>
             <span style={{ color: "#F5D58B", fontSize: 14, fontWeight: 750, lineHeight: 1.25 }}>5 Pi (30 days)</span>
           </>}
         </button>
-        <button type="button" onClick={() => void startPayment("premium_annual")} disabled={Boolean(busy) || success} style={{ minHeight: 96, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 4, borderRadius: 10, border: "1px solid rgba(245,213,139,.5)", background: "linear-gradient(100deg,#E7C36E,#F2D99B)", color: "#172631", fontWeight: 850, cursor: "pointer" }}>
-          {busy === "premium_annual" ? <span>Opening Pi checkout…</span> : <>
+        <button type="button" onClick={() => void startPayment("premium_annual")} disabled={Boolean(busy) || success || !sdkReady} style={{ minHeight: 96, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 4, borderRadius: 10, border: "1px solid rgba(245,213,139,.5)", background: "linear-gradient(100deg,#E7C36E,#F2D99B)", color: "#172631", fontWeight: 850, cursor: "pointer" }}>
+          {busy === "premium_annual" ? <span>Opening Pi checkout…</span> : !sdkReady ? <span>Preparing Pi checkout…</span> : <>
             <strong style={{ color: "#172631", fontSize: 17, fontWeight: 900, lineHeight: 1.2 }}>Annual</strong>
             <span style={{ color: "#172631", fontSize: 14, fontWeight: 800, lineHeight: 1.25 }}>50 Pi (365 days)</span>
             <span style={{ color: "#172631", fontSize: 12, fontWeight: 900, lineHeight: 1.2 }}>Save 10 Pi</span>
