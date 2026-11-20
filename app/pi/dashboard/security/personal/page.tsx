@@ -3,6 +3,7 @@ import {useCallback,useEffect,useMemo,useRef,useState} from "react";
 import Link from "next/link";
 import {ArrowLeft,ArrowRight,CheckCircle2,ChevronDown,ClipboardCheck,Loader2,ShieldCheck,Target,Trophy,AlertTriangle,BookOpen,RefreshCw} from "lucide-react";
 import CyberTrustNavigation from "@/components/pi/CyberTrustNavigation";
+import SecurityToolPremiumCard, { useSecurityToolPremiumGate } from "@/components/pi/SecurityToolPremiumGate";
 import "../../academy/academy-v2.css";
 
 type Choice="consistently"|"sometimes"|"no"|"not_sure"|"not_applicable";
@@ -18,6 +19,7 @@ const choices:{value:Choice;label:string;hint:string}[]=[
  {value:"not_applicable",label:"Not applicable",hint:"This control genuinely does not apply to my situation."}
 ];
 export default function PersonalSecurityAssessmentPage(){
+ const {premiumRequired,setPremiumRequired,premiumCardRef}=useSecurityToolPremiumGate();
  const [domains,setDomains]=useState<Domain[]>([]),[attempts,setAttempts]=useState<Attempt[]>([]);
  const [loading,setLoading]=useState(true),[busy,setBusy]=useState(false),[error,setError]=useState("");
  const [scope,setScope]=useState<"full"|"domain">("full"),[domainId,setDomainId]=useState("account-security");
@@ -31,7 +33,7 @@ export default function PersonalSecurityAssessmentPage(){
  const questions=useMemo(()=>selectedDomains.flatMap(d=>d.questions.map(q=>({...q,domainId:d.id,domainTitle:d.title}))),[selectedDomains]);
  const answered=questions.filter(q=>answers[q.id]).length;
  const percent=questions.length?Math.round(answered/questions.length*100):0;
- async function submit(){if(answered!==questions.length)return;setBusy(true);setError("");try{const r=await fetch("/api/pi/security/personal-assessment",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify({scope,...(scope==="domain"?{domainId}:{}),answers:Object.fromEntries(questions.map(q=>[q.id,answers[q.id]]))})});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||"Your assessment could not be saved.");setResult(d.attempt);setRecommendations(d.recommendations||[]);await load();}catch(e){setError(e instanceof Error?e.message:"Your assessment could not be saved.");}finally{setBusy(false);}}
+ async function submit(){if(answered!==questions.length)return;setBusy(true);setError("");try{const r=await fetch("/api/pi/security/personal-assessment",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify({scope,...(scope==="domain"?{domainId}:{}),answers:Object.fromEntries(questions.map(q=>[q.id,answers[q.id]]))})});const d=await r.json().catch(()=>({}));if(!r.ok){if(r.status===402&&d.code==="PREMIUM_REQUIRED"){setPremiumRequired(true);return;}throw new Error(d.error||"Your assessment could not be saved.");}setPremiumRequired(false);setResult(d.attempt);setRecommendations(d.recommendations||[]);await load();}catch(e){setError(e instanceof Error?e.message:"Your assessment could not be saved.");}finally{setBusy(false);}}
  function restart(){setResult(null);setRecommendations([]);setAnswers({});setError("");window.scrollTo({top:0,behavior:"smooth"});}
  const scoreColor=(n:number|null)=>n===null?"#8ba1aa":n>=80?"#59d2a5":n>=60?"#e7bd69":"#f08080";
  return <main className="ct-dashboard-app ct-clinic-app"><CyberTrustNavigation/><section className="ct-main-area">
@@ -39,6 +41,7 @@ export default function PersonalSecurityAssessmentPage(){
  <div className="ct-dashboard-content ct-clinic-content">
  <div style={{display:"flex",flexWrap:"wrap",alignItems:"center",justifyContent:"space-between",gap:12,margin:"10px 0 20px"}}><Link href="/pi/dashboard/security" className="ct-clinic-back" style={{margin:0}}><ArrowLeft size={16}/> My Security Clinic</Link><Link href="/pi/dashboard/security/progress" style={{display:"inline-flex",alignItems:"center",gap:7,padding:"9px 13px",border:"1px solid rgba(116,205,200,.3)",borderRadius:10,background:"rgba(83,198,189,.08)",color:"#8fe4d9",textDecoration:"none",fontSize:12,fontWeight:850}}>Progress &amp; history <ArrowRight size={15}/></Link></div>
  <section className="ct-clinic-hero"><span className="ct-eyebrow">CYBAKONG · PERSONAL SECURITY HEALTH CHECK</span><h1>Understand your security. <span>Strengthen your protection.</span></h1><p>This assessment examines your everyday security habits across ten areas of digital life. It is a confidential self-assessment: answer honestly so your results can identify practical improvements.</p><div className="ct-clinic-hero-stats"><span><ClipboardCheck size={15}/> 100 original questions</span><span><Target size={15}/> 10 security domains</span><span><ShieldCheck size={15}/> Personalised action plan</span></div></section>
+ {premiumRequired&&<SecurityToolPremiumCard cardRef={premiumCardRef} onClose={()=>setPremiumRequired(false)} onSuccess={()=>{setPremiumRequired(false);void submit();}}/>}
  {error&&<div className="ct-clinic-error" role="alert"><AlertTriangle size={17}/>{error}</div>}
  {loading?<div className="ct-clinic-loading"><Loader2 className="ct-clinic-spin"/> Loading your assessment…</div>:result? <section ref={resultCardRef} className="ct-clinic-result">
   <div className="ct-clinic-result-top"><div><span className="ct-eyebrow">ASSESSMENT COMPLETED</span><h2>Your Personal Security Profile</h2><p>Completed {new Date(result.completed_at).toLocaleString("en-NG",{dateStyle:"medium",timeStyle:"short"})}</p></div><button onClick={restart}><RefreshCw size={15}/> New assessment</button></div>
