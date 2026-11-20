@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import CyberTrustNavigation from "@/components/pi/CyberTrustNavigation";
+import SecurityToolPremiumCard, { useSecurityToolPremiumGate } from "@/components/pi/SecurityToolPremiumGate";
 import { getConfidence, getNextSteps, getRiskDetails, getRiskScore, getSignals, type Signal } from "@/lib/pi/scam-analyzer";
 import { AlertTriangle, ArrowLeftRight, CheckCircle2, Coins, Fingerprint, KeyRound, LoaderCircle, ShieldAlert, ShieldCheck, Sparkles, Wallet } from "lucide-react";
 
@@ -54,6 +55,7 @@ const groups: { id: CheckGroup; title: string; description: string; Icon: typeof
 ];
 
 export default function CybaKongCryptoPiSafetyCheckerPage() {
+  const { premiumRequired, setPremiumRequired, premiumCardRef } = useSecurityToolPremiumGate();
   const [activeGroup, setActiveGroup] = useState<CheckGroup>("wallet");
   const [checked, setChecked] = useState<Record<string, boolean>>({});
   const [message, setMessage] = useState("");
@@ -93,7 +95,7 @@ export default function CybaKongCryptoPiSafetyCheckerPage() {
         body: JSON.stringify({ message: context, detectedSignals: detected.map((signal) => signal.title) }),
       });
       const data = await response.json().catch(() => ({}));
-      if (!response.ok) setError(typeof data.error === "string" ? data.error : "The contextual analysis request could not be completed.");
+      if (!response.ok) { if (response.status === 402 && data.code === "PREMIUM_REQUIRED") { setPremiumRequired(true); setAnalyzed(false); return; } setError(typeof data.error === "string" ? data.error : "The contextual analysis request could not be completed."); }
       else if (data.ai) setAiResult(data.ai as AiResult);
     } catch {
       setError("We could not connect to the analysis service. The built-in warning-pattern findings remain available.");
