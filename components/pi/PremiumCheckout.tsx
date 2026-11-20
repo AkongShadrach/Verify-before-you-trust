@@ -104,9 +104,25 @@ export default function PremiumCheckout({ onClose, onSuccess }: { onClose: () =>
             setBusy(null);
           }
         },
-        onCancel: () => {
+        onCancel: async (paymentId) => {
           setBusy(null);
-          setMessage("Payment cancelled. You have not been charged.");
+          setMessage("Payment cancelled. Confirming the status with Pi…");
+          try {
+            const response = await fetch("/api/pi/premium/cancel", {
+              method: "POST",
+              credentials: "same-origin",
+              cache: "no-store",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ paymentId }),
+            });
+            const result = await response.json().catch(() => ({}));
+            if (!response.ok || result.cancelled !== true) {
+              throw new Error(result.error || "Pi has not yet confirmed the cancellation. Refresh your payment history shortly.");
+            }
+            setMessage("Payment cancelled. Your Premium subscription was not activated and no completed payment was recorded.");
+          } catch (error) {
+            setMessage(error instanceof Error ? error.message : "Payment cancellation could not yet be confirmed. Please refresh your payment history.");
+          }
         },
         onError: (error) => {
           setBusy(null);
