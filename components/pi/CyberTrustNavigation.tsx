@@ -33,7 +33,6 @@ export default function CyberTrustNavigation() {
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [canModerate, setCanModerate] = useState(false);
-  const [unreadNotifications, setUnreadNotifications] = useState(0);
   const academyActive = pathname === "/pi/dashboard/academy" ||
     pathname.startsWith("/pi/dashboard/academy/") ||
     pathname === "/pi/dashboard/assessment" ||
@@ -78,8 +77,8 @@ export default function CyberTrustNavigation() {
   });
 
   return <>
-    <button className="ct-mobile-menu-trigger" type="button" aria-label={mobileOpen ? "Close navigation" : unreadNotifications ? `Open navigation, ${unreadNotifications} unread notifications` : "Open navigation"} aria-controls="cybertrust-primary-navigation" aria-expanded={mobileOpen} onClick={() => setMobileOpen((open) => !open)}><Menu size={22}/>{unreadNotifications > 0 && <span className="ct-menu-unread-badge">{unreadNotifications > 99 ? "99+" : unreadNotifications}</span>}</button>
-    <div className="ct-topbar-notifications"><PiNotificationCenter onUnreadCountChange={setUnreadNotifications} /></div>
+    <button className="ct-mobile-menu-trigger" type="button" aria-label={mobileOpen ? "Close navigation" : "Open navigation"} aria-controls="cybertrust-primary-navigation" aria-expanded={mobileOpen} onClick={() => setMobileOpen((open) => !open)}><Menu size={22}/></button>
+    <div className="ct-topbar-notifications"><PiNotificationCenter /></div>
     {mobileOpen && <button className="ct-mobile-nav-backdrop" aria-label="Close navigation" onClick={() => setMobileOpen(false)}/>}
     <aside id="cybertrust-primary-navigation" aria-label="CybaKong navigation" className={["ct-sidebar","ct-shared-sidebar",collapsed ? "is-collapsed" : "",mobileOpen ? "is-mobile-open" : ""].join(" ")}>
       <div className="ct-sidebar-heading">
@@ -163,7 +162,6 @@ export default function CyberTrustNavigation() {
     <style jsx>{`
       .ct-topbar-notifications{position:fixed;top:9px;right:11px;z-index:190;display:flex;align-items:center}
       @media(max-width:600px){.ct-topbar-notifications{top:9px;right:11px}}
-      .ct-menu-unread-badge{position:absolute;top:-5px;right:-7px;min-width:18px;height:18px;padding:0 4px;display:grid;place-items:center;border:2px solid #071c28;border-radius:999px;background:#ff6378;color:#fff;font-size:9px;font-weight:900;line-height:1}
       .ct-mobile-menu-trigger{position:relative}
       .ct-tools-nav-group{width:100%}
       .ct-tools-nav-trigger{width:100%;min-height:45px;padding:0 12px;border:1px solid transparent;border-radius:9px;background:transparent;text-align:left;cursor:pointer;font:inherit;display:flex;align-items:center;gap:12px;box-sizing:border-box}
