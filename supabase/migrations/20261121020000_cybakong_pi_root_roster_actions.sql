@@ -1,3 +1,18 @@
+-- Preserve the meaning of existing registrations: players who already joined
+-- a team are treated as confirmed; only newly selected replacements need a
+-- fresh confirmation from their own Pi account.
+insert into public.cybertrust_pi_intercommunity_roster_state (competition_id, community_id)
+select c.id, team.community_id
+from public.cybertrust_pi_intercommunity_competitions c
+cross join lateral (values (c.community_a_id), (c.community_b_id)) as team(community_id)
+on conflict (competition_id, community_id) do nothing;
+
+insert into public.cybertrust_pi_intercommunity_player_status
+  (competition_id, pi_uid, community_id, availability_status, confirmation_status)
+select p.competition_id, p.pi_uid, p.community_id, 'available', 'confirmed'
+from public.cybertrust_pi_intercommunity_competition_players p
+on conflict (competition_id, pi_uid) do nothing;
+
 -- Atomic Pi inter-community roster operations.
 -- Functions are SECURITY INVOKER and executable only by the server service_role.
 -- The API must verify the signed Pi session and Root Admin UID before root actions.
