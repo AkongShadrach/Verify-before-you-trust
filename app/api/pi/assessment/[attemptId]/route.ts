@@ -1,6 +1,7 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { createClient } from "@supabase/supabase-js";
 import { NextRequest, NextResponse } from "next/server";
+import { finalizeCybaKongFeatureUsage } from "@/lib/pi/entitlement-guard";
 
 export const runtime = "nodejs";
 const COOKIE_NAME = "cybertrust_pi_session";
@@ -120,6 +121,16 @@ export async function POST(request: NextRequest, context: Context) {
       .eq("id", attemptId).eq("pi_uid", session.uid).eq("status", "submitted").maybeSingle();
     if (completedError) throw completedError;
     if (!completed) throw new Error("Submitted assessment result could not be loaded.");
+
+    // Count an assessment only after its answers have been authoritatively
+    // submitted. This is idempotent and preserves in-progress attempts.
+    await finalizeCybaKongFeatureUsage(client, {
+      piUid: session.uid,
+      feature: "assessment_attempts",
+      resourceKey: attemptId,
+      periodKey: "lifetime",
+      outcome: "consume",
+    });
 
     const { data: reviewRows, error: reviewError } = await client.from("cybertrust_assessment_attempt_questions")
       .select("question_id,question_order,selected_option_id,is_correct,question_snapshot,correct_option_id_snapshot")
