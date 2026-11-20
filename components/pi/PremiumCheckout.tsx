@@ -4,7 +4,7 @@ import { useState } from "react";
 
 type PlanKey = "premium_monthly" | "premium_annual";
 
-export default function PremiumCheckout({ onClose }: { onClose: () => void }) {
+export default function PremiumCheckout({ onClose, onSuccess }: { onClose: () => void; onSuccess: () => void }) {
   const [busy, setBusy] = useState<PlanKey | null>(null);
   const [message, setMessage] = useState("");
   const [success, setSuccess] = useState(false);
@@ -84,6 +84,7 @@ export default function PremiumCheckout({ onClose }: { onClose: () => void }) {
             }
             setSuccess(true);
             setMessage("Payment verified. CybaKong Premium is now active.");
+            onSuccess();
           } catch (error) {
             setMessage(error instanceof Error ? error.message : "Premium activation is pending. Please retry without paying again.");
           } finally {
@@ -128,7 +129,6 @@ export default function PremiumCheckout({ onClose }: { onClose: () => void }) {
         </button>
       </div>
       {message && <p role="status" aria-live="polite" style={{ margin: "12px 0 0", color: success ? "#83D9C9" : "#F4DCA6", fontSize: 12, lineHeight: 1.55 }}>{message}</p>}
-      {success && <button type="button" onClick={() => window.location.reload()} style={{ width: "100%", marginTop: 12, minHeight: 44, borderRadius: 10, border: 0, background: "#55D2BD", color: "#08202B", fontWeight: 850 }}>Refresh Premium access</button>}
     </div>
   );
 }
