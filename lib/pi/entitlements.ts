@@ -9,6 +9,8 @@ export type CybaKongFeature =
   | "business_clinic_assessments"
   | "security_tool_checks"
   | "adventure_missions"
+  | "competition_participation"
+  | "community_participation"
   | "activity_history";
 
 export type FeatureDecision = {
@@ -38,6 +40,8 @@ export const CYBAKONG_FREE_LIMITS: Record<CybaKongFeature, number> = {
   business_clinic_assessments: 1,
   security_tool_checks: 3,
   adventure_missions: 1,
+  competition_participation: 2,
+  community_participation: 3,
   activity_history: 10,
 };
 
