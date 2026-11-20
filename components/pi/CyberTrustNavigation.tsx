@@ -33,6 +33,7 @@ export default function CyberTrustNavigation() {
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [canModerate, setCanModerate] = useState(false);
+  const [canAccessRootAdmin, setCanAccessRootAdmin] = useState(false);
   const academyActive = pathname === "/pi/dashboard/academy" ||
     pathname.startsWith("/pi/dashboard/academy/") ||
     pathname === "/pi/dashboard/assessment" ||
@@ -54,6 +55,14 @@ export default function CyberTrustNavigation() {
     fetch("/api/pi/community/moderation?access=1", { credentials: "same-origin", cache: "no-store" })
       .then((response) => { if (active && response.ok) setCanModerate(true); })
       .catch(() => { if (active) setCanModerate(false); });
+    return () => { active = false; };
+  }, []);
+
+  useEffect(() => {
+    let active = true;
+    fetch("/api/pi/admin/competition-operations?access=1", { credentials: "same-origin", cache: "no-store" })
+      .then((response) => { if (active) setCanAccessRootAdmin(response.ok); })
+      .catch(() => { if (active) setCanAccessRootAdmin(false); });
     return () => { active = false; };
   }, []);
 
@@ -139,6 +148,13 @@ export default function CyberTrustNavigation() {
           </div>}
         </div>
         {links(sections.slice(1))}
+        {canAccessRootAdmin && <a href="/pi/dashboard/competition/operations"
+          aria-current={pathname.startsWith("/pi/dashboard/competition/operations") ? "page" : undefined}
+          className={pathname.startsWith("/pi/dashboard/competition/operations") ? "ct-nav-link active" : "ct-nav-link"}
+          onClick={() => setMobileOpen(false)}>
+          <span className="ct-nav-icon"><ShieldCheck size={20} strokeWidth={1.9}/></span>
+          <span className="ct-nav-label">Root Admin Operations</span>
+        </a>}
         {canModerate && <a href="/pi/dashboard/community/moderation"
           aria-current={pathname.startsWith("/pi/dashboard/community/moderation") ? "page" : undefined}
           className={pathname.startsWith("/pi/dashboard/community/moderation") ? "ct-nav-link active" : "ct-nav-link"}
