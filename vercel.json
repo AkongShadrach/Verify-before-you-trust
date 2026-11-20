@@ -3,5 +3,11 @@
     "deploymentEnabled": {
       "feature/pi-network-integration": false
     }
-  }
+  },
+  "crons": [
+    {
+      "path": "/api/cron/pi-premium-subscriptions",
+      "schedule": "0 9 * * *"
+    }
+  ]
 }
