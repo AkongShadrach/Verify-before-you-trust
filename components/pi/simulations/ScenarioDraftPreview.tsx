@@ -490,7 +490,17 @@ export default function ScenarioDraftPreview({ draft, categoryLabel, nextScenari
             </button>
             {premiumNotice && (
               <div ref={premiumPlansRef}>
-                <PremiumCheckout onClose={() => setPremiumNotice(false)} />
+                <PremiumCheckout
+                  onClose={() => setPremiumNotice(false)}
+                  onSuccess={() => {
+                    // The completion API has already verified Pi's transaction
+                    // and persisted the subscription. Remove the paywall and
+                    // resume this exact scenario without a browser refresh.
+                    setPremiumNotice(false);
+                    setPremiumRequired(false);
+                    void startOrResume();
+                  }}
+                />
               </div>
             )}
             <button type="button" onClick={onReturnToLab} style={{
