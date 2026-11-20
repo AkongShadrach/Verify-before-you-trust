@@ -212,13 +212,13 @@ export default function CyberTrustSettingsPage() {
           </section>
 
           <section className="ct-settings-section">
-            <div className="ct-settings-section-heading"><span className="ct-eyebrow">CYBERTRUST SERVICES</span><p>Additional CybaKong account services will appear here as they become available.</p></div>
+            <div className="ct-settings-section-heading"><span className="ct-eyebrow">MEMBERSHIP & SERVICES</span><p>Manage your existing CybaKong Premium membership and review your account activity.</p></div>
             <div className="ct-settings-group">
-              <div className="ct-settings-row">
+              <Link href="/pi/dashboard/premium" className="ct-settings-row ct-settings-anchor">
                 <span className="ct-settings-icon tone-violet"><CreditCard size={22}/></span>
-                <span className="ct-settings-row-copy"><strong>Pi premium services</strong><small>Pi-only premium features are planned for a future release.</small></span>
-                <span className="ct-settings-coming">Coming later</span>
-              </div>
+                <span className="ct-settings-row-copy"><strong>CybaKong Premium</strong><small>View your subscription status, Pi payment history, Premium benefits and renewal options.</small></span>
+                <ChevronRight size={22} className="ct-settings-trailing-icon"/>
+              </Link>
               <div className="ct-settings-row">
                 <span className="ct-settings-icon tone-gold"><Activity size={22}/></span>
                 <span className="ct-settings-row-copy"><strong>Account activity</strong><small>Review your learning, challenges and security activity.</small></span>
