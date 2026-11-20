@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { AlertCircle, ArrowLeft, Award, CheckCircle2, ChevronRight, ClipboardCheck, Loader2, ShieldCheck } from "lucide-react";
 import CyberTrustNavigation from "@/components/pi/CyberTrustNavigation";
+import PremiumCheckout from "@/components/pi/PremiumCheckout";
 import "../academy/academy-v2.css";
 
 type Mode = "full" | "module" | "domain";
@@ -60,6 +61,7 @@ export default function CyberTrustAssessmentPage() {
   const [review, setReview] = useState(false);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [premiumRequired, setPremiumRequired] = useState(false);
   const resultCardRef = useRef<HTMLDivElement>(null);
 
   const loadAvailability = useCallback(async () => {
@@ -111,7 +113,14 @@ export default function CyberTrustAssessmentPage() {
         }),
       });
       const data = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error(data.error || "The assessment could not be started.");
+      if (!response.ok) {
+        if (response.status === 402 && data.code === "PREMIUM_REQUIRED") {
+          setPremiumRequired(true);
+          return;
+        }
+        throw new Error(data.error || "The assessment could not be started.");
+      }
+      setPremiumRequired(false);
       setAttempt(data.attempt);
       setQuestions(data.questions ?? []);
     } catch (cause) {
@@ -212,6 +221,20 @@ export default function CyberTrustAssessmentPage() {
                   {mode === "domain" && <label className="ct-assessment-field">Security domain<select value={domain} onChange={(event) => setDomain(event.target.value)}>{availability.domains.map((item) => <option key={item.domain} value={item.domain}>{item.domain} · {item.count} questions</option>)}</select></label>}
                   <label className="ct-assessment-field">Number of questions<select value={questionCount} onChange={(event) => setQuestionCount(event.target.value)}>{questionCountOptions.map((count) => <option key={count} value={count}>{count} questions</option>)}</select></label>
                   <div className="ct-assessment-start-row"><span>{eligibleCount} published questions match your selection</span><button type="button" onClick={startAssessment} disabled={busy || eligibleCount < 1 || Number(questionCount) > eligibleCount}>{busy ? <Loader2 className="ct-spin" size={17}/> : "Start assessment"} <ChevronRight size={17}/></button></div>
+                  {premiumRequired && (
+                    <div className="ct-assessment-review-note" role="status">
+                      <span className="ct-eyebrow">CYBAKONG PREMIUM</span>
+                      <h3>Unlock unlimited assessments.</h3>
+                      <p>You have used your two free assessment attempts. Upgrade to Premium to continue, with your saved learning progress and assessment history preserved.</p>
+                      <PremiumCheckout
+                        onClose={() => setPremiumRequired(false)}
+                        onSuccess={() => {
+                          setPremiumRequired(false);
+                          void startAssessment();
+                        }}
+                      />
+                    </div>
+                  )}
                 </>
               )}
             </section>
