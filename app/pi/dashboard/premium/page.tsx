@@ -95,7 +95,7 @@ export default function PremiumManagementPage() {
               </div>
               <span className="ct-eyebrow">YOUR CURRENT MEMBERSHIP</span>
               <h2>{active ? "CybaKong Premium" : "CybaKong Free"}</h2>
-              <p>{active ? "You currently have access to Premium features across the platform." : "You are currently using the Free plan. Your existing free allowances remain available."}</p>
+              <p>{active ? "You currently have access to Premium features across the platform. This is a one-time Pi purchase, not an automatically renewing plan. Your access remains active until the expiry date shown below; no further payment is taken unless you choose to renew." : "You are currently using the Free plan. Your existing free allowances remain available."}</p>
               {active ? (
                 <div className="ct-premium-dates">
                   <div><small>Plan</small><strong>{active.planKey === "premium_annual" ? "Annual Premium" : "Monthly Premium"}</strong></div>
