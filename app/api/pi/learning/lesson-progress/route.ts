@@ -230,6 +230,8 @@ export async function POST(request: NextRequest) {
       }
     }
 
+    if (!existing) return error("Open this lesson before submitting its knowledge check.", 409);
+
     const rawAnswers = input.answers;
     if (!rawAnswers || typeof rawAnswers !== "object" || Array.isArray(rawAnswers)) {
       return error("Submit your answers to the lesson knowledge check.", 400);
