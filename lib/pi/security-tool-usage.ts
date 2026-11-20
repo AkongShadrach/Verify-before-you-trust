@@ -11,6 +11,7 @@ function admin() {
 
 export type SecurityToolCheck = {
   client: ReturnType<typeof admin>;
+  piUid: string;
   resourceKey: string;
   reservation: CybaKongReservation;
 };
@@ -24,20 +25,14 @@ export async function beginSecurityToolCheck(piUid: string, source: string): Pro
     resourceKey,
     metadata: { source },
   });
-  return { client, resourceKey, reservation };
+  return { client, piUid, resourceKey, reservation };
 }
 
-export async function finishSecurityToolCheck(
-  check: SecurityToolCheck,
-  outcome: "consume" | "release" = "consume",
-) {
+export async function finishSecurityToolCheck(check: SecurityToolCheck, outcome: "consume" | "release" = "consume") {
   if (!check.reservation.allowed || check.reservation.plan !== "free" ||
       !check.reservation.reservationRequired || check.reservation.reservationState !== "reserved") return;
   await finalizeCybaKongFeatureUsage(check.client, {
-    piUid: check.reservation.feature === "security_tool_checks" ? (await check.client
-      .from("cybakong_pi_feature_usage").select("pi_uid")
-      .eq("feature_key", "security_tool_checks").eq("resource_key", check.resourceKey)
-      .eq("period_key", check.reservation.periodKey).maybeSingle()).data?.pi_uid ?? "" : "",
+    piUid: check.piUid,
     feature: "security_tool_checks",
     resourceKey: check.resourceKey,
     periodKey: check.reservation.periodKey,
