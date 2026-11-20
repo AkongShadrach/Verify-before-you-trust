@@ -140,6 +140,7 @@ export default function PiNotificationCenter({ onUnreadCountChange }: { onUnread
   return (
     <div className="cybakong-notification-center">
       <button
+        ref={triggerRef}
         type="button"
         className="cybakong-notification-trigger"
         aria-label={unreadCount ? `Notifications, ${unreadCount} unread` : "Notifications"}
