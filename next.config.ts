@@ -16,6 +16,23 @@ const securityHeaders = [
 const config: NextConfig = {
   reactStrictMode: true,
 
+  async rewrites() {
+    return [
+      {
+        // Serve the CybaKong landing page at the Pi subdomain root.
+        // This is an internal rewrite: the browser keeps the clean "/" URL.
+        source: "/",
+        has: [
+          {
+            type: "host",
+            value: "pi\\.verifybeforeyoutrust\\.com",
+          },
+        ],
+        destination: "/pi",
+      },
+    ];
+  },
+
   async redirects() {
     return [
       {
