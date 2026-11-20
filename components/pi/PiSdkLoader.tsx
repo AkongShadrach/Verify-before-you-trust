@@ -6,10 +6,6 @@ import Script from "next/script";
 declare global {
   interface Window {
     __cybakongPiSdkInitialized?: boolean;
-    Pi?: {
-      init: (config: { version: "2.0"; sandbox?: boolean }) => void;
-      createPayment?: (...args: unknown[]) => void;
-    };
   }
 }
 
