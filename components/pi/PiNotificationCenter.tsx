@@ -48,7 +48,7 @@ function safeDestination(item: PiNotification): string | null {
   if (item.type === "security_clinic_personal_completed") return "/pi/dashboard/security/personal";
   if (item.type === "security_clinic_business_completed") return "/pi/dashboard/security/business/assessment";
   if (item.type === "achievement_unlocked" || item.type === "level_up") return "/pi/dashboard/security/progress";
-  if (item.type.startsWith("premium_")) return "/pi/dashboard/settings";
+  // Every Premium-related notification should open the Premium Management Centre.\n  if (item.type.startsWith("premium_")) return "/pi/dashboard/premium";
 
   const href = data?.href;
   return typeof href === "string" && href.startsWith("/pi/dashboard") && !href.startsWith("//") ? href : null;
