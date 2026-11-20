@@ -1,6 +1,8 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { createClient } from "@supabase/supabase-js";
 import { NextRequest, NextResponse } from "next/server";
+import { randomUUID } from "node:crypto";
+import { finalizeCybaKongFeatureUsage, reserveCybaKongFeature } from "@/lib/pi/entitlement-guard";
 
 export const runtime = "nodejs";
 const COOKIE_NAME = "cybertrust_pi_session";
@@ -116,7 +118,9 @@ export async function POST(request: NextRequest) {
       [shuffled[index], shuffled[swapIndex]] = [shuffled[swapIndex], shuffled[index]];
     }
     const selected = shuffled.slice(0, questionCount as number);
+    const attemptId = randomUUID();
     const { data: attempt, error: attemptError } = await client.from("cybertrust_assessment_attempts").insert({
+      id: attemptId,
       pi_uid: session.uid,
       assessment_mode: mode,
       module_number: mode === "module" ? moduleNumber : null,
@@ -125,6 +129,26 @@ export async function POST(request: NextRequest) {
       status: "in_progress",
     }).select("id,assessment_mode,module_number,primary_domain,question_count,started_at").single();
     if (attemptError || !attempt) throw attemptError ?? new Error("Assessment attempt could not be created.");
+
+    const reservation = await reserveCybaKongFeature(client, {
+      piUid: session.uid,
+      feature: "assessment_attempts",
+      resourceKey: attempt.id,
+      metadata: { source: "assessment_centre", mode, questionCount: selected.length },
+    });
+    if (!reservation.allowed) {
+      await client.from("cybertrust_assessment_attempts").delete().eq("id", attempt.id).eq("pi_uid", session.uid);
+      const exhausted = reservation.reason === "allowance_exhausted";
+      return NextResponse.json({
+        error: exhausted
+          ? "You have used your two free assessment attempts. Upgrade to Premium to continue assessing your cybersecurity knowledge."
+          : "An assessment attempt is already being prepared. Please wait a moment and try again.",
+        code: exhausted ? "PREMIUM_REQUIRED" : "USAGE_IN_PROGRESS",
+        used: reservation.used,
+        limit: reservation.limit,
+        feature: "assessment_attempts",
+      }, { status: exhausted ? 402 : 409, headers: { "Cache-Control": "no-store" } });
+    }
 
     const attemptQuestionRows = selected.map((question, index) => {
       const optionShuffle = [...(question.options as Array<{ id: string; text: string }>)];
@@ -148,6 +172,15 @@ export async function POST(request: NextRequest) {
     });
     const { error: linkError } = await client.from("cybertrust_assessment_attempt_questions").insert(attemptQuestionRows);
     if (linkError) {
+      if (reservation.allowed && reservation.plan === "free" && reservation.reservationRequired && reservation.reservationState === "reserved") {
+        await finalizeCybaKongFeatureUsage(client, {
+          piUid: session.uid,
+          feature: "assessment_attempts",
+          resourceKey: attempt.id,
+          periodKey: reservation.periodKey,
+          outcome: "release",
+        }).catch(() => undefined);
+      }
       await client.from("cybertrust_assessment_attempts").delete().eq("id", attempt.id).eq("pi_uid", session.uid);
       throw linkError;
     }
