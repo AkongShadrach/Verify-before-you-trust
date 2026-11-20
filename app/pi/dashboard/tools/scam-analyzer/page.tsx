@@ -106,6 +106,8 @@ export default function CybaKongScamAnalyzerPage() {
             {error && <p className="ct-scam-error" role="alert">{error}</p>}
           </section>
 
+          {premiumRequired && <SecurityToolPremiumCard cardRef={premiumCardRef} onClose={() => setPremiumRequired(false)} onSuccess={() => { setPremiumRequired(false); void analyze(); }} />}
+
           {analyzed && <section ref={resultsRef} className="ct-scam-results" aria-live="polite">
             <div className={"ct-scam-risk ct-risk-" + risk.className}>
               <div><span className="ct-scam-result-kicker">DETERMINISTIC WARNING-PATTERN RESULT</span><h2>{risk.label}</h2><p>{risk.title}</p><small>{risk.description}</small></div>
