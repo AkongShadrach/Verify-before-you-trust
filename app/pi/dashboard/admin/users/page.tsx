@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
 import CyberTrustNavigation from "@/components/pi/CyberTrustNavigation";
 import { ArrowLeft, Search, RefreshCw, Users, ShieldCheck, Clock3, UserCheck, ChevronLeft, ChevronRight } from "lucide-react";
@@ -49,7 +49,7 @@ export default function RootAdminUserManagementPage() {
 
   useEffect(() => { void load(activeSearch, page); }, [activeSearch, page, load]);
 
-  const submitSearch = (event: React.FormEvent<HTMLFormElement>) => {
+  const submitSearch = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setPage(1);
     setActiveSearch(search.trim());
