@@ -3,28 +3,53 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import CyberTrustNavigation from "@/components/pi/CyberTrustNavigation";
-import { ShieldCheck, Trophy, ArrowUpRight, LockKeyhole, RefreshCw } from "lucide-react";
+import {
+  ShieldCheck, Trophy, ArrowUpRight, LockKeyhole, RefreshCw, LayoutDashboard,
+  Users, UsersRound, GraduationCap, CreditCard, Megaphone, Headset,
+  ChartNoAxesCombined, History, Settings,
+} from "lucide-react";
+
+type AccessState = "checking" | "allowed" | "denied";
+type AdminModule = {
+  number: string;
+  title: string;
+  description: string;
+  href?: string;
+  status: "active" | "planned";
+  Icon: typeof LayoutDashboard;
+};
+
+const modules: AdminModule[] = [
+  { number: "01", title: "Platform Overview", description: "Platform-wide statistics, registered and active users, growth indicators and system activity.", status: "planned", Icon: LayoutDashboard },
+  { number: "02", title: "User Management", description: "Search user accounts, inspect profiles, review account status and manage authorised account restrictions.", status: "planned", Icon: Users },
+  { number: "03", title: "Community Administration", description: "Oversee communities, owners, administrators, membership and community status across CybaKong.", status: "planned", Icon: UsersRound },
+  { number: "04", title: "Competition Operations", description: "Oversee inter-community competitions, inspect both team rosters, manage unavailable participants and replacement workflows, and review operation history.", href: "/pi/dashboard/competition/operations", status: "active", Icon: Trophy },
+  { number: "05", title: "Learning & Simulation Management", description: "Manage Academy lessons, assessments, simulation scenarios and learning content oversight.", status: "planned", Icon: GraduationCap },
+  { number: "06", title: "Premium & Subscription Management", description: "Review premium plans, Pi payments, entitlements, subscription records and access status.", status: "planned", Icon: CreditCard },
+  { number: "07", title: "Announcements & Notifications", description: "Create platform-wide announcements, target audiences and oversee notification delivery.", status: "planned", Icon: Megaphone },
+  { number: "08", title: "Consultancy & Support Oversight", description: "Review consultancy requests, support cases and service activity across the platform.", status: "planned", Icon: Headset },
+  { number: "09", title: "Reports & Platform Analytics", description: "Review engagement, learning outcomes, competition activity and platform performance.", status: "planned", Icon: ChartNoAxesCombined },
+  { number: "10", title: "Audit Logs & Administrative Activity", description: "Trace administrative actions, actors, affected records, timestamps and change history.", status: "planned", Icon: History },
+  { number: "11", title: "Platform Configuration", description: "Manage approved global settings, feature controls, access policies and system configuration.", status: "planned", Icon: Settings },
+];
 
 export default function RootAdminControlPanelPage() {
-  const [state, setState] = useState<"checking" | "allowed" | "denied">("checking");
+  const [state, setState] = useState<AccessState>("checking");
   const [message, setMessage] = useState("Verifying your signed Pi session and Root Admin permission…");
 
   const verify = async () => {
     setState("checking");
     setMessage("Verifying your signed Pi session and Root Admin permission…");
     try {
-      const response = await fetch("/api/pi/admin/competition-operations?access=1", {
-        credentials: "same-origin",
-        cache: "no-store",
-      });
+      const response = await fetch("/api/pi/admin/competition-operations?access=1", { credentials: "same-origin", cache: "no-store" });
       const data = await response.json().catch(() => ({}));
       if (!response.ok || data.access !== true) {
         setState("denied");
-        setMessage(data.error || "This Pi account is not authorised for the Root Admin Control Panel.");
+        setMessage(data.error || "This Pi account is not authorised to access the Root Admin Control Panel.");
         return;
       }
       setState("allowed");
-      setMessage("Your Pi identity has been verified. Global administration tools are shown below.");
+      setMessage("Your Pi identity has been verified. Global administration workspace unlocked.");
     } catch {
       setState("denied");
       setMessage("We could not verify Root Admin access. Please refresh and try again.");
@@ -40,42 +65,63 @@ export default function RootAdminControlPanelPage() {
         <header className="ct-admin-hero">
           <span className="ct-admin-eyebrow"><ShieldCheck size={16}/> CYBAKONG · RESTRICTED WORKSPACE</span>
           <h1>Root Admin <b>Control Panel</b></h1>
-          <p>Global platform administration for the authorised Root Admin Pi account. These controls are separate from community-level moderation.</p>
+          <p>Your global administration workspace for the CybaKong platform. Manage platform operations from one secure place, separate from community-level moderation.</p>
           <div className={"ct-admin-access " + state}>
             {state === "checking" ? <RefreshCw size={16} className="spin"/> : state === "allowed" ? <ShieldCheck size={16}/> : <LockKeyhole size={16}/>}
             <span>{message}</span>
           </div>
         </header>
 
-        {state === "checking" && <div className="ct-admin-loading">Checking secure access…</div>}
-        {state === "denied" && <section className="ct-admin-denied" role="alert">
+        {state === "checking" && <div className="ct-admin-message">Checking secure access…</div>}
+        {state === "denied" && <section className="ct-admin-message denied" role="alert">
           <LockKeyhole size={25}/><strong>Root Admin access unavailable</strong><p>{message}</p>
           <button onClick={() => void verify()}>Try again</button>
         </section>}
+
         {state === "allowed" && <>
-          <div className="ct-admin-section-heading"><div><h2>Global administration</h2><p>Tools available to the Root Admin account</p></div><span>1 active tool</span></div>
-          <Link href="/pi/dashboard/competition/operations" className="ct-admin-tool-card">
-            <span className="ct-admin-tool-icon"><Trophy size={24}/></span>
-            <span className="ct-admin-tool-copy"><strong>Competition Operations</strong><small>Oversee inter-community competitions, inspect both team rosters, manage unavailable participants and replacement workflows, and review operation history.</small><em>Open operations workspace</em></span>
-            <ArrowUpRight size={20} className="ct-admin-arrow"/>
-          </Link>
-          <div className="ct-admin-separation"><ShieldCheck size={17}/><span><strong>Separate permission areas:</strong> The Moderation Centre remains for community moderation duties. It does not grant or represent global Root Admin privileges.</span></div>
-          <p className="ct-admin-footnote">Additional global administration tools will appear here only when their Pi-native access checks and server-side controls are implemented.</p>
+          <section className="ct-admin-overview">
+            <div><span className="ct-admin-overview-label">ADMINISTRATION MODULES</span><strong>11</strong><small>Global control areas</small></div>
+            <div><span className="ct-admin-overview-label">AVAILABLE NOW</span><strong>1</strong><small>Operational module</small></div>
+            <div><span className="ct-admin-overview-label">IN DEVELOPMENT</span><strong>10</strong><small>Planned modules</small></div>
+          </section>
+
+          <div className="ct-admin-section-heading">
+            <div><h2>Global administration</h2><p>Choose an administration area</p></div>
+            <span>Root Admin only</span>
+          </div>
+
+          <section className="ct-admin-grid" aria-label="Root Admin modules">
+            {modules.map(({ number, title, description, href, status, Icon }) => {
+              const card = <>
+                <span className="ct-admin-card-top"><span className="ct-admin-card-icon"><Icon size={22}/></span><span className={"ct-admin-status " + status}>{status === "active" ? "Available" : "Planned"}</span></span>
+                <span className="ct-admin-card-number">MODULE {number}</span>
+                <strong className="ct-admin-card-title">{title}</strong>
+                <span className="ct-admin-card-description">{description}</span>
+                <span className="ct-admin-card-action">{status === "active" ? <>Open module <ArrowUpRight size={16}/></> : <>Under development <LockKeyhole size={14}/></>}</span>
+              </>;
+              return href && status === "active"
+                ? <Link href={href} className="ct-admin-card active" key={number}>{card}</Link>
+                : <article className="ct-admin-card planned" key={number} aria-disabled="true">{card}</article>;
+            })}
+          </section>
+
+          <div className="ct-admin-separation"><ShieldCheck size={17}/><span><strong>Permission boundary:</strong> These are global Root Admin functions. The Moderation Centre remains a separate workspace for community moderation. Planned modules are shown for visibility but are not yet operational.</span></div>
         </>}
       </div>
     </main>
     <style jsx>{`
-      .ct-admin-shell{min-height:100vh;background:#061722;color:#e8f5f5}.ct-admin-main{margin-left:260px;min-height:100vh;padding:44px 34px 70px}.ct-admin-wrap{max-width:1050px;margin:0 auto}
+      .ct-admin-shell{min-height:100vh;background:#061722;color:#e8f5f5}.ct-admin-main{margin-left:260px;min-height:100vh;padding:44px 34px 70px}.ct-admin-wrap{max-width:1120px;margin:0 auto}
       .ct-admin-hero{padding:30px;border:1px solid #20505a;border-radius:22px;background:radial-gradient(ellipse at 85% 15%,rgba(54,190,171,.18),transparent 45%),linear-gradient(135deg,#103441,#09212d 72%)}
-      .ct-admin-eyebrow{display:flex;align-items:center;gap:8px;color:#69d6cb;font-size:11px;font-weight:900;letter-spacing:.13em}.ct-admin-hero h1{font-size:clamp(32px,5vw,48px);letter-spacing:-.05em;margin:18px 0 8px}.ct-admin-hero h1 b{color:#69d6cb}.ct-admin-hero p{max-width:740px;color:#a9c6cc;line-height:1.7;font-size:14px}
+      .ct-admin-eyebrow{display:flex;align-items:center;gap:8px;color:#69d6cb;font-size:11px;font-weight:900;letter-spacing:.13em}.ct-admin-hero h1{font-size:clamp(32px,5vw,48px);letter-spacing:-.05em;margin:18px 0 8px}.ct-admin-hero h1 b{color:#69d6cb}.ct-admin-hero p{max-width:760px;color:#a9c6cc;line-height:1.7;font-size:14px}
       .ct-admin-access{display:flex;align-items:flex-start;gap:9px;margin-top:18px;padding:11px 13px;border:1px solid #315b64;border-radius:10px;background:#0b2935;color:#b9d8dc;font-size:12px;line-height:1.5}.ct-admin-access.allowed{border-color:#34766f;color:#a6eadf;background:#103b40}.ct-admin-access.denied{border-color:#75424a;color:#ffc4cd;background:#3a2029}.ct-admin-access svg{flex:0 0 auto}
-      .ct-admin-section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:30px 0 14px}.ct-admin-section-heading h2{margin:0 0 5px;font-size:21px}.ct-admin-section-heading p{margin:0;color:#8eafb8;font-size:12px}.ct-admin-section-heading>span{color:#8fe4d9;font-size:11px;font-weight:800}
-      .ct-admin-tool-card{display:flex;align-items:center;gap:16px;padding:20px;border:1px solid #285560;border-radius:16px;background:linear-gradient(145deg,#102f3c,#091f2b);color:inherit;text-decoration:none;transition:border-color .18s,transform .18s}.ct-admin-tool-card:hover{border-color:#55bfb1;transform:translateY(-2px)}
-      .ct-admin-tool-icon{display:grid;place-items:center;width:54px;height:54px;flex:0 0 auto;border:1px solid #2e7774;border-radius:14px;background:#12434a;color:#7de0d4}.ct-admin-tool-copy{display:grid;gap:7px;min-width:0}.ct-admin-tool-copy strong{font-size:16px}.ct-admin-tool-copy small{max-width:720px;color:#9dbbc2;font-size:12px;line-height:1.6}.ct-admin-tool-copy em{color:#70d8cd;font-size:11px;font-style:normal;font-weight:850}.ct-admin-arrow{margin-left:auto;flex:0 0 auto;color:#70d8cd}
-      .ct-admin-separation{display:flex;gap:10px;margin-top:18px;padding:13px;border:1px solid #294d58;border-radius:11px;background:#0b2632;color:#a9c7cd;font-size:12px;line-height:1.6}.ct-admin-separation svg{flex:0 0 auto;color:#78d9ce}.ct-admin-separation strong{color:#d8efeb}.ct-admin-footnote{margin-top:18px;color:#7799a3;font-size:11px;line-height:1.6}
-      .ct-admin-loading,.ct-admin-denied{margin-top:24px;padding:30px;border:1px solid #254b56;border-radius:14px;background:#0b2632;color:#a9c7cd;text-align:center}.ct-admin-denied{display:grid;justify-items:center;gap:10px;color:#ffc4cd}.ct-admin-denied p{margin:0;color:#b8a2a7;font-size:13px}.ct-admin-denied button{margin-top:8px;padding:10px 15px;border:1px solid #4a8583;border-radius:9px;background:#12434a;color:#dffaf6;font-weight:800}
+      .ct-admin-overview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:24px 0}.ct-admin-overview>div{display:grid;gap:5px;padding:16px;border:1px solid #244b56;border-radius:13px;background:#0b2632}.ct-admin-overview-label{color:#7fa7b0;font-size:9px;font-weight:900;letter-spacing:.1em}.ct-admin-overview strong{font-size:27px;color:#83e2d8}.ct-admin-overview small{color:#91aeb6;font-size:11px}
+      .ct-admin-section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:28px 0 14px}.ct-admin-section-heading h2{margin:0 0 5px;font-size:21px}.ct-admin-section-heading p{margin:0;color:#8eafb8;font-size:12px}.ct-admin-section-heading>span{color:#8fe4d9;font-size:11px;font-weight:800}
+      .ct-admin-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.ct-admin-card{display:flex;flex-direction:column;align-items:stretch;gap:10px;min-width:0;padding:18px;border:1px solid #244b56;border-radius:15px;background:linear-gradient(145deg,#102f3c,#091f2b);color:inherit;text-decoration:none;text-align:left}.ct-admin-card.active{border-color:#34766f;cursor:pointer;transition:border-color .18s,transform .18s}.ct-admin-card.active:hover{border-color:#65cfc1;transform:translateY(-2px)}.ct-admin-card.planned{opacity:.78}
+      .ct-admin-card-top{display:flex;align-items:center;justify-content:space-between;gap:10px}.ct-admin-card-icon{display:grid;place-items:center;width:46px;height:46px;border:1px solid #2e7774;border-radius:12px;background:#12434a;color:#7de0d4}.ct-admin-status{padding:5px 8px;border:1px solid #425a61;border-radius:20px;color:#b1c7cb;font-size:9px;font-weight:900;text-transform:uppercase;letter-spacing:.06em}.ct-admin-status.active{border-color:#34766f;color:#a6eadf;background:#103b40}.ct-admin-card-number{margin-top:5px;color:#6d9ba5;font-size:9px;font-weight:900;letter-spacing:.12em}.ct-admin-card-title{color:#e1f4f1;font-size:15px;line-height:1.35}.ct-admin-card-description{min-height:54px;color:#9dbbc2;font-size:11px;line-height:1.6}.ct-admin-card-action{display:flex;align-items:center;gap:6px;margin-top:3px;color:#70d8cd;font-size:11px;font-weight:850}.planned .ct-admin-card-action{color:#8da9b0}
+      .ct-admin-separation{display:flex;gap:10px;margin-top:20px;padding:13px;border:1px solid #294d58;border-radius:11px;background:#0b2632;color:#a9c7cd;font-size:12px;line-height:1.6}.ct-admin-separation svg{flex:0 0 auto;color:#78d9ce}.ct-admin-separation strong{color:#d8efeb}
+      .ct-admin-message{margin-top:24px;padding:30px;border:1px solid #254b56;border-radius:14px;background:#0b2632;color:#a9c7cd;text-align:center}.ct-admin-message.denied{display:grid;justify-items:center;gap:10px;color:#ffc4cd}.ct-admin-message p{margin:0;color:#b8a2a7;font-size:13px}.ct-admin-message button{margin-top:8px;padding:10px 15px;border:1px solid #4a8583;border-radius:9px;background:#12434a;color:#dffaf6;font-weight:800}
       .spin{animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
-      @media(max-width:900px){.ct-admin-main{margin-left:0;padding:78px 16px 45px}}@media(max-width:600px){.ct-admin-hero{padding:22px}.ct-admin-tool-card{align-items:flex-start;padding:15px;gap:12px}.ct-admin-tool-icon{width:45px;height:45px}.ct-admin-tool-copy strong{font-size:14px}.ct-admin-arrow{width:17px}}
+      @media(max-width:900px){.ct-admin-main{margin-left:0;padding:78px 16px 45px}}@media(max-width:620px){.ct-admin-hero{padding:22px}.ct-admin-grid{grid-template-columns:1fr}.ct-admin-overview{gap:8px}.ct-admin-overview>div{padding:12px}.ct-admin-overview strong{font-size:23px}.ct-admin-overview-label{font-size:8px}.ct-admin-card-description{min-height:0}}
     `}</style>
   </div>;
 }
