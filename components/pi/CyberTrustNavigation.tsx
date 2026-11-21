@@ -148,12 +148,12 @@ export default function CyberTrustNavigation() {
           </div>}
         </div>
         {links(sections.slice(1))}
-        {canAccessRootAdmin && <a href="/pi/dashboard/competition/operations"
-          aria-current={pathname.startsWith("/pi/dashboard/competition/operations") ? "page" : undefined}
-          className={pathname.startsWith("/pi/dashboard/competition/operations") ? "ct-nav-link active" : "ct-nav-link"}
+        {canAccessRootAdmin && <a href="/pi/dashboard/admin"
+          aria-current={pathname.startsWith("/pi/dashboard/admin") ? "page" : undefined}
+          className={pathname.startsWith("/pi/dashboard/admin") ? "ct-nav-link active" : "ct-nav-link"}
           onClick={() => setMobileOpen(false)}>
           <span className="ct-nav-icon"><ShieldCheck size={20} strokeWidth={1.9}/></span>
-          <span className="ct-nav-label">Root Admin Operations</span>
+          <span className="ct-nav-label">Root Admin Control Panel</span>
         </a>}
         {canModerate && <a href="/pi/dashboard/community/moderation"
           aria-current={pathname.startsWith("/pi/dashboard/community/moderation") ? "page" : undefined}
