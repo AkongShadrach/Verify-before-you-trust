@@ -28,7 +28,7 @@ const modules: AdminModule[] = [
   { number: "06", title: "Premium & Subscription Management", description: "Review network-scoped Pi payment records, verified transactions, subscription periods and Premium entitlement activity.", href: "/pi/dashboard/admin/premium", status: "active", Icon: CreditCard },
   { number: "07", title: "Announcements & Notifications", description: "Publish official platform updates, target registered or onboarded Pi users, and review in-app notification delivery.", href: "/pi/dashboard/admin/announcements", status: "active", Icon: Megaphone },
   { number: "08", title: "Consultancy & Support Oversight", description: "Manage dedicated Pi-user consultancy and support cases, priorities, workflows and internal notes.", href: "/pi/dashboard/admin/consultancy-support", status: "active", Icon: Headset },
-  { number: "09", title: "Reports & Platform Analytics", description: "Review engagement, learning outcomes, competition activity and platform performance.", status: "planned", Icon: ChartNoAxesCombined },
+  { number: "09", title: "Reports & Platform Analytics", description: "Review Pi user growth, engagement trends, learning outcomes, simulation activity, competitions and premium performance.", href: "/pi/dashboard/admin/reports", status: "active", Icon: ChartNoAxesCombined },
   { number: "10", title: "Audit Logs & Administrative Activity", description: "Trace administrative actions, actors, affected records, timestamps and change history.", status: "planned", Icon: History },
   { number: "11", title: "Platform Configuration", description: "Manage approved global settings, feature controls, access policies and system configuration.", status: "planned", Icon: Settings },
 ];
@@ -81,8 +81,8 @@ export default function RootAdminControlPanelPage() {
         {state === "allowed" && <>
           <section className="ct-admin-overview">
             <div><span className="ct-admin-overview-label">ADMINISTRATION MODULES</span><strong>11</strong><small>Global control areas</small></div>
-            <div><span className="ct-admin-overview-label">AVAILABLE NOW</span><strong>8</strong><small>Operational modules</small></div>
-            <div><span className="ct-admin-overview-label">IN DEVELOPMENT</span><strong>3</strong><small>Planned modules</small></div>
+            <div><span className="ct-admin-overview-label">AVAILABLE NOW</span><strong>9</strong><small>Operational modules</small></div>
+            <div><span className="ct-admin-overview-label">IN DEVELOPMENT</span><strong>2</strong><small>Planned modules</small></div>
           </section>
 
           <div className="ct-admin-section-heading">
