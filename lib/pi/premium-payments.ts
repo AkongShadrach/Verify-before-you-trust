@@ -4,6 +4,8 @@ import { CYBAKONG_PREMIUM_PLANS, isCybaKongPremiumPlanKey, type CybaKongPremiumP
 const API_BASE = "https://api.minepi.com/v2";
 const INTENT_LIFETIME_SECONDS = 15 * 60;
 
+export type PiAppNetwork = "Pi Network" | "Pi Testnet";
+
 export type PiPaymentDTO = {
   identifier: string;
   user_uid: string;
@@ -68,8 +70,22 @@ export function verifyPremiumPaymentIntent(value: unknown, uid: string): Premium
   }
 }
 
+export function getExpectedPiNetwork(): PiAppNetwork {
+  // Vercel provides VERCEL_ENV per deployment. Local development defaults to
+  // Testnet; a non-Vercel production deployment must declare its network.
+  const configured = process.env.PI_EXPECTED_NETWORK;
+  if (configured === "Pi Network" || configured === "Pi Testnet") return configured;
+  if (process.env.VERCEL_ENV === "production") return "Pi Network";
+  if (process.env.VERCEL_ENV === "preview" || process.env.NODE_ENV !== "production") return "Pi Testnet";
+  throw new Error("PI_EXPECTED_NETWORK must be configured as Pi Network or Pi Testnet.");
+}
+
 export function assertExpectedPremiumPayment(payment: PiPaymentDTO, uid: string): PremiumPaymentIntent {
   if (!payment || typeof payment !== "object" || !payment.metadata) throw new Error("Payment details are incomplete.");
+  const expectedNetwork = getExpectedPiNetwork();
+  if (payment.network !== expectedNetwork) {
+    throw new Error(`Pi payment network mismatch: expected ${expectedNetwork}.`);
+  }
   const intent = verifyPremiumPaymentIntent(payment.metadata.cybakongPremiumIntent, uid);
   if (!intent || payment.user_uid !== uid || payment.direction !== "user_to_app" ||
       payment.amount !== CYBAKONG_PREMIUM_PLANS[intent.plan].amount ||
