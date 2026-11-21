@@ -24,7 +24,7 @@ const modules: AdminModule[] = [
   { number: "02", title: "User Management", description: "Search Pi accounts, inspect profile details, registration dates, last login and onboarding status.", href: "/pi/dashboard/admin/users", status: "active", Icon: Users },
   { number: "03", title: "Community Administration", description: "Search schools, organisations and groups; inspect owners, administrators and member counts across CybaKong.", href: "/pi/dashboard/admin/communities", status: "active", Icon: UsersRound },
   { number: "04", title: "Competition Operations", description: "Oversee inter-community competitions, inspect both team rosters, manage unavailable participants and replacement workflows, and review operation history.", href: "/pi/dashboard/competition/operations", status: "active", Icon: Trophy },
-  { number: "05", title: "Learning & Simulation Management", description: "Manage Academy lessons, assessments, simulation scenarios and learning content oversight.", status: "planned", Icon: GraduationCap },
+  { number: "05", title: "Learning & Simulation Management", description: "Monitor Academy lesson activity, assessment publication and Simulation Lab progress across the Pi platform.", href: "/pi/dashboard/admin/learning", status: "active", Icon: GraduationCap },
   { number: "06", title: "Premium & Subscription Management", description: "Review premium plans, Pi payments, entitlements, subscription records and access status.", status: "planned", Icon: CreditCard },
   { number: "07", title: "Announcements & Notifications", description: "Create platform-wide announcements, target audiences and oversee notification delivery.", status: "planned", Icon: Megaphone },
   { number: "08", title: "Consultancy & Support Oversight", description: "Review consultancy requests, support cases and service activity across the platform.", status: "planned", Icon: Headset },
@@ -81,8 +81,8 @@ export default function RootAdminControlPanelPage() {
         {state === "allowed" && <>
           <section className="ct-admin-overview">
             <div><span className="ct-admin-overview-label">ADMINISTRATION MODULES</span><strong>11</strong><small>Global control areas</small></div>
-            <div><span className="ct-admin-overview-label">AVAILABLE NOW</span><strong>4</strong><small>Operational modules</small></div>
-            <div><span className="ct-admin-overview-label">IN DEVELOPMENT</span><strong>7</strong><small>Planned modules</small></div>
+            <div><span className="ct-admin-overview-label">AVAILABLE NOW</span><strong>5</strong><small>Operational modules</small></div>
+            <div><span className="ct-admin-overview-label">IN DEVELOPMENT</span><strong>6</strong><small>Planned modules</small></div>
           </section>
 
           <div className="ct-admin-section-heading">
