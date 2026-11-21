@@ -92,7 +92,7 @@ export default function RootAdminControlPanelPage() {
 
           <section className="ct-admin-grid" aria-label="Root Admin modules">
             {modules.map(({ number, title, description, href, status, Icon }) => {
-              const card = <div className="ct-admin-card-content">
+              const card = <div className="ct-admin-card-content" style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: 10, padding: 18, width: "100%", minWidth: 0, boxSizing: "border-box" }}>
                 <div className="ct-admin-card-top"><span className="ct-admin-card-icon"><Icon size={22}/></span><span className={"ct-admin-status " + status}>{status === "active" ? "Available" : "Planned"}</span></div>
                 <span className="ct-admin-card-number">MODULE {number}</span>
                 <strong className="ct-admin-card-title">{title}</strong>
@@ -100,8 +100,8 @@ export default function RootAdminControlPanelPage() {
                 <span className="ct-admin-card-action">{status === "active" ? <>Open module <ArrowUpRight size={16}/></> : <>Under development <LockKeyhole size={14}/></>}</span>
               </div>;
               return href && status === "active"
-                ? <Link href={href} className="ct-admin-card active" key={number}>{card}</Link>
-                : <article className="ct-admin-card planned" key={number} aria-disabled="true">{card}</article>;
+                ? <Link href={href} className="ct-admin-card active" key={number} style={{ display: "block", width: "100%", minWidth: 0, padding: 0, border: "1px solid #34766f", borderRadius: 16, background: "linear-gradient(145deg, #103441 0%, #0b2632 100%)", color: "#e8f5f5", textDecoration: "none", overflow: "hidden", boxShadow: "0 12px 28px rgba(0,0,0,.18)" }}>{card}</Link>
+                : <article className="ct-admin-card planned" key={number} aria-disabled="true" style={{ display: "block", width: "100%", minWidth: 0, padding: 0, border: "1px solid #244b56", borderRadius: 16, background: "linear-gradient(145deg, #102f3c 0%, #091f2b 100%)", color: "#e8f5f5", overflow: "hidden" }}>{card}</article>;
             })}
           </section>
 
