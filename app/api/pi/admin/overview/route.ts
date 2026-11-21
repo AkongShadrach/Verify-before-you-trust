@@ -1,6 +1,7 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { createClient } from "@supabase/supabase-js";
 import { NextRequest, NextResponse } from "next/server";
+import { getExpectedPiNetwork } from "@/lib/pi/premium-payments";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -48,6 +49,7 @@ export async function GET(request: NextRequest) {
     if (profileError) throw profileError;
     if (!profile) return responseError("Your Pi profile could not be verified.", 403);
 
+    const expectedNetwork = getExpectedPiNetwork();
     const now = new Date();
     const since30 = new Date(now.getTime() - 30 * 86400000).toISOString();
     const since7 = new Date(now.getTime() - 7 * 86400000).toISOString();
@@ -66,8 +68,8 @@ export async function GET(request: NextRequest) {
       db.from("cybertrust_pi_simulation_attempts").select("id,status,pi_uid,completed_at", { count: "exact" }).limit(10000),
       db.from("cybertrust_pi_intercommunity_competitions").select("id,status", { count: "exact" }).limit(5000),
       db.from("cybertrust_pi_competition_matches").select("id,status", { count: "exact" }).limit(5000),
-      db.from("cybakong_pi_subscriptions").select("id,status,expires_at", { count: "exact" }).limit(5000),
-      db.from("cybakong_pi_payments").select("id,status,amount,currency,created_at", { count: "exact" }).limit(5000),
+      db.from("cybakong_pi_subscriptions").select("id,status,expires_at,payment_id", { count: "exact" }).limit(5000),
+      db.from("cybakong_pi_payments").select("id,pi_payment_id,status,amount,currency,created_at,verification_payload", { count: "exact" }).eq("verification_payload->>network", expectedNetwork).limit(5000),
       db.from("cybertrust_pi_activity").select("id,pi_uid,activity_type,title,description,xp_earned,created_at,metadata").gte("created_at", since30).order("created_at", { ascending: false }).limit(500),
       db.from("cybertrust_pi_activity").select("id", { count: "exact", head: true }).gte("created_at", since30),
       db.from("cybertrust_pi_activity").select("id", { count: "exact", head: true }).gte("created_at", since7),
@@ -93,8 +95,9 @@ export async function GET(request: NextRequest) {
     const simulationRows = simulations.data || [];
     const intercommunityRows = intercommunity.data || [];
     const matchRows = matches.data || [];
-    const subscriptionRows = subscriptions.data || [];
     const paymentRows = payments.data || [];
+    const networkPaymentIds = new Set(paymentRows.map((row) => row.pi_payment_id).filter(Boolean));
+    const subscriptionRows = (subscriptions.data || []).filter((row) => row.payment_id && networkPaymentIds.has(row.payment_id));
     const activityRows = activity.data || [];
     const registrationRows = registrations.data || [];
 
@@ -132,6 +135,7 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({
       generated_at: now.toISOString(),
       freshness: "live_database",
+      network: { name: expectedNetwork, scope: "Pi payment ledger records tagged with this network" },
       users: {
         total: profiles.count ?? 0,
         active_30d: activeUsers.count ?? 0,
@@ -159,7 +163,7 @@ export async function GET(request: NextRequest) {
         completed_matches: matchRows.filter((row) => row.status === "completed").length,
       },
       premium: {
-        subscriptions: subscriptions.count ?? 0,
+        subscriptions: subscriptionRows.length,
         active_subscriptions: activeSubscriptions,
         payments: payments.count ?? 0,
         verified_payments: verifiedPayments,
@@ -178,7 +182,8 @@ export async function GET(request: NextRequest) {
       definitions: {
         active_users: "Profiles with a Pi login recorded in the last 30 days.",
         activity: "Server-recorded Pi activity events; trend covers the most recent 30 days.",
-        premium_total: "Sum of payment ledger amounts whose status is verified or completed, denominated in Pi.",
+        premium_total: `Sum of ${expectedNetwork} payment ledger amounts whose status is verified or completed, denominated in Pi.`,
+        premium_network: "Premium payment and subscription statistics include only ledger payments explicitly tagged with the deployment network. Older or untagged payment records are excluded from these network-specific totals.",
       },
     }, { headers: { "Cache-Control": "private, no-store" } });
   } catch (error) {
