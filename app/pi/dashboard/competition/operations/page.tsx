@@ -42,7 +42,7 @@ export default function RootAdminCompetitionOperationsPage() {
     <CyberTrustNavigation />
     <main className="ct-root-ops-main">
       <div className="ct-root-ops-wrap">
-        <Link href="/pi/dashboard/competition" className="ct-root-ops-back"><ArrowLeft size={16}/> Competition Centre</Link>
+        <Link href="/pi/dashboard/admin" className="ct-root-ops-back"><ArrowLeft size={16}/> Root Admin Control Panel</Link>
         <header className="ct-root-ops-hero">
           <span><ShieldCheck size={16}/> CYBAKONG · GLOBAL ADMINISTRATION</span>
           <h1>Competition <b>Operations</b></h1>
