@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import { PI_SESSION_COOKIE, PI_SIGNED_OUT_COOKIE, readPiSession } from "@/lib/pi/session";
-import { assertExpectedPremiumPayment, requestPiPayment } from "@/lib/pi/premium-payments";
+import { assertExpectedPremiumPayment, getExpectedPiNetwork, requestPiPayment } from "@/lib/pi/premium-payments";
 import { CYBAKONG_PREMIUM_PLANS } from "@/lib/pi/premium-plans";
 
 export const runtime = "nodejs";
@@ -43,7 +43,7 @@ export async function POST(request: NextRequest) {
         amount: CYBAKONG_PREMIUM_PLANS[intent.plan].amount,
         currency: "Pi",
         status: "pending",
-        verification_payload: { paymentIdentifier: paymentId, intentNonce: intent.nonce },
+        verification_payload: { paymentIdentifier: paymentId, intentNonce: intent.nonce, network: getExpectedPiNetwork() },
       });
       if (insertError) throw insertError;
     }
