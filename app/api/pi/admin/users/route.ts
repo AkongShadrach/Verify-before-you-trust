@@ -55,7 +55,7 @@ export async function GET(request: NextRequest) {
       .order("created_at", { ascending: false })
       .range(from, from + pageSize - 1);
     if (search) {
-      const safe = search.replace(/[,%()]/g, " ").trim();
+      const safe = search.replace(/[^a-zA-Z0-9-]/g, "").slice(0, 80);
       if (safe) query = query.or(`pi_username.ilike.%${safe}%,pi_uid.ilike.%${safe}%`);
     }
     const { data, error, count } = await query;
