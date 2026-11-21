@@ -25,7 +25,7 @@ const modules: AdminModule[] = [
   { number: "03", title: "Community Administration", description: "Search schools, organisations and groups; inspect owners, administrators and member counts across CybaKong.", href: "/pi/dashboard/admin/communities", status: "active", Icon: UsersRound },
   { number: "04", title: "Competition Operations", description: "Oversee inter-community competitions, inspect both team rosters, manage unavailable participants and replacement workflows, and review operation history.", href: "/pi/dashboard/competition/operations", status: "active", Icon: Trophy },
   { number: "05", title: "Learning & Simulation Management", description: "Monitor Academy lesson activity, assessment publication and Simulation Lab progress across the Pi platform.", href: "/pi/dashboard/admin/learning", status: "active", Icon: GraduationCap },
-  { number: "06", title: "Premium & Subscription Management", description: "Review premium plans, Pi payments, entitlements, subscription records and access status.", status: "planned", Icon: CreditCard },
+  { number: "06", title: "Premium & Subscription Management", description: "Review network-scoped Pi payment records, verified transactions, subscription periods and Premium entitlement activity.", href: "/pi/dashboard/admin/premium", status: "active", Icon: CreditCard },
   { number: "07", title: "Announcements & Notifications", description: "Create platform-wide announcements, target audiences and oversee notification delivery.", status: "planned", Icon: Megaphone },
   { number: "08", title: "Consultancy & Support Oversight", description: "Review consultancy requests, support cases and service activity across the platform.", status: "planned", Icon: Headset },
   { number: "09", title: "Reports & Platform Analytics", description: "Review engagement, learning outcomes, competition activity and platform performance.", status: "planned", Icon: ChartNoAxesCombined },
@@ -81,8 +81,8 @@ export default function RootAdminControlPanelPage() {
         {state === "allowed" && <>
           <section className="ct-admin-overview">
             <div><span className="ct-admin-overview-label">ADMINISTRATION MODULES</span><strong>11</strong><small>Global control areas</small></div>
-            <div><span className="ct-admin-overview-label">AVAILABLE NOW</span><strong>5</strong><small>Operational modules</small></div>
-            <div><span className="ct-admin-overview-label">IN DEVELOPMENT</span><strong>6</strong><small>Planned modules</small></div>
+            <div><span className="ct-admin-overview-label">AVAILABLE NOW</span><strong>6</strong><small>Operational modules</small></div>
+            <div><span className="ct-admin-overview-label">IN DEVELOPMENT</span><strong>5</strong><small>Planned modules</small></div>
           </section>
 
           <div className="ct-admin-section-heading">
