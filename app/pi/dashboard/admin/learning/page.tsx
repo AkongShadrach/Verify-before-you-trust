@@ -87,7 +87,10 @@ export default function RootAdminLearningManagementPage() {
       <div className="ct-learning-boundary" style={{display:"flex",alignItems:"flex-start",gap:10,marginTop:15,padding:14,border:"1px solid #315965",borderRadius:11,background:"#0b2632",color:"#d5e6e8",fontSize:13,lineHeight:1.7,opacity:1}}><ShieldCheck size={18} style={{flex:"0 0 auto",color:"#8ce9df"}}/><span style={{display:"block",color:"#d5e6e8",opacity:1}}><strong style={{color:"#f2fbf9",fontWeight:900}}>Administrative boundary:</strong> This module is currently read-only. Content editing, publishing, disabling questions or changing learner records will require dedicated approval workflows and audit logging.</span></div>
     </div></main>
     <style jsx>{`
-      .ct-learning-shell{min-height:100vh;background:#061722;color:#e8f5f5}.ct-learning-main{margin-left:260px;min-height:100vh;padding:38px 30px 70px}.ct-learning-wrap{max-width:1180px;margin:0 auto}.ct-learning-back{display:inline-flex;align-items:center;gap:8px;color:#85dcd2;text-decoration:none;font-size:12px;font-weight:800;margin:0 0 18px}
+      .ct-learning-shell{width:100%;max-width:100%;min-height:100vh;background:#061722;color:#e8f5f5;overflow-x:clip;box-sizing:border-box}
+      .ct-learning-shell *,.ct-learning-shell *::before,.ct-learning-shell *::after{box-sizing:border-box}
+      .ct-learning-main{display:block;width:auto;max-width:100%;min-width:0;margin-left:260px;min-height:100vh;padding:38px 30px 70px;overflow-x:clip}
+      .ct-learning-wrap{width:100%;max-width:1180px;min-width:0;margin:0 auto}.ct-learning-back{display:inline-flex;align-items:center;gap:8px;color:#85dcd2;text-decoration:none;font-size:12px;font-weight:800;margin:0 0 18px}
       .ct-learning-hero{padding:27px;border:1px solid #20505a;border-radius:20px;background:radial-gradient(ellipse at 85% 15%,rgba(54,190,171,.17),transparent 45%),linear-gradient(135deg,#103441,#09212d 72%)}.ct-learning-eyebrow{display:flex;align-items:center;gap:8px;color:#69d6cb;font-size:10px;font-weight:900;letter-spacing:.13em}.ct-learning-hero h1{color:#e8f5f5;font-size:clamp(30px,4vw,43px);letter-spacing:-.05em;margin:15px 0 7px}.ct-learning-hero h1 b{color:#69d6cb}.ct-learning-hero p{color:#a9c6cc;line-height:1.65;font-size:13px}.ct-learning-hero-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px}.ct-learning-hero-bottom span{display:flex;align-items:center;gap:7px;color:#a5c5c9;font-size:11px}.ct-learning-hero-bottom button,.ct-learning-state button{display:flex;align-items:center;gap:7px;padding:9px 12px;border:1px solid #367b76;border-radius:9px;background:#12434a;color:#dffaf6;font-size:11px;font-weight:850}
       .ct-learning-section{margin-top:18px;padding:18px;border:1px solid #244b56;border-radius:15px;background:linear-gradient(145deg,#102f3c,#091f2b)}.ct-learning-section-title{display:flex;align-items:center;gap:11px;margin-bottom:15px;color:#72d9ce}.ct-learning-section-title h2{margin:0;color:#e3f4f1;font-size:18px}.ct-learning-section-title p{margin:4px 0 0;color:#91b0b8;font-size:10px}
       .ct-learning-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}.ct-learning-metric{display:grid;gap:7px;min-width:0;padding:14px;border:1px solid #294e58;border-radius:12px;background:#0a2430}.ct-learning-icon{display:grid;place-items:center;width:34px;height:34px;border:1px solid #2e7774;border-radius:10px;background:#12434a;color:#7de0d4}.ct-learning-metric small{color:#91b0b8;font-size:9px;font-weight:900;letter-spacing:.07em}.ct-learning-metric strong{color:#83e2d8;font-size:25px}.ct-learning-metric p{margin:0;color:#89aab2;font-size:10px;line-height:1.45}
@@ -95,6 +98,24 @@ export default function RootAdminLearningManagementPage() {
       .ct-learning-note{margin-top:14px;color:#789ba4;font-size:9px;line-height:1.7}.ct-learning-boundary{display:flex;gap:10px;margin-top:15px;padding:13px;border:1px solid #294d58;border-radius:11px;background:#0b2632;color:#a9c7cd;font-size:11px;line-height:1.6}.ct-learning-boundary svg{flex:0 0 auto;color:#78d9ce}.ct-learning-boundary strong{color:#d8efeb}
       .ct-learning-state{display:flex;flex-direction:column;align-items:center;gap:10px;padding:30px;color:#a9c7cd;font-size:11px}.ct-learning-state.error{color:#ffc4cd}.ct-learning-state p{color:#b8a2a7}.spin{animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
 
+
+      /* The shared sidebar is off-canvas on mobile; remove desktop content offset. */
+      @media(max-width:900px){
+        .ct-learning-main{width:100%;max-width:100%;min-width:0;margin-left:0!important;padding:78px 16px 44px!important;overflow-x:clip}
+        .ct-learning-wrap{width:100%;max-width:100%;min-width:0}
+        .ct-learning-hero,.ct-learning-section,.ct-learning-boundary{width:100%;max-width:100%;min-width:0}
+      }
+      @media(max-width:650px){
+        .ct-learning-main{padding:78px 14px 38px!important}
+        .ct-learning-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;width:100%;min-width:0}
+        .ct-learning-metric{width:100%;min-width:0;max-width:100%}
+        .ct-learning-hero h1{font-size:clamp(27px,7vw,36px);line-height:1.15;overflow-wrap:normal;word-break:normal}
+        .ct-learning-hero p,.ct-learning-section-title p,.ct-learning-note,.ct-learning-boundary span{overflow-wrap:break-word;word-break:normal}
+      }
+      @media(max-width:360px){
+        .ct-learning-main{padding-right:12px!important;padding-left:12px!important}
+        .ct-learning-grid{grid-template-columns:minmax(0,1fr)!important}
+      }
     `}</style>
   </div>;
 }
