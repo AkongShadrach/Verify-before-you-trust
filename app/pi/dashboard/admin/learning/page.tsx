@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
 import CyberTrustNavigation from "@/components/pi/CyberTrustNavigation";
-import { ArrowLeft, RefreshCw, ShieldCheck, BookOpen, ClipboardCheck, Crosshair, CheckCircle2, Clock3, Database } from "lucide-react";
+import { ArrowLeft, RefreshCw, ShieldCheck, BookOpen, ClipboardCheck, Crosshair, CheckCircle2, Clock3, Database, Users } from "lucide-react";
 
 type LearningData = {
   lessons: { learner_lesson_records: number; completed: number; started: number };
@@ -64,7 +64,7 @@ export default function RootAdminLearningManagementPage() {
           <div className="ct-learning-grid">
             {metric("QUESTION BANK",data.assessments.question_bank,<ClipboardCheck size={18}/>,"Questions in the assessment content bank")}
             {metric("PUBLISHED QUESTIONS",data.assessments.published_questions,<CheckCircle2 size={18}/>,"Active and published questions")}
-            {metric("ASSESSMENT ATTEMPTS",data.assessments.attempts,<UsersIcon/>,"All recorded assessment attempts")}
+            {metric("ASSESSMENT ATTEMPTS",data.assessments.attempts,<Users size={18}/>,"All recorded assessment attempts")}
             {metric("COMPLETED ASSESSMENTS",data.assessments.completed_attempts,<CheckCircle2 size={18}/>,"Attempts with completed status")}
           </div>
         </section>
@@ -89,9 +89,47 @@ export default function RootAdminLearningManagementPage() {
       .ct-learning-progress{margin-top:15px;padding:12px;border:1px solid #234b55;border-radius:10px;background:#081f2b}.ct-learning-progress>div:first-child{display:flex;justify-content:space-between;gap:10px;color:#a8c6cc;font-size:10px}.ct-learning-progress strong{color:#7de0d4}.ct-learning-track{height:7px;margin-top:10px;border-radius:20px;background:#1b3c47;overflow:hidden}.ct-learning-track span{display:block;height:100%;border-radius:20px;background:#4bc4b5}
       .ct-learning-note{margin-top:14px;color:#789ba4;font-size:9px;line-height:1.7}.ct-learning-boundary{display:flex;gap:10px;margin-top:15px;padding:13px;border:1px solid #294d58;border-radius:11px;background:#0b2632;color:#a9c7cd;font-size:11px;line-height:1.6}.ct-learning-boundary svg{flex:0 0 auto;color:#78d9ce}.ct-learning-boundary strong{color:#d8efeb}
       .ct-learning-state{display:flex;flex-direction:column;align-items:center;gap:10px;padding:30px;color:#a9c7cd;font-size:11px}.ct-learning-state.error{color:#ffc4cd}.ct-learning-state p{color:#b8a2a7}.spin{animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
-      @media(max-width:1000px){.ct-learning-main{margin-left:0;padding:78px 16px 45px}}@media(max-width:650px){.ct-learning-hero{padding:21px}.ct-learning-section{padding:12px}.ct-learning-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ct-learning-metric{padding:11px}.ct-learning-metric strong{font-size:21px}.ct-learning-metric small{font-size:8px}.ct-learning-hero-bottom{align-items:flex-start;flex-direction:column}}
+
+      /* Readability and layout corrections: keep every metric field on its own row. */
+      .ct-learning-section-title{align-items:flex-start;gap:12px}
+      .ct-learning-section-title>svg{flex:0 0 auto;margin-top:2px}
+      .ct-learning-section-title h2{display:block!important;color:#f0fbfa!important;font-size:19px!important;font-weight:850!important;line-height:1.3!important;opacity:1!important}
+      .ct-learning-section-title p{display:block!important;color:#c1d8dd!important;font-size:12px!important;line-height:1.55!important;margin-top:5px!important;opacity:1!important}
+      .ct-learning-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:13px}
+      .ct-learning-metric{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-auto-flow:row!important;align-content:start!important;justify-items:stretch!important;gap:9px!important;min-width:0!important;padding:16px!important;overflow:hidden}
+      .ct-learning-metric>*{display:block!important;grid-column:1!important;min-width:0!important;width:auto!important;max-width:100%!important;white-space:normal!important;float:none!important;position:static}
+      .ct-learning-metric .ct-learning-icon{display:grid!important;place-items:center!important;width:38px!important;height:38px!important}
+      .ct-learning-metric small{color:#d0e2e5!important;font-size:10px!important;font-weight:900!important;letter-spacing:.045em!important;line-height:1.5!important;overflow-wrap:anywhere!important;word-break:normal!important;opacity:1!important}
+      .ct-learning-metric strong{color:#8ce9df!important;font-size:28px!important;font-weight:900!important;line-height:1.15!important;letter-spacing:0!important;overflow-wrap:anywhere!important;opacity:1!important}
+      .ct-learning-metric p{color:#bdd3d8!important;font-size:11px!important;line-height:1.6!important;margin:0!important;overflow-wrap:anywhere!important;word-break:normal!important;opacity:1!important}
+      .ct-learning-progress>div:first-child{display:flex!important;align-items:flex-start!important;justify-content:space-between!important;gap:12px!important;color:#d4e5e7!important;font-size:12px!important;line-height:1.55!important}
+      .ct-learning-progress>div:first-child span{display:block!important;min-width:0!important;white-space:normal!important}
+      .ct-learning-progress strong{flex:0 0 auto!important;color:#91eee3!important;font-size:13px!important;font-weight:900!important}
+      .ct-learning-hero p{color:#c5dbe0!important;font-size:14px!important;line-height:1.7!important;opacity:1!important}
+      .ct-learning-hero-bottom span{color:#c5dbe0!important;font-size:12px!important;line-height:1.55!important;opacity:1!important}
+      .ct-learning-note{color:#bfd5da!important;font-size:11px!important;line-height:1.8!important;opacity:1!important}
+      .ct-learning-boundary{color:#d0e1e4!important;font-size:12px!important;line-height:1.75!important;opacity:1!important}
+      .ct-learning-boundary strong{color:#f2fbf9!important;font-weight:900!important}
+      .ct-learning-state{color:#d2e5e7!important;font-size:12px!important;opacity:1!important}
+      .ct-learning-state p{color:#e0cbd0!important}
+      .ct-learning-back{font-size:13px!important}
+      @media(max-width:1000px){.ct-learning-main{margin-left:0;padding:78px 16px 45px}}
+      @media(max-width:650px){
+        .ct-learning-hero{padding:21px}
+        .ct-learning-section{padding:15px!important}
+        .ct-learning-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+        .ct-learning-metric{padding:12px!important;gap:8px!important}
+        .ct-learning-metric small{font-size:9px!important;line-height:1.45!important}
+        .ct-learning-metric strong{font-size:24px!important}
+        .ct-learning-metric p{font-size:10px!important;line-height:1.5!important}
+        .ct-learning-section-title h2{font-size:18px!important}
+        .ct-learning-section-title p{font-size:11px!important}
+        .ct-learning-hero-bottom{align-items:flex-start;flex-direction:column}
+        .ct-learning-progress{padding:12px!important}
+      }
+      @media(max-width:360px){.ct-learning-grid{grid-template-columns:minmax(0,1fr)!important}.ct-learning-metric{padding:14px!important}.ct-learning-metric small{font-size:10px!important}}
+@media(max-width:650px){.ct-learning-hero{padding:21px}.ct-learning-section{padding:12px}.ct-learning-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ct-learning-metric{padding:11px}.ct-learning-metric strong{font-size:21px}.ct-learning-metric small{font-size:8px}.ct-learning-hero-bottom{align-items:flex-start;flex-direction:column}}
     `}</style>
   </div>;
 }
 
-function UsersIcon() { return <BookOpen size={18}/>; }
