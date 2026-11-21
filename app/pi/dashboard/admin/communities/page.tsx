@@ -70,7 +70,7 @@ export default function RootAdminCommunityAdministrationPage() {
           <div className="ct-communities-results"><span>{fmt(data.pagination.total)} registered communities</span><span>Newest first · {fmt(data.pagination.page)} / {fmt(data.pagination.total_pages)}</span></div>
           {data.communities.length === 0 ? <div className="ct-communities-state">No communities found.</div> :
             <div className="ct-communities-list">{data.communities.map(c => <article className="ct-community-card" key={c.id}>
-              <div className="ct-community-card-top"><div className="ct-community-icon">{c.community_type === "school" ? <School size={21}/> : c.community_type === "organization" ? <Building2 size={21}/> : <Users size={21}/>}</div><span className="ct-community-active">Active</span></div>
+              <div className="ct-community-card-top"><div className="ct-community-icon">{c.community_type === "school" ? <School size={21}/> : c.community_type === "organization" ? <Building2 size={21}/> : <Users size={21}/>}</div><span className="ct-community-active">Registered</span></div>
               <div className="ct-community-type">{c.community_type.replace("_", " ").toUpperCase()}</div>
               <h2>{c.name}</h2>
               <p>{c.description || "No community description has been added."}</p>
