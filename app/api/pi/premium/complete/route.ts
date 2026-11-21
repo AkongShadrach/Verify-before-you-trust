@@ -1,7 +1,7 @@
 import { createClient } from "@supabase/supabase-js";
 import { NextRequest, NextResponse } from "next/server";
 import { PI_SESSION_COOKIE, PI_SIGNED_OUT_COOKIE, readPiSession } from "@/lib/pi/session";
-import { assertExpectedPremiumPayment, requestPiPayment } from "@/lib/pi/premium-payments";
+import { assertExpectedPremiumPayment, getExpectedPiNetwork, requestPiPayment } from "@/lib/pi/premium-payments";
 import { CYBAKONG_PREMIUM_PLANS } from "@/lib/pi/premium-plans";
 
 export const runtime = "nodejs";
@@ -112,6 +112,7 @@ export async function POST(request: NextRequest) {
         verified_at: now.toISOString(),
         verification_payload: {
           paymentIdentifier: paymentId,
+          network: getExpectedPiNetwork(),
           transactionId: txid,
           transactionVerified: true,
           developerCompleted: true,
