@@ -17,7 +17,7 @@ export async function GET(req:NextRequest){
  const db=createClient(url,key,{auth:{autoRefreshToken:false,persistSession:false,detectSessionInUrl:false}});
  try{
   const {data:profile,error:profileError}=await db.from("cybertrust_pi_profiles").select("pi_uid").eq("pi_uid",session.uid).maybeSingle();if(profileError)throw profileError;if(!profile)return fail("Your Pi profile could not be verified.",403);
-  const source=req.nextUrl.searchParams.get("source")||"all",days=Math.min(365,Math.max(0,Number(req.nextUrl.searchParams.get("days"))||30)),limit=Math.min(200,Math.max(20,Number(req.nextUrl.searchParams.get("limit"))||100));
+  const source=req.nextUrl.searchParams.get("source")||"all",rawDays=req.nextUrl.searchParams.get("days"),parsedDays=rawDays===null?30:Number(rawDays),days=Number.isFinite(parsedDays)?Math.min(365,Math.max(0,parsedDays)):30,limit=Math.min(200,Math.max(20,Number(req.nextUrl.searchParams.get("limit"))||100));
   const since=days?new Date(Date.now()-days*86400000).toISOString():null;
   const query=(table:string)=>{let q=db.from(table).select("*").order("created_at",{ascending:false}).limit(limit);if(since)q=q.gte("created_at",since);return q;};
   const [moderation,intercommunity]=await Promise.all([
