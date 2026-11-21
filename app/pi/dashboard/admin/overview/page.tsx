@@ -10,6 +10,7 @@ import {
 
 type Overview = {
   generated_at: string;
+  network: { name: "Pi Network" | "Pi Testnet"; scope: string };
   users: { total: number; active_30d: number; registrations_30d: number; onboarded: number };
   communities: { total: number; memberships: number; accepted_connections: number };
   learning: { lesson_progress_records: number; lessons_completed: number; learners: number; personal_security_assessments: number; business_security_assessments: number };
@@ -67,7 +68,7 @@ export default function RootAdminPlatformOverviewPage() {
         {!loading && error && <div className="ct-overview-error"><strong>Overview unavailable</strong><p>{error}</p><button onClick={() => void load()}>Try again</button></div>}
 
         {!loading && data && <>
-          <div className="ct-overview-updated"><span>LIVE DATABASE SNAPSHOT</span><span>Updated {dateTime(data.generated_at)}</span></div>
+          <div className="ct-overview-updated"><span>LIVE DATABASE SNAPSHOT · {data.network.name.toUpperCase()}</span><span>Updated {dateTime(data.generated_at)}</span></div>
           <section className="ct-overview-kpis">
             <article className="ct-overview-kpi"><span className="kpi-icon"><Users size={19}/></span><small>REGISTERED PI USERS</small><strong>{number(data.users.total)}</strong><em>{number(data.users.active_30d)} logged in · last 30 days</em></article>
             <article className="ct-overview-kpi"><span className="kpi-icon"><UsersRound size={19}/></span><small>COMMUNITIES</small><strong>{number(data.communities.total)}</strong><em>{number(data.communities.memberships)} community memberships</em></article>
@@ -108,7 +109,7 @@ export default function RootAdminPlatformOverviewPage() {
               <div className="ct-overview-statrow"><span>Completed individual matches</span><strong>{number(data.competitions.completed_matches)}</strong></div>
               <div className="ct-overview-statrow"><span>Accepted community connections</span><strong>{number(data.communities.accepted_connections)}</strong></div>
             </article>
-            <article className="ct-overview-panel"><div className="panel-heading"><div><h2>Premium & Pi payments</h2><p>Payment ledger and entitlement snapshot</p></div><CreditCard size={20}/></div>
+            <article className="ct-overview-panel"><div className="panel-heading"><div><h2>Premium & Pi payments</h2><p>{data.network.name} payment ledger and linked subscriptions</p></div><CreditCard size={20}/></div>
               <div className="ct-overview-statrow"><span>Subscription records</span><strong>{number(data.premium.subscriptions)}</strong></div>
               <div className="ct-overview-statrow"><span>Active subscriptions</span><strong>{number(data.premium.active_subscriptions)}</strong></div>
               <div className="ct-overview-statrow"><span>Payment records</span><strong>{number(data.premium.payments)}</strong></div>
@@ -123,7 +124,7 @@ export default function RootAdminPlatformOverviewPage() {
               {data.activity.recent.map((item) => <div className="ct-recent-item" key={item.id}><span className="recent-dot"><Activity size={15}/></span><div className="recent-copy"><strong>{item.title || item.type || "Platform activity"}</strong><p>{item.description || item.username}</p><small>{item.username} · {dateTime(item.created_at)}</small></div>{item.xp_earned ? <span className="recent-xp">+{number(item.xp_earned)} XP</span> : null}</div>)}
             </div>}
           </section>
-          <p className="ct-overview-footnote">Metrics are read from the Pi-native production tables. Active users means profiles with a recorded Pi login in the last 30 days. Payment totals include only ledger entries marked verified or completed. Activity charts use the latest 30 days of recorded events.</p>
+          <p className="ct-overview-footnote">Metrics are read from the Pi-native database. Active users means profiles with a recorded Pi login in the last 30 days. Premium payment and linked subscription metrics include only ledger entries explicitly tagged for {data.network.name}; older or untagged payment entries are excluded. Verified payment totals include entries marked verified or completed. Activity charts use the latest 30 days of recorded events.</p>
         </>}
       </div>
     </main>
