@@ -128,7 +128,7 @@ export default function RootAdminLearningManagementPage() {
         .ct-learning-progress{padding:12px!important}
       }
       @media(max-width:360px){.ct-learning-grid{grid-template-columns:minmax(0,1fr)!important}.ct-learning-metric{padding:14px!important}.ct-learning-metric small{font-size:10px!important}}
-@media(max-width:650px){.ct-learning-hero{padding:21px}.ct-learning-section{padding:12px}.ct-learning-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ct-learning-metric{padding:11px}.ct-learning-metric strong{font-size:21px}.ct-learning-metric small{font-size:8px}.ct-learning-hero-bottom{align-items:flex-start;flex-direction:column}}
+@media(max-width:650px){.ct-learning-hero{padding:21px}.ct-learning-section{padding:12px}.ct-learning-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ct-learning-metric{padding:11px}.ct-learning-metric strong{font-size:21px}.ct-learning-metric small{font-size:8px}.ct-learning-hero-bottom{align-items:flex-start;flex-direction:column}}\n      /* Final mobile overrides: retain readable type after legacy responsive rules. */\n      @media(max-width:650px){.ct-learning-section{padding:15px!important}.ct-learning-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}.ct-learning-metric{padding:12px!important;gap:8px!important}.ct-learning-metric small{font-size:9px!important;line-height:1.45!important}.ct-learning-metric strong{font-size:24px!important}.ct-learning-metric p{font-size:10px!important;line-height:1.5!important}.ct-learning-section-title h2{font-size:18px!important}.ct-learning-section-title p{font-size:11px!important}}\n      @media(max-width:360px){.ct-learning-grid{grid-template-columns:minmax(0,1fr)!important}}
     `}</style>
   </div>;
 }
