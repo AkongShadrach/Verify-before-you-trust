@@ -61,7 +61,7 @@ export async function GET(request: NextRequest) {
     const totalPi = verified.reduce((sum,p)=>sum+Number(p.amount||0),0);
     const statusCounts = Object.fromEntries(["pending","approved","completed","verified","failed","cancelled","refunded"].map(status=>[status,rows.filter(p=>p.status===status).length]));
     return NextResponse.json({
-      network, generated_at:new Date().toISOString(), total_records:count ?? rows.length,
+      network: { name: network }, generated_at:new Date().toISOString(), total_records:count ?? rows.length,
       summary:{payments:rows.length,verified_payments:verified.length,active_subscriptions:active.length,pi_verified_total:totalPi,status_counts:statusCounts},
       payments:rows.map(p=>({id:p.id,pi_uid:p.pi_uid,username:names.get(p.pi_uid)||"Pioneer",payment_reference:p.pi_payment_id,plan_key:p.plan_key,amount:Number(p.amount),currency:p.currency,status:p.status,network:p.verification_payload?.network||null,transaction_id:p.verification_payload?.transactionId||null,transaction_verified:p.verification_payload?.transactionVerified===true,verified_at:p.verified_at,created_at:p.created_at,subscription_id:p.subscription_id})),
       subscriptions:subscriptionRows.map(s=>({id:s.id,pi_uid:s.pi_uid,username:names.get(s.pi_uid)||"Pioneer",plan_key:s.plan_key,status:s.status,starts_at:s.starts_at,expires_at:s.expires_at,payment_reference:s.payment_id,created_at:s.created_at})),
