@@ -69,12 +69,14 @@ export async function GET(request: NextRequest) {
       db.from("cybakong_pi_subscriptions").select("id,status,expires_at", { count: "exact" }).limit(5000),
       db.from("cybakong_pi_payments").select("id,status,amount,currency,created_at", { count: "exact" }).limit(5000),
       db.from("cybertrust_pi_activity").select("id,pi_uid,activity_type,title,description,xp_earned,created_at,metadata").gte("created_at", since30).order("created_at", { ascending: false }).limit(500),
+      db.from("cybertrust_pi_activity").select("id", { count: "exact", head: true }).gte("created_at", since30),
+      db.from("cybertrust_pi_activity").select("id", { count: "exact", head: true }).gte("created_at", since7),
     ]);
 
     const labels = [
       "profiles", "activeUsers", "registrations", "onboarded", "communities", "memberships", "connections",
       "lessons", "personalAssessments", "businessAssessments", "simulations", "intercommunity", "matches",
-      "subscriptions", "payments", "activity",
+      "subscriptions", "payments", "activity", "activityCount30d", "activityCount7d",
     ];
     for (let i = 0; i < queries.length; i++) {
       if (queries[i].error) {
@@ -85,7 +87,7 @@ export async function GET(request: NextRequest) {
 
     const [profiles, activeUsers, registrations, onboarded, communities, memberships, connections,
       lessons, personalAssessments, businessAssessments, simulations, intercommunity, matches,
-      subscriptions, payments, activity] = queries;
+      subscriptions, payments, activity, activityCount30d, activityCount7d] = queries;
 
     const lessonRows = lessons.data || [];
     const simulationRows = simulations.data || [];
@@ -164,8 +166,8 @@ export async function GET(request: NextRequest) {
         verified_pi_total: paymentRows.filter((row) => ["verified", "completed"].includes(row.status)).reduce((sum, row) => sum + Number(row.amount || 0), 0),
       },
       activity: {
-        events_30d: activityRows.length,
-        events_7d: activityRows.filter((row) => new Date(row.created_at).getTime() >= now.getTime() - 7 * 86400000).length,
+        events_30d: activityCount30d.count ?? 0,
+        events_7d: activityCount7d.count ?? 0,
         recent: recentRows.map((row) => ({
           id: row.id, title: row.title, description: row.description, type: row.activity_type,
           xp_earned: row.xp_earned, created_at: row.created_at,
