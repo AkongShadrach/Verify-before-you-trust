@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback,useEffect,useState } from "react";
+import { useCallback,useEffect,useState, type ReactNode } from "react";
 import Link from "next/link";
 import CyberTrustNavigation from "@/components/pi/CyberTrustNavigation";
 import { ArrowLeft,ShieldCheck,RefreshCw,CreditCard,CheckCircle2,Clock3,Users,Wallet,CalendarClock,History } from "lucide-react";
@@ -18,7 +18,7 @@ export default function RootAdminPremiumPage(){
  const load=useCallback(async()=>{setLoading(true);setError("");try{const r=await fetch("/api/pi/admin/premium",{credentials:"same-origin",cache:"no-store"});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||"Premium records could not be loaded.");setData(j as Data);}catch(e){setError(e instanceof Error?e.message:"Premium records could not be loaded.");}finally{setLoading(false);}},[]);
  useEffect(()=>{void load();},[load]);
  const payments=(data?.payments||[]).filter(p=>filter==="all"||p.status===filter);
- const stat=(title:string,value:string,icon:React.ReactNode,sub:string)=><article className="ct-premium-stat"><span>{icon}</span><small>{title}</small><strong>{value}</strong><p>{sub}</p></article>;
+ const stat=(title:string,value:string,icon:ReactNode,sub:string)=><article className="ct-premium-stat"><span>{icon}</span><small>{title}</small><strong>{value}</strong><p>{sub}</p></article>;
  return <div className="ct-premium-shell"><CyberTrustNavigation/><main className="ct-premium-main"><div className="ct-premium-wrap">
  <Link href="/pi/dashboard/admin" className="ct-premium-back"><ArrowLeft size={16}/> Root Admin Control Panel</Link>
  <header className="ct-premium-hero"><span className="ct-premium-eyebrow"><ShieldCheck size={16}/> ROOT ADMIN · MODULE 06</span><h1>Premium &amp; Subscription <b>Management</b></h1><p>Oversee Pi Premium payments, subscription entitlements, transaction verification and payment lifecycle records.</p><div className="ct-premium-hero-bottom"><span><Wallet size={15}/> Deployment network: <strong>{data?.network.name||"Loading…"}</strong></span><button onClick={()=>void load()} disabled={loading}><RefreshCw size={15} className={loading?"spin":""}/> Refresh</button></div></header>
