@@ -21,7 +21,7 @@ type AdminModule = {
 
 const modules: AdminModule[] = [
   { number: "01", title: "Platform Overview", description: "Live platform statistics, Pi user growth, communities, learning, simulations, competitions, premium payments and recent activity.", href: "/pi/dashboard/admin/overview", status: "active", Icon: LayoutDashboard },
-  { number: "02", title: "User Management", description: "Search user accounts, inspect profiles, review account status and manage authorised account restrictions.", status: "planned", Icon: Users },
+  { number: "02", title: "User Management", description: "Search Pi accounts, inspect profile details, registration dates, last login and onboarding status.", href: "/pi/dashboard/admin/users", status: "active", Icon: Users },
   { number: "03", title: "Community Administration", description: "Oversee communities, owners, administrators, membership and community status across CybaKong.", status: "planned", Icon: UsersRound },
   { number: "04", title: "Competition Operations", description: "Oversee inter-community competitions, inspect both team rosters, manage unavailable participants and replacement workflows, and review operation history.", href: "/pi/dashboard/competition/operations", status: "active", Icon: Trophy },
   { number: "05", title: "Learning & Simulation Management", description: "Manage Academy lessons, assessments, simulation scenarios and learning content oversight.", status: "planned", Icon: GraduationCap },
@@ -81,8 +81,8 @@ export default function RootAdminControlPanelPage() {
         {state === "allowed" && <>
           <section className="ct-admin-overview">
             <div><span className="ct-admin-overview-label">ADMINISTRATION MODULES</span><strong>11</strong><small>Global control areas</small></div>
-            <div><span className="ct-admin-overview-label">AVAILABLE NOW</span><strong>2</strong><small>Operational modules</small></div>
-            <div><span className="ct-admin-overview-label">IN DEVELOPMENT</span><strong>9</strong><small>Planned modules</small></div>
+            <div><span className="ct-admin-overview-label">AVAILABLE NOW</span><strong>3</strong><small>Operational modules</small></div>
+            <div><span className="ct-admin-overview-label">IN DEVELOPMENT</span><strong>8</strong><small>Planned modules</small></div>
           </section>
 
           <div className="ct-admin-section-heading">
