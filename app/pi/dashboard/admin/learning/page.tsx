@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
 import CyberTrustNavigation from "@/components/pi/CyberTrustNavigation";
 import { ArrowLeft, RefreshCw, ShieldCheck, BookOpen, ClipboardCheck, Crosshair, CheckCircle2, Clock3, Database } from "lucide-react";
@@ -31,7 +31,7 @@ export default function RootAdminLearningManagementPage() {
   }, []);
   useEffect(() => { void load(); }, [load]);
 
-  const metric = (label: string, value: number, icon: React.ReactNode, detail: string) => (
+  const metric = (label: string, value: number, icon: ReactNode, detail: string) => (
     <article className="ct-learning-metric"><span className="ct-learning-icon">{icon}</span><small>{label}</small><strong>{fmt(value)}</strong><p>{detail}</p></article>
   );
 
