@@ -1,7 +1,7 @@
 import { createClient } from "@supabase/supabase-js";
 import { NextRequest, NextResponse } from "next/server";
 import { PI_SESSION_COOKIE, PI_SIGNED_OUT_COOKIE, readPiSession } from "@/lib/pi/session";
-import { requestPiPayment, verifyPremiumPaymentIntent } from "@/lib/pi/premium-payments";
+import { getExpectedPiNetwork, requestPiPayment, verifyPremiumPaymentIntent } from "@/lib/pi/premium-payments";
 import { CYBAKONG_PREMIUM_PLANS } from "@/lib/pi/premium-plans";
 
 export const runtime = "nodejs";
@@ -66,6 +66,7 @@ export async function POST(request: NextRequest) {
         status: "cancelled",
         verification_payload: {
           paymentIdentifier: paymentId,
+          network: getExpectedPiNetwork(),
           cancelled: Boolean(payment.status?.cancelled),
           userCancelled: Boolean(payment.status?.user_cancelled),
           cancellationConfirmedByPi: true,
