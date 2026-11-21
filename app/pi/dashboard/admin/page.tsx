@@ -30,7 +30,7 @@ const modules: AdminModule[] = [
   { number: "08", title: "Consultancy & Support Oversight", description: "Manage dedicated Pi-user consultancy and support cases, priorities, workflows and internal notes.", href: "/pi/dashboard/admin/consultancy-support", status: "active", Icon: Headset },
   { number: "09", title: "Reports & Platform Analytics", description: "Review Pi user growth, engagement trends, learning outcomes, simulation activity, competitions and premium performance.", href: "/pi/dashboard/admin/reports", status: "active", Icon: ChartNoAxesCombined },
   { number: "10", title: "Audit Logs & Administrative Activity", description: "Review recorded Pi-platform moderation and inter-community administration actions, actors, affected records and timestamps.", href: "/pi/dashboard/admin/audit-logs", status: "active", Icon: History },
-  { number: "11", title: "Platform Configuration", description: "Manage approved global settings, feature controls, access policies and system configuration.", status: "planned", Icon: Settings },
+  { number: "11", title: "Platform Configuration", description: "Inspect deployment environment, security configuration, Pi network resolution and critical database connections.", href: "/pi/dashboard/admin/configuration", status: "active", Icon: Settings },
 ];
 
 export default function RootAdminControlPanelPage() {
@@ -81,8 +81,8 @@ export default function RootAdminControlPanelPage() {
         {state === "allowed" && <>
           <section className="ct-admin-overview">
             <div><span className="ct-admin-overview-label">ADMINISTRATION MODULES</span><strong>11</strong><small>Global control areas</small></div>
-            <div><span className="ct-admin-overview-label">AVAILABLE NOW</span><strong>10</strong><small>Operational modules</small></div>
-            <div><span className="ct-admin-overview-label">IN DEVELOPMENT</span><strong>1</strong><small>Planned modules</small></div>
+            <div><span className="ct-admin-overview-label">AVAILABLE NOW</span><strong>11</strong><small>Operational modules</small></div>
+            <div><span className="ct-admin-overview-label">IN DEVELOPMENT</span><strong>0</strong><small>Planned modules</small></div>
           </section>
 
           <div className="ct-admin-section-heading">
@@ -105,7 +105,7 @@ export default function RootAdminControlPanelPage() {
             })}
           </section>
 
-          <div className="ct-admin-separation"><ShieldCheck size={17}/><span><strong>Permission boundary:</strong> These are global Root Admin functions. The Moderation Centre remains a separate workspace for community moderation. Planned modules are shown for visibility but are not yet operational.</span></div>
+          <div className="ct-admin-separation"><ShieldCheck size={17}/><span><strong>Permission boundary:</strong> These are global Root Admin functions. The Moderation Centre remains a separate workspace for community moderation. Runtime secrets and deployment variables remain managed in Vercel; the configuration module provides a secure, read-only status view.</span></div>
         </>}
       </div>
     </main>
