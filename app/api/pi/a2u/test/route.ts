@@ -1,0 +1,175 @@
+import PiNetwork from "pi-backend";
+import { createClient } from "@supabase/supabase-js";
+import { NextRequest, NextResponse } from "next/server";
+import { PI_SESSION_COOKIE, PI_SIGNED_OUT_COOKIE, readPiSession } from "@/lib/pi/session";
+import { getExpectedPiNetwork } from "@/lib/pi/premium-payments";
+
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+
+const TEST_AMOUNT = 0.01;
+const TEST_MEMO = "CybaKong Testnet A2U integration test";
+
+function jsonError(message: string, status: number) {
+  return NextResponse.json({ error: message }, {
+    status,
+    headers: { "Cache-Control": "no-store" },
+  });
+}
+
+export async function POST(request: NextRequest) {
+  const origin = request.headers.get("origin");
+  if (origin && origin !== request.nextUrl.origin) {
+    return jsonError("Request origin was not accepted.", 403);
+  }
+  if (request.cookies.get(PI_SIGNED_OUT_COOKIE)?.value === "1") {
+    return jsonError("Please sign in with Pi.", 401);
+  }
+  const session = readPiSession(request.cookies.get(PI_SESSION_COOKIE)?.value);
+  if (!session) return jsonError("Please sign in with Pi.", 401);
+
+  // This endpoint is deliberately a tiny, one-time self-test. It cannot be used
+  // to pay arbitrary users or run against Mainnet.
+  try {
+    if (getExpectedPiNetwork() !== "Pi Testnet") {
+      return jsonError("A2U integration testing is restricted to Pi Testnet.", 403);
+    }
+  } catch {
+    return jsonError("Set PI_EXPECTED_NETWORK to Pi Testnet for this preview deployment.", 503);
+  }
+
+  const apiKey = process.env.PI_API_KEY;
+  const walletSeed = process.env.PI_APP_WALLET_PRIVATE_SEED;
+  const supabaseUrl = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const supabaseKey = process.env.SUPABASE_SECRET_KEY;
+  if (!apiKey || !walletSeed || !supabaseUrl || !supabaseKey) {
+    return jsonError("A2U server configuration is incomplete. Check the Pi API key, app wallet seed and Supabase server credentials.", 503);
+  }
+  if (!walletSeed.startsWith("S")) {
+    return jsonError("The configured app wallet private seed is invalid.", 503);
+  }
+
+  const db = createClient(supabaseUrl, supabaseKey, {
+    auth: { autoRefreshToken: false, persistSession: false, detectSessionInUrl: false },
+  });
+
+  // A user may run this integration self-test only once. The unique database
+  // constraint is the concurrency guard; the private seed never leaves server code.
+  const { error: reservationError } = await db.from("cybakong_pi_a2u_payments").insert({
+    pi_uid: session.uid,
+    purpose: "integration_test",
+    amount: TEST_AMOUNT,
+    memo: TEST_MEMO,
+    status: "initiating",
+    metadata: { network: "Pi Testnet", test: true },
+  });
+  if (reservationError) {
+    if (reservationError.code === "23505") {
+      return jsonError("The one-time A2U test has already been reserved for this Pi account. Check its payment status before retrying.", 409);
+    }
+    console.error("[CybaKong A2U] Could not reserve the test payout:", reservationError.message);
+    return jsonError("The A2U test could not be reserved. Please try again.", 503);
+  }
+
+  const pi = new PiNetwork(apiKey, walletSeed);
+  let paymentId: string | null = null;
+  let txid: string | null = null;
+
+  try {
+    const incomplete = await pi.getIncompleteServerPayments();
+    if (incomplete.length > 0) {
+      await db.from("cybakong_pi_a2u_payments")
+        .update({ status: "blocked", error_code: "INCOMPLETE_SERVER_PAYMENT", updated_at: new Date().toISOString() })
+        .eq("pi_uid", session.uid).eq("purpose", "integration_test");
+      return jsonError("The app wallet has an unfinished A2U payment. Reconcile that payment before creating another payout.", 409);
+    }
+
+    paymentId = await pi.createPayment({
+      amount: TEST_AMOUNT,
+      memo: TEST_MEMO,
+      metadata: { purpose: "integration_test", test: true, pi_uid: session.uid },
+      uid: session.uid,
+    });
+
+    const { error: createdError } = await db.from("cybakong_pi_a2u_payments")
+      .update({
+        pi_payment_id: paymentId,
+        status: "created",
+        updated_at: new Date().toISOString(),
+      })
+      .eq("pi_uid", session.uid).eq("purpose", "integration_test");
+    if (createdError) throw new Error("A2U_PAYMENT_LEDGER_CREATE_FAILED");
+
+    txid = await pi.submitPayment(paymentId);
+    const { error: submittedError } = await db.from("cybakong_pi_a2u_payments")
+      .update({
+        txid,
+        status: "submitted",
+        updated_at: new Date().toISOString(),
+      })
+      .eq("pi_uid", session.uid).eq("purpose", "integration_test");
+    if (submittedError) throw new Error("A2U_PAYMENT_LEDGER_SUBMIT_FAILED");
+
+    const completed = await pi.completePayment(paymentId, txid);
+    const verified = completed.identifier === paymentId &&
+      completed.direction === "app_to_user" &&
+      completed.network === "Pi Testnet" &&
+      completed.status?.developer_completed === true &&
+      completed.status?.transaction_verified === true &&
+      completed.transaction?.verified === true &&
+      completed.transaction?.txid === txid;
+
+    if (!verified) {
+      return NextResponse.json({
+        completed: false,
+        submitted: true,
+        paymentId,
+        txid,
+        message: "Pi received the transaction, but final verification is not confirmed yet. Do not create another payout.",
+      }, { status: 202, headers: { "Cache-Control": "no-store" } });
+    }
+
+    const now = new Date().toISOString();
+    const { error: completedError } = await db.from("cybakong_pi_a2u_payments")
+      .update({ status: "completed", completed_at: now, updated_at: now })
+      .eq("pi_uid", session.uid).eq("purpose", "integration_test");
+    if (completedError) throw new Error("A2U_PAYMENT_LEDGER_COMPLETE_FAILED");
+
+    await db.rpc("cybakong_pi_emit_notification", {
+      p_pi_uid: session.uid,
+      p_type: "a2u_test_payment_completed",
+      p_title: "Pi Testnet payout received",
+      p_body: "Your one-time 0.01 Pi Testnet A2U integration payment was verified.",
+      p_data: { payment_id: paymentId, txid, href: "/pi/dashboard/settings" },
+      p_dedupe_key: "pi-a2u-test:" + session.uid,
+    });
+
+    return NextResponse.json({
+      completed: true,
+      direction: "app_to_user",
+      network: "Pi Testnet",
+      amount: TEST_AMOUNT,
+      paymentId,
+      txid,
+    }, { headers: { "Cache-Control": "no-store" } });
+  } catch (error) {
+    const errorCode = error instanceof Error ? error.message.slice(0, 120) : "A2U_UNKNOWN_ERROR";
+    // If a txid exists, keep the record submitted so a later reconciliation
+    // can complete it safely. Never label an on-chain submission as failed.
+    await db.from("cybakong_pi_a2u_payments")
+      .update({
+        status: txid ? "submitted" : "failed",
+        error_code: errorCode,
+        updated_at: new Date().toISOString(),
+      })
+      .eq("pi_uid", session.uid).eq("purpose", "integration_test");
+
+    console.error("[CybaKong A2U] Test payout failed:", errorCode, {
+      paymentIdPresent: Boolean(paymentId),
+      txidPresent: Boolean(txid),
+    });
+    return jsonError(txid
+      ? "The payout was submitted to Pi but completion is still pending. Do not retry or create another payout."
+      : "The Testnet A2U payment could not be completed. Check the app wallet and Pi backend configuration.", 503);
+  }
+}
