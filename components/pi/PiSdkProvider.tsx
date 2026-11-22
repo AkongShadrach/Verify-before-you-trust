@@ -17,7 +17,7 @@ declare global {
         onIncompletePaymentFound: (payment: unknown) => void
       ) => Promise<{
         accessToken: string;
-        user: { uid: string; username: string };
+        user: { uid: string; username: string; wallet_address?: string };
       }>;
       createPayment: (
         paymentData: { amount: number; memo: string; metadata: Record<string, unknown> },
