@@ -47,7 +47,7 @@ export default function A2UPaymentsAdminPage() {
   const [memo, setMemo] = useState("CybaKong Testnet wallet qualification");
   const [recipientConsent, setRecipientConsent] = useState(false);
   const [confirmed, setConfirmed] = useState(false);
-  const [prepared, setPrepared] = useState<{ ledgerId: string; recipientPiUid: string; recipientWalletAddress: string; paymentId: string; memo: string } | null>(null);
+  const [prepared, setPrepared] = useState<{ ledgerId: string; recipientPiUid: string; recipientWalletAddress: string; paymentId: string; memo: string } | null>(null);\n  const [campaignBusy, setCampaignBusy] = useState(false);\n  const [campaignResult, setCampaignResult] = useState("");
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -65,6 +65,25 @@ export default function A2UPaymentsAdminPage() {
   }, []);
 
   useEffect(() => { void load(); }, [load]);
+
+  async function sendWalletVerificationInvitations() {
+    if (!window.confirm("Send the voluntary Testnet wallet-verification invitation to eligible active Premium subscribers who have not already been invited? No payment will be made.")) return;
+    setCampaignBusy(true); setCampaignResult(""); setError("");
+    try {
+      const response = await fetch("/api/pi/a2u/admin-payments", {
+        method: "POST", credentials: "same-origin", cache: "no-store",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "notify_wallet_verification" }),
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(result.error || "Invitation campaign failed.");
+      const sent = (result.results || []).filter((row: { status: string }) => row.status === "sent").length;
+      const notSent = (result.results || []).length - sent;
+      setCampaignResult(result.queued === 0 ? result.message : `Campaign processed: ${sent} notification(s) delivered, ${notSent} not delivered or failed. Pi notification delivery is best-effort.`);
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "Invitation campaign failed.");
+    } finally { setCampaignBusy(false); }
+  }
 
   async function preparePayment(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -171,6 +190,15 @@ export default function A2UPaymentsAdminPage() {
             <ShieldCheck size={20} color="#65D3C7" style={{ flexShrink: 0, marginTop: 2 }}/>
             <p style={{ ...muted, margin: 0 }}>Only the Pi account configured as PI_A2U_TEST_UID can use this console. The app wallet seed and Pi API key remain on the server. This qualification console is locked to 0.01 Test-Pi per recipient.</p>
           </div>
+
+          <section style={{ marginTop: 24, padding: 17, borderRadius: 14, border: "1px solid #31515E", background: "#102F3B" }}>
+            <h2 style={{ color: "#F4F8FA", fontSize: 19, margin: "0 0 8px" }}>Premium subscriber wallet-verification invitation</h2>
+            <p style={{ ...muted, margin: "0 0 13px" }}>Send a clear, voluntary explanation to eligible active Premium subscribers. The invitation asks them to review the Testnet purpose before they decide whether to grant wallet-address access. It does not initiate a payment.</p>
+            <button type="button" onClick={() => void sendWalletVerificationInvitations()} disabled={campaignBusy} style={{ ...field, background: "#65D3C7", color: "#06202B", border: 0, fontWeight: 850, cursor: campaignBusy ? "wait" : "pointer", opacity: campaignBusy ? .65 : 1 }}>
+              {campaignBusy ? "Processing invitations…" : "Send wallet-verification invitations"}
+            </button>
+            {campaignResult && <p role="status" style={{ color: "#B8F1E5", lineHeight: 1.6, marginBottom: 0 }}>{campaignResult}</p>}
+          </section>
 
           <form onSubmit={preparePayment} style={{ display: "grid", gap: 15, marginTop: 25 }}>
             <h2 style={{ color: "#F4F8FA", fontSize: 20, margin: 0 }}>Prepare a recipient payment</h2>
