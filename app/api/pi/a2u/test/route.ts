@@ -152,22 +152,45 @@ export async function POST(request: NextRequest) {
     auth: { autoRefreshToken: false, persistSession: false, detectSessionInUrl: false },
   });
 
-  // A user may run this integration self-test only once. The unique database
-  // constraint is the concurrency guard; the private seed never leaves server code.
-  const { error: reservationError } = await db.from("cybakong_pi_a2u_payments").insert({
-    pi_uid: session.uid,
-    purpose: "integration_test",
-    amount: TEST_AMOUNT,
-    memo: TEST_MEMO,
-    status: "initiating",
-    metadata: { network: "Pi Testnet", test: true },
-  });
-  if (reservationError) {
-    if (reservationError.code === "23505") {
-      return jsonError("The one-time A2U test has already been reserved for this Pi account. Check its payment status before retrying.", 409);
+  // Permit exactly one safe recovery of a failed attempt only when Pi never
+  // returned a payment ID or transaction ID. The conditional update is atomic;
+  // the unique (pi_uid, purpose) constraint still blocks concurrent/repeated runs.
+  const retryReservation = await db.from("cybakong_pi_a2u_payments")
+    .update({
+      status: "initiating",
+      error_code: null,
+      metadata: { network: "Pi Testnet", test: true, recovered_failed_attempt: true },
+      updated_at: new Date().toISOString(),
+    })
+    .eq("pi_uid", session.uid)
+    .eq("purpose", "integration_test")
+    .eq("status", "failed")
+    .is("pi_payment_id", null)
+    .is("txid", null)
+    .select("id")
+    .maybeSingle();
+
+  if (retryReservation.error) {
+    console.error("[CybaKong A2U] Could not recover failed reservation:", retryReservation.error.message);
+    return jsonError("The previous A2U reservation could not be safely recovered.", 503);
+  }
+
+  if (!retryReservation.data) {
+    const { error: reservationError } = await db.from("cybakong_pi_a2u_payments").insert({
+      pi_uid: session.uid,
+      purpose: "integration_test",
+      amount: TEST_AMOUNT,
+      memo: TEST_MEMO,
+      status: "initiating",
+      metadata: { network: "Pi Testnet", test: true },
+    });
+    if (reservationError) {
+      if (reservationError.code === "23505") {
+        return jsonError("The one-time A2U test has already been reserved for this Pi account. Check its payment status before retrying.", 409);
+      }
+      console.error("[CybaKong A2U] Could not reserve the test payout:", reservationError.message);
+      return jsonError("The A2U test could not be reserved. Please try again.", 503);
     }
-    console.error("[CybaKong A2U] Could not reserve the test payout:", reservationError.message);
-    return jsonError("The A2U test could not be reserved. Please try again.", 503);
   }
 
   const pi = new PiNetwork(apiKey, walletSeed);
