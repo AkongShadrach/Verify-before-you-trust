@@ -1,3 +1,4 @@
+import { createClient } from "@supabase/supabase-js";
 import { NextRequest, NextResponse } from "next/server";
 import { PI_SESSION_COOKIE, PI_SIGNED_OUT_COOKIE, readPiSession } from "@/lib/pi/session";
 
@@ -45,10 +46,39 @@ export async function POST(request: NextRequest) {
       }, { status: 403, headers: { "Cache-Control": "no-store" } });
     }
 
+    const supabaseUrl = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
+    const serviceKey = process.env.SUPABASE_SECRET_KEY;
+    if (!supabaseUrl || !serviceKey) {
+      console.error("[CybaKong Wallet Verification] Server database configuration is incomplete.");
+      return fail("Pi verified your wallet, but CybaKong could not securely save the confirmation. Please try again later. No payment was made.", 503);
+    }
+
+    const db = createClient(supabaseUrl, serviceKey, {
+      auth: { autoRefreshToken: false, persistSession: false, detectSessionInUrl: false },
+    });
+    const now = new Date().toISOString();
+    const { error: saveError } = await db.from("cybakong_pi_wallet_verifications").upsert({
+      pi_uid: session.uid,
+      pi_username: typeof user.username === "string" ? user.username : session.username,
+      wallet_address: user.wallet_address,
+      granted_scopes: ["username", "wallet_address"],
+      verification_status: "verified",
+      verified_at: now,
+      last_verified_at: now,
+      last_error: null,
+      updated_at: now,
+    }, { onConflict: "pi_uid" });
+
+    if (saveError) {
+      console.error("[CybaKong Wallet Verification] Could not persist verified wallet:", saveError.message);
+      return fail("Pi verified your wallet, but CybaKong could not save the confirmation. Please try again later. No payment was made.", 503);
+    }
+
     return NextResponse.json({
       verified: true,
       walletAddress: user.wallet_address,
-      message: "Pi confirmed wallet-address access for this app. No payment was made.",
+      verifiedAt: now,
+      message: "Pi confirmed wallet-address access and CybaKong saved the verification. No payment was made.",
     }, { headers: { "Cache-Control": "no-store" } });
 
   } catch (error) {
