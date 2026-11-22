@@ -28,6 +28,11 @@ export async function POST(request: NextRequest) {
   const session = readPiSession(request.cookies.get(PI_SESSION_COOKIE)?.value);
   if (!session) return jsonError("Please sign in with Pi.", 401);
 
+  const allowedUid = process.env.PI_A2U_TEST_UID;
+  if (!allowedUid || session.uid !== allowedUid) {
+    return jsonError("This one-time A2U integration test is restricted to the configured developer Pi account.", 403);
+  }
+
   // This endpoint is deliberately a tiny, one-time self-test. It cannot be used
   // to pay arbitrary users or run against Mainnet.
   try {
