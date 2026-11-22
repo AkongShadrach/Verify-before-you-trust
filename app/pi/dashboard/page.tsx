@@ -23,6 +23,7 @@ const navItems = [
 export default function CyberTrustDashboardPage() {
   const router = useRouter();
   const [user, setUser] = useState<PiUser | null>(null);
+  const [isA2UAdmin, setIsA2UAdmin] = useState(false);
   const [progress, setProgress] = useState<PiProgress | null>(null);
   const [achievements, setAchievements] = useState<Achievement[]>([]);
   const [loading, setLoading] = useState(true);
@@ -53,6 +54,7 @@ export default function CyberTrustDashboardPage() {
         }
         if (active) {
           setUser(data.user);
+          setIsA2UAdmin(data.isA2UAdmin === true);
           setProgress(data.progress ?? { total_xp: 0, current_level: 1, lessons_started: 0, lessons_completed: 0, challenges_attempted: 0, challenges_completed: 0, simulations_started: 0, simulations_completed: 0, adventure_episodes_completed: 0 });
           setAchievements(Array.isArray(data.achievements) ? data.achievements : []);
         }
@@ -129,6 +131,7 @@ export default function CyberTrustDashboardPage() {
                 <div className="ct-overview-actions">
                   <Link href="/pi/dashboard/security/progress" className="ct-overview-primary"><Activity size={17} /> View performance report <span aria-hidden="true">→</span></Link>
                   <Link href="/pi/dashboard/academy" className="ct-overview-secondary">Continue learning</Link>
+                  {isA2UAdmin && <Link href="/pi/dashboard/a2u-payments" className="ct-overview-secondary">A2U Payment Console</Link>}
                 </div>
               </div>
               <aside className="ct-overview-identity" aria-label="Pi Network account">
