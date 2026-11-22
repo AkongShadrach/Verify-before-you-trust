@@ -206,6 +206,7 @@ export async function GET(request: NextRequest) {
 
     const response = NextResponse.json({
       authenticated: true,
+      isA2UAdmin: Boolean(process.env.PI_A2U_TEST_UID && session.uid === process.env.PI_A2U_TEST_UID),
       user: { uid: session.uid, username: session.username, expiresAt: session.exp },
       profile: profile ? {
         username: profile.pi_username,
