@@ -79,6 +79,7 @@ export async function POST(request: NextRequest) {
   const pi = new PiNetwork(apiKey, walletSeed);
   let paymentId: string | null = null;
   let txid: string | null = null;
+  let stage = "checking_incomplete_payments";
 
   try {
     const incomplete = await pi.getIncompleteServerPayments();
@@ -89,6 +90,7 @@ export async function POST(request: NextRequest) {
       return jsonError("The app wallet has an unfinished A2U payment. Reconcile that payment before creating another payout.", 409);
     }
 
+    stage = "creating_a2u_payment";
     paymentId = await pi.createPayment({
       amount: TEST_AMOUNT,
       memo: TEST_MEMO,
@@ -105,6 +107,7 @@ export async function POST(request: NextRequest) {
       .eq("pi_uid", session.uid).eq("purpose", "integration_test");
     if (createdError) throw new Error("A2U_PAYMENT_LEDGER_CREATE_FAILED");
 
+    stage = "submitting_a2u_transaction";
     txid = await pi.submitPayment(paymentId);
     const { error: submittedError } = await db.from("cybakong_pi_a2u_payments")
       .update({
@@ -115,6 +118,7 @@ export async function POST(request: NextRequest) {
       .eq("pi_uid", session.uid).eq("purpose", "integration_test");
     if (submittedError) throw new Error("A2U_PAYMENT_LEDGER_SUBMIT_FAILED");
 
+    stage = "completing_a2u_payment";
     const completed = await pi.completePayment(paymentId, txid);
     const verified = completed.identifier === paymentId &&
       completed.direction === "app_to_user" &&
@@ -158,23 +162,40 @@ export async function POST(request: NextRequest) {
       txid,
     }, { headers: { "Cache-Control": "no-store" } });
   } catch (error) {
-    const errorCode = error instanceof Error ? error.message.slice(0, 120) : "A2U_UNKNOWN_ERROR";
-    // If a txid exists, keep the record submitted so a later reconciliation
-    // can complete it safely. Never label an on-chain submission as failed.
+    const errorObject = error && typeof error === "object"
+      ? error as { code?: unknown; response?: { status?: unknown; data?: { error?: unknown } } }
+      : null;
+    const httpStatus = typeof errorObject?.response?.status === "number"
+      ? errorObject.response.status
+      : null;
+    const sdkCode = typeof errorObject?.code === "string"
+      ? errorObject.code
+      : error instanceof Error ? error.message : "A2U_UNKNOWN_ERROR";
+    const errorCode = `${stage}:${httpStatus ? `HTTP_${httpStatus}` : sdkCode}`.slice(0, 120);
+    // Preserve every identifier obtained from Pi. If payment creation succeeded
+    // but a later step failed, keep the row in a non-retryable state.
     await db.from("cybakong_pi_a2u_payments")
       .update({
-        status: txid ? "submitted" : "failed",
+        ...(paymentId ? { pi_payment_id: paymentId } : {}),
+        ...(txid ? { txid } : {}),
+        status: txid ? "submitted" : paymentId ? "created" : "failed",
         error_code: errorCode,
         updated_at: new Date().toISOString(),
       })
       .eq("pi_uid", session.uid).eq("purpose", "integration_test");
 
-    console.error("[CybaKong A2U] Test payout failed:", errorCode, {
+    console.error("[CybaKong A2U] Test payout failed:", {
+      stage,
+      errorCode,
+      httpStatus,
+      piErrorCode: typeof errorObject?.code === "string" ? errorObject.code : null,
       paymentIdPresent: Boolean(paymentId),
       txidPresent: Boolean(txid),
     });
     return jsonError(txid
       ? "The payout was submitted to Pi but completion is still pending. Do not retry or create another payout."
-      : "The Testnet A2U payment could not be completed. Check the app wallet and Pi backend configuration.", 503);
+      : paymentId
+        ? "Pi created the A2U payment, but a later step failed. The payment is preserved for reconciliation; do not retry."
+        : `The A2U test failed during ${stage.replaceAll("_", " ")}. No Pi payment ID was returned. Check the deployment logs for the safe diagnostic code.`, 503);
   }
 }
