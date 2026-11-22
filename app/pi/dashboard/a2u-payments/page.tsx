@@ -116,7 +116,7 @@ export default function A2UPaymentsAdminPage() {
           <ArrowLeft size={17}/> Back to Command Centre
         </Link>
         <div style={{ color: "#65D3C7", fontSize: 12, fontWeight: 850, letterSpacing: ".18em" }}>CYBAKONG · RESTRICTED DEVELOPER TOOL</div>
-        <h1 style={{ fontSize: 30, lineHeight: 1.15, margin: "12px 0 8px" }}>A2U Payment Console</h1>
+        <h1 style={{ color: "#F4F8FA", fontSize: 30, lineHeight: 1.15, margin: "12px 0 8px" }}>A2U Payment Console</h1>
         <p style={{ ...muted, margin: 0 }}>Manually initiate controlled Testnet App-to-User payments. The browser sends the request; the server signs and submits the Pi transaction.</p>
 
         {loading && <p role="status" style={{ ...muted, marginTop: 24 }}>Loading the secure payment ledger…</p>}
@@ -130,13 +130,13 @@ export default function A2UPaymentsAdminPage() {
         {data && <>
           <section style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(145px,1fr))", gap: 10, marginTop: 24 }}>
             <div style={{ background: "#071A24", border: "1px solid #244451", borderRadius: 14, padding: 15 }}>
-              <span style={muted}>Network</span><strong style={{ display: "block", marginTop: 6 }}>Pi Testnet</strong>
+              <span style={muted}>Network</span><strong style={{ display: "block", marginTop: 6, color: "#F4F8FA" }}>Pi Testnet</strong>
             </div>
             <div style={{ background: "#071A24", border: "1px solid #244451", borderRadius: 14, padding: 15 }}>
-              <span style={muted}>Unique wallets verified</span><strong style={{ display: "block", marginTop: 6, fontSize: 24 }}>{data.completedUniqueWallets}/{data.targetUniqueWallets}</strong>
+              <span style={muted}>Unique wallets verified</span><strong style={{ display: "block", marginTop: 6, fontSize: 24, color: "#F4F8FA" }}>{data.completedUniqueWallets}/{data.targetUniqueWallets}</strong>
             </div>
             <div style={{ background: "#071A24", border: "1px solid #244451", borderRadius: 14, padding: 15 }}>
-              <span style={muted}>Qualification amount</span><strong style={{ display: "block", marginTop: 6 }}>0.01 Test-Pi</strong>
+              <span style={muted}>Qualification amount</span><strong style={{ display: "block", marginTop: 6, color: "#F4F8FA" }}>0.01 Test-Pi</strong>
             </div>
           </section>
 
@@ -146,7 +146,7 @@ export default function A2UPaymentsAdminPage() {
           </div>
 
           <form onSubmit={sendPayment} style={{ display: "grid", gap: 15, marginTop: 25 }}>
-            <h2 style={{ fontSize: 20, margin: 0 }}>Prepare a recipient payment</h2>
+            <h2 style={{ color: "#F4F8FA", fontSize: 20, margin: 0 }}>Prepare a recipient payment</h2>
             <label>
               <span style={label}>Recipient Pi UID</span>
               <input autoComplete="off" value={recipientPiUid} onChange={e => setRecipientPiUid(e.target.value.trim())} placeholder="Paste the recipient's Pi UID" style={field} required maxLength={128}/>
@@ -183,11 +183,11 @@ export default function A2UPaymentsAdminPage() {
 
           <section style={{ marginTop: 32 }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10, marginBottom: 12 }}>
-              <h2 style={{ fontSize: 20, margin: 0 }}>Payment audit trail</h2>
+              <h2 style={{ color: "#F4F8FA", fontSize: 20, margin: 0 }}>Payment audit trail</h2>
               <button type="button" onClick={() => void load()} disabled={loading || busy} aria-label="Refresh payment ledger" style={{ display: "inline-flex", alignItems: "center", gap: 7, color: "#9FCBCB", background: "transparent", border: "1px solid #31515E", borderRadius: 9, padding: "9px 11px" }}><RefreshCw size={15}/> Refresh</button>
             </div>
             {data.developerTestWallet && <article style={{ background: "#10352F", border: "1px solid #347C70", borderRadius: 12, padding: 14, marginBottom: 10 }}>
-              <strong style={{ display: "flex", alignItems: "center", gap: 8 }}><CheckCircle2 size={17} color="#65D3C7"/> Developer self-test · Completed</strong>
+              <strong style={{ display: "flex", alignItems: "center", gap: 8, color: "#E7F8F5" }}><CheckCircle2 size={17} color="#65D3C7"/> Developer self-test · Completed</strong>
               <p style={{ ...muted, overflowWrap: "anywhere", marginBottom: 4 }}>Recipient wallet: {data.developerTestWallet.address}</p>
               <small style={muted}>Payment: {short(data.developerTestWallet.paymentId)} · Transaction: {short(data.developerTestWallet.txid)}</small>
             </article>}
@@ -195,7 +195,7 @@ export default function A2UPaymentsAdminPage() {
             <div style={{ display: "grid", gap: 10 }}>
               {data.payments.map(row => <article key={row.id} style={{ background: "#071A24", border: "1px solid #244451", borderRadius: 12, padding: 14 }}>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10 }}>
-                  <strong>{row.amount} Test-Pi</strong>
+                  <strong style={{ color: "#F4F8FA" }}>{row.amount} Test-Pi</strong>
                   <span style={{ fontSize: 12, fontWeight: 800, color: row.status === "completed" ? "#65D3C7" : row.status === "submitted" ? "#F0C879" : "#B9C9D0" }}>{row.status.toUpperCase()}</span>
                 </div>
                 <p style={{ ...muted, overflowWrap: "anywhere", margin: "8px 0 3px" }}>Wallet: {row.recipient_wallet_address}</p>
