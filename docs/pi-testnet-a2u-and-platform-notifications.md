@@ -4,7 +4,7 @@ All implementation in this document is scoped to `feature/pi-network-testnet`. D
 
 ## A2U integration self-test
 
-The route `POST /api/pi/a2u/test` is a deliberately restricted, one-time self-test:
+Open `/pi/a2u-test` in Pi Browser while signed in to access the developer test page. It calls the route `POST /api/pi/a2u/test`, which is a deliberately restricted, one-time self-test:
 
 - Testnet only (`PI_EXPECTED_NETWORK=Pi Testnet`).
 - Fixed payout of `0.01 Pi`; callers cannot choose an amount, recipient, memo or metadata.
