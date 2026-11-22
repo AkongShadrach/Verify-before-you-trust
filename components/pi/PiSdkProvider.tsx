@@ -125,7 +125,7 @@ export default function PiSdkProvider() {
       // Pi Apps authenticate users inside Pi Browser. OAuth Pi Sign-In is
       // a separate flow intended for ordinary browsers, not Pi Apps.
       const auth = await window.Pi.authenticate(
-        ["username", "payments"],
+        ["username", "payments", "wallet_address", "in_app_notifications"],
         (payment) => {
           console.warn("Pi reported an incomplete payment during sign-in.", payment);
         }
