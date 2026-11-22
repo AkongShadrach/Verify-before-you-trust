@@ -79,7 +79,7 @@ export async function GET(request: NextRequest) {
 
     const unique = new Map<string, { piUid: string; planKey: string; expiresAt: string | null; username: string | null }>();
     for (const sub of subscriptions ?? []) {
-      if (!sub.pi_uid || unique.has(sub.pi_uid) || (sub.expires_at && new Date(sub.expires_at).getTime() <= Date.now())) continue;
+      if (!sub.pi_uid || sub.pi_uid === session.uid || unique.has(sub.pi_uid) || (sub.expires_at && new Date(sub.expires_at).getTime() <= Date.now())) continue;
       unique.set(sub.pi_uid, { piUid: sub.pi_uid, planKey: sub.plan_key, expiresAt: sub.expires_at, username: null });
     }
     const profileUids = [...unique.keys()];
