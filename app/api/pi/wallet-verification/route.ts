@@ -15,7 +15,7 @@ export async function POST(request: NextRequest) {
   const session = readPiSession(request.cookies.get(PI_SESSION_COOKIE)?.value);
   if (!session) return fail("Your CybaKong session has expired. Sign in again.", 401);
 
-  const input = await request.json().catch(() => null) as { accessToken?: unknown } | null;
+  const input = await request.json().catch(() => null) as { accessToken?: unknown; sdkWalletAddressPresent?: unknown } | null;
   if (!input || typeof input.accessToken !== "string" || input.accessToken.length < 20 || input.accessToken.length > 4096) {
     return fail("A valid Pi access token is required.", 400);
   }
@@ -30,7 +30,19 @@ export async function POST(request: NextRequest) {
     const user = await piResponse.json() as { uid?: unknown; username?: unknown; wallet_address?: unknown };
     if (user.uid !== session.uid) return fail("The Pi account returned by Pi does not match your signed-in CybaKong account.", 403);
     if (typeof user.wallet_address !== "string" || !/^G[A-Z2-7]{55}$/.test(user.wallet_address)) {
-      return fail("Pi verified your identity, but did not return a wallet address. The wallet_address permission may not have been granted. No payment was made.", 403);
+      const sdkHadAddress = input.sdkWalletAddressPresent === true;
+      const returnedFields = Object.keys(user).sort().join(", ") || "none";
+      console.warn("[CybaKong Wallet Verification] Wallet scope diagnostic:", {
+        sdkWalletAddressPresent: sdkHadAddress,
+        platformWalletAddressPresent: typeof user.wallet_address === "string",
+        platformResponseFields: returnedFields,
+      });
+      return NextResponse.json({
+        error: "Pi verified your identity, but did not return a wallet address. No payment was made.",
+        diagnostic: sdkHadAddress
+          ? "The Pi SDK reported a wallet address, but Pi's server verification response did not include it. We need to investigate the Pi API response."
+          : "Neither the Pi SDK nor Pi's server verification response included a wallet address. The wallet_address permission may not be active for this app authorization.",
+      }, { status: 403, headers: { "Cache-Control": "no-store" } });
     }
 
     return NextResponse.json({
