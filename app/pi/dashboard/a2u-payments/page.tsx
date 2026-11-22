@@ -47,7 +47,9 @@ export default function A2UPaymentsAdminPage() {
   const [memo, setMemo] = useState("CybaKong Testnet wallet qualification");
   const [recipientConsent, setRecipientConsent] = useState(false);
   const [confirmed, setConfirmed] = useState(false);
-  const [prepared, setPrepared] = useState<{ ledgerId: string; recipientPiUid: string; recipientWalletAddress: string; paymentId: string; memo: string } | null>(null);\n  const [campaignBusy, setCampaignBusy] = useState(false);\n  const [campaignResult, setCampaignResult] = useState("");
+  const [prepared, setPrepared] = useState<{ ledgerId: string; recipientPiUid: string; recipientWalletAddress: string; paymentId: string; memo: string } | null>(null);
+  const [campaignBusy, setCampaignBusy] = useState(false);
+  const [campaignResult, setCampaignResult] = useState("");
 
   const load = useCallback(async () => {
     setLoading(true);
