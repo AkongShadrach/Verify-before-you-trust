@@ -84,8 +84,9 @@ export default function A2UPaymentsAdminPage() {
       setNotice("Pi resolved the recipient wallet. Review the details below; no blockchain transfer has been submitted.");
       await load();
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : "Payment preparation failed.");
+      const message = cause instanceof Error ? cause.message : "Payment preparation failed.";
       await load();
+      setError(message);
     } finally { setBusy(false); }
   }
 
@@ -110,8 +111,9 @@ export default function A2UPaymentsAdminPage() {
       }
       await load();
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : "Payment confirmation failed. Do not retry until reconciled.");
+      const message = cause instanceof Error ? cause.message : "Payment confirmation failed. Do not retry until reconciled.";
       await load();
+      setError(message);
     } finally { setBusy(false); }
   }
 
