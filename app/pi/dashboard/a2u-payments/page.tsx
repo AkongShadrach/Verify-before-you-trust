@@ -1,8 +1,8 @@
 "use client";
 
-import { useCallback, useEffect, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useState, type CSSProperties, type FormEvent } from "react";
 import Link from "next/link";
-import { ArrowLeft, CheckCircle2, Clock3, LockKeyhole, RefreshCw, Send, ShieldCheck, Wallet } from "lucide-react";
+import { ArrowLeft, CheckCircle2, LockKeyhole, RefreshCw, Send, ShieldCheck } from "lucide-react";
 
 type PaymentRow = {
   id: string;
@@ -27,7 +27,7 @@ type ConsoleData = {
   message: string;
 };
 
-const shell: React.CSSProperties = { minHeight: "100vh", background: "#061722", color: "#F4F8FA", padding: "28px 16px 56px" };
+const shell: CSSProperties = { minHeight: "100vh", background: "#061722", color: "#F4F8FA", padding: "28px 16px 56px" };
 const panel: React.CSSProperties = { width: "100%", maxWidth: 920, margin: "0 auto", border: "1px solid #244451", borderRadius: 22, background: "#0D2633", padding: 22 };
 const field: React.CSSProperties = { width: "100%", boxSizing: "border-box", background: "#071A24", color: "#F4F8FA", border: "1px solid #31515E", borderRadius: 12, padding: "14px 13px", fontSize: 15, outlineOffset: 2 };
 const label: React.CSSProperties = { display: "block", fontSize: 13, fontWeight: 750, color: "#C5D5DC", marginBottom: 8 };
