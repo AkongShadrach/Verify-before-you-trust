@@ -25,6 +25,7 @@ type ConsoleData = {
   developerTestWallet: { address: string; paymentId: string; txid: string } | null;
   payments: PaymentRow[];
   message: string;
+  subscribers: { piUid: string; username: string | null; planKey: string; expiresAt: string | null }[];
 };
 
 const shell: CSSProperties = { minHeight: "100vh", background: "#061722", color: "#F4F8FA", padding: "28px 16px 56px" };
@@ -48,6 +49,7 @@ export default function A2UPaymentsAdminPage() {
   const [memo, setMemo] = useState("CybaKong Testnet wallet qualification");
   const [recipientConsent, setRecipientConsent] = useState(false);
   const [confirmed, setConfirmed] = useState(false);
+  const [prepared, setPrepared] = useState<{ ledgerId: string; recipientPiUid: string; recipientWalletAddress: string; paymentId: string; memo: string } | null>(null);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -66,47 +68,72 @@ export default function A2UPaymentsAdminPage() {
 
   useEffect(() => { void load(); }, [load]);
 
-  async function sendPayment(event: FormEvent<HTMLFormElement>) {
+  async function preparePayment(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setError("");
-    setNotice("");
+    setError(""); setNotice(""); setPrepared(null);
     if (!recipientConsent) { setError("Confirm that the recipient explicitly agreed to receive this Test-Pi payment."); return; }
-    if (!confirmed) { setError("Review the recipient and amount, then confirm the payment."); return; }
     setBusy(true);
     try {
       const response = await fetch("/api/pi/a2u/admin-payments", {
-        method: "POST",
-        credentials: "same-origin",
-        cache: "no-store",
+        method: "POST", credentials: "same-origin", cache: "no-store",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          recipientPiUid,
-          recipientWalletAddress,
-          amount: Number(amount),
-          memo,
-          recipientConsent,
-        }),
+        body: JSON.stringify({ action: "prepare", recipientPiUid, memo, recipientConsent }),
       });
       const result = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error(result.error || "The A2U payment could not be completed.");
+      if (!response.ok) throw new Error(result.error || "Pi could not prepare this payment.");
+      setPrepared({ ledgerId: result.ledgerId, recipientPiUid: result.recipientPiUid, recipientWalletAddress: result.recipientWalletAddress, paymentId: result.paymentId, memo: result.memo });
+      setConfirmed(false);
+      setNotice("Pi resolved the recipient wallet. Review the details below; no blockchain transfer has been submitted.");
+      await load();
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "Payment preparation failed.");
+      await load();
+    } finally { setBusy(false); }
+  }
+
+  async function confirmPreparedPayment() {
+    if (!prepared || !confirmed) return;
+    setBusy(true); setError(""); setNotice("");
+    try {
+      const response = await fetch("/api/pi/a2u/admin-payments", {
+        method: "POST", credentials: "same-origin", cache: "no-store",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "confirm", ledgerId: prepared.ledgerId, recipientConsent: true }),
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(result.error || "Payment confirmation failed.");
       if (result.completed) {
         setNotice("Payment completed and verified by Pi. The recipient wallet has been recorded.");
-        setRecipientPiUid("");
-        setRecipientWalletAddress("");
-        setMemo("CybaKong Testnet wallet qualification");
-        setRecipientConsent(false);
-        setConfirmed(false);
-        await load();
+        setPrepared(null); setRecipientPiUid(""); setRecipientWalletAddress("");
+        setRecipientConsent(false); setConfirmed(false);
       } else {
-        setNotice(result.message || "Pi has accepted the request. Do not retry until its status has been reconciled.");
-        await load();
+        setNotice(result.message || "The transaction was submitted. Do not retry; refresh the audit trail for reconciliation.");
+        setPrepared(null);
       }
-    } catch (cause) {
-      setError(cause instanceof Error ? cause.message : "The A2U payment could not be completed.");
       await load();
-    } finally {
-      setBusy(false);
-    }
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "Payment confirmation failed. Do not retry until reconciled.");
+      await load();
+    } finally { setBusy(false); }
+  }
+
+  async function cancelPreparedPayment() {
+    if (!prepared) return;
+    setBusy(true); setError(""); setNotice("");
+    try {
+      const response = await fetch("/api/pi/a2u/admin-payments", {
+        method: "POST", credentials: "same-origin", cache: "no-store",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "cancel", ledgerId: prepared.ledgerId, recipientConsent: true }),
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(result.error || "Pi could not cancel the prepared payment.");
+      setPrepared(null); setConfirmed(false);
+      setNotice("Prepared payment cancelled. No blockchain transfer was submitted.");
+      await load();
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "Cancellation could not be confirmed.");
+    } finally { setBusy(false); }
   }
 
   return (
@@ -145,21 +172,23 @@ export default function A2UPaymentsAdminPage() {
             <p style={{ ...muted, margin: 0 }}>Only the Pi account configured as PI_A2U_TEST_UID can use this console. The app wallet seed and Pi API key remain on the server. This qualification console is locked to 0.01 Test-Pi per recipient.</p>
           </div>
 
-          <form onSubmit={sendPayment} style={{ display: "grid", gap: 15, marginTop: 25 }}>
+          <form onSubmit={preparePayment} style={{ display: "grid", gap: 15, marginTop: 25 }}>
             <h2 style={{ color: "#F4F8FA", fontSize: 20, margin: 0 }}>Prepare a recipient payment</h2>
             <label>
-              <span style={label}>Recipient Pi UID</span>
-              <input autoComplete="off" value={recipientPiUid} onChange={e => setRecipientPiUid(e.target.value.trim())} placeholder="Paste the recipient's Pi UID" style={field} required maxLength={128}/>
-              <small style={muted}>A2U is addressed by Pi UID. A wallet address alone is not sufficient for the Pi A2U API.</small>
+              <span style={label}>Select an active Premium subscriber</span>
+              <select value={recipientPiUid} onChange={e => setRecipientPiUid(e.target.value)} style={field}>
+                <option value="">Choose a subscriber or enter a UID below</option>
+                {(data.subscribers || []).map(sub => <option key={sub.piUid} value={sub.piUid}>{sub.username || "Pi Pioneer"} · {sub.planKey.replace("premium_", "")}</option>)}
+              </select>
             </label>
             <label>
-              <span style={label}>Recipient Testnet wallet address</span>
-              <input autoComplete="off" value={recipientWalletAddress} onChange={e => setRecipientWalletAddress(e.target.value.trim().toUpperCase())} placeholder="G… (56-character public address)" style={field} required maxLength={56}/>
-              <small style={muted}>The Pi payment response must resolve to this exact address before the server submits the transaction.</small>
+              <span style={label}>Recipient Pi UID</span>
+              <input autoComplete="off" value={recipientPiUid} onChange={e => setRecipientPiUid(e.target.value.trim())} placeholder="Select above or paste a Pi UID" style={field} required maxLength={128}/>
+              <small style={muted}>Pi resolves the current Testnet wallet address from this UID when the payment is prepared.</small>
             </label>
             <label>
               <span style={label}>Amount (Test-Pi)</span>
-              <input type="number" min="0.01" max="0.01" step="0.01" value={amount} onChange={e => setAmount(e.target.value)} style={field} required/>
+              <input value="0.01" readOnly style={{ ...field, opacity: .8 }}/>
               <small style={muted}>Fixed at 0.01 Test-Pi for the five-unique-wallet qualification run.</small>
             </label>
             <label>
@@ -168,17 +197,26 @@ export default function A2UPaymentsAdminPage() {
             </label>
             <label style={{ display: "flex", alignItems: "flex-start", gap: 10, color: "#C5D5DC", fontSize: 13, lineHeight: 1.5 }}>
               <input type="checkbox" checked={recipientConsent} onChange={e => setRecipientConsent(e.target.checked)} style={{ marginTop: 3, width: 18, height: 18, flexShrink: 0 }}/>
-              I confirm the recipient knowingly provided this Pi UID and Testnet wallet address and explicitly agreed to receive 0.01 Test-Pi.
+              I confirm the recipient knowingly provided their Pi UID and agreed to receive 0.01 Test-Pi.
             </label>
-            <label style={{ display: "flex", alignItems: "flex-start", gap: 10, color: "#C5D5DC", fontSize: 13, lineHeight: 1.5 }}>
-              <input type="checkbox" checked={confirmed} onChange={e => setConfirmed(e.target.checked)} style={{ marginTop: 3, width: 18, height: 18, flexShrink: 0 }}/>
-              I have checked the recipient UID, wallet address and amount. I understand that a confirmed blockchain transfer cannot be reversed.
-            </label>
+            {prepared && <div style={{ background: "#102F3B", border: "1px solid #65D3C7", borderRadius: 12, padding: 15, display: "grid", gap: 8 }}>
+              <strong style={{ color: "#F4F8FA" }}>Recipient resolved by Pi — review before sending</strong>
+              <span style={muted}>Pi UID</span><code style={{ color: "#E7F8F5", overflowWrap: "anywhere" }}>{prepared.recipientPiUid}</code>
+              <span style={muted}>Current Testnet wallet address</span><code style={{ color: "#E7F8F5", overflowWrap: "anywhere" }}>{prepared.recipientWalletAddress}</code>
+              <span style={muted}>Amount: 0.01 Test-Pi</span>
+              <small style={muted}>A pending payment has been prepared with Pi. No blockchain transfer has been submitted yet.</small>
+              <label style={{ display: "flex", alignItems: "flex-start", gap: 10, color: "#E7F8F5", fontSize: 13, lineHeight: 1.5 }}>
+                <input type="checkbox" checked={confirmed} onChange={e => setConfirmed(e.target.checked)} style={{ marginTop: 3, width: 18, height: 18, flexShrink: 0 }}/>
+                I have verified this exact wallet address and authorize sending 0.01 Test-Pi. I understand the transfer cannot be reversed.
+              </label>
+              <button type="button" onClick={() => void confirmPreparedPayment()} disabled={busy || !confirmed} style={{ border: 0, borderRadius: 12, padding: "15px", background: "#65D3C7", color: "#06202B", fontWeight: 850, opacity: busy || !confirmed ? .6 : 1 }}>Confirm and send 0.01 Test-Pi</button>
+              <button type="button" onClick={() => void cancelPreparedPayment()} disabled={busy} style={{ border: "1px solid #78939D", borderRadius: 12, padding: "12px", background: "transparent", color: "#D8E6EB" }}>Cancel prepared payment</button>
+            </div>}
             {error && <div role="alert" style={{ border: "1px solid #8D5151", background: "#321E25", color: "#F3C4C4", padding: 13, borderRadius: 10 }}>{error}</div>}
             {notice && <div role="status" style={{ border: "1px solid #347C70", background: "#10352F", color: "#B8F1E5", padding: 13, borderRadius: 10 }}>{notice}</div>}
-            <button type="submit" disabled={busy || loading || !recipientConsent || !confirmed} style={{ border: 0, borderRadius: 13, padding: "17px 18px", background: busy ? "#397F79" : "#65D3C7", color: "#06202B", fontWeight: 850, fontSize: 16, cursor: busy ? "wait" : "pointer", opacity: busy || !recipientConsent || !confirmed ? .65 : 1 }}>
-              <span style={{ display: "inline-flex", gap: 9, alignItems: "center" }}><Send size={18}/>{busy ? "Processing and verifying…" : "Send 0.01 Test-Pi"}</span>
-            </button>
+            {!prepared && <button type="submit" disabled={busy || loading || !recipientConsent || !recipientPiUid} style={{ border: 0, borderRadius: 13, padding: "17px 18px", background: "#65D3C7", color: "#06202B", fontWeight: 850, fontSize: 16, cursor: busy ? "wait" : "pointer", opacity: busy || !recipientConsent || !recipientPiUid ? .65 : 1 }}>
+              <span style={{ display: "inline-flex", gap: 9, alignItems: "center" }}><Send size={18}/>{busy ? "Resolving recipient…" : "Resolve wallet and prepare payment"}</span>
+            </button>}
           </form>
 
           <section style={{ marginTop: 32 }}>
