@@ -223,7 +223,7 @@ export async function POST(request: NextRequest) {
       return reply({
         error: cancellation === "cancellation_unconfirmed"
           ? "Pi created a pending payment but the app could not confirm its cancellation. Do not retry; the app wallet may need payment reconciliation."
-          : `Wallet preparation failed during ${prepareStage.replaceAll("_", " ")}. No blockchain transfer was submitted.`,
+          : `Wallet preparation failed during ${prepareStage.replaceAll("_", " ")}: ${detail.slice(0, 240)}. No blockchain transfer was submitted.`,
         diagnostic: prepareStage,
         pendingPaymentMayNeedReconciliation: cancellation === "cancellation_unconfirmed",
       }, 503);
