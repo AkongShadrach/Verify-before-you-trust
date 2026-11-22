@@ -169,7 +169,58 @@ export async function POST(request: NextRequest) {
   let input: { action?: unknown; recipientPiUid?: unknown; ledgerId?: unknown; memo?: unknown; recipientConsent?: unknown };
   try { input = await request.json(); } catch { return reply({ error: "A valid request is required." }, 400); }
   const action = input.action;
-  if (action !== "prepare" && action !== "confirm" && action !== "cancel") return reply({ error: "Choose prepare, confirm, or cancel." }, 400);
+  if (action === "notify_wallet_verification") {
+    try {
+      const { apiKey, db } = getServerConfig();
+      const [{ data: subscriptions, error: subscriptionsError }, { data: existingInvites, error: invitesError }] = await Promise.all([
+        db.from("cybakong_pi_subscriptions").select("pi_uid,expires_at").eq("status", "active").limit(100),
+        db.from("cybakong_pi_notifications").select("pi_uid").eq("type", "wallet_verification_invitation").limit(100),
+      ]);
+      if (subscriptionsError || invitesError) return reply({ error: "Could not load the subscriber invitation list." }, 503);
+      const alreadyInvited = new Set((existingInvites ?? []).map((row: { pi_uid: string }) => row.pi_uid));
+      const recipients = [...new Set((subscriptions ?? [])
+        .filter((row: { pi_uid: string; expires_at: string | null }) =>
+          row.pi_uid && row.pi_uid !== session.uid && (!row.expires_at || new Date(row.expires_at).getTime() > Date.now()))
+        .map((row: { pi_uid: string }) => row.pi_uid))].filter(uid => !alreadyInvited.has(uid));
+      if (!recipients.length) return reply({ queued: 0, message: "All currently eligible subscribers have already been invited." });
+      if (recipients.length > 20) return reply({ error: "This initial Pi notification campaign is limited to 20 recipients. Request Pi approval before expanding it." }, 400);
+      const title = "Action Requested: Testnet Wallet Verification";
+      const body = "CybaKong is inviting you to a voluntary Pi Testnet wallet verification exercise. This helps identify your current Testnet receiving address for a 0.01 Test-Pi test transaction. It does not request your passphrase or private keys and does not authorize access to spend from your personal wallet. No Mainnet Pi will be deducted. Participation is optional. Tap to read the full explanation before deciding.";
+      const results: { uid: string; status: string }[] = [];
+      for (const uid of recipients) {
+        const { data: localNotice, error: insertError } = await db.from("cybakong_pi_notifications").insert({
+          pi_uid: uid, type: "wallet_verification_invitation", title, body,
+          data: { href: "/pi/dashboard/wallet-verification", campaign: "cybakong_testnet_wallet_verification_2026_11" },
+        }).select("id").single();
+        if (insertError || !localNotice) {
+          results.push({ uid, status: "local_record_failed" });
+          continue;
+        }
+        const response = await fetch("https://api.minepi.com/v2/in_app_notifications/notify", {
+          method: "POST",
+          headers: { Authorization: `Key ${apiKey}`, Accept: "application/json", "Content-Type": "application/json" },
+          body: JSON.stringify({ notifications: [{ title, body, user_uid: uid, subroute: "/pi/dashboard/wallet-verification" }] }),
+          cache: "no-store", signal: AbortSignal.timeout(12000),
+        });
+        const payload = await response.json().catch(() => ({})) as { delivered_notifications?: Array<{ id?: string; user_uid?: string }> ; error?: string };
+        const delivered = response.ok && (payload.delivered_notifications ?? []).some(item => item.user_uid === uid);
+        await db.from("cybakong_pi_notifications").update({
+          platform_delivery_status: delivered ? "sent" : response.ok ? "not_delivered" : "failed",
+          platform_delivery_id: delivered ? (payload.delivered_notifications ?? []).find(item => item.user_uid === uid)?.id ?? null : null,
+          platform_sent_at: delivered ? new Date().toISOString() : null,
+          platform_delivery_attempts: 1,
+          platform_last_error: delivered ? null : response.ok ? "Pi did not deliver; recipient may not have granted in-app notification consent." : `Pi notification API HTTP ${response.status}: ${payload.error ?? "delivery failed"}`,
+        }).eq("id", localNotice.id);
+        results.push({ uid, status: delivered ? "sent" : response.ok ? "not_delivered" : `failed_http_${response.status}` });
+        if (!response.ok && (response.status === 403 || response.status === 429)) break;
+      }
+      return reply({ queued: results.length, results, message: "Invitation campaign processed. Delivery is best-effort; users who have not enabled in-app notifications may not receive a Pi notification." });
+    } catch (cause) {
+      console.error("[CybaKong A2U admin] Wallet verification invitation failed:", cause instanceof Error ? cause.message : "unknown");
+      return reply({ error: "The wallet verification invitation campaign could not be completed." }, 503);
+    }
+  }
+  if (action !== "prepare" && action !== "confirm" && action !== "cancel") return reply({ error: "Choose prepare, confirm, cancel, or notify_wallet_verification." }, 400);
   if (input.recipientConsent !== true) return reply({ error: "Confirm that the recipient agreed to receive this Test-Pi payment." }, 400);
 
   let config: ReturnType<typeof getServerConfig>;
