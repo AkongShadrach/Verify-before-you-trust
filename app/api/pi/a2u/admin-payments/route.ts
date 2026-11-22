@@ -158,16 +158,20 @@ export async function POST(request: NextRequest) {
       return reply({ error: "This UID already has a payment reservation. Review its status before proceeding." }, 409);
     }
 
-    let paymentId: string;
+    let paymentId: string | null = null;
+    let prepareStage = "checking_incomplete_payments";
     try {
       const incomplete = await pi.getIncompleteServerPayments();
       if (incomplete.length > 0) return reply({ error: "The app wallet has an incomplete server payment. Reconcile it before preparing another payout." }, 409);
+      prepareStage = "creating_payment";
       paymentId = await pi.createPayment({
         amount: QUALIFICATION_AMOUNT, memo,
         metadata: { purpose: "five_unique_wallet_qualification", admin_pi_uid: session.uid, recipient_pi_uid: recipientUid },
         uid: recipientUid,
       });
+      prepareStage = "reading_created_payment";
       const payment = await pi.getPayment(paymentId);
+      prepareStage = "validating_recipient_wallet";
       const matches = payment.identifier === paymentId && payment.user_uid === recipientUid &&
         payment.direction === "app_to_user" && payment.network === "Pi Testnet" &&
         payment.amount === QUALIFICATION_AMOUNT && typeof payment.to_address === "string" &&
@@ -177,6 +181,7 @@ export async function POST(request: NextRequest) {
         await pi.cancelPayment(paymentId).catch(() => null);
         return reply({ error: "Pi did not return a valid Testnet recipient wallet for this UID. The unsubmitted payment was cancelled where possible." }, 409);
       }
+      prepareStage = "saving_payment_reservation";
       const payload = {
         admin_pi_uid: session.uid, recipient_pi_uid: recipientUid,
         recipient_wallet_address: payment.to_address, amount: QUALIFICATION_AMOUNT, memo,
@@ -205,8 +210,23 @@ export async function POST(request: NextRequest) {
       }
       return reply({ prepared: true, ledgerId, recipientPiUid: recipientUid, recipientWalletAddress: payment.to_address, amount: QUALIFICATION_AMOUNT, paymentId, memo });
     } catch (cause) {
-      console.error("[CybaKong A2U admin] Prepare failed:", cause instanceof Error ? cause.message : "unknown");
-      return reply({ error: "Pi could not prepare this recipient payment. No blockchain transfer was submitted." }, 503);
+      const detail = cause instanceof Error ? cause.message : "unknown";
+      let cancellation = "not_needed";
+      if (paymentId) {
+        try { await pi.cancelPayment(paymentId); cancellation = "cancelled"; }
+        catch { cancellation = "cancellation_unconfirmed"; }
+      }
+      console.error("[CybaKong A2U admin] Prepare failed:", {
+        stage: prepareStage, error: detail, paymentIdPresent: Boolean(paymentId), cancellation,
+        recipientUid,
+      });
+      return reply({
+        error: cancellation === "cancellation_unconfirmed"
+          ? "Pi created a pending payment but the app could not confirm its cancellation. Do not retry; the app wallet may need payment reconciliation."
+          : `Wallet preparation failed during ${prepareStage.replaceAll("_", " ")}. No blockchain transfer was submitted.`,
+        diagnostic: prepareStage,
+        pendingPaymentMayNeedReconciliation: cancellation === "cancellation_unconfirmed",
+      }, 503);
     }
   }
 
