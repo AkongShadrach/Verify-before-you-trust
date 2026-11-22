@@ -11,32 +11,21 @@ export default function WalletVerificationPage() {
 
   async function continueVerification() {
     if (!window.Pi) {
-      setMessage("Please open this page inside Pi Browser. The Pi authentication service is not available in this browser.");
+      setMessage("Please open this page inside Pi Browser. The Pi Sign-in service is not available in this browser.");
       return;
     }
     setBusy(true); setMessage(""); setSuccess(false);
     try {
-      const auth = await window.Pi.authenticate(
-        ["username", "payments", "wallet_address", "in_app_notifications"],
-        payment => console.info("Pi reported an incomplete payment during wallet verification.", payment),
-      );
-      // Diagnostic only: never send or trust the client-supplied wallet address.
-      // The backend remains authoritative and verifies the access token with /v2/me.
-      const sdkWalletAddressPresent = typeof auth?.user?.wallet_address === "string"
-        && /^G[A-Z2-7]{55}$/.test(auth.user.wallet_address);
-      if (!auth?.accessToken) throw new Error("Pi did not return an access token. No wallet permission was verified.");
-      const response = await fetch("/api/pi/wallet-verification", {
-        method: "POST", credentials: "same-origin", cache: "no-store",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ accessToken: auth.accessToken, sdkWalletAddressPresent }),
+      const clientId = process.env.NEXT_PUBLIC_PI_SIGN_IN_CLIENT_ID;
+      if (!clientId) throw new Error("Pi Sign-in is not configured for this deployment. Please contact the app administrator.");
+      const state = window.crypto.randomUUID();
+      window.sessionStorage.setItem("cybertrust_pi_oauth_state", state);
+      window.Pi.signIn({
+        clientId,
+        redirectUri: "https://verify-before-you-trust-pi.vercel.app/signin/callback",
+        scopes: ["username", "wallet_address"],
+        state,
       });
-      const result = await response.json().catch(() => ({}));
-      if (!response.ok) {
-        const detail = typeof result.diagnostic === "string" ? " " + result.diagnostic : "";
-        throw new Error((result.error || "Wallet verification could not be completed.") + detail);
-      }
-      setSuccess(true);
-      setMessage("Pi has confirmed wallet-address access for CybaKong. No payment has been made.");
     } catch (cause) {
       setMessage(cause instanceof Error ? cause.message : "Verification was not completed. You can safely leave this page.");
     } finally { setBusy(false); }
