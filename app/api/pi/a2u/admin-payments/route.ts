@@ -217,14 +217,21 @@ export async function POST(request: NextRequest) {
   if (rowError || !row) return reply({ error: "Prepared payment was not found." }, 404);
   if (row.status !== "created" || !row.pi_payment_id) return reply({ error: "This payment is no longer awaiting confirmation. Check the audit trail." }, 409);
 
+  const { data: claimed, error: claimError } = await db.from("cybakong_pi_a2u_admin_payments")
+    .update({ status: "initiating", updated_at: new Date().toISOString() })
+    .eq("id", row.id).eq("status", "created").select("id").maybeSingle();
+  if (claimError || !claimed) return reply({ error: "This prepared payment is already being processed or is no longer available. Refresh the audit trail." }, 409);
+
   if (action === "cancel") {
     try {
       await pi.cancelPayment(row.pi_payment_id);
       await db.from("cybakong_pi_a2u_admin_payments")
-        .update({ status: "cancelled", error_code: null, updated_at: new Date().toISOString() }).eq("id", row.id).eq("status", "created");
+        .update({ status: "cancelled", error_code: null, updated_at: new Date().toISOString() }).eq("id", row.id).eq("status", "initiating");
       return reply({ cancelled: true });
     } catch {
-      return reply({ error: "Pi could not confirm cancellation. Keep this payment reserved and refresh its status." }, 503);
+      await db.from("cybakong_pi_a2u_admin_payments")
+        .update({ status: "created", error_code: "CANCEL_NOT_CONFIRMED", updated_at: new Date().toISOString() }).eq("id", row.id).eq("status", "initiating");
+      return reply({ error: "Pi could not confirm cancellation. The payment remains reserved; refresh before proceeding." }, 503);
     }
   }
 
@@ -234,11 +241,17 @@ export async function POST(request: NextRequest) {
       payment.direction === "app_to_user" && payment.network === "Pi Testnet" &&
       payment.amount === QUALIFICATION_AMOUNT && payment.to_address === row.recipient_wallet_address &&
       payment.status?.cancelled !== true && payment.status?.user_cancelled !== true;
-    if (!matches) return reply({ error: "The prepared payment no longer matches its recorded recipient. No transfer was submitted." }, 409);
+    if (!matches) {
+      await db.from("cybakong_pi_a2u_admin_payments").update({ status: "created", error_code: "PREPARED_PAYMENT_MISMATCH", updated_at: new Date().toISOString() }).eq("id", row.id).eq("status", "initiating");
+      return reply({ error: "The prepared payment no longer matches its recorded recipient. No transfer was submitted." }, 409);
+    }
 
     const incomplete = await pi.getIncompleteServerPayments();
     const otherIncomplete = incomplete.filter((item: { identifier?: string }) => item.identifier !== row.pi_payment_id);
-    if (otherIncomplete.length > 0) return reply({ error: "Another incomplete server payment must be reconciled first. This prepared payment remains reserved." }, 409);
+    if (otherIncomplete.length > 0) {
+      await db.from("cybakong_pi_a2u_admin_payments").update({ status: "created", error_code: "OTHER_INCOMPLETE_PAYMENT", updated_at: new Date().toISOString() }).eq("id", row.id).eq("status", "initiating");
+      return reply({ error: "Another incomplete server payment must be reconciled first. This prepared payment remains reserved." }, 409);
+    }
 
     const txid = await pi.submitPayment(row.pi_payment_id);
     await db.from("cybakong_pi_a2u_admin_payments")
@@ -258,6 +271,7 @@ export async function POST(request: NextRequest) {
   } catch (cause) {
     const code = cause instanceof Error ? cause.message : "A2U_CONFIRM_ERROR";
     console.error("[CybaKong A2U admin] Confirm failed:", code);
+    if (!row.txid) await db.from("cybakong_pi_a2u_admin_payments").update({ status: "created", error_code: `confirm:${code}`.slice(0, 120), updated_at: new Date().toISOString() }).eq("id", row.id).eq("status", "initiating");
     return reply({ error: "The payment confirmation did not complete. Refresh the audit trail and do not retry if a transaction was submitted." }, 503);
   }
 }
