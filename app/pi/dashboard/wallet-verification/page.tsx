@@ -32,6 +32,12 @@ export default function WalletVerificationPage() {
         throw new Error("Pi did not return an authorization token. No payment was made.");
       }
 
+      // Inspect only whether the SDK supplied the scoped field. Never send
+      // the client-provided address to the backend or treat it as proof.
+      const sdkReturnedWalletAddress =
+        typeof auth.user?.wallet_address === "string" &&
+        /^G[A-Z2-7]{55}$/.test(auth.user.wallet_address);
+
       const response = await fetch("/api/pi/wallet-verification", {
         method: "POST",
         credentials: "same-origin",
@@ -42,7 +48,10 @@ export default function WalletVerificationPage() {
       const result = await response.json().catch(() => ({}));
       if (!response.ok || result.verified !== true) {
         const diagnostic = typeof result.diagnostic === "string" ? " " + result.diagnostic : "";
-        throw new Error((result.error || "Pi wallet verification could not be completed.") + diagnostic);
+        const sdkDiagnostic = sdkReturnedWalletAddress
+          ? " The Pi SDK returned a wallet address, but the server verification response did not include it."
+          : " The Pi SDK authentication response also did not include a wallet address.";
+        throw new Error((result.error || "Pi wallet verification could not be completed.") + diagnostic + sdkDiagnostic);
       }
 
       setSuccess(true);
