@@ -44,8 +44,6 @@ export default function A2UPaymentsAdminPage() {
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [recipientPiUid, setRecipientPiUid] = useState("");
-  const [recipientWalletAddress, setRecipientWalletAddress] = useState("");
-  const [amount, setAmount] = useState("0.01");
   const [memo, setMemo] = useState("CybaKong Testnet wallet qualification");
   const [recipientConsent, setRecipientConsent] = useState(false);
   const [confirmed, setConfirmed] = useState(false);
@@ -104,7 +102,7 @@ export default function A2UPaymentsAdminPage() {
       if (!response.ok) throw new Error(result.error || "Payment confirmation failed.");
       if (result.completed) {
         setNotice("Payment completed and verified by Pi. The recipient wallet has been recorded.");
-        setPrepared(null); setRecipientPiUid(""); setRecipientWalletAddress("");
+        setPrepared(null); setRecipientPiUid("");
         setRecipientConsent(false); setConfirmed(false);
       } else {
         setNotice(result.message || "The transaction was submitted. Do not retry; refresh the audit trail for reconciliation.");
