@@ -16,16 +16,37 @@ export default function WalletVerificationPage() {
     }
     setBusy(true); setMessage(""); setSuccess(false);
     try {
-      const clientId = process.env.NEXT_PUBLIC_PI_SIGN_IN_CLIENT_ID;
-      if (!clientId) throw new Error("Pi Sign-in is not configured for this deployment. Please contact the app administrator.");
-      const state = window.crypto.randomUUID();
-      window.sessionStorage.setItem("cybertrust_pi_oauth_state", state);
-      window.Pi.signIn({
-        clientId,
-        redirectUri: "https://verify-before-you-trust-pi.vercel.app/signin/callback",
-        scopes: ["username", "wallet_address"],
-        state,
+      if (typeof window.Pi.authenticate !== "function") {
+        throw new Error("The Pi App authentication function is not available. Please reload this page inside Pi Browser.");
+      }
+
+      // This page runs inside Pi Browser as a Pi App. Use the Pi Apps SDK
+      // authentication flow rather than the separate website OAuth flow.
+      const auth = await window.Pi.authenticate(
+        ["username", "wallet_address"],
+        (payment) => {
+          console.warn("Pi reported an incomplete payment during wallet verification.", payment);
+        },
+      );
+      if (!auth?.accessToken) {
+        throw new Error("Pi did not return an authorization token. No payment was made.");
+      }
+
+      const response = await fetch("/api/pi/wallet-verification", {
+        method: "POST",
+        credentials: "same-origin",
+        cache: "no-store",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ accessToken: auth.accessToken }),
       });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || result.verified !== true) {
+        const diagnostic = typeof result.diagnostic === "string" ? " " + result.diagnostic : "";
+        throw new Error((result.error || "Pi wallet verification could not be completed.") + diagnostic);
+      }
+
+      setSuccess(true);
+      setMessage("Pi confirmed your wallet address, and CybaKong saved your verification. No payment was made.");
     } catch (cause) {
       setMessage(cause instanceof Error ? cause.message : "Verification was not completed. You can safely leave this page.");
     } finally { setBusy(false); }
