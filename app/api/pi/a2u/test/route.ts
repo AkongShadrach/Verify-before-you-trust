@@ -17,6 +17,80 @@ function jsonError(message: string, status: number) {
   });
 }
 
+export async function GET(request: NextRequest) {
+  if (request.cookies.get(PI_SIGNED_OUT_COOKIE)?.value === "1") {
+    return jsonError("Please sign in with Pi.", 401);
+  }
+  const session = readPiSession(request.cookies.get(PI_SESSION_COOKIE)?.value);
+  if (!session) return jsonError("Please sign in with Pi.", 401);
+
+  const allowedUid = process.env.PI_A2U_TEST_UID;
+  if (!allowedUid || session.uid !== allowedUid) {
+    return jsonError("This diagnostic is restricted to the configured developer Pi account.", 403);
+  }
+  try {
+    if (getExpectedPiNetwork() !== "Pi Testnet") {
+      return jsonError("A2U diagnostics are restricted to Pi Testnet.", 403);
+    }
+  } catch {
+    return jsonError("Set PI_EXPECTED_NETWORK to Pi Testnet for this preview deployment.", 503);
+  }
+
+  const apiKey = process.env.PI_API_KEY;
+  const walletSeed = process.env.PI_APP_WALLET_PRIVATE_SEED;
+  const supabaseUrl = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const supabaseKey = process.env.SUPABASE_SECRET_KEY;
+  if (!apiKey || !walletSeed || !supabaseUrl || !supabaseKey) {
+    return jsonError("A2U server configuration is incomplete.", 503);
+  }
+
+  try {
+    // Constructor validates the seed's Stellar secret format. This GET route
+    // performs read-only checks only: it never creates or submits a payment.
+    const pi = new PiNetwork(apiKey, walletSeed);
+    const db = createClient(supabaseUrl, supabaseKey, {
+      auth: { autoRefreshToken: false, persistSession: false, detectSessionInUrl: false },
+    });
+    const { data: ledger, error: ledgerError } = await db
+      .from("cybakong_pi_a2u_payments")
+      .select("status, pi_payment_id, txid")
+      .eq("pi_uid", session.uid)
+      .eq("purpose", "integration_test")
+      .maybeSingle();
+    if (ledgerError) {
+      console.error("[CybaKong A2U] Read-only diagnostic database check failed:", ledgerError.message);
+      return jsonError("Supabase server credentials could not read the A2U test ledger.", 503);
+    }
+
+    const incomplete = await pi.getIncompleteServerPayments();
+    return NextResponse.json({
+      readOnly: true,
+      network: "Pi Testnet",
+      checks: {
+        piApiAuthentication: "passed",
+        walletSeedFormat: "passed",
+        supabaseServerAccess: "passed",
+      },
+      incompleteServerPaymentCount: incomplete.length,
+      reservation: ledger ? {
+        status: ledger.status,
+        hasPaymentId: Boolean(ledger.pi_payment_id),
+        hasTransactionId: Boolean(ledger.txid),
+      } : null,
+      message: incomplete.length > 0
+        ? "Pi reports an incomplete A2U payment. Reconcile it before any new payout."
+        : "Read-only checks passed. No incomplete A2U payments were reported by Pi.",
+    }, { headers: { "Cache-Control": "no-store" } });
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "A2U_DIAGNOSTIC_FAILED";
+    const safeMessage = message.includes("401")
+      ? "Pi rejected the Server API Key (HTTP 401). Confirm the Preview value matches this Testnet app's current Server API Key."
+      : message.slice(0, 180);
+    console.error("[CybaKong A2U] Read-only Pi diagnostic failed:", safeMessage);
+    return jsonError(safeMessage, 503);
+  }
+}
+
 export async function POST(request: NextRequest) {
   const origin = request.headers.get("origin");
   if (origin && origin !== request.nextUrl.origin) {
