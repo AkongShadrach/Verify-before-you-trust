@@ -62,7 +62,27 @@ export async function GET(request: NextRequest) {
       return jsonError("Supabase server credentials could not read the A2U test ledger.", 503);
     }
 
-    const incomplete = await pi.getIncompleteServerPayments();
+    // Call the documented read-only Platform API endpoint directly so the
+    // diagnostic preserves the HTTP status instead of the SDK masking it.
+    const piResponse = await fetch("https://api.minepi.com/v2/payments/incomplete_server_payments", {
+      method: "GET",
+      headers: { Authorization: `Key ${apiKey}`, Accept: "application/json" },
+      cache: "no-store",
+      signal: AbortSignal.timeout(15000),
+    });
+    if (!piResponse.ok) {
+      console.error("[CybaKong A2U] Read-only Pi API check rejected:", { httpStatus: piResponse.status });
+      return jsonError(
+        piResponse.status === 401
+          ? "Pi rejected the Server API Key (HTTP 401). Confirm the Preview value matches this Testnet app's current Server API Key."
+          : `Pi read-only API check failed with HTTP ${piResponse.status}.`,
+        503,
+      );
+    }
+    const piData = await piResponse.json() as { incomplete_server_payments?: unknown[] };
+    const incomplete = Array.isArray(piData.incomplete_server_payments)
+      ? piData.incomplete_server_payments
+      : [];
     return NextResponse.json({
       readOnly: true,
       network: "Pi Testnet",
