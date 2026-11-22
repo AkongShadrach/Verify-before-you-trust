@@ -20,14 +20,21 @@ export default function WalletVerificationPage() {
         ["username", "payments", "wallet_address", "in_app_notifications"],
         payment => console.info("Pi reported an incomplete payment during wallet verification.", payment),
       );
+      // Diagnostic only: never send or trust the client-supplied wallet address.
+      // The backend remains authoritative and verifies the access token with /v2/me.
+      const sdkWalletAddressPresent = typeof auth?.user?.wallet_address === "string"
+        && /^G[A-Z2-7]{55}$/.test(auth.user.wallet_address);
       if (!auth?.accessToken) throw new Error("Pi did not return an access token. No wallet permission was verified.");
       const response = await fetch("/api/pi/wallet-verification", {
         method: "POST", credentials: "same-origin", cache: "no-store",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ accessToken: auth.accessToken }),
+        body: JSON.stringify({ accessToken: auth.accessToken, sdkWalletAddressPresent }),
       });
       const result = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error(result.error || "Wallet verification could not be completed.");
+      if (!response.ok) {
+        const detail = typeof result.diagnostic === "string" ? " " + result.diagnostic : "";
+        throw new Error((result.error || "Wallet verification could not be completed.") + detail);
+      }
       setSuccess(true);
       setMessage("Pi has confirmed wallet-address access for CybaKong. No payment has been made.");
     } catch (cause) {
