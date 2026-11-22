@@ -37,6 +37,41 @@ function getAdminSession(request: NextRequest) {
   return session;
 }
 
+async function createA2UPaymentDirect(
+  apiKey: string,
+  payload: { amount: number; memo: string; metadata: Record<string, unknown>; uid: string },
+): Promise<string> {
+  const response = await fetch("https://api.minepi.com/v2/payments", {
+    method: "POST",
+    headers: {
+      Authorization: `Key ${apiKey}`,
+      "Content-Type": "application/json",
+      Accept: "application/json",
+    },
+    body: JSON.stringify({ payment: payload }),
+    cache: "no-store",
+    signal: AbortSignal.timeout(20000),
+  });
+  const responseText = await response.text();
+  let body: Record<string, unknown> = {};
+  try { body = responseText ? JSON.parse(responseText) as Record<string, unknown> : {}; }
+  catch { body = { raw: responseText.slice(0, 240) }; }
+  if (!response.ok) {
+    const detail = typeof body.error === "string" ? body.error
+      : typeof body.message === "string" ? body.message
+      : `Pi Platform API returned HTTP ${response.status}`;
+    throw new Error(`PI_CREATE_HTTP_${response.status}: ${detail}`);
+  }
+  const payment = body.payment && typeof body.payment === "object"
+    ? body.payment as Record<string, unknown>
+    : body;
+  const identifier = payment.identifier ?? payment.payment_id ?? payment.id;
+  if (typeof identifier !== "string" || !identifier) {
+    throw new Error("PI_CREATE_RESPONSE_MISSING_PAYMENT_IDENTIFIER");
+  }
+  return identifier;
+}
+
 function getServerConfig() {
   if (getExpectedPiNetwork() !== "Pi Testnet") throw new Error("TESTNET_ONLY");
   const apiKey = process.env.PI_API_KEY;
@@ -164,8 +199,9 @@ export async function POST(request: NextRequest) {
       const incomplete = await pi.getIncompleteServerPayments();
       if (incomplete.length > 0) return reply({ error: "The app wallet has an incomplete server payment. Reconcile it before preparing another payout." }, 409);
       prepareStage = "creating_payment";
-      paymentId = await pi.createPayment({
-        amount: QUALIFICATION_AMOUNT, memo,
+      paymentId = await createA2UPaymentDirect(apiKey, {
+        amount: QUALIFICATION_AMOUNT,
+        memo,
         metadata: { purpose: "five_unique_wallet_qualification", admin_pi_uid: session.uid, recipient_pi_uid: recipientUid },
         uid: recipientUid,
       });
