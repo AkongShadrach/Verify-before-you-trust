@@ -59,7 +59,7 @@ export default function PiSignInCallback() {
         }
         if (active) {
           setComplete(true);
-          setMessage("Pi confirmed wallet-address access for CybaKong. No payment has been made.");
+          setMessage("Pi confirmed wallet-address access and CybaKong saved your verification. No payment has been made.");
         }
       } catch (err) {
         if (active) {
