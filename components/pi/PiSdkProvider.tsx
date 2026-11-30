@@ -10,8 +10,9 @@ type AuthSession = { uid: string; username: string; expiresAt: number };
 declare global {
   interface Window {
     __cybakongPiSdkInitialized?: boolean;
+    __cybakongPiSdkInitPromise?: Promise<void>;
     Pi?: {
-      init: (config: { version: "2.0"; sandbox?: boolean }) => void;
+      init: (config: { version: "2.0"; sandbox?: boolean }) => Promise<void>;
       authenticate: (
         scopes: string[],
         onIncompletePaymentFound: (payment: unknown) => void
@@ -103,16 +104,21 @@ export default function PiSdkProvider() {
     void refreshSession();
   }, [refreshSession]);
 
-  function initializePiSdk() {
+  async function initializePiSdk() {
     try {
       if (!window.Pi) throw new Error("Pi SDK did not expose its browser interface.");
-      if (!window.__cybakongPiSdkInitialized) {
-        window.Pi.init({
+      if (!window.__cybakongPiSdkInitPromise) {
+        window.__cybakongPiSdkInitPromise = window.Pi.init({
           version: "2.0",
-          sandbox: process.env.NEXT_PUBLIC_PI_SANDBOX !== "false",
+          sandbox: process.env.NEXT_PUBLIC_PI_SANDBOX === "true",
+        }).then(() => {
+          window.__cybakongPiSdkInitialized = true;
+        }).catch((error) => {
+          window.__cybakongPiSdkInitPromise = undefined;
+          throw error;
         });
-        window.__cybakongPiSdkInitialized = true;
       }
+      await window.__cybakongPiSdkInitPromise;
       // Authentication and payments are separate Pi SDK capabilities.
       // A missing payment method must not disable the Sign in button.
       if (typeof window.Pi.authenticate !== "function") {
@@ -120,7 +126,8 @@ export default function PiSdkProvider() {
       }
       window.dispatchEvent(new Event("cybakong:pi-sdk-ready"));
       setStatus("ready");
-    } catch {
+    } catch (error) {
+      console.error("[CybaKong Pi SDK] Initialization failed:", error);
       setStatus("error");
     }
   }
@@ -136,13 +143,18 @@ export default function PiSdkProvider() {
       }
       // Retry SDK initialization from the explicit user action if its script
       // loaded but the ready callback did not update the provider state.
-      if (!window.__cybakongPiSdkInitialized) {
-        window.Pi.init({
+      if (!window.__cybakongPiSdkInitPromise) {
+        window.__cybakongPiSdkInitPromise = window.Pi.init({
           version: "2.0",
-          sandbox: process.env.NEXT_PUBLIC_PI_SANDBOX !== "false",
+          sandbox: process.env.NEXT_PUBLIC_PI_SANDBOX === "true",
+        }).then(() => {
+          window.__cybakongPiSdkInitialized = true;
+        }).catch((error) => {
+          window.__cybakongPiSdkInitPromise = undefined;
+          throw error;
         });
-        window.__cybakongPiSdkInitialized = true;
       }
+      await window.__cybakongPiSdkInitPromise;
       setStatus("ready");
       // This is the only user action that clears the local sign-out guard.
       window.localStorage.removeItem(SIGNED_OUT_KEY);
