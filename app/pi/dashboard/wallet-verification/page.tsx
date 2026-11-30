@@ -20,13 +20,20 @@ export default function WalletVerificationPage() {
         throw new Error("Pi Browser authentication is not ready. Reload this page inside Pi Browser and try again.");
       }
 
-      if (!window.__cybakongPiSdkInitialized) {
-        window.Pi.init({
+      // Pi.init is asynchronous. Share one initialization promise across
+      // the app so authentication never races SDK startup.
+      if (!window.__cybakongPiSdkInitPromise) {
+        window.__cybakongPiSdkInitPromise = window.Pi.init({
           version: "2.0",
-          sandbox: process.env.NEXT_PUBLIC_PI_SANDBOX !== "false",
+          sandbox: process.env.NEXT_PUBLIC_PI_SANDBOX === "true",
+        }).then(() => {
+          window.__cybakongPiSdkInitialized = true;
+        }).catch((error) => {
+          window.__cybakongPiSdkInitPromise = undefined;
+          throw error;
         });
-        window.__cybakongPiSdkInitialized = true;
       }
+      await window.__cybakongPiSdkInitPromise;
 
       setMessage("Please approve the wallet-address permission in Pi Browser. Keep this page open while Pi completes authorization.");
 
