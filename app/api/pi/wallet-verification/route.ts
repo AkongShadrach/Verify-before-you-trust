@@ -28,7 +28,7 @@ export async function POST(request: NextRequest) {
       cache: "no-store", signal: AbortSignal.timeout(10000),
     });
     if (!piResponse.ok) return fail(piResponse.status === 401 ? "Pi could not verify this authorization. Please try again." : "Pi identity verification is temporarily unavailable.", piResponse.status === 401 ? 401 : 502);
-    const user = await piResponse.json() as { uid?: unknown; username?: unknown; wallet_address?: unknown };
+    const user = await piResponse.json() as { app_id?: unknown; uid?: unknown; username?: unknown; wallet_address?: unknown };
     if (user.uid !== session.uid) return fail("The Pi account returned by Pi does not match your signed-in CybaKong account.", 403);
     if (typeof user.wallet_address !== "string" || !/^G[A-Z2-7]{55}$/.test(user.wallet_address)) {
       const sdkHadAddress = input.sdkWalletAddressPresent === true;
@@ -36,6 +36,7 @@ export async function POST(request: NextRequest) {
       console.warn("[CybaKong Wallet Verification] Wallet scope diagnostic:", {
         sdkWalletAddressPresent: sdkHadAddress,
         platformWalletAddressPresent: typeof user.wallet_address === "string",
+        platformAppId: typeof user.app_id === "string" ? user.app_id : null,
         platformResponseFields: returnedFields,
       });
       return NextResponse.json({
