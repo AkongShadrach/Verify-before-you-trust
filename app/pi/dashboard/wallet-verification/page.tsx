@@ -17,15 +17,7 @@ export default function WalletVerificationPage() {
       setMessage("Pi OAuth Client ID is not configured. Add NEXT_PUBLIC_PI_OAUTH_CLIENT_ID to the Vercel Preview environment, then manually redeploy.");
       return;
     }
-    if (!window.Pi || typeof window.Pi.signIn !== "function") {
-      setMessage("Pi Sign-In is not ready. Please reload this page inside Pi Browser and try again.");
-      return;
-    }
     try {
-      if (!window.__cybakongPiSdkInitialized) {
-        window.Pi.init({ version: "2.0", sandbox: process.env.NEXT_PUBLIC_PI_SANDBOX !== "false" });
-        window.__cybakongPiSdkInitialized = true;
-      }
       const bytes = new Uint8Array(32);
       window.crypto.getRandomValues(bytes);
       const state = Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
