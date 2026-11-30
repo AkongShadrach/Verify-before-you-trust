@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import Script from "next/script";
 
 type PiUser = { uid: string; username: string };
@@ -45,6 +45,7 @@ const SIGNED_OUT_KEY = "cybertrust_pi_explicitly_signed_out";
 
 export default function PiSdkProvider() {
   const router = useRouter();
+  const pathname = usePathname();
   const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
   const [session, setSession] = useState<AuthSession | null>(null);
   // Keep the public landing page covered until the existing session check decides
@@ -85,7 +86,9 @@ export default function PiSdkProvider() {
         } catch {
           // Fall back to the dashboard overview when storage is unavailable.
         }
-        router.replace(destination);
+        // The OAuth callback must process the returned access token before any
+        // authenticated-session redirect can navigate away from it.
+        if (pathname !== "/signin/callback") router.replace(destination);
       } else {
         setSession(null);
         setSessionCheckPending(false);
@@ -94,7 +97,7 @@ export default function PiSdkProvider() {
       setMessage("We could not check your CybaKong session. Please try again.");
       setSessionCheckPending(false);
     }
-  }, [router]);
+  }, [router, pathname]);
 
   useEffect(() => {
     void refreshSession();
