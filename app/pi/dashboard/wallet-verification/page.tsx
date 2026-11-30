@@ -43,7 +43,7 @@ export default function WalletVerificationPage() {
         credentials: "same-origin",
         cache: "no-store",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ accessToken: auth.accessToken }),
+        body: JSON.stringify({ accessToken: auth.accessToken, sdkWalletAddressPresent: sdkReturnedWalletAddress }),
       });
       const result = await response.json().catch(() => ({}));
       if (!response.ok || result.verified !== true) {
