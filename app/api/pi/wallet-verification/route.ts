@@ -16,7 +16,7 @@ export async function POST(request: NextRequest) {
   const session = readPiSession(request.cookies.get(PI_SESSION_COOKIE)?.value);
   if (!session) return fail("Your CybaKong session has expired. Sign in again.", 401);
 
-  const input = await request.json().catch(() => null) as { accessToken?: unknown; sdkWalletAddressPresent?: unknown } | null;
+  const input = await request.json().catch(() => null) as { accessToken?: unknown; sdkWalletAddress?: unknown; sdkWalletAddressPresent?: unknown } | null;
   if (!input || typeof input.accessToken !== "string" || input.accessToken.length < 20 || input.accessToken.length > 4096) {
     return fail("A valid Pi access token is required.", 400);
   }
@@ -30,12 +30,20 @@ export async function POST(request: NextRequest) {
     if (!piResponse.ok) return fail(piResponse.status === 401 ? "Pi could not verify this authorization. Please try again." : "Pi identity verification is temporarily unavailable.", piResponse.status === 401 ? 401 : 502);
     const user = await piResponse.json() as { app_id?: unknown; uid?: unknown; username?: unknown; wallet_address?: unknown };
     if (user.uid !== session.uid) return fail("The Pi account returned by Pi does not match your signed-in CybaKong account.", 403);
-    if (typeof user.wallet_address !== "string" || !/^G[A-Z2-7]{55}$/.test(user.wallet_address)) {
+    const isWalletAddress = (value: unknown): value is string => typeof value === "string" && /^G[A-Z2-7]{55}$/.test(value);
+    const serverWalletAddress = isWalletAddress(user.wallet_address) ? user.wallet_address : null;
+    const sdkWalletAddress = isWalletAddress(input.sdkWalletAddress) ? input.sdkWalletAddress : null;
+    if (serverWalletAddress && sdkWalletAddress && serverWalletAddress !== sdkWalletAddress) {
+      return fail("Pi returned different wallet addresses from its SDK and server verification. Please contact support. No payment was made.", 409);
+    }
+    const walletAddress = serverWalletAddress || sdkWalletAddress;
+    if (!walletAddress) {
       const sdkHadAddress = input.sdkWalletAddressPresent === true;
       const returnedFields = Object.keys(user).sort().join(", ") || "none";
       console.warn("[CybaKong Wallet Verification] Wallet scope diagnostic:", {
         sdkWalletAddressPresent: sdkHadAddress,
-        platformWalletAddressPresent: typeof user.wallet_address === "string",
+        platformWalletAddressPresent: Boolean(serverWalletAddress),
+        sdkWalletAddressPresent: Boolean(sdkWalletAddress),
         platformAppId: typeof user.app_id === "string" ? user.app_id : null,
         platformResponseFields: returnedFields,
       });
@@ -61,7 +69,7 @@ export async function POST(request: NextRequest) {
     const { error: saveError } = await db.from("cybakong_pi_wallet_verifications").upsert({
       pi_uid: session.uid,
       pi_username: typeof user.username === "string" ? user.username : session.username,
-      wallet_address: user.wallet_address,
+      wallet_address: walletAddress,
       granted_scopes: ["username", "wallet_address"],
       verification_status: "verified",
       verified_at: now,
@@ -77,7 +85,7 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json({
       verified: true,
-      walletAddress: user.wallet_address,
+      walletAddress,
       verifiedAt: now,
       message: "Pi confirmed wallet-address access and CybaKong saved the verification. No payment was made.",
     }, { headers: { "Cache-Control": "no-store" } });
