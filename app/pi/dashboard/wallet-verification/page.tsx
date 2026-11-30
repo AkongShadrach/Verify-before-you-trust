@@ -4,61 +4,53 @@ import { useState } from "react";
 import Link from "next/link";
 import { ShieldCheck, Wallet, ArrowLeft, CheckCircle2 } from "lucide-react";
 
+declare global {
+  interface Window {
+    Pi?: {
+      init: (config: { version: "2.0"; sandbox?: boolean }) => void;
+      signIn?: (options: { clientId: string; redirectUri: string; scopes?: string[]; state?: string }) => void;
+    };
+    __cybakongPiSdkInitialized?: boolean;
+  }
+}
+
 export default function WalletVerificationPage() {
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const [success, setSuccess] = useState(false);
 
-  async function continueVerification() {
-    if (!window.Pi) {
-      setMessage("Please open this page inside Pi Browser. The Pi Sign-in service is not available in this browser.");
+  function continueVerification() {
+    setMessage("");
+    setSuccess(false);
+    const clientId = process.env.NEXT_PUBLIC_PI_OAUTH_CLIENT_ID?.trim();
+    if (!clientId) {
+      setMessage("Pi OAuth Client ID is not configured. Add NEXT_PUBLIC_PI_OAUTH_CLIENT_ID to the Vercel Preview environment, then manually redeploy.");
       return;
     }
-    setBusy(true); setMessage(""); setSuccess(false);
+    if (!window.Pi || typeof window.Pi.signIn !== "function") {
+      setMessage("Pi Sign-In is not ready. Please reload this page inside Pi Browser and try again.");
+      return;
+    }
     try {
-      if (typeof window.Pi.authenticate !== "function") {
-        throw new Error("The Pi App authentication function is not available. Please reload this page inside Pi Browser.");
+      if (!window.__cybakongPiSdkInitialized) {
+        window.Pi.init({ version: "2.0", sandbox: process.env.NEXT_PUBLIC_PI_SANDBOX !== "false" });
+        window.__cybakongPiSdkInitialized = true;
       }
-
-      // This page runs inside Pi Browser as a Pi App. Use the Pi Apps SDK
-      // authentication flow rather than the separate website OAuth flow.
-      const auth = await window.Pi.authenticate(
-        ["username", "wallet_address"],
-        (payment) => {
-          console.warn("Pi reported an incomplete payment during wallet verification.", payment);
-        },
-      );
-      if (!auth?.accessToken) {
-        throw new Error("Pi did not return an authorization token. No payment was made.");
-      }
-
-      // Inspect only whether the SDK supplied the scoped field. Never send
-      // the client-provided address to the backend or treat it as proof.
-      const sdkReturnedWalletAddress =
-        typeof auth.user?.wallet_address === "string" &&
-        /^G[A-Z2-7]{55}$/.test(auth.user.wallet_address);
-
-      const response = await fetch("/api/pi/wallet-verification", {
-        method: "POST",
-        credentials: "same-origin",
-        cache: "no-store",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ accessToken: auth.accessToken, sdkWalletAddressPresent: sdkReturnedWalletAddress }),
+      const bytes = new Uint8Array(32);
+      window.crypto.getRandomValues(bytes);
+      const state = Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
+      window.sessionStorage.setItem("cybertrust_pi_oauth_state", state);
+      setBusy(true);
+      window.Pi.signIn({
+        clientId,
+        redirectUri: "https://verify-before-you-trust-pi.vercel.app/signin/callback",
+        scopes: ["username", "wallet_address"],
+        state,
       });
-      const result = await response.json().catch(() => ({}));
-      if (!response.ok || result.verified !== true) {
-        const diagnostic = typeof result.diagnostic === "string" ? " " + result.diagnostic : "";
-        const sdkDiagnostic = sdkReturnedWalletAddress
-          ? " The Pi SDK returned a wallet address, but the server verification response did not include it."
-          : " The Pi SDK authentication response also did not include a wallet address.";
-        throw new Error((result.error || "Pi wallet verification could not be completed.") + diagnostic + sdkDiagnostic);
-      }
-
-      setSuccess(true);
-      setMessage("Pi confirmed your wallet address, and CybaKong saved your verification. No payment was made.");
-    } catch (cause) {
-      setMessage(cause instanceof Error ? cause.message : "Verification was not completed. You can safely leave this page.");
-    } finally { setBusy(false); }
+    } catch (error) {
+      setBusy(false);
+      setMessage(error instanceof Error ? error.message : "Pi wallet authorization could not be started.");
+    }
   }
 
   return <main style={{ minHeight: "100vh", background: "#061722", color: "#F4F8FA", padding: "28px 16px 56px" }}>
