@@ -4,22 +4,6 @@ import { useState } from "react";
 import Link from "next/link";
 import { ShieldCheck, Wallet, ArrowLeft, CheckCircle2 } from "lucide-react";
 
-declare global {
-  interface Window {
-    Pi?: {
-      init: (config: { version: "2.0"; sandbox?: boolean }) => void;
-      authenticate: (
-        scopes: string[],
-        onIncompletePaymentFound: (payment: unknown) => void
-      ) => Promise<{
-        accessToken: string;
-        user: { uid: string; username: string; wallet_address?: string };
-      }>;
-    };
-    __cybakongPiSdkInitialized?: boolean;
-  }
-}
-
 export default function WalletVerificationPage() {
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
