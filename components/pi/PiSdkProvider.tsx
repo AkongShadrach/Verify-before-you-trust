@@ -123,11 +123,24 @@ export default function PiSdkProvider() {
   }
 
   async function signIn() {
-    if (!window.Pi || status !== "ready" || busy) return;
+    if (busy) return;
 
     setBusy(true);
     setMessage("");
     try {
+      if (!window.Pi || typeof window.Pi.authenticate !== "function") {
+        throw new Error("Pi sign-in is not available yet. Please wait a moment and try again inside Pi Browser.");
+      }
+      // Retry SDK initialization from the explicit user action if its script
+      // loaded but the ready callback did not update the provider state.
+      if (!window.__cybakongPiSdkInitialized) {
+        window.Pi.init({
+          version: "2.0",
+          sandbox: process.env.NEXT_PUBLIC_PI_SANDBOX !== "false",
+        });
+        window.__cybakongPiSdkInitialized = true;
+      }
+      setStatus("ready");
       // This is the only user action that clears the local sign-out guard.
       window.localStorage.removeItem(SIGNED_OUT_KEY);
       // Pi Apps authenticate users inside Pi Browser. OAuth Pi Sign-In is
@@ -283,7 +296,7 @@ export default function PiSdkProvider() {
           </div>
         ) : (
           <>
-            <button className="pi-signin-button" type="button" onClick={signIn} disabled={status !== "ready" || busy}>
+            <button className="pi-signin-button" type="button" onClick={signIn} disabled={busy} aria-busy={busy}>
               {busy ? "Verifying your Pi account…" : "Sign in with Pi"}
             </button>
             {message && <p className="pi-auth-message" role="status" aria-live="polite">{message}</p>}
