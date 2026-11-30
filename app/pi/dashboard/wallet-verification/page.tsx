@@ -4,38 +4,100 @@ import { useState } from "react";
 import Link from "next/link";
 import { ShieldCheck, Wallet, ArrowLeft, CheckCircle2 } from "lucide-react";
 
+declare global {
+  interface Window {
+    Pi?: {
+      init: (config: { version: "2.0"; sandbox?: boolean }) => void;
+      authenticate: (
+        scopes: string[],
+        onIncompletePaymentFound: (payment: unknown) => void
+      ) => Promise<{
+        accessToken: string;
+        user: { uid: string; username: string; wallet_address?: string };
+      }>;
+    };
+    __cybakongPiSdkInitialized?: boolean;
+  }
+}
+
 export default function WalletVerificationPage() {
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const [success, setSuccess] = useState(false);
 
-  function continueVerification() {
+  async function continueVerification() {
+    if (busy || success) return;
+    setBusy(true);
     setMessage("");
     setSuccess(false);
-    const clientId = process.env.NEXT_PUBLIC_PI_OAUTH_CLIENT_ID?.trim();
-    if (!clientId) {
-      setMessage("Pi OAuth Client ID is not configured. Add NEXT_PUBLIC_PI_OAUTH_CLIENT_ID to the Vercel Preview environment, then manually redeploy.");
-      return;
-    }
+
     try {
-      const bytes = new Uint8Array(32);
-      window.crypto.getRandomValues(bytes);
-      const state = Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
-      window.sessionStorage.setItem("cybertrust_pi_oauth_state", state);
-      setBusy(true);
-      // Use Pi's documented OAuth implicit-flow authorization endpoint
-      // directly. This avoids relying on the SDK helper to navigate correctly
-      // in embedded Pi Browser webviews.
-      const authorizeUrl = new URL("https://accounts.pinet.com/oauth/authorize");
-      authorizeUrl.searchParams.set("response_type", "token");
-      authorizeUrl.searchParams.set("client_id", clientId);
-      authorizeUrl.searchParams.set("redirect_uri", "https://verify-before-you-trust-pi.vercel.app/signin/callback");
-      authorizeUrl.searchParams.set("scope", "username wallet_address");
-      authorizeUrl.searchParams.set("state", state);
-      window.location.assign(authorizeUrl.toString());
+      if (!window.Pi || typeof window.Pi.authenticate !== "function") {
+        throw new Error("Pi Browser authentication is not ready. Reload this page inside Pi Browser and try again.");
+      }
+
+      if (!window.__cybakongPiSdkInitialized) {
+        window.Pi.init({
+          version: "2.0",
+          sandbox: process.env.NEXT_PUBLIC_PI_SANDBOX !== "false",
+        });
+        window.__cybakongPiSdkInitialized = true;
+      }
+
+      setMessage("Please approve the wallet-address permission in Pi Browser. Keep this page open while Pi completes authorization.");
+
+      // Use Pi Browser's native authentication prompt. Do not redirect to OAuth.
+      const auth = await Promise.race([
+        window.Pi.authenticate(
+          ["username", "wallet_address"],
+          (payment) => {
+            // Wallet verification does not initiate or complete payments.
+            console.info("[CybaKong Wallet Verification] Pi reported an incomplete payment callback.");
+          }
+        ),
+        new Promise<never>((_, reject) =>
+          window.setTimeout(() => reject(new Error(
+            "Pi's permission window did not return a response within 30 seconds. Please try again in Pi Browser."
+          )), 30000)
+        ),
+      ]);
+
+      if (!auth?.accessToken || !auth.user?.uid) {
+        throw new Error("Pi did not return a complete authentication response. Please try again.");
+      }
+
+      const sdkWalletAddress = typeof auth.user.wallet_address === "string"
+        ? auth.user.wallet_address
+        : "";
+
+      console.info("[CybaKong Wallet Verification] Native Pi authentication completed.", {
+        uidPresent: Boolean(auth.user.uid),
+        sdkWalletAddressPresent: Boolean(sdkWalletAddress),
+      });
+
+      const response = await fetch("/api/pi/wallet-verification", {
+        method: "POST",
+        credentials: "same-origin",
+        cache: "no-store",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          accessToken: auth.accessToken,
+          sdkWalletAddress,
+          sdkWalletAddressPresent: Boolean(sdkWalletAddress),
+        }),
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || !result.verified) {
+        const diagnostic = typeof result.diagnostic === "string" ? " " + result.diagnostic : "";
+        throw new Error((result.error || "Pi wallet verification could not be completed.") + diagnostic);
+      }
+
+      setSuccess(true);
+      setMessage("Pi confirmed wallet-address access and CybaKong saved your verification. No payment has been made.");
     } catch (error) {
+      setMessage(error instanceof Error ? error.message : "Wallet verification could not be completed. No payment was made.");
+    } finally {
       setBusy(false);
-      setMessage(error instanceof Error ? error.message : "Pi wallet authorization could not be started.");
     }
   }
 
@@ -59,7 +121,7 @@ export default function WalletVerificationPage() {
       <button type="button" onClick={() => void continueVerification()} disabled={busy || success} style={{ width: "100%", border: 0, borderRadius: 13, padding: 17, background: "#65D3C7", color: "#06202B", fontWeight: 850, fontSize: 16, opacity: busy || success ? .65 : 1 }}>
         {busy ? "Waiting for Pi permission…" : success ? "Wallet access verified" : "Continue to Pi permission screen"}
       </button>
-      {message && <div role="status" style={{ marginTop: 16, padding: 14, borderRadius: 12, background: success ? "#10352F" : "#321E25", border: `1px solid ${success ? "#347C70" : "#8D5151"}`, color: success ? "#B8F1E5" : "#F3C4C4", lineHeight: 1.6, display: "flex", gap: 9, alignItems: "flex-start" }}>{success && <CheckCircle2 size={20}/>}<span>{message}</span></div>}
+      {message && <div role="status" aria-live="polite" style={{ marginTop: 16, padding: 14, borderRadius: 12, background: success ? "#10352F" : "#321E25", border: `1px solid ${success ? "#347C70" : "#8D5151"}`, color: success ? "#B8F1E5" : "#F3C4C4", lineHeight: 1.6, display: "flex", gap: 9, alignItems: "flex-start" }}>{success && <CheckCircle2 size={20}/>}<span>{message}</span></div>}
       <p style={{ color: "#8FA8B3", fontSize: 12, textAlign: "center", marginTop: 22 }}>CybaKong will never ask for your Pi wallet passphrase or private key.</p>
     </section>
   </main>;
