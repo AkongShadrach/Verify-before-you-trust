@@ -1,7 +1,9 @@
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
   "git": {
     "deploymentEnabled": {
-      "feature/pi-network-integration": false
+      "feature/pi-network-integration": false,
+      "feature/pi-network-testnet": false
     }
   },
   "crons": [
