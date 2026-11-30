@@ -48,7 +48,7 @@ async function createA2UPaymentDirect(
       "Content-Type": "application/json",
       Accept: "application/json",
     },
-    body: JSON.stringify(payload),
+    body: JSON.stringify({ payment: payload }),
     cache: "no-store",
     signal: AbortSignal.timeout(20000),
   });
