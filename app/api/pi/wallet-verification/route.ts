@@ -41,7 +41,7 @@ export async function POST(request: NextRequest) {
       const sdkHadAddress = input.sdkWalletAddressPresent === true;
       const returnedFields = Object.keys(user).sort().join(", ") || "none";
       console.warn("[CybaKong Wallet Verification] Wallet scope diagnostic:", {
-        sdkWalletAddressPresent: sdkHadAddress,
+        sdkAddressPresenceFlagReported: sdkHadAddress,
         platformWalletAddressPresent: Boolean(serverWalletAddress),
         sdkWalletAddressPresent: Boolean(sdkWalletAddress),
         platformAppId: typeof user.app_id === "string" ? user.app_id : null,
