@@ -31,12 +31,16 @@ export default function WalletVerificationPage() {
       const state = Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
       window.sessionStorage.setItem("cybertrust_pi_oauth_state", state);
       setBusy(true);
-      window.Pi.signIn({
-        clientId,
-        redirectUri: "https://verify-before-you-trust-pi.vercel.app/signin/callback",
-        scopes: ["username", "wallet_address"],
-        state,
-      });
+      // Use Pi's documented OAuth implicit-flow authorization endpoint
+      // directly. This avoids relying on the SDK helper to navigate correctly
+      // in embedded Pi Browser webviews.
+      const authorizeUrl = new URL("https://accounts.pinet.com/oauth/authorize");
+      authorizeUrl.searchParams.set("response_type", "token");
+      authorizeUrl.searchParams.set("client_id", clientId);
+      authorizeUrl.searchParams.set("redirect_uri", "https://verify-before-you-trust-pi.vercel.app/signin/callback");
+      authorizeUrl.searchParams.set("scope", "username wallet_address");
+      authorizeUrl.searchParams.set("state", state);
+      window.location.assign(authorizeUrl.toString());
     } catch (error) {
       setBusy(false);
       setMessage(error instanceof Error ? error.message : "Pi wallet authorization could not be started.");
