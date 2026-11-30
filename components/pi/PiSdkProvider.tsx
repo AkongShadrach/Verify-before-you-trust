@@ -110,8 +110,10 @@ export default function PiSdkProvider() {
         });
         window.__cybakongPiSdkInitialized = true;
       }
-      if (typeof window.Pi.createPayment !== "function") {
-        throw new Error("Pi payment functions are not available.");
+      // Authentication and payments are separate Pi SDK capabilities.
+      // A missing payment method must not disable the Sign in button.
+      if (typeof window.Pi.authenticate !== "function") {
+        throw new Error("Pi authentication is not available.");
       }
       window.dispatchEvent(new Event("cybakong:pi-sdk-ready"));
       setStatus("ready");
