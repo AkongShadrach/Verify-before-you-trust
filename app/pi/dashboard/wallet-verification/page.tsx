@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ShieldCheck, Wallet, ArrowLeft } from "lucide-react";
+import { ShieldCheck, Wallet, ArrowLeft, CheckCircle2 } from "lucide-react";
 
 export default function WalletVerificationPage() {
   const [busy, setBusy] = useState(false);
