@@ -28,7 +28,16 @@ export async function POST(request: NextRequest) {
       cache: "no-store", signal: AbortSignal.timeout(10000),
     });
     if (!piResponse.ok) return fail(piResponse.status === 401 ? "Pi could not verify this authorization. Please try again." : "Pi identity verification is temporarily unavailable.", piResponse.status === 401 ? 401 : 502);
-    const user = await piResponse.json() as { app_id?: unknown; uid?: unknown; username?: unknown; wallet_address?: unknown };
+    const user = await piResponse.json() as {
+      app_id?: unknown;
+      uid?: unknown;
+      username?: unknown;
+      wallet_address?: unknown;
+      credentials?: {
+        scopes?: unknown;
+        valid_until?: { timestamp?: unknown; iso8601?: unknown };
+      };
+    };
     if (user.uid !== session.uid) return fail("The Pi account returned by Pi does not match your signed-in CybaKong account.", 403);
     const isWalletAddress = (value: unknown): value is string => typeof value === "string" && /^G[A-Z2-7]{55}$/.test(value);
     const serverWalletAddress = isWalletAddress(user.wallet_address) ? user.wallet_address : null;
@@ -40,11 +49,17 @@ export async function POST(request: NextRequest) {
     if (!walletAddress) {
       const sdkHadAddress = input.sdkWalletAddressPresent === true;
       const returnedFields = Object.keys(user).sort().join(", ") || "none";
+      const grantedScopes = Array.isArray(user.credentials?.scopes)
+        ? user.credentials.scopes.filter((scope): scope is string => typeof scope === "string")
+        : [];
       console.warn("[CybaKong Wallet Verification] Wallet scope diagnostic:", {
         sdkAddressPresenceFlagReported: sdkHadAddress,
         platformWalletAddressPresent: Boolean(serverWalletAddress),
         sdkWalletAddressPresent: Boolean(sdkWalletAddress),
         platformAppId: typeof user.app_id === "string" ? user.app_id : null,
+        walletAddressScopeGranted: grantedScopes.includes("wallet_address"),
+        grantedScopes,
+        credentialsPresent: Boolean(user.credentials),
         platformResponseFields: returnedFields,
       });
       return NextResponse.json({
