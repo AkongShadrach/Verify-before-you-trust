@@ -12,9 +12,6 @@ create table if not exists public.cybakong_identity_links (
   updated_at timestamptz not null default now()
 );
 
-create index if not exists cybakong_identity_links_pi_uid_idx
-  on public.cybakong_identity_links(pi_uid);
-
 alter table public.cybakong_identity_links enable row level security;
 
 -- A public user may inspect their own link, but only the trusted server may
