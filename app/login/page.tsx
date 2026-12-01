@@ -50,7 +50,12 @@ function LoginForm() {
 
   const [mode, setMode] = useState<"signin" | "signup">("signin");
   const [email, setEmail] = useState("");
+  const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
+  const isPublicCybaKong = typeof window !== "undefined" && (
+    window.location.hostname.endsWith(".vercel.app") ||
+    window.location.hostname === process.env.NEXT_PUBLIC_CYBAKONG_PUBLIC_HOST?.trim().toLowerCase()
+  );
   const [confirmPassword, setConfirmPassword] = useState("");
 
   const [showPassword, setShowPassword] = useState(false);
@@ -80,6 +85,7 @@ function LoginForm() {
     setError("");
     setPassword("");
     setConfirmPassword("");
+    setUsername("");
     setShowPassword(false);
     setShowConfirmPassword(false);
     setVerificationSent(false);
@@ -151,6 +157,12 @@ function LoginForm() {
     }
 
     if (mode === "signup") {
+      if (isPublicCybaKong && !/^[a-zA-Z0-9_]{3,20}$/.test(username.trim())) {
+        setError("Choose a username between 3 and 20 characters using only letters, numbers or underscores.");
+        setBusy(false);
+        return;
+      }
+
       if (!passwordIsStrong) {
         setError(
           "Please meet all of the password requirements before creating your account.",
@@ -184,6 +196,7 @@ function LoginForm() {
           password,
           options: {
             emailRedirectTo: `${window.location.origin}${getSafeNextPath()}`,
+            ...(isPublicCybaKong ? { data: { username: username.trim() } } : {}),
           },
         });
 
@@ -271,7 +284,7 @@ function LoginForm() {
             ✓
           </div>
 
-          <div className="eyebrow">SECURITY HUB</div>
+          <div className="eyebrow">{isPublicCybaKong ? "CYBAKONG" : "SECURITY HUB"}</div>
 
           <h1>Verification email sent</h1>
 
@@ -307,14 +320,32 @@ function LoginForm() {
         <h1>
           {mode === "signin"
             ? "Welcome back."
-            : "Create your Security Hub account."}
+            : isPublicCybaKong ? "Create your CybaKong account." : "Create your Security Hub account."}
         </h1>
 
         <p>
           {mode === "signin"
             ? "Sign in to access your saved security activity, assessments, simulations and protected tools."
-            : "Create a free account with your email and a strong password. Your Security Hub keeps your personal security activity connected to your account."}
+            : isPublicCybaKong ? "Choose a username and create your free CybaKong account with your email and a strong password." : "Create a free account with your email and a strong password. Your Security Hub keeps your personal security activity connected to your account."}
         </p>
+
+        {mode === "signup" && isPublicCybaKong && (
+          <label>
+            Username
+            <input
+              type="text"
+              value={username}
+              onChange={(e) => setUsername(e.target.value.replace(/[^a-zA-Z0-9_]/g, "").slice(0, 20))}
+              autoComplete="username"
+              minLength={3}
+              maxLength={20}
+              pattern="[A-Za-z0-9_]{3,20}"
+              placeholder="e.g. shadrach_dev"
+              required
+            />
+            <small>3–20 characters. Letters, numbers and underscores only.</small>
+          </label>
+        )}
 
         <label>
           Email
