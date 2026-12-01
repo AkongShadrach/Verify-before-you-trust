@@ -228,6 +228,15 @@ function LoginForm() {
          * Supabase may return a session immediately.
          */
         if (data.session) {
+          if (isPublicCybaKong) {
+            const sessionResponse = await fetch("/api/cybakong/session", {
+              method: "POST",
+              headers: { "x-cybakong-explicit-login": "1" },
+              credentials: "same-origin",
+              cache: "no-store",
+            });
+            if (!sessionResponse.ok) throw new Error("Your account was created, but CybaKong could not prepare your session. Please sign in again.");
+          }
           router.push(getSafeNextPath());
           router.refresh();
           return;
@@ -255,6 +264,19 @@ function LoginForm() {
 
       if (error) {
         throw error;
+      }
+
+      if (isPublicCybaKong) {
+        const sessionResponse = await fetch("/api/cybakong/session", {
+          method: "POST",
+          headers: { "x-cybakong-explicit-login": "1" },
+          credentials: "same-origin",
+          cache: "no-store",
+        });
+        if (!sessionResponse.ok) {
+          const sessionError = await sessionResponse.json().catch(() => ({}));
+          throw new Error(sessionError.error || "Your email was verified, but CybaKong could not prepare your session. Please try signing in again.");
+        }
       }
 
       router.push(getSafeNextPath());
