@@ -1,0 +1,60 @@
+import Link from "next/link";
+import { notFound, redirect } from "next/navigation";
+import { createSupabaseServerClient } from "@/lib/supabase-server";
+import { getAcademyModule, getAcademyLessonContent } from "@/lib/academy";
+import { ArrowLeft, CheckCircle2, LockKeyhole } from "lucide-react";
+
+export const dynamic = "force-dynamic";
+
+export default async function PublicAcademyModulePage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const module = getAcademyModule(slug);
+  if (!module) notFound();
+
+  const supabase = await createSupabaseServerClient();
+  const { data: { user }, error } = await supabase.auth.getUser();
+  if (error || !user) redirect(`/login?next=${encodeURIComponent(`/cybakong/academy/${slug}`)}`);
+
+  const { data: rows, error: progressError } = await supabase.from("cybakong_public_lesson_progress")
+    .select("lesson_id,status,module_slug").eq("user_id", user.id);
+  const progress = rows ?? [];
+  const moduleRows = progress.filter((row) => [module.slug, ...module.legacySlugs].includes(row.module_slug));
+  const otherModules = new Set(progress.filter((row) => row.module_slug !== module.slug && !module.legacySlugs.includes(row.module_slug)).map((row) => row.module_slug));
+  const hasAccess = moduleRows.length > 0 || otherModules.size === 0;
+  const completedCount = module.lessons.filter((lesson) => moduleRows.some((row) => row.lesson_id === lesson.id && row.status === "completed")).length;
+
+  return (
+    <main className="cybakong-academy-page">
+      <Link href="/cybakong/academy" className="cybakong-academy-back"><ArrowLeft size={16}/> All learning paths</Link>
+      <header className="cybakong-academy-heading">
+        <div className="eyebrow">MODULE {module.number} · CYBAKONG ACADEMY</div>
+        <h1>{module.title}</h1>
+        <p>{module.description}</p>
+      </header>
+      <section className="cybakong-academy-progress">
+        <span><strong>{completedCount}</strong> / 6 lessons completed</span>
+        <span><strong>{Math.round(completedCount / 6 * 100)}%</strong> module progress</span>
+      </section>
+      {progressError && <p role="status" className="cybakong-academy-premium">Your saved progress could not be loaded. Refresh to try again.</p>}
+      {!hasAccess && <aside className="cybakong-academy-premium">
+        <strong><LockKeyhole size={16} style={{display:"inline",verticalAlign:"middle"}}/> Free access includes one complete Academy module.</strong>
+        <p>Choose a lesson in your first module to begin. Other modules will require a Premium plan when public billing is introduced. Your progress remains saved.</p>
+      </aside>}
+      <div className="cybakong-academy-lesson-list">
+        {module.lessons.map((lesson) => {
+          const saved = moduleRows.find((row) => row.lesson_id === lesson.id);
+          const available = Boolean(lesson.title && getAcademyLessonContent(lesson.id));
+          const locked = !hasAccess || !available;
+          return <div className="cybakong-academy-lesson" key={lesson.id}>
+            <div>
+              <strong>{String(lesson.sequence).padStart(2,"0")}. {lesson.title || "Lesson content in preparation"}</strong>
+              <small>{lesson.id} · {available ? "Lesson content available" : "Content being prepared"}</small>
+            </div>
+            <span className="status">{saved?.status === "completed" ? "Completed" : saved ? "In progress" : locked ? "Locked" : "Start lesson"}</span>
+            {available && hasAccess && <Link href={`/cybakong/academy/${module.slug}/lessons/${lesson.id}`} aria-label={`Open ${lesson.title}`} className="cybakong-academy-back">Open →</Link>}
+          </div>;
+        })}
+      </div>
+    </main>
+  );
+}
