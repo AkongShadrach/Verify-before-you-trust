@@ -80,7 +80,9 @@ export async function proxy(request: NextRequest) {
 
   if (pathname === "/login" && !error && user) {
     const next = request.nextUrl.searchParams.get("next");
-    const destination = next && next.startsWith("/") && !next.startsWith("//") ? next : "/security-hub";
+    const destination = next && next.startsWith("/") && !next.startsWith("//")
+      ? next
+      : isCybaKongPublicHost ? "/pi/dashboard" : "/security-hub";
     return NextResponse.redirect(new URL(destination, request.url));
   }
 
