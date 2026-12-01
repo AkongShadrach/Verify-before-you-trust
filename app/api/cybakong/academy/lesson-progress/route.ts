@@ -123,43 +123,17 @@ export async function POST(request: NextRequest) {
       moduleRows.some((row) => row.lesson_id === item.id && row.status === "completed")
     );
 
-    let xpAwarded = 0;
-    if (moduleCompleted) {
-      const { data: event, error: xpError } = await client.from("cybakong_public_xp_events")
-        .insert({
-          user_id: user.id, source_type: "lesson", source_id: module.slug,
-          xp_delta: 25, idempotency_key: `academy-module-complete:${user.id}:${module.slug}`,
-          metadata: { moduleNumber: module.number, moduleTitle: module.title },
-        }).select("id").maybeSingle();
-      if (xpError && xpError.code !== "23505") throw xpError;
-      if (event) {
-        xpAwarded = 25;
-        const { data: current, error: progressReadError } = await client.from("cybakong_public_progress")
-          .select("total_xp,current_level,current_streak,longest_streak,last_activity_at")
-          .eq("user_id", user.id).single();
-        if (progressReadError) throw progressReadError;
-        const totalXp = (current.total_xp ?? 0) + 25;
-        const lastDay = current.last_activity_at ? new Date(current.last_activity_at).toISOString().slice(0, 10) : "";
-        const today = now.slice(0, 10);
-        const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
-        const streak = lastDay === today ? (current.current_streak ?? 0) : lastDay === yesterday ? (current.current_streak ?? 0) + 1 : 1;
-        const { error: progressUpdateError } = await client.from("cybakong_public_progress").update({
-          total_xp: totalXp, current_level: Math.floor(totalXp / 1000) + 1,
-          lessons_started: lessonsStarted, lessons_completed: lessonsCompleted,
-          current_streak: streak, longest_streak: Math.max(current.longest_streak ?? 0, streak),
-          last_activity_at: now, updated_at: now,
-        }).eq("user_id", user.id);
-        if (progressUpdateError) throw progressUpdateError;
-      }
-    }
-
-    if (!moduleCompleted || !xpAwarded) {
-      const { error: progressUpdateError } = await client.from("cybakong_public_progress").update({
-        lessons_started: lessonsStarted, lessons_completed: lessonsCompleted,
-        last_activity_at: now, updated_at: now,
-      }).eq("user_id", user.id);
-      if (progressUpdateError) throw progressUpdateError;
-    }
+    const { data: activityData, error: activityError } = await client.rpc("record_cybakong_public_learning_activity", {
+      p_user_id: user.id,
+      p_lessons_started: lessonsStarted,
+      p_lessons_completed: lessonsCompleted,
+      p_completed_module_slug: moduleCompleted ? module.slug : null,
+      p_module_number: moduleCompleted ? module.number : null,
+      p_module_title: moduleCompleted ? module.title : null,
+    });
+    if (activityError) throw activityError;
+    const activity = (activityData ?? {}) as Record<string, unknown>;
+    const xpAwarded = Number(activity.xpAwarded ?? 0);
 
     return json({
       success: true, completed: true, newlyCompleted: !alreadyCompleted,
