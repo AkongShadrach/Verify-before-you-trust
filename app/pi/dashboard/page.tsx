@@ -69,7 +69,8 @@ export default function CyberTrustDashboardPage() {
     try {
       const isPublicHost = window.location.hostname.endsWith(".vercel.app") ||
         window.location.hostname === process.env.NEXT_PUBLIC_CYBAKONG_PUBLIC_HOST?.trim().toLowerCase();
-      if (!isPublicHost) window.localStorage.setItem("cybertrust_pi_explicitly_signed_out", "1");
+      if (isPublicHost) window.localStorage.setItem("cybakong_public_explicitly_signed_out", "1");
+      else window.localStorage.setItem("cybertrust_pi_explicitly_signed_out", "1");
       const response = await fetch(isPublicHost ? "/api/cybakong/session" : "/api/pi/auth", {
         method: "DELETE",
         credentials: "same-origin",
@@ -85,6 +86,7 @@ export default function CyberTrustDashboardPage() {
       router.replace("/pi");
     } catch (error) {
       window.localStorage.removeItem("cybertrust_pi_explicitly_signed_out");
+      window.localStorage.removeItem("cybakong_public_explicitly_signed_out");
       setLoadError(error instanceof Error ? error.message : "Sign-out could not be completed. Please try again.");
     } finally {
       setSigningOut(false);
