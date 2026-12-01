@@ -181,7 +181,7 @@ function LoginForm() {
           email: cleanEmail,
           password,
           options: {
-            emailRedirectTo: `${window.location.origin}/security-hub`,
+            emailRedirectTo: `${window.location.origin}${getSafeNextPath()}`,
           },
         });
 
