@@ -50,10 +50,10 @@ export async function proxy(request: NextRequest) {
       (Boolean(configuredPublicHost) && requestHost === configuredPublicHost));
 
   if (isCybaKongPublicHost && pathname === "/") {
-    // Serve CybaKong at the root of its dedicated Vercel deployment host.
+    // Reuse the existing CybaKong landing page on the public deployment host.
     // The main verifybeforeyoutrust.com homepage remains untouched.
     const destination = request.nextUrl.clone();
-    destination.pathname = "/cybakong";
+    destination.pathname = "/pi";
     return NextResponse.rewrite(destination);
   }
 
