@@ -14,7 +14,7 @@ export default function PiWorkspaceAuth({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const [state, setState] = useState<GateState>("checking");
   const [retry, setRetry] = useState(0);
-  const isPublicHost = window.location.hostname.endsWith(".vercel.app") || window.location.hostname === process.env.NEXT_PUBLIC_CYBAKONG_PUBLIC_HOST?.trim().toLowerCase();
+  const isPublicHost = typeof window !== "undefined" && (window.location.hostname.endsWith(".vercel.app") || window.location.hostname === process.env.NEXT_PUBLIC_CYBAKONG_PUBLIC_HOST?.trim().toLowerCase());
 
   useEffect(() => {
     let active = true;
@@ -73,7 +73,7 @@ export default function PiWorkspaceAuth({ children }: { children: ReactNode }) {
         if (!data.authenticated || !data.user?.uid) {
           if (!active) return;
           setState("redirecting");
-          router.replace("/pi");
+          router.replace(isPublicHost ? "/login?next=" + encodeURIComponent(pathname + window.location.search) : "/pi");
           return;
         }
 
