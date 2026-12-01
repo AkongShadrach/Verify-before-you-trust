@@ -52,7 +52,7 @@ export default function PiSdkProvider({ isPublicHost }: { isPublicHost: boolean 
     // Respect the user's explicit logout on this device before attempting
     // session restoration; Pi SDK initialization must never sign in a user.
     try {
-      if (!isPublicHost && window.localStorage.getItem(SIGNED_OUT_KEY) === "1") {
+      if ((!isPublicHost && window.localStorage.getItem(SIGNED_OUT_KEY) === "1") || (isPublicHost && window.localStorage.getItem("cybakong_public_explicitly_signed_out") === "1")) {
         setSession(null);
         setSessionCheckPending(false);
         return;
@@ -62,16 +62,6 @@ export default function PiSdkProvider({ isPublicHost }: { isPublicHost: boolean 
     }
 
     try {
-      if (isPublicHost) {
-        const bootstrap = await fetch("/api/cybakong/session", {
-          method: "POST",
-          cache: "no-store",
-          credentials: "same-origin",
-        });
-        if (!bootstrap.ok && bootstrap.status !== 401) {
-          setMessage("We could not prepare your CybaKong account. Please try again.");
-        }
-      }
       const response = await fetch("/api/pi/auth", { method: "GET", cache: "no-store", credentials: "same-origin" });
       if (!response.ok) {
         setSessionCheckPending(false);
