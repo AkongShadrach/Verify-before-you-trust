@@ -94,11 +94,16 @@ export default async function Layout({
   const isCyberTrustPiHost =
     hostname === "verify-before-you-trust-pi.vercel.app" ||
     hostname === "pi.verifybeforeyoutrust.com";
+  const configuredPublicHost = process.env.CYBAKONG_PUBLIC_HOST?.trim().toLowerCase();
+  const isCybaKongPublicHost =
+    !isCyberTrustPiHost &&
+    (hostname.endsWith(".vercel.app") ||
+      (Boolean(configuredPublicHost) && hostname === configuredPublicHost));
 
   return (
     <html lang="en">
       <body>
-        {!isCyberTrustPiHost && (
+        {!isCyberTrustPiHost && !isCybaKongPublicHost && (
           <>
             <SecurityHubPreferencesSync />
             <SecurityAuthActivityTracker />
@@ -108,9 +113,9 @@ export default async function Layout({
           </>
         )}
         {children}
-        {!isCyberTrustPiHost && <BackToTop />}
-        {!isCyberTrustPiHost && <RouteAwareFooter />}
-        {!isCyberTrustPiHost && <Analytics />}
+        {!isCyberTrustPiHost && !isCybaKongPublicHost && <BackToTop />}
+        {!isCyberTrustPiHost && !isCybaKongPublicHost && <RouteAwareFooter />}
+        {!isCyberTrustPiHost && !isCybaKongPublicHost && <Analytics />}
       </body>
     </html>
   );
