@@ -103,7 +103,7 @@ export default async function CybaKongPublicDashboard() {
         <p>Build practical cybersecurity skills, test your decisions in realistic scenarios and track your progress as you learn.</p>
         <div className="cybakong-quick-links">
           <Link href="/cybakong/academy"><BookOpen size={17} /> Continue learning</Link>
-          <Link href="/simulations" className="secondary"><FlaskConical size={17} /> Explore simulations</Link>
+          <Link href="/cybakong/simulations" className="secondary"><FlaskConical size={17} /> Explore simulations</Link>
         </div>
         <div className="cybakong-level">
           <span><Zap size={16} /> Level {level}</span>
