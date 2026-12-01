@@ -57,6 +57,15 @@ export async function proxy(request: NextRequest) {
     return NextResponse.rewrite(destination);
   }
 
+  // The public CybaKong workspace uses its own email-auth session bootstrap
+  // and dashboard gate. Do not run the main-site protected-route middleware
+  // on this host: it would initialize a second Supabase client for every
+  // request (including /login) and can turn a missing project env setting
+  // into a platform-level 500 before the sign-in page can render.
+  if (isCybaKongPublicHost) {
+    return NextResponse.next();
+  }
+
   const requiresAuthentication = protectedRoutes.some((route) => pathname === route || pathname.startsWith(`${route}/`));
   const requiresRootAdmin = pathname === "/admin" || pathname.startsWith("/admin/");
 
