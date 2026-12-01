@@ -110,16 +110,15 @@ export async function POST(request: NextRequest) {
       if (!scenario || !Array.isArray(scenario.choices) || (input.choiceIndex as number) >= scenario.choices.length) {
         return json({ error: "That answer is not part of this scenario." }, 400);
       }
-      const metadata = attempt.metadata && typeof attempt.metadata === "object" ? attempt.metadata as Record<string, unknown> : {};
-      if (metadata.selectedChoiceIndex !== undefined) return json({ error: "An answer has already been recorded for this attempt." }, 409);
-      const correct = input.choiceIndex === scenario.best_choice_index;
-      const { error: saveError } = await client.from(ATTEMPTS).update({
-        metadata: { ...metadata, selectedChoiceIndex: input.choiceIndex, answerCorrect: correct },
-        updated_at: new Date().toISOString(),
-      }).eq("id", attempt.id).eq("user_id", user.id).eq("status", "in_progress");
+      const { data: answerData, error: saveError } = await client.rpc("record_cybakong_public_simulation_answer", {
+        p_user_id: user.id, p_attempt_id: attempt.id, p_choice_index: input.choiceIndex as number,
+      });
       if (saveError) throw saveError;
+      const savedAnswer = (answerData ?? {}) as Record<string, unknown>;
+      const correct = savedAnswer.selectedChoiceIndex === scenario.best_choice_index;
       return json({
         correct,
+        alreadyAnswered: Boolean(savedAnswer.alreadyAnswered),
         explanation: scenario.explanation,
         learningObjective: scenario.learning_objective,
         warningSigns: Array.isArray(scenario.warning_signs) ? scenario.warning_signs : [],
