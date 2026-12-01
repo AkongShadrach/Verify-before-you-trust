@@ -61,9 +61,34 @@ export default function WalletVerificationPage() {
         ? auth.user.wallet_address
         : "";
 
+      // Pi's Wallet module can expose the Pioneer-controlled migrated wallet
+      // public keys after authentication. These are public addresses only.
+      // Do not assume which network an address belongs to; Pi Wallet uses the
+      // same Pioneer wallet identity across its Mainnet/Testnet switch.
+      let sdkMigratedWalletAddresses: string[] = [];
+      let migratedWalletLookup: "available" | "unavailable" | "failed" = "unavailable";
+      try {
+        const walletModule = window.Pi?.Wallet;
+        if (walletModule && typeof walletModule.getUserMigratedWalletAddresses === "function") {
+          const migrated = await walletModule.getUserMigratedWalletAddresses();
+          sdkMigratedWalletAddresses = Array.isArray(migrated?.wallets)
+            ? [...new Set(migrated.wallets
+                .map((wallet) => wallet?.publicKey)
+                .filter((address): address is string => typeof address === "string"))]
+            : [];
+          migratedWalletLookup = "available";
+        }
+      } catch (walletError) {
+        migratedWalletLookup = "failed";
+        console.warn("[CybaKong Wallet Verification] Migrated wallet lookup failed:",
+          walletError instanceof Error ? walletError.message : "unknown");
+      }
+
       console.info("[CybaKong Wallet Verification] Native Pi authentication completed.", {
         uidPresent: Boolean(auth.user.uid),
         sdkWalletAddressPresent: Boolean(sdkWalletAddress),
+        migratedWalletLookup,
+        migratedWalletAddressCount: sdkMigratedWalletAddresses.length,
       });
 
       const response = await fetch("/api/pi/wallet-verification", {
@@ -75,6 +100,8 @@ export default function WalletVerificationPage() {
           accessToken: auth.accessToken,
           sdkWalletAddress,
           sdkWalletAddressPresent: Boolean(sdkWalletAddress),
+          sdkMigratedWalletAddresses,
+          migratedWalletLookup,
         }),
       });
       const result = await response.json().catch(() => ({}));
