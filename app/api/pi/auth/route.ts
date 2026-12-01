@@ -206,7 +206,7 @@ export async function GET(request: NextRequest) {
 
     const response = NextResponse.json({
       authenticated: true,
-      user: { uid: session.uid, username: session.username, expiresAt: session.exp },
+      user: { uid: session.uid, username: profile?.pi_username || session.username, expiresAt: session.exp },
       profile: profile ? {
         username: profile.pi_username,
         createdAt: profile.created_at,
