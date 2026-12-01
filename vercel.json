@@ -1,8 +1,6 @@
 {
   "git": {
-    "deploymentEnabled": {
-      "feature/pi-network-integration": false
-    }
+    "deploymentEnabled": false
   },
   "crons": [
     {
