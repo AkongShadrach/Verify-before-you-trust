@@ -20,30 +20,8 @@ export default function PiWorkspaceAuth({ children }: { children: ReactNode }) {
     let active = true;
 
     async function verifySession() {
-      if (isPublicHost) {
-        try {
-          const bootstrap = await fetch("/api/cybakong/session", {
-            method: "POST",
-            cache: "no-store",
-            credentials: "same-origin",
-            headers: { Accept: "application/json" },
-          });
-          if (!bootstrap.ok) {
-            if (!active) return;
-            setState("redirecting");
-            const next = pathname + window.location.search;
-            router.replace("/login?next=" + encodeURIComponent(next));
-            return;
-          }
-        } catch {
-          if (!active) return;
-          setState("error");
-          return;
-        }
-      }
-
       try {
-        if (!isPublicHost && window.localStorage.getItem(SIGNED_OUT_KEY) === "1") {
+        if ((!isPublicHost && window.localStorage.getItem(SIGNED_OUT_KEY) === "1") || (isPublicHost && window.localStorage.getItem("cybakong_public_explicitly_signed_out") === "1")) {
           if (!active) return;
           setState("redirecting");
           router.replace(isPublicHost ? "/login?next=" + encodeURIComponent(pathname + window.location.search) : "/pi");
