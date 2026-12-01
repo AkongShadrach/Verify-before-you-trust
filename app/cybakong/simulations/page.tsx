@@ -72,6 +72,7 @@ export default function PublicSimulationsPage() {
       });
       const data = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(data.error || "Could not record your answer.");
+      if (Number.isInteger(data.selectedChoiceIndex)) setSelected(data.selectedChoiceIndex);
       setFeedback(data);
     } catch (cause) { setError(cause instanceof Error ? cause.message : "Could not record your answer."); }
     finally { setSaving(false); }
