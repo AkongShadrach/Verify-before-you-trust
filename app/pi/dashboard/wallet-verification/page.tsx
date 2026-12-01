@@ -67,6 +67,7 @@ export default function WalletVerificationPage() {
       // same Pioneer wallet identity across its Mainnet/Testnet switch.
       let sdkMigratedWalletAddresses: string[] = [];
       let migratedWalletLookup: "available" | "unavailable" | "failed" = "unavailable";
+      let migratedWalletError = "";
       try {
         const walletModule = window.Pi?.Wallet;
         if (walletModule && typeof walletModule.getUserMigratedWalletAddresses === "function") {
@@ -80,8 +81,10 @@ export default function WalletVerificationPage() {
         }
       } catch (walletError) {
         migratedWalletLookup = "failed";
-        console.warn("[CybaKong Wallet Verification] Migrated wallet lookup failed:",
-          walletError instanceof Error ? walletError.message : "unknown");
+        migratedWalletError = walletError instanceof Error
+          ? `${walletError.name}: ${walletError.message}`.slice(0, 400)
+          : String(walletError).slice(0, 400);
+        console.warn("[CybaKong Wallet Verification] Migrated wallet lookup failed:", migratedWalletError);
       }
 
       console.info("[CybaKong Wallet Verification] Native Pi authentication completed.", {
@@ -102,6 +105,7 @@ export default function WalletVerificationPage() {
           sdkWalletAddressPresent: Boolean(sdkWalletAddress),
           sdkMigratedWalletAddresses,
           migratedWalletLookup,
+          migratedWalletError,
         }),
       });
       const result = await response.json().catch(() => ({}));
