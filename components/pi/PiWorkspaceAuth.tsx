@@ -14,16 +14,39 @@ export default function PiWorkspaceAuth({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const [state, setState] = useState<GateState>("checking");
   const [retry, setRetry] = useState(0);
+  const isPublicHost = window.location.hostname.endsWith(".vercel.app") || window.location.hostname === process.env.NEXT_PUBLIC_CYBAKONG_PUBLIC_HOST?.trim().toLowerCase();
 
   useEffect(() => {
     let active = true;
 
     async function verifySession() {
+      if (isPublicHost) {
+        try {
+          const bootstrap = await fetch("/api/cybakong/session", {
+            method: "POST",
+            cache: "no-store",
+            credentials: "same-origin",
+            headers: { Accept: "application/json" },
+          });
+          if (!bootstrap.ok) {
+            if (!active) return;
+            setState("redirecting");
+            const next = pathname + window.location.search;
+            router.replace("/login?next=" + encodeURIComponent(next));
+            return;
+          }
+        } catch {
+          if (!active) return;
+          setState("error");
+          return;
+        }
+      }
+
       try {
-        if (window.localStorage.getItem(SIGNED_OUT_KEY) === "1") {
+        if (!isPublicHost && window.localStorage.getItem(SIGNED_OUT_KEY) === "1") {
           if (!active) return;
           setState("redirecting");
-          router.replace("/pi");
+          router.replace(isPublicHost ? "/login?next=" + encodeURIComponent(pathname + window.location.search) : "/pi");
           return;
         }
       } catch {
@@ -70,7 +93,7 @@ export default function PiWorkspaceAuth({ children }: { children: ReactNode }) {
 
     void verifySession();
     return () => { active = false; };
-  }, [router, retry]);
+  }, [router, retry, isPublicHost, pathname]);
 
   // Remember the exact protected page so the Pi Browser can restore it if its
   // refresh control reopens the app at the registered entry URL.
