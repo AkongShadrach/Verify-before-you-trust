@@ -37,7 +37,7 @@ const STATE_KEY = "cybertrust_pi_oauth_state";
 const RETURN_PATH_KEY = "cybertrust_pi_return_path";
 const SIGNED_OUT_KEY = "cybertrust_pi_explicitly_signed_out";
 
-export default function PiSdkProvider() {
+export default function PiSdkProvider({ isPublicHost }: { isPublicHost: boolean }) {
   const router = useRouter();
   const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
   const [session, setSession] = useState<AuthSession | null>(null);
@@ -46,10 +46,6 @@ export default function PiSdkProvider() {
   const [sessionCheckPending, setSessionCheckPending] = useState(true);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
-  const isPublicHost = typeof window !== "undefined" && (
-    window.location.hostname.endsWith(".vercel.app") ||
-    window.location.hostname === process.env.NEXT_PUBLIC_CYBAKONG_PUBLIC_HOST?.trim().toLowerCase()
-  );
 
   const refreshSession = useCallback(async () => {
     // Pi Browser may retain an older HTTP-only cookie after a navigation.
