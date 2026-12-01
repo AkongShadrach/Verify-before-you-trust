@@ -103,7 +103,7 @@ export default async function PiHomePage() {
               <span className="ct-landing-lock"><LockKeyhole size={20} /></span>
               <div><strong>Start your CybaKong journey</strong><p>{isPublicHost ? "Sign in or create your account with your email address." : "Sign in securely with Pi Network inside Pi Browser."}</p></div>
             </div>
-            <PiSdkProvider />
+            <PiSdkProvider isPublicHost={isPublicHost} />
             <div className="ct-landing-secure-note"><ShieldCheck size={15} /> CybaKong will never ask for your wallet passphrase or private keys.</div>
           </div>
         </div>
