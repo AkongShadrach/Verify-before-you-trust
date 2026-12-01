@@ -20,6 +20,11 @@ declare global {
         accessToken: string;
         user: { uid: string; username: string; wallet_address?: string };
       }>;
+      Wallet?: {
+        getUserMigratedWalletAddresses?: () => Promise<{
+          wallets?: Array<{ publicKey?: string }>;
+        }>;
+      };
       signIn: (options: {
         clientId: string;
         redirectUri: string;
