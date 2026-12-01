@@ -70,8 +70,6 @@ export default function CyberTrustDashboardPage() {
       const isPublicHost = window.location.hostname.endsWith(".vercel.app") ||
         window.location.hostname === process.env.NEXT_PUBLIC_CYBAKONG_PUBLIC_HOST?.trim().toLowerCase();
       if (!isPublicHost) window.localStorage.setItem("cybertrust_pi_explicitly_signed_out", "1");
-      const isPublicHost = window.location.hostname.endsWith(".vercel.app") ||
-        window.location.hostname === process.env.NEXT_PUBLIC_CYBAKONG_PUBLIC_HOST?.trim().toLowerCase();
       const response = await fetch(isPublicHost ? "/api/cybakong/session" : "/api/pi/auth", {
         method: "DELETE",
         credentials: "same-origin",
