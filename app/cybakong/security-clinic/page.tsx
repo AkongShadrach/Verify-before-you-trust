@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import {useCallback,useEffect,useMemo,useState} from "react";
+import {useCallback,useEffect,useState} from "react";
 import {ArrowLeft,CheckCircle2,ShieldCheck,LockKeyhole,Building2,UserRound,History,LoaderCircle} from "lucide-react";
 type Question={id:string;title:string;prompt:string;why:string;recommendation:string;weight:number};
 type Domain={id:string;title:string;description:string;questions:Question[]};
