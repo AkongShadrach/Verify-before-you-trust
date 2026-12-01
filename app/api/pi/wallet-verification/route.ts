@@ -22,6 +22,7 @@ export async function POST(request: NextRequest) {
     sdkWalletAddressPresent?: unknown;
     sdkMigratedWalletAddresses?: unknown;
     migratedWalletLookup?: unknown;
+    migratedWalletError?: unknown;
   } | null;
   if (!input || typeof input.accessToken !== "string" || input.accessToken.length < 20 || input.accessToken.length > 4096) {
     return fail("A valid Pi access token is required.", 400);
@@ -76,6 +77,7 @@ export async function POST(request: NextRequest) {
         platformWalletAddressPresent: Boolean(serverWalletAddress),
         sdkWalletAddressPresent: Boolean(sdkWalletAddress),
         migratedWalletLookup: input.migratedWalletLookup === "available" || input.migratedWalletLookup === "failed" ? input.migratedWalletLookup : "unavailable",
+        migratedWalletError: typeof input.migratedWalletError === "string" ? input.migratedWalletError.slice(0, 400) : null,
         migratedWalletAddressCount: migratedWalletAddresses.length,
         platformAppId: typeof user.app_id === "string" ? user.app_id : null,
         walletAddressScopeGranted: grantedScopes.includes("wallet_address"),
@@ -88,7 +90,7 @@ export async function POST(request: NextRequest) {
         diagnostic: migratedWalletAddresses.length > 1
           ? "Pi returned multiple distinct migrated public keys, and neither authentication nor /me identified which one to use. No address was selected."
           : input.migratedWalletLookup === "failed"
-            ? "The Pi Wallet module lookup failed. The app could not retrieve migrated wallet public keys."
+            ? `The Pi Wallet module lookup failed. ${typeof input.migratedWalletError === "string" && input.migratedWalletError.trim() ? input.migratedWalletError.slice(0, 400) : "Pi did not provide an error message."}`
             : input.migratedWalletLookup === "unavailable"
               ? "This Pi SDK session does not expose getUserMigratedWalletAddresses()."
               : sdkHadAddress
