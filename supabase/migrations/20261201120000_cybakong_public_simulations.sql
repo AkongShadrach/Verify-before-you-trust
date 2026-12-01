@@ -125,3 +125,41 @@ revoke all on function public.start_cybakong_public_simulation(uuid, text, text)
 revoke all on function public.complete_cybakong_public_simulation(uuid, uuid, integer, integer) from public, anon, authenticated;
 grant execute on function public.start_cybakong_public_simulation(uuid, text, text) to service_role;
 grant execute on function public.complete_cybakong_public_simulation(uuid, uuid, integer, integer) to service_role;
+
+create or replace function public.record_cybakong_public_simulation_answer(
+  p_user_id uuid,
+  p_attempt_id uuid,
+  p_choice_index integer
+)
+returns jsonb
+language plpgsql
+security definer
+set search_path = ''
+as $function$
+declare
+  v_attempt public.cybakong_public_simulation_attempts%rowtype;
+  v_saved integer;
+begin
+  if p_user_id is null or p_attempt_id is null or p_choice_index < 0 then
+    raise exception 'Invalid public simulation answer input';
+  end if;
+  select * into v_attempt from public.cybakong_public_simulation_attempts
+   where id = p_attempt_id and user_id = p_user_id for update;
+  if not found then raise exception 'Simulation attempt not found'; end if;
+  if v_attempt.status <> 'in_progress' then raise exception 'Simulation attempt is not active'; end if;
+
+  if v_attempt.metadata ? 'selectedChoiceIndex' then
+    v_saved := (v_attempt.metadata ->> 'selectedChoiceIndex')::integer;
+    return jsonb_build_object('selectedChoiceIndex', v_saved, 'alreadyAnswered', true);
+  end if;
+
+  update public.cybakong_public_simulation_attempts
+     set metadata = metadata || jsonb_build_object('selectedChoiceIndex', p_choice_index),
+         updated_at = now()
+   where id = p_attempt_id and user_id = p_user_id;
+  return jsonb_build_object('selectedChoiceIndex', p_choice_index, 'alreadyAnswered', false);
+end;
+$function$;
+
+revoke all on function public.record_cybakong_public_simulation_answer(uuid, uuid, integer) from public, anon, authenticated;
+grant execute on function public.record_cybakong_public_simulation_answer(uuid, uuid, integer) to service_role;
