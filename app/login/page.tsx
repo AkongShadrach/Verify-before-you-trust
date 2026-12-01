@@ -69,7 +69,9 @@ function LoginForm() {
       return next;
     }
 
-    return "/security-hub";
+    const isPublicHost = window.location.hostname.endsWith(".vercel.app") ||
+      window.location.hostname === process.env.NEXT_PUBLIC_CYBAKONG_PUBLIC_HOST?.trim().toLowerCase();
+    return isPublicHost ? "/pi/dashboard" : "/security-hub";
   }
 
   function switchMode(nextMode: "signin" | "signup") {
