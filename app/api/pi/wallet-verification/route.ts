@@ -16,7 +16,13 @@ export async function POST(request: NextRequest) {
   const session = readPiSession(request.cookies.get(PI_SESSION_COOKIE)?.value);
   if (!session) return fail("Your CybaKong session has expired. Sign in again.", 401);
 
-  const input = await request.json().catch(() => null) as { accessToken?: unknown; sdkWalletAddress?: unknown; sdkWalletAddressPresent?: unknown } | null;
+  const input = await request.json().catch(() => null) as {
+    accessToken?: unknown;
+    sdkWalletAddress?: unknown;
+    sdkWalletAddressPresent?: unknown;
+    sdkMigratedWalletAddresses?: unknown;
+    migratedWalletLookup?: unknown;
+  } | null;
   if (!input || typeof input.accessToken !== "string" || input.accessToken.length < 20 || input.accessToken.length > 4096) {
     return fail("A valid Pi access token is required.", 400);
   }
@@ -42,10 +48,23 @@ export async function POST(request: NextRequest) {
     const isWalletAddress = (value: unknown): value is string => typeof value === "string" && /^G[A-Z2-7]{55}$/.test(value);
     const serverWalletAddress = isWalletAddress(user.wallet_address) ? user.wallet_address : null;
     const sdkWalletAddress = isWalletAddress(input.sdkWalletAddress) ? input.sdkWalletAddress : null;
+    const migratedWalletAddresses = Array.isArray(input.sdkMigratedWalletAddresses)
+      ? [...new Set(input.sdkMigratedWalletAddresses.filter(isWalletAddress))]
+      : [];
     if (serverWalletAddress && sdkWalletAddress && serverWalletAddress !== sdkWalletAddress) {
       return fail("Pi returned different wallet addresses from its SDK and server verification. Please contact support. No payment was made.", 409);
     }
-    const walletAddress = serverWalletAddress || sdkWalletAddress;
+    if (serverWalletAddress && migratedWalletAddresses.length > 0 && !migratedWalletAddresses.includes(serverWalletAddress)) {
+      return fail("Pi's server and Wallet module returned different public wallet addresses. No address was saved and no payment was made.", 409);
+    }
+    if (sdkWalletAddress && migratedWalletAddresses.length > 0 && !migratedWalletAddresses.includes(sdkWalletAddress)) {
+      return fail("Pi's authentication and Wallet module returned different public wallet addresses. No address was saved and no payment was made.", 409);
+    }
+    // The Pioneer uses one wallet identity while switching Pi Wallet between
+    // Mainnet and Testnet. If Pi returns multiple distinct migrated keys and
+    // neither /me nor authenticate identifies the matching key, do not guess.
+    const migratedWalletAddress = migratedWalletAddresses.length === 1 ? migratedWalletAddresses[0] : null;
+    const walletAddress = serverWalletAddress || sdkWalletAddress || migratedWalletAddress;
     if (!walletAddress) {
       const sdkHadAddress = input.sdkWalletAddressPresent === true;
       const returnedFields = Object.keys(user).sort().join(", ") || "none";
@@ -56,6 +75,8 @@ export async function POST(request: NextRequest) {
         sdkAddressPresenceFlagReported: sdkHadAddress,
         platformWalletAddressPresent: Boolean(serverWalletAddress),
         sdkWalletAddressPresent: Boolean(sdkWalletAddress),
+        migratedWalletLookup: input.migratedWalletLookup === "available" || input.migratedWalletLookup === "failed" ? input.migratedWalletLookup : "unavailable",
+        migratedWalletAddressCount: migratedWalletAddresses.length,
         platformAppId: typeof user.app_id === "string" ? user.app_id : null,
         walletAddressScopeGranted: grantedScopes.includes("wallet_address"),
         grantedScopes,
@@ -64,9 +85,15 @@ export async function POST(request: NextRequest) {
       });
       return NextResponse.json({
         error: "Pi verified your identity, but did not return a wallet address. No payment was made.",
-        diagnostic: sdkHadAddress
-          ? "The Pi SDK reported a wallet address, but Pi's server verification response did not include it. We need to investigate the Pi API response."
-          : "Neither the Pi SDK nor Pi's server verification response included a wallet address. The wallet_address permission may not be active for this app authorization.",
+        diagnostic: migratedWalletAddresses.length > 1
+          ? "Pi returned multiple distinct migrated public keys, and neither authentication nor /me identified which one to use. No address was selected."
+          : input.migratedWalletLookup === "failed"
+            ? "The Pi Wallet module lookup failed. The app could not retrieve migrated wallet public keys."
+            : input.migratedWalletLookup === "unavailable"
+              ? "This Pi SDK session does not expose getUserMigratedWalletAddresses()."
+              : sdkHadAddress
+                ? "The Pi SDK reported a wallet address, but Pi's server verification response did not include it. We need to investigate the Pi API response."
+                : "Neither the Pi SDK, migrated-wallet lookup, nor Pi's server verification response included a usable wallet address."
       }, { status: 403, headers: { "Cache-Control": "no-store" } });
     }
 
