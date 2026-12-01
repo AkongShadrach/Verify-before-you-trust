@@ -236,6 +236,7 @@ function LoginForm() {
               cache: "no-store",
             });
             if (!sessionResponse.ok) throw new Error("Your account was created, but CybaKong could not prepare your session. Please sign in again.");
+            window.localStorage.removeItem("cybakong_public_explicitly_signed_out");
           }
           router.push(getSafeNextPath());
           router.refresh();
@@ -277,6 +278,7 @@ function LoginForm() {
           const sessionError = await sessionResponse.json().catch(() => ({}));
           throw new Error(sessionError.error || "Your email was verified, but CybaKong could not prepare your session. Please try signing in again.");
         }
+        window.localStorage.removeItem("cybakong_public_explicitly_signed_out");
       }
 
       router.push(getSafeNextPath());
