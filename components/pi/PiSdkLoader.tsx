@@ -29,9 +29,16 @@ export default function PiSdkLoader() {
     }
   }
 
+  const isPublicHost = typeof window !== "undefined" && (
+    window.location.hostname.endsWith(".vercel.app") ||
+    window.location.hostname === process.env.NEXT_PUBLIC_CYBAKONG_PUBLIC_HOST?.trim().toLowerCase()
+  );
+
   useEffect(() => {
-    if (window.Pi) initializePiSdk();
-  }, []);
+    if (!isPublicHost && window.Pi) initializePiSdk();
+  }, [isPublicHost]);
+
+  if (isPublicHost) return null;
 
   return (
     <Script
