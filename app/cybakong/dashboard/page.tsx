@@ -29,7 +29,7 @@ export default async function CybaKongPublicDashboard() {
 
   if (authError || !user) redirect("/login?next=%2Fcybakong%2Fdashboard");
 
-  const [profileResult, progressResult, lessonsResult, simulationsResult, achievementsResult, activityResult] =
+  const [profileResult, progressResult, lessonsResult, simulationsResult, achievementsResult, activityResult, clinicResult] =
     await Promise.all([
       supabase.from("user_profiles").select("username,display_name,avatar_url").eq("id", user.id).maybeSingle(),
       supabase.from("cybakong_public_progress").select("*").eq("user_id", user.id).maybeSingle(),
@@ -37,9 +37,10 @@ export default async function CybaKongPublicDashboard() {
       supabase.from("cybakong_public_simulation_attempts").select("id,scenario_id,scenario_category,status,score,created_at").eq("user_id", user.id).order("created_at", { ascending: false }).limit(5),
       supabase.from("cybakong_public_achievements").select("achievement_key,earned_at,cybakong_public_achievement_catalog(title,description,category,icon_key,xp_reward)").eq("user_id", user.id).order("earned_at", { ascending: false }).limit(4),
       supabase.from("cybakong_public_xp_events").select("id,source_type,source_id,xp_delta,created_at").eq("user_id", user.id).order("created_at", { ascending: false }).limit(5),
+      supabase.from("cybakong_public_clinic_assessments").select("id,domain_title,overall_score,risk_level,completed_at", { count: "exact" }).eq("user_id", user.id).order("completed_at", { ascending: false }).limit(3),
     ]);
 
-  const dataError = [profileResult, progressResult, lessonsResult, simulationsResult, achievementsResult, activityResult]
+  const dataError = [profileResult, progressResult, lessonsResult, simulationsResult, achievementsResult, activityResult, clinicResult]
     .some((result) => result.error);
   const profile = profileResult.data;
   const progress = progressResult.data;
@@ -47,6 +48,8 @@ export default async function CybaKongPublicDashboard() {
   const simulations = simulationsResult.data ?? [];
   const achievements = achievementsResult.data ?? [];
   const activity = activityResult.data ?? [];
+  const clinicAssessments = clinicResult.data ?? [];
+  const clinicAssessmentCount = clinicResult.count ?? 0;
   const displayName = profile?.display_name || profile?.username || user.email?.split("@")[0] || "Learner";
   const firstName = displayName.trim().split(/\s+/)[0];
   const xp = progress?.total_xp ?? 0;
@@ -68,7 +71,7 @@ export default async function CybaKongPublicDashboard() {
         .cybakong-quick-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
         .cybakong-quick-links a{display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border-radius:12px;background:#f4b400;color:#17212b;font-size:.84rem;font-weight:850}
         .cybakong-quick-links a.secondary{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.24)}
-        .cybakong-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:20px 0 32px}
+        .cybakong-stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:20px 0 32px}
         .cybakong-stat{display:flex;flex-direction:column;gap:5px;padding:20px;border:1px solid #d9e2e8;border-radius:18px;background:#fff;min-width:0}
         .cybakong-stat-icon{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:#eef5f8;color:#12618d}
         .cybakong-stat-label{font-size:.76rem;color:#64727d;font-weight:750}
@@ -119,12 +122,13 @@ export default async function CybaKongPublicDashboard() {
         <StatCard label="Lessons completed" value={progress?.lessons_completed ?? 0} detail={`${progress?.lessons_started ?? 0} lessons started`} icon={GraduationCap} />
         <StatCard label="Simulations completed" value={progress?.simulations_completed ?? 0} detail={`${progress?.simulations_started ?? 0} attempts started`} icon={FlaskConical} />
         <StatCard label="Current streak" value={progress?.current_streak ?? 0} detail={`Longest: ${progress?.longest_streak ?? 0} days`} icon={Flame} />
+        <StatCard label="Clinic assessments" value={clinicAssessmentCount} detail="Security checks completed" icon={ShieldCheck} />
       </section>
 
       <section className="cybakong-dashboard-grid">
         <article className="cybakong-panel">
           <h2><Activity size={19} /> Recent learning activity</h2>
-          {lessons.length === 0 && simulations.length === 0 && activity.length === 0
+          {lessons.length === 0 && simulations.length === 0 && activity.length === 0 && clinicAssessments.length === 0
             ? <div className="cybakong-empty">Your learning activity will appear here when you complete lessons and simulations.</div>
             : <>
                 {lessons.slice(0, 3).map((lesson) => <div className="cybakong-row" key={lesson.lesson_id}>
@@ -134,6 +138,10 @@ export default async function CybaKongPublicDashboard() {
                 {simulations.slice(0, 2).map((attempt) => <div className="cybakong-row" key={attempt.id}>
                   <span><strong>{attempt.scenario_id.replace(/[-_]/g, " ")}</strong><small>{attempt.scenario_category.replace(/[-_]/g, " ")}</small></span>
                   <span className="cybakong-pill">{attempt.status}</span>
+                </div>)}
+                {clinicAssessments.slice(0, 2).map((assessment) => <div className="cybakong-row" key={assessment.id}>
+                  <span><strong>{assessment.domain_title}</strong><small>Security Clinic · {assessment.risk_level} risk</small></span>
+                  <span className="cybakong-pill">{assessment.overall_score}/100</span>
                 </div>)}
                 {activity.slice(0, 2).map((event) => <div className="cybakong-row" key={event.id}>
                   <span><strong>{event.source_type.replace("_", " ")} reward</strong><small>{event.source_id}</small></span>
