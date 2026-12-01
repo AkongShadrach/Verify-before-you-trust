@@ -17,6 +17,7 @@ as $function$
 declare
   v_now timestamptz := now();
   v_today date := (now() at time zone 'UTC')::date;
+  v_last_activity timestamptz;
   v_last_day date;
   v_current_streak integer;
   v_longest_streak integer;
@@ -42,7 +43,7 @@ begin
   end if;
 
   select current_streak, longest_streak, last_activity_at
-    into v_current_streak, v_longest_streak, v_last_day
+    into v_current_streak, v_longest_streak, v_last_activity
     from public.cybakong_public_progress
    where user_id = p_user_id
    for update;
@@ -51,8 +52,8 @@ begin
     raise exception 'Public learner progress record not found';
   end if;
 
-  v_last_day := case when v_last_day is null then null
-    else (v_last_day at time zone 'UTC')::date end;
+  v_last_day := case when v_last_activity is null then null
+    else (v_last_activity at time zone 'UTC')::date end;
 
   if v_last_day is null then
     v_next_streak := 1;
