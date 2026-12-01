@@ -91,7 +91,7 @@ export default async function CybaKongPublicLanding() {
           <p>CybaKong helps you build real-world cybersecurity skills through guided lessons, interactive simulations and practical challenges designed for everyday digital life.</p>
           <div className="cybakong-home-actions">
             <Link href="/login?next=%2Fcybakong%2Fdashboard" className="cybakong-home-primary">Create your account <ArrowRight size={17} /></Link>
-            <Link href="/learn" className="cybakong-home-secondary">Explore learning</Link>
+            <Link href="/cybakong/academy" className="cybakong-home-secondary">Explore learning</Link>
           </div>
         </div>
         <div className="cybakong-home-visual">
