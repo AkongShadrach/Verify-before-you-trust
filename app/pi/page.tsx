@@ -2,6 +2,7 @@ import "./pi.css";
 import PiSdkProvider from "@/components/pi/PiSdkProvider";
 import { ShieldCheck, Wallet, ScanEye, GraduationCap, BookOpen, Trophy, LockKeyhole, ArrowRight, ArrowUpRight, Compass, UsersRound, Stethoscope, Zap, Award, Activity, TrendingUp } from "lucide-react";
 import Image from "next/image";
+import { headers } from "next/headers";
 
 export const metadata = {
   title: "CybaKong | Practical Cybersecurity Learning & Protection",
@@ -58,7 +59,18 @@ const journey = [
   { number: "03", icon: Trophy, title: "Practise and progress", description: "Build practical skills, complete eligible activities and follow your recorded progress over time." },
 ];
 
-export default function PiHomePage() {
+export default async function PiHomePage() {
+  const requestHeaders = await headers();
+  const hostname = (requestHeaders.get("host") || "").split(":")[0].toLowerCase();
+  const configuredPublicHost = (process.env.CYBAKONG_PUBLIC_HOST || process.env.NEXT_PUBLIC_CYBAKONG_PUBLIC_HOST || "").trim().toLowerCase();
+  const isPublicHost = hostname.endsWith(".vercel.app") || Boolean(configuredPublicHost && hostname === configuredPublicHost);
+  const displayJourney = isPublicHost
+    ? [
+        { number: "01", icon: LockKeyhole, title: "Create your account", description: "Sign up securely with your email address and a strong password." },
+        { number: "02", icon: BookOpen, title: "Choose where to begin", description: "Start with a guided Academy lesson, explore a security simulation or review your personal security." },
+        { number: "03", icon: Trophy, title: "Practise and progress", description: "Build practical skills, complete eligible activities and follow your recorded progress over time." },
+      ]
+    : journey;
   return (
     <main className="cybertrust-shell ct-landing">
       <header className="cybertrust-topbar ct-landing-topbar">
@@ -72,7 +84,7 @@ export default function PiHomePage() {
           <a href="#why-cybertrust">Why CybaKong</a>
         </nav>
         <a className="ct-landing-nav-cta" href="#join">Get started <ArrowUpRight size={15} /></a>
-        <span className="cybertrust-network-label"><i /> PI NETWORK · TESTNET</span>
+        <span className="cybertrust-network-label"><i /> {isPublicHost ? "PUBLIC PLATFORM" : "PI NETWORK · TESTNET"}</span>
       </header>
 
       <section className="ct-landing-hero">
@@ -89,7 +101,7 @@ export default function PiHomePage() {
           <div className="ct-landing-signin" id="join">
             <div className="ct-landing-signin-heading">
               <span className="ct-landing-lock"><LockKeyhole size={20} /></span>
-              <div><strong>Start your CybaKong journey</strong><p>Sign in securely with Pi Network inside Pi Browser.</p></div>
+              <div><strong>Start your CybaKong journey</strong><p>{isPublicHost ? "Sign in or create your account with your email address." : "Sign in securely with Pi Network inside Pi Browser."}</p></div>
             </div>
             <PiSdkProvider />
             <div className="ct-landing-secure-note"><ShieldCheck size={15} /> CybaKong will never ask for your wallet passphrase or private keys.</div>
@@ -266,7 +278,7 @@ export default function PiHomePage() {
           <p>Getting started is straightforward. Connect, choose an experience and keep building your skills.</p>
         </div>
         <div className="ct-landing-steps">
-          {journey.map((step) => {
+          {displayJourney.map((step) => {
             const Icon = step.icon;
             return (
               <article className="ct-landing-step" key={step.number}>
@@ -278,8 +290,8 @@ export default function PiHomePage() {
           })}
         </div>
         <div className="ct-landing-journey-action">
-          <div><strong>Ready to take your first step?</strong><span>Connect with Pi to enter your personalised CybaKong workspace.</span></div>
-          <a href="#join">Sign in and get started <ArrowRight size={16} /></a>
+          <div><strong>Ready to take your first step?</strong><span>{isPublicHost ? "Create your account to enter your personalised CybaKong workspace." : "Connect with Pi to enter your personalised CybaKong workspace."}</span></div>
+          <a href="#join">{isPublicHost ? "Create your account" : "Sign in and get started"} <ArrowRight size={16} /></a>
         </div>
       </section>
 
@@ -291,7 +303,7 @@ export default function PiHomePage() {
       <footer className="cybertrust-footer ct-landing-footer">
         <strong>CybaKong</strong>
         <span>Built by Verify Before You Trust Ltd.</span>
-        <span>Account identity is verified by Pi Network.</span>
+        <span>{isPublicHost ? "Secure access with your email account." : "Account identity is verified by Pi Network."}</span>
         <span className="ct-landing-footer-tag">STOP. VERIFY. STAY SAFE.</span>
       </footer>
     </main>
