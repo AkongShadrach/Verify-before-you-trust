@@ -119,6 +119,7 @@ export async function POST(request: NextRequest) {
       return json({
         correct,
         alreadyAnswered: Boolean(savedAnswer.alreadyAnswered),
+        selectedChoiceIndex: savedAnswer.selectedChoiceIndex,
         explanation: scenario.explanation,
         learningObjective: scenario.learning_objective,
         warningSigns: Array.isArray(scenario.warning_signs) ? scenario.warning_signs : [],
