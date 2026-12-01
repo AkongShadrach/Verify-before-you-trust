@@ -106,6 +106,7 @@ export default function CyberTrustDashboardPage() {
   }
 
   const initial = user.username.slice(0, 1).toUpperCase();
+  const isPublicHost = typeof window !== "undefined" && (window.location.hostname.endsWith(".vercel.app") || window.location.hostname === process.env.NEXT_PUBLIC_CYBAKONG_PUBLIC_HOST?.trim().toLowerCase());
 
   const completedAchievements = achievements.filter((item) => item.achievement).slice(0, 3);
   const metricCards = [
@@ -133,9 +134,9 @@ export default function CyberTrustDashboardPage() {
                   <Link href="/pi/dashboard/academy" className="ct-overview-secondary">Continue learning</Link>
                 </div>
               </div>
-              <aside className="ct-overview-identity" aria-label="Pi Network account">
+              <aside className="ct-overview-identity" aria-label={isPublicHost ? "Email account" : "Pi Network account"}>
                 <div className="ct-overview-identity-head"><span className="ct-overview-identity-icon"><ShieldCheck size={25} /></span><span className="ct-overview-status"><i /> ACCOUNT VERIFIED</span></div>
-                <span className="ct-overview-label">PI NETWORK IDENTITY</span><strong>{user.username}</strong>
+                <span className="ct-overview-label">{isPublicHost ? "EMAIL ACCOUNT" : "PI NETWORK IDENTITY"}</span><strong>{user.username}</strong>
                 <span className="ct-overview-identity-foot">Connected account</span>
                 <Link href="/pi/dashboard/profile">View account profile <span aria-hidden="true">↗</span></Link>
               </aside>
