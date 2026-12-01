@@ -46,6 +46,10 @@ export default function PiSdkProvider() {
   const [sessionCheckPending, setSessionCheckPending] = useState(true);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
+  const isPublicHost = typeof window !== "undefined" && (
+    window.location.hostname.endsWith(".vercel.app") ||
+    window.location.hostname === process.env.NEXT_PUBLIC_CYBAKONG_PUBLIC_HOST?.trim().toLowerCase()
+  );
 
   const refreshSession = useCallback(async () => {
     // Pi Browser may retain an older HTTP-only cookie after a navigation.
@@ -62,6 +66,16 @@ export default function PiSdkProvider() {
     }
 
     try {
+      if (isPublicHost) {
+        const bootstrap = await fetch("/api/cybakong/session", {
+          method: "POST",
+          cache: "no-store",
+          credentials: "same-origin",
+        });
+        if (!bootstrap.ok && bootstrap.status !== 401) {
+          setMessage("We could not prepare your CybaKong account. Please try again.");
+        }
+      }
       const response = await fetch("/api/pi/auth", { method: "GET", cache: "no-store", credentials: "same-origin" });
       if (!response.ok) {
         setSessionCheckPending(false);
@@ -88,7 +102,7 @@ export default function PiSdkProvider() {
       setMessage("We could not check your CybaKong session. Please try again.");
       setSessionCheckPending(false);
     }
-  }, [router]);
+  }, [router, isPublicHost]);
 
   useEffect(() => {
     void refreshSession();
@@ -255,13 +269,21 @@ export default function PiSdkProvider() {
           </div>
         </div>
       )}
-      <Script
-        src="https://sdk.minepi.com/pi-sdk.js"
-        strategy="afterInteractive"
-        onLoad={initializePiSdk}
-        onError={() => setStatus("error")}
-      />
+      {!isPublicHost && (
+        <Script
+          src="https://sdk.minepi.com/pi-sdk.js"
+          strategy="afterInteractive"
+          onLoad={initializePiSdk}
+          onError={() => setStatus("error")}
+        />
+      )}
       <div className="pi-auth-controls">
+        {isPublicHost ? (
+          <div className="pi-authenticated">
+            <a className="pi-signin-button" href="/login?next=%2Fpi%2Fdashboard">Sign in or create an account</a>
+            {message && <p className="pi-auth-message" role="status" aria-live="polite">{message}</p>}
+          </div>
+        ) : (
         {status === "error" && (
           <span className="pi-sdk-status" role="alert">
             Pi sign-in could not be loaded. Open this page in Pi Browser and try again.
@@ -280,6 +302,7 @@ export default function PiSdkProvider() {
             </button>
             {message && <p className="pi-auth-message" role="status" aria-live="polite">{message}</p>}
           </>
+        )}
         )}
       </div>
     </>
