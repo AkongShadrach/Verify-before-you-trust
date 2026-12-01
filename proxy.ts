@@ -43,6 +43,15 @@ export async function proxy(request: NextRequest) {
     if (isPiAppPath) response.headers.delete("X-Frame-Options");
     return response;
   }
+  if (!isPiHost && pathname === "/") {
+    // The public CybaKong deployment uses its own clean root landing page.
+    // Keep the general VERIFY BEFORE YOU TRUST homepage on the main deployment
+    // and preserve the dedicated Pi hostname routing above.
+    const destination = request.nextUrl.clone();
+    destination.pathname = "/cybakong";
+    return NextResponse.rewrite(destination);
+  }
+
   const requiresAuthentication = protectedRoutes.some((route) => pathname === route || pathname.startsWith(`${route}/`));
   const requiresRootAdmin = pathname === "/admin" || pathname.startsWith("/admin/");
 
