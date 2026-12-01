@@ -24,6 +24,7 @@ export default function LessonContentRenderer({
   onCompleted,
   nextLessonHref,
   nextLessonLabel = "Next lesson",
+  apiEndpoint = "/api/pi/learning/lesson-progress",
 }: {
   content: AcademyLessonContent;
   lessonId: string;
@@ -31,6 +32,7 @@ export default function LessonContentRenderer({
   onCompleted?: () => void;
   nextLessonHref?: string;
   nextLessonLabel?: string;
+  apiEndpoint?: string;
 }) {
   const [answers, setAnswers] = useState<Record<string, number>>({});
   const [submitted, setSubmitted] = useState<Record<string, boolean>>({});
@@ -43,7 +45,7 @@ export default function LessonContentRenderer({
     setSaving(true);
     setProgressMessage("");
     try {
-      const response = await fetch("/api/pi/learning/lesson-progress", {
+      const response = await fetch(apiEndpoint, {
         method: "POST",
         credentials: "same-origin",
         headers: { "Content-Type": "application/json" },
