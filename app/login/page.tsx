@@ -297,7 +297,7 @@ function LoginForm() {
           <p className="auth-success-description">
             Check your inbox and click the verification link to confirm your
             email address. Once your email is verified, you can sign in to your
-            Security Hub account.
+            {isPublicCybaKong ? " CybaKong" : " Security Hub"} account.
           </p>
 
           <div className="auth-success-note">
