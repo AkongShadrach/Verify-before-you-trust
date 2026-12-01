@@ -66,7 +66,14 @@ export async function POST(request: NextRequest) {
     if (authError || !user || !user.email) return noStore({ error: "Sign in with your email to continue." }, 401);
 
     const uid = "public:" + user.id;
-    const username = "member_" + user.id.replace(/-/g, "").slice(0, 10);
+    const metadata = user.user_metadata && typeof user.user_metadata === "object"
+      ? user.user_metadata as Record<string, unknown>
+      : {};
+    const metadataName = [metadata.username, metadata.preferred_username, metadata.full_name, metadata.name]
+      .find((value): value is string => typeof value === "string" && value.trim().length > 0);
+    const emailName = user.email.split("@")[0] || "CybaKong member";
+    const rawUsername = metadataName || emailName;
+    const username = rawUsername.trim().replace(/[^a-zA-Z0-9_.-]/g, "_").slice(0, 30) || "CybaKong member";
     const admin = getSupabaseAdmin();
     const now = new Date().toISOString();
 
