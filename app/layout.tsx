@@ -29,6 +29,26 @@ export async function generateMetadata() {
       : "Cybersecurity Awareness, Guidance & Response",
   };
 
+  const configuredPublicHost = process.env.CYBAKONG_PUBLIC_HOST?.trim().toLowerCase();
+  const isCybaKongPublicHost =
+    !isCyberTrustPiHost &&
+    (hostname.endsWith(".vercel.app") ||
+      (Boolean(configuredPublicHost) && hostname === configuredPublicHost));
+
+  if (isCybaKongPublicHost) {
+    return {
+      metadataBase: new URL(`https://${hostname}`),
+      title: "CybaKong | Practical Cybersecurity Learning",
+      description: "Learn cybersecurity through practical lessons, realistic simulations and guided challenges.",
+      openGraph: {
+        title: "CybaKong | Practical Cybersecurity Learning",
+        description: "Learn cybersecurity through practical lessons, realistic simulations and guided challenges.",
+        siteName: "CybaKong",
+        type: "website",
+      },
+    };
+  }
+
   if (isCyberTrustPiHost) {
     return {
       ...shared,
