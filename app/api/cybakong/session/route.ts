@@ -1,0 +1,124 @@
+import { createHmac } from "node:crypto";
+import { createClient } from "@supabase/supabase-js";
+import { NextRequest, NextResponse } from "next/server";
+import { createSupabaseServerClient } from "@/lib/supabase-server";
+import { PI_SESSION_COOKIE, PI_SIGNED_OUT_COOKIE } from "@/lib/pi/session";
+
+export const runtime = "nodejs";
+
+const SESSION_SECONDS = 60 * 60 * 24 * 7;
+
+function isPublicCybaKongHost(request: NextRequest) {
+  const host = request.nextUrl.hostname.toLowerCase();
+  const configured = process.env.CYBAKONG_PUBLIC_HOST?.trim().toLowerCase();
+  const isPiHost = host === "pi.verifybeforeyoutrust.com" ||
+    host === process.env.PI_APP_HOST?.trim().toLowerCase();
+  return !isPiHost && (host.endsWith(".vercel.app") || Boolean(configured && host === configured));
+}
+
+function sessionSecret() {
+  const secret = process.env.PI_SESSION_SECRET;
+  if (!secret || secret.length < 32) throw new Error("SESSION_SECRET_NOT_CONFIGURED");
+  return secret;
+}
+
+function createCompatibleSession(uid: string, username: string) {
+  const payload = {
+    uid,
+    username,
+    exp: Math.floor(Date.now() / 1000) + SESSION_SECONDS,
+  };
+  const encoded = Buffer.from(JSON.stringify(payload)).toString("base64url");
+  const signature = createHmac("sha256", sessionSecret()).update(encoded).digest("base64url");
+  return encoded + "." + signature;
+}
+
+function getSupabaseAdmin() {
+  const url = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key = process.env.SUPABASE_SECRET_KEY;
+  if (!url || !key) throw new Error("PROFILE_STORAGE_NOT_CONFIGURED");
+  return createClient(url, key, {
+    auth: { autoRefreshToken: false, persistSession: false, detectSessionInUrl: false },
+  });
+}
+
+function cookieOptions() {
+  return {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: (process.env.NODE_ENV === "production" ? "none" : "lax") as "none" | "lax",
+    path: "/",
+  };
+}
+
+function noStore(body: unknown, status = 200) {
+  return NextResponse.json(body, { status, headers: { "Cache-Control": "no-store" } });
+}
+
+export async function POST(request: NextRequest) {
+  if (!isPublicCybaKongHost(request)) return noStore({ error: "This sign-in method is not available on this host." }, 404);
+  const origin = request.headers.get("origin");
+  if (origin && origin !== request.nextUrl.origin) return noStore({ error: "Request origin was not accepted." }, 403);
+
+  try {
+    const authClient = await createSupabaseServerClient();
+    const { data: { user }, error: authError } = await authClient.auth.getUser();
+    if (authError || !user || !user.email) return noStore({ error: "Sign in with your email to continue." }, 401);
+
+    const uid = "public:" + user.id;
+    const username = "member_" + user.id.replace(/-/g, "").slice(0, 10);
+    const admin = getSupabaseAdmin();
+    const now = new Date().toISOString();
+
+    const { error: profileError } = await admin.from("cybertrust_pi_profiles").upsert({
+      pi_uid: uid,
+      pi_username: username,
+      last_login_at: now,
+      updated_at: now,
+    }, { onConflict: "pi_uid" });
+    if (profileError) {
+      console.error("[CybaKong public session] Profile upsert failed:", profileError.message);
+      return noStore({ error: "Your account is signed in, but CybaKong could not prepare your profile." }, 503);
+    }
+
+    const { error: progressError } = await admin.from("cybertrust_pi_progress")
+      .upsert({ pi_uid: uid }, { onConflict: "pi_uid", ignoreDuplicates: true });
+    if (progressError) {
+      console.error("[CybaKong public session] Progress initialization failed:", progressError.message);
+      return noStore({ error: "CybaKong could not initialize your learning progress." }, 503);
+    }
+
+    const response = noStore({ authenticated: true, user: { uid, username } });
+    response.cookies.set(PI_SESSION_COOKIE, createCompatibleSession(uid, username), {
+      ...cookieOptions(),
+      maxAge: SESSION_SECONDS,
+    });
+    response.cookies.set(PI_SIGNED_OUT_COOKIE, "", {
+      ...cookieOptions(),
+      maxAge: 0,
+      expires: new Date(0),
+    });
+    return response;
+  } catch (error) {
+    console.error("[CybaKong public session] Bootstrap failed:", error);
+    return noStore({ error: "Public account session could not be created. Check the CybaKong server configuration." }, 503);
+  }
+}
+
+export async function DELETE(request: NextRequest) {
+  if (!isPublicCybaKongHost(request)) return noStore({ error: "This sign-out method is not available on this host." }, 404);
+  const origin = request.headers.get("origin");
+  if (origin && origin !== request.nextUrl.origin) return noStore({ error: "Request origin was not accepted." }, 403);
+
+  try {
+    const authClient = await createSupabaseServerClient();
+    await authClient.auth.signOut();
+  } catch (error) {
+    console.error("[CybaKong public session] Supabase sign-out failed:", error);
+  }
+
+  const response = noStore({ authenticated: false, signedOut: true });
+  response.cookies.set(PI_SESSION_COOKIE, "", { ...cookieOptions(), maxAge: 0, expires: new Date(0) });
+  response.cookies.set(PI_SIGNED_OUT_COOKIE, "1", { ...cookieOptions(), maxAge: 60 * 60 * 24 * 365 });
+  return response;
+}
