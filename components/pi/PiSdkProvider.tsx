@@ -56,7 +56,7 @@ export default function PiSdkProvider() {
     // Respect the user's explicit logout on this device before attempting
     // session restoration; Pi SDK initialization must never sign in a user.
     try {
-      if (window.localStorage.getItem(SIGNED_OUT_KEY) === "1") {
+      if (!isPublicHost && window.localStorage.getItem(SIGNED_OUT_KEY) === "1") {
         setSession(null);
         setSessionCheckPending(false);
         return;
@@ -240,42 +240,21 @@ export default function PiSdkProvider() {
   return (
     <>
       {sessionCheckPending && (
-        <div
-          role="status"
-          aria-live="polite"
-          aria-label="Restoring your CybaKong session"
-          style={{
-            position: "fixed",
-            inset: 0,
-            zIndex: 99999,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            flexDirection: "column",
-            gap: 16,
-            padding: 24,
-            background: "#061722",
-            color: "#F4F8FA",
-            textAlign: "center",
-          }}
-        >
-          <div style={{ fontSize: 13, fontWeight: 800, letterSpacing: "0.2em", color: "#65D3C7" }}>
-            CYBAKONG
-          </div>
+        <div role="status" aria-live="polite" aria-label="Restoring your CybaKong session" style={{
+          position: "fixed", inset: 0, zIndex: 99999, display: "flex", alignItems: "center",
+          justifyContent: "center", flexDirection: "column", gap: 16, padding: 24,
+          background: "#061722", color: "#F4F8FA", textAlign: "center",
+        }}>
+          <div style={{ fontSize: 13, fontWeight: 800, letterSpacing: "0.2em", color: "#65D3C7" }}>CYBAKONG</div>
           <div style={{ fontSize: 25, fontWeight: 800 }}>Restoring your workspace</div>
-          <div style={{ fontSize: 14, color: "#A9BEC8" }}>Checking your secure Pi session…</div>
+          <div style={{ fontSize: 14, color: "#A9BEC8" }}>{isPublicHost ? "Checking your secure email account…" : "Checking your secure Pi session…"}</div>
           <div style={{ width: "min(280px, 78vw)", height: 5, borderRadius: 99, background: "#183443", overflow: "hidden" }}>
             <div style={{ width: "45%", height: "100%", borderRadius: 99, background: "#4CC4B8" }} />
           </div>
         </div>
       )}
       {!isPublicHost && (
-        <Script
-          src="https://sdk.minepi.com/pi-sdk.js"
-          strategy="afterInteractive"
-          onLoad={initializePiSdk}
-          onError={() => setStatus("error")}
-        />
+        <Script src="https://sdk.minepi.com/pi-sdk.js" strategy="afterInteractive" onLoad={initializePiSdk} onError={() => setStatus("error")} />
       )}
       <div className="pi-auth-controls">
         {isPublicHost ? (
@@ -284,25 +263,23 @@ export default function PiSdkProvider() {
             {message && <p className="pi-auth-message" role="status" aria-live="polite">{message}</p>}
           </div>
         ) : (
-        {status === "error" && (
-          <span className="pi-sdk-status" role="alert">
-            Pi sign-in could not be loaded. Open this page in Pi Browser and try again.
-          </span>
-        )}
-        {session ? (
-          <div className="pi-authenticated">
-            <p className="pi-auth-welcome">Signed in as <strong>{session.username}</strong></p>
-            <button className="pi-signin-button" type="button" onClick={() => router.push("/pi/dashboard")}>Open CybaKong dashboard</button>
-            <button className="pi-signin-button pi-signout-button" type="button" onClick={signOut} disabled={busy}>Sign out</button>
-          </div>
-        ) : (
           <>
-            <button className="pi-signin-button" type="button" onClick={signIn} disabled={status !== "ready" || busy}>
-              {busy ? "Verifying your Pi account…" : "Sign in with Pi"}
-            </button>
-            {message && <p className="pi-auth-message" role="status" aria-live="polite">{message}</p>}
+            {status === "error" && <span className="pi-sdk-status" role="alert">Pi sign-in could not be loaded. Open this page in Pi Browser and try again.</span>}
+            {session ? (
+              <div className="pi-authenticated">
+                <p className="pi-auth-welcome">Signed in as <strong>{session.username}</strong></p>
+                <button className="pi-signin-button" type="button" onClick={() => router.push("/pi/dashboard")}>Open CybaKong dashboard</button>
+                <button className="pi-signin-button pi-signout-button" type="button" onClick={signOut} disabled={busy}>Sign out</button>
+              </div>
+            ) : (
+              <>
+                <button className="pi-signin-button" type="button" onClick={signIn} disabled={status !== "ready" || busy}>
+                  {busy ? "Verifying your Pi account…" : "Sign in with Pi"}
+                </button>
+                {message && <p className="pi-auth-message" role="status" aria-live="polite">{message}</p>}
+              </>
+            )}
           </>
-        )}
         )}
       </div>
     </>
