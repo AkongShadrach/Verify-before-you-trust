@@ -48,5 +48,5 @@ export async function POST(req:NextRequest){
   const {data:attempt,error}=await db.from("cybakong_public_clinic_assessments").insert(payload).select("id,assessment_type,domain_id,domain_title,organisation_name,overall_score,risk_level,completed_at,recommendations,strengths,improvement_areas").single();if(error){if(error.code==="23505")return response("This personal domain has already been assessed on your free plan.",409);throw error;}
   const {data:reward,error:rewardError}=await db.rpc("complete_cybakong_public_clinic_assessment",{p_user_id:user.id,p_assessment_id:attempt.id,p_xp:25});if(rewardError)throw rewardError;
   return NextResponse.json({attempt,reward},{status:201,headers:{"Cache-Control":"no-store"}});
- }catch(e){console.error("[CybaKong Clinic] submit",e);return response("Your assessment could not be saved. Please try again.",503);}
+ }catch(e){const message=e instanceof Error?e.message:"";if(message.includes("free allowance exhausted"))return response("Your free Security Clinic allowance has been used. Premium access will unlock additional assessments.",402);console.error("[CybaKong Clinic] submit",e);return response("Your assessment could not be saved. Please try again.",503);}
 }
