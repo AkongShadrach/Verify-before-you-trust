@@ -61,6 +61,9 @@ export async function POST(request: NextRequest) {
   if (origin && origin !== request.nextUrl.origin) return noStore({ error: "Request origin was not accepted." }, 403);
 
   try {
+    if (request.headers.get("x-cybakong-explicit-login") !== "1") {
+      return noStore({ error: "Please sign in to your email account to start a CybaKong session." }, 403);
+    }
     const authClient = await createSupabaseServerClient();
     const { data: { user }, error: authError } = await authClient.auth.getUser();
     if (authError || !user || !user.email) return noStore({ error: "Sign in with your email to continue." }, 401);
