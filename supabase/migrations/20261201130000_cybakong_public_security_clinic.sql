@@ -64,3 +64,27 @@ end;
 $function$;
 revoke all on function public.complete_cybakong_public_clinic_assessment(uuid,uuid,integer) from public,anon,authenticated;
 grant execute on function public.complete_cybakong_public_clinic_assessment(uuid,uuid,integer) to service_role;
+
+-- Serialize allowance checks per learner and clinic type so parallel requests
+-- cannot exceed the free-plan caps.
+create or replace function public.enforce_cybakong_public_clinic_free_allowance()
+returns trigger language plpgsql security definer set search_path=''
+as $function$
+declare v_used integer;
+begin
+ perform pg_advisory_xact_lock(hashtextextended(new.user_id::text||':'||new.assessment_type,0));
+ select count(*) into v_used from public.cybakong_public_clinic_assessments
+  where user_id=new.user_id and assessment_type=new.assessment_type;
+ if new.assessment_type='personal' and v_used>=2 then
+   raise exception 'Personal Clinic free allowance exhausted' using errcode='P0001';
+ elsif new.assessment_type='business' and v_used>=1 then
+   raise exception 'Business Clinic free allowance exhausted' using errcode='P0001';
+ end if;
+ return new;
+end;
+$function$;
+drop trigger if exists cybakong_public_clinic_free_allowance on public.cybakong_public_clinic_assessments;
+create trigger cybakong_public_clinic_free_allowance
+before insert on public.cybakong_public_clinic_assessments
+for each row execute function public.enforce_cybakong_public_clinic_free_allowance();
+revoke all on function public.enforce_cybakong_public_clinic_free_allowance() from public,anon,authenticated;
