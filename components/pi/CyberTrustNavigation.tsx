@@ -165,7 +165,7 @@ export default function CyberTrustNavigation() {
             <a href="/pi/dashboard/tools/personal-security-checker" className={pathname.startsWith("/pi/dashboard/tools/personal-security-checker") ? "ct-tools-subnav-link active" : "ct-tools-subnav-link"} aria-current={pathname.startsWith("/pi/dashboard/tools/personal-security-checker") ? "page" : undefined} onClick={() => setMobileOpen(false)}><ToolShieldCheck size={17}/><span>Personal Security Checker</span></a>
           </div>}
         </div>
-        {links((isPublicHost ? sections.filter((item) => item.label !== "Pioneer Community") : sections).slice(1))}
+        {links(sections.slice(1).map((item) => isPublicHost && item.label === "Pioneer Community" ? { ...item, label: "Community" } : item))}
         {!isPublicHost && canAccessRootAdmin && <a href="/pi/dashboard/admin"
           aria-current={pathname.startsWith("/pi/dashboard/admin") ? "page" : undefined}
           className={pathname.startsWith("/pi/dashboard/admin") ? "ct-nav-link active" : "ct-nav-link"}
