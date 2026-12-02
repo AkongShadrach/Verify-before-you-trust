@@ -49,7 +49,7 @@ export default function CyberTrustCommunityMembersPage() {
 
   async function updateRole(member: Member, role: "admin" | "member") {
     if (!data || member.is_current_user) return;
-    const label = member.username || "this pioneer";
+    const label = member.username || "this member";
     if (!window.confirm(`${role === "admin" ? "Make" : "Change"} ${label} ${role === "admin" ? "a community admin" : "a regular member"}?`)) return;
     setBusyUid(member.pi_uid); setError(""); setNotice("");
     try {
@@ -91,7 +91,7 @@ export default function CyberTrustCommunityMembersPage() {
       const result = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(result.error || "Community action failed.");
       if (action === "leave") { router.push("/pi/dashboard/competition/communities"); return; }
-      setNotice("Community join code reset. Share the new code with invited pioneers only.");
+      setNotice("Community join code reset. Share the new code with invited members only.");
       await load();
     } catch (e) { setError(e instanceof Error ? e.message : "Community action failed."); }
     finally { setBusyUid(""); }
@@ -109,7 +109,7 @@ export default function CyberTrustCommunityMembersPage() {
     <div className="ct-team-toplinks"><Link href="/pi/dashboard/competition/communities" className="ct-team-back"><ArrowLeft size={16}/> Community competitions</Link><Link href={`/pi/dashboard/competition/communities/${communityId}/events`} className="ct-team-events-link"><Trophy size={15}/> Community events</Link></div>
     <header className="ct-team-hero"><div className="ct-team-kicker"><Users size={16}/> CYBERTRUST · TEAM NETWORK</div>
       <h1>{data?.community.name || "Community team"}</h1>
-      <p>Manage your pioneer roster and follow the learning progress that shapes your community standings.</p>
+      <p>Manage your member roster and follow the learning progress that shapes your community standings.</p>
       {data && <div className="ct-team-pills"><span>{data.community.community_type}</span><span>{data.members.length} members</span><span>Your role: {data.actor_role}</span></div>}
     </header>
 
@@ -124,7 +124,7 @@ export default function CyberTrustCommunityMembersPage() {
     </section>}
 
     {data && <section className="ct-team-panel ct-team-access">
-      <div className="ct-team-heading"><div><span>MEMBERSHIP & ACCESS</span><h2>Community access</h2><p>Control how pioneers join your team and manage your own membership.</p></div></div>
+      <div className="ct-team-heading"><div><span>MEMBERSHIP & ACCESS</span><h2>Community access</h2><p>Control how members join your team and manage your own membership.</p></div></div>
       {canManage && <div className="ct-team-access-code"><div><strong>Private join code</strong><small>Share only with people you want to invite. Resetting invalidates the previous code.</small><code>{data.community.join_code || "Unavailable"}</code></div><div className="ct-team-access-buttons"><button disabled={!!busyUid || !data.community.join_code} onClick={() => void copyJoinCode()}><Copy size={15}/> Copy code</button><button disabled={!!busyUid} onClick={() => void communityAction("rotate_code")}><KeyRound size={15}/>{busyUid === "rotate_code" ? "Resetting…" : "Reset code"}</button></div></div>}
       {data.actor_role !== "owner" && <div className="ct-team-access-leave"><div><strong>Leave this community</strong><small>Your personal CyberTrust account and XP will remain unchanged.</small></div><button disabled={!!busyUid} onClick={() => void communityAction("leave")}><LogOut size={15}/>{busyUid === "leave" ? "Leaving…" : "Leave community"}</button></div>}
       {data.actor_role === "owner" && <p className="ct-team-owner-note">Community owners cannot leave while retaining ownership. Ownership transfer or deletion requires a separate authorised process.</p>}
