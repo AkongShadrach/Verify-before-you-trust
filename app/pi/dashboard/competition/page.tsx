@@ -66,11 +66,11 @@ export default function CyberTrustCompetitionPage() {
     <main className="ct-competition-main">
       <div className="ct-competition-wrap">
         <header className="ct-competition-hero">
-          <div className="ct-competition-kicker"><Trophy size={16}/> CYBAKONG · PIONEER NETWORK</div>
+          <div className="ct-competition-kicker"><Trophy size={16}/> CYBAKONG · COMPETITIONS</div>
           <div className="ct-competition-hero-grid">
             <div>
               <h1>Competition <span>Centre</span></h1>
-              <p>Put your cybersecurity knowledge to the test. Challenge fellow pioneers, represent your community and earn your place among the strongest defenders.</p>
+              <p>Put your cybersecurity knowledge to the test. Challenge other members, represent your community and earn your place among the strongest defenders.</p>
             </div>
             <div className="ct-competition-emblem"><Trophy size={66}/><span>COMPETE · LEARN · RISE</span></div>
           </div>
@@ -109,9 +109,9 @@ export default function CyberTrustCompetitionPage() {
               <div><span>LIVE STANDINGS</span><h2>Top Players</h2></div>
               <button type="button" onClick={() => void loadLeaderboard()} disabled={leaderboardLoading}><RefreshCw size={17} className={leaderboardLoading ? "ct-pi-spin" : ""}/> Refresh</button>
             </div>
-            {leaderboardLoading ? <div className="ct-pi-leader-state">Loading pioneer rankings…</div> :
+            {leaderboardLoading ? <div className="ct-pi-leader-state">Loading competition rankings…</div> :
               leaderboardError ? <div className="ct-pi-leader-state"><strong>Rankings are temporarily unavailable.</strong><span>{leaderboardError}</span><button type="button" onClick={() => void loadLeaderboard()}>Try again</button></div> :
-              leaders.length === 0 ? <div className="ct-pi-leader-state"><strong>The leaderboard is ready for its first pioneers.</strong><span>Complete CybaKong learning and security activities to earn XP and appear here.</span></div> : <>
+              leaders.length === 0 ? <div className="ct-pi-leader-state"><strong>The leaderboard is ready for its first members.</strong><span>Complete CybaKong learning and security activities to earn XP and appear here.</span></div> : <>
                 <div className={`ct-pi-podium ${leaders.length === 1 ? "single-player" : leaders.length === 2 ? "two-players" : ""}`}>
                   {leaders.slice(0,3).map((leader,index)=><article className={`ct-pi-podium-card place-${index+1}`} key={leader.pi_uid}>
                     <div className="ct-pi-podium-avatar">{leader.avatar_url ? <img src={leader.avatar_url} alt={leader.username}/> : <UserRound size={34}/>}</div>
@@ -129,7 +129,7 @@ export default function CyberTrustCompetitionPage() {
                   <strong className="ct-pi-leader-xp">{leader.total_xp.toLocaleString()} <small>XP</small></strong>
                 </article>)}</div>
               </>}
-            <p className="ct-pi-leader-foot">{leaders.length ? `Showing top ${leaders.length} pioneers · ${myRank ? "Your position is highlighted." : "Your rank will appear after your first XP activity."}` : "XP rankings refresh from CybaKong progress records."}</p>
+            <p className="ct-pi-leader-foot">{leaders.length ? `Showing top ${leaders.length} members · ${myRank ? "Your position is highlighted." : "Your rank will appear after your first XP activity."}` : "XP rankings refresh from CybaKong progress records."}</p>
           </div>
         </section>
       </div>
