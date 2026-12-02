@@ -91,7 +91,6 @@ export default function CybaKongConsultancyPage() {
             <span className="ct-breadcrumb-divider">/</span>
             <strong>Consultancy</strong>
           </div>
-          <span className="ct-network-pill"><i /> PI NETWORK · TESTNET</span>
         </header>
 
         <div className="ct-dashboard-content ct-consultancy-content">
@@ -115,7 +114,7 @@ export default function CybaKongConsultancyPage() {
                     <li>Security awareness for teams and organisations</li>
                     <li>Website and digital safety reviews</li>
                     <li>Cybersecurity incident guidance</li>
-                    <li>Cryptocurrency and Pi wallet safety</li>
+                    <li>Cryptocurrency and digital wallet safety</li>
                     <li>Business security</li>
                   </ul>
                 </div>
@@ -143,7 +142,7 @@ export default function CybaKongConsultancyPage() {
                     <option>Security awareness</option>
                     <option>Website / digital safety review</option>
                     <option>Incident guidance</option>
-                    <option>Crypto / wallet safety</option>
+                    <option>Cryptocurrency / digital wallet safety</option>
                     <option>Business security</option>
                   </select>
                 </label>
