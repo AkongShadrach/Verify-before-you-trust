@@ -27,7 +27,7 @@ export default function PiSecurityCentrePage() {
             <span className="ct-breadcrumb-divider">/</span>
             <strong>My Security Clinic</strong>
           </div>
-          <span className="ct-network-pill"><i /> {isPublicHost ? "PUBLIC PLATFORM" : "PI NETWORK · TESTNET"}</span>
+          {!isPublicHost && <span className="ct-network-pill"><i /> PI NETWORK · TESTNET</span>}
         </header>
 
         <div className="ct-dashboard-content ct-security-clinic-content">
