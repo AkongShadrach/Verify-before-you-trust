@@ -34,6 +34,7 @@ export default function CyberTrustNavigation() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [canModerate, setCanModerate] = useState(false);
   const [canAccessRootAdmin, setCanAccessRootAdmin] = useState(false);
+  const [isPublicHost, setIsPublicHost] = useState(false);
   const academyActive = pathname === "/pi/dashboard/academy" ||
     pathname.startsWith("/pi/dashboard/academy/") ||
     pathname === "/pi/dashboard/assessment" ||
@@ -51,20 +52,37 @@ export default function CyberTrustNavigation() {
   }, [toolsActive]);
 
   useEffect(() => {
+    const hostname = window.location.hostname.toLowerCase();
+    const configuredPublicHost = process.env.NEXT_PUBLIC_CYBAKONG_PUBLIC_HOST?.trim().toLowerCase();
+    setIsPublicHost(
+      hostname.endsWith(".vercel.app") ||
+      Boolean(configuredPublicHost && hostname === configuredPublicHost)
+    );
+  }, []);
+
+  useEffect(() => {
+    if (isPublicHost) {
+      setCanModerate(false);
+      return;
+    }
     let active = true;
     fetch("/api/pi/community/moderation?access=1", { credentials: "same-origin", cache: "no-store" })
       .then((response) => { if (active && response.ok) setCanModerate(true); })
       .catch(() => { if (active) setCanModerate(false); });
     return () => { active = false; };
-  }, []);
+  }, [isPublicHost]);
 
   useEffect(() => {
+    if (isPublicHost) {
+      setCanAccessRootAdmin(false);
+      return;
+    }
     let active = true;
     fetch("/api/pi/admin/competition-operations?access=1", { credentials: "same-origin", cache: "no-store" })
       .then((response) => { if (active) setCanAccessRootAdmin(response.ok); })
       .catch(() => { if (active) setCanAccessRootAdmin(false); });
     return () => { active = false; };
-  }, []);
+  }, [isPublicHost]);
 
   useEffect(() => {
     if (!mobileOpen) return;
@@ -87,7 +105,7 @@ export default function CyberTrustNavigation() {
 
   return <>
     <button className="ct-mobile-menu-trigger" type="button" aria-label={mobileOpen ? "Close navigation" : "Open navigation"} aria-controls="cybertrust-primary-navigation" aria-expanded={mobileOpen} onClick={() => setMobileOpen((open) => !open)}><Menu size={22}/></button>
-    <div className="ct-topbar-notifications"><PiNotificationCenter /></div>
+    {!isPublicHost && <div className="ct-topbar-notifications"><PiNotificationCenter /></div>}
     {mobileOpen && <button className="ct-mobile-nav-backdrop" aria-label="Close navigation" onClick={() => setMobileOpen(false)}/>}
     <aside id="cybertrust-primary-navigation" aria-label="CybaKong navigation" className={["ct-sidebar","ct-shared-sidebar",collapsed ? "is-collapsed" : "",mobileOpen ? "is-mobile-open" : ""].join(" ")}>
       <div className="ct-sidebar-heading">
@@ -143,19 +161,19 @@ export default function CyberTrustNavigation() {
             <a href="/pi/dashboard/tools/scam-analyzer" className={pathname.startsWith("/pi/dashboard/tools/scam-analyzer") ? "ct-tools-subnav-link active" : "ct-tools-subnav-link"} aria-current={pathname.startsWith("/pi/dashboard/tools/scam-analyzer") ? "page" : undefined} onClick={() => setMobileOpen(false)}><ScanSearch size={17}/><span>Scam Analyzer</span></a>
             <a href="/pi/dashboard/tools/url-link-checker" className={pathname.startsWith("/pi/dashboard/tools/url-link-checker") ? "ct-tools-subnav-link active" : "ct-tools-subnav-link"} aria-current={pathname.startsWith("/pi/dashboard/tools/url-link-checker") ? "page" : undefined} onClick={() => setMobileOpen(false)}><Link2 size={17}/><span>URL &amp; Link Checker</span></a>
             <a href="/pi/dashboard/tools/message-email-analyzer" className={pathname.startsWith("/pi/dashboard/tools/message-email-analyzer") ? "ct-tools-subnav-link active" : "ct-tools-subnav-link"} aria-current={pathname.startsWith("/pi/dashboard/tools/message-email-analyzer") ? "page" : undefined} onClick={() => setMobileOpen(false)}><Mail size={17}/><span>Message &amp; Email Analyzer</span></a>
-            <a href="/pi/dashboard/tools/crypto-pi-safety-checker" className={pathname.startsWith("/pi/dashboard/tools/crypto-pi-safety-checker") ? "ct-tools-subnav-link active" : "ct-tools-subnav-link"} aria-current={pathname.startsWith("/pi/dashboard/tools/crypto-pi-safety-checker") ? "page" : undefined} onClick={() => setMobileOpen(false)}><Wallet size={17}/><span>Crypto &amp; Pi Safety Checker</span></a>
+            <a href="/pi/dashboard/tools/crypto-pi-safety-checker" className={pathname.startsWith("/pi/dashboard/tools/crypto-pi-safety-checker") ? "ct-tools-subnav-link active" : "ct-tools-subnav-link"} aria-current={pathname.startsWith("/pi/dashboard/tools/crypto-pi-safety-checker") ? "page" : undefined} onClick={() => setMobileOpen(false)}><Wallet size={17}/><span>{isPublicHost ? "Crypto Safety Checker" : "Crypto &amp; Pi Safety Checker"}</span></a>
             <a href="/pi/dashboard/tools/personal-security-checker" className={pathname.startsWith("/pi/dashboard/tools/personal-security-checker") ? "ct-tools-subnav-link active" : "ct-tools-subnav-link"} aria-current={pathname.startsWith("/pi/dashboard/tools/personal-security-checker") ? "page" : undefined} onClick={() => setMobileOpen(false)}><ToolShieldCheck size={17}/><span>Personal Security Checker</span></a>
           </div>}
         </div>
-        {links(sections.slice(1))}
-        {canAccessRootAdmin && <a href="/pi/dashboard/admin"
+        {links((isPublicHost ? sections.filter((item) => item.label !== "Pioneer Community") : sections).slice(1))}
+        {!isPublicHost && canAccessRootAdmin && <a href="/pi/dashboard/admin"
           aria-current={pathname.startsWith("/pi/dashboard/admin") ? "page" : undefined}
           className={pathname.startsWith("/pi/dashboard/admin") ? "ct-nav-link active" : "ct-nav-link"}
           onClick={() => setMobileOpen(false)}>
           <span className="ct-nav-icon"><ShieldCheck size={20} strokeWidth={1.9}/></span>
           <span className="ct-nav-label">Root Admin Control Panel</span>
         </a>}
-        {canModerate && <a href="/pi/dashboard/community/moderation"
+        {!isPublicHost && canModerate && <a href="/pi/dashboard/community/moderation"
           aria-current={pathname.startsWith("/pi/dashboard/community/moderation") ? "page" : undefined}
           className={pathname.startsWith("/pi/dashboard/community/moderation") ? "ct-nav-link active" : "ct-nav-link"}
           onClick={() => setMobileOpen(false)}>
@@ -173,7 +191,7 @@ export default function CyberTrustNavigation() {
       <div className="ct-nav-divider"/>
       <div className="ct-workspace-label ct-account-label">ACCOUNT</div>
       <nav className="ct-side-nav" aria-label="Account navigation">{links(account)}</nav>
-      <div className="ct-sidebar-bottom"><div className="ct-network-pill"><i/> PI NETWORK · TESTNET</div><p>Stop. Verify. Stay Safe.</p></div>
+      <div className="ct-sidebar-bottom">{isPublicHost ? <div className="ct-network-pill"><i/> PUBLIC PLATFORM</div> : <div className="ct-network-pill"><i/> PI NETWORK · TESTNET</div>}<p>Stop. Verify. Stay Safe.</p></div>
     </aside>
     <style jsx>{`
       .ct-topbar-notifications{position:fixed;top:9px;right:11px;z-index:190;display:flex;align-items:center}
