@@ -2,9 +2,21 @@
 
 import Link from "next/link";
 import CyberTrustNavigation from "@/components/pi/CyberTrustNavigation";
+import { useEffect, useState } from "react";
 import { Building2, ChevronRight, UserRound } from "lucide-react";
 
 export default function PiSecurityCentrePage() {
+  const [isPublicHost, setIsPublicHost] = useState(false);
+
+  useEffect(() => {
+    const hostname = window.location.hostname.toLowerCase();
+    const configuredPublicHost = process.env.NEXT_PUBLIC_CYBAKONG_PUBLIC_HOST?.trim().toLowerCase();
+    setIsPublicHost(
+      hostname.endsWith(".vercel.app") ||
+      Boolean(configuredPublicHost && hostname === configuredPublicHost)
+    );
+  }, []);
+
   return (
     <main className="ct-dashboard-app">
       <CyberTrustNavigation />
@@ -15,7 +27,7 @@ export default function PiSecurityCentrePage() {
             <span className="ct-breadcrumb-divider">/</span>
             <strong>My Security Clinic</strong>
           </div>
-          <span className="ct-network-pill"><i /> PI NETWORK · TESTNET</span>
+          <span className="ct-network-pill"><i /> {isPublicHost ? "PUBLIC PLATFORM" : "PI NETWORK · TESTNET"}</span>
         </header>
 
         <div className="ct-dashboard-content ct-security-clinic-content">
