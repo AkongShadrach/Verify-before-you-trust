@@ -80,7 +80,7 @@ export default function CyberTrustAnnouncements() {
 
   return <section className="ct-announcements" aria-labelledby="ct-announcements-heading">
     <div className="ct-announcements-head">
-      <div><div className="ct-announcements-kicker"><Megaphone size={15}/> OFFICIAL COMMUNITY NOTICES</div><h2 id="ct-announcements-heading">Pioneer Announcements</h2><p>Updates and important notices from the CybaKong community moderators.</p></div>
+      <div><div className="ct-announcements-kicker"><Megaphone size={15}/> OFFICIAL COMMUNITY NOTICES</div><h2 id="ct-announcements-heading">CybaKong Announcements</h2><p>Updates and important notices from the CybaKong community moderators.</p></div>
       <div className="ct-announcements-head-actions">
         <button type="button" className="ct-announcements-refresh" onClick={() => void load()} disabled={loading} aria-label="Refresh announcements"><RefreshCw size={15}/></button>
         {isModerator && <button type="button" className="ct-announcements-create" onClick={() => { setEditing(null); setTitle(""); setContent(""); setOpen(v => !v); }}><Plus size={16}/>{open && !editing ? "Close" : "Publish notice"}</button>}
@@ -91,7 +91,7 @@ export default function CyberTrustAnnouncements() {
     {isModerator && open && <form className="ct-announcements-form" onSubmit={submit}>
       <strong>{editing ? "Edit official announcement" : "Publish an official announcement"}</strong>
       <label>Announcement title<input value={title} onChange={e => setTitle(e.target.value)} maxLength={180} minLength={5} required placeholder="Write a clear announcement title"/></label>
-      <label>Announcement message<textarea value={content} onChange={e => setContent(e.target.value)} maxLength={8000} minLength={10} rows={5} required placeholder="Share the official update with the Pioneer Community."/></label>
+      <label>Announcement message<textarea value={content} onChange={e => setContent(e.target.value)} maxLength={8000} minLength={10} rows={5} required placeholder="Share the official update with the CybaKong community."/></label>
       <div><button className="ct-announcements-create" disabled={busy === "save"}>{busy === "save" ? "Saving…" : editing ? "Save changes" : "Publish announcement"}</button><button type="button" className="ct-announcements-cancel" onClick={resetForm}>Cancel</button></div>
     </form>}
     {loading ? <div className="ct-announcements-empty">Loading official announcements…</div> :
