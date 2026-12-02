@@ -12,7 +12,7 @@ const dateLabel = (value: string) => new Intl.DateTimeFormat("en-NG", {
   dateStyle: "medium", timeStyle: "short"
 }).format(new Date(value));
 
-export default function PioneerCommunityModeratorTeamPage() {
+export default function CommunityModeratorTeamPage() {
   const [members, setMembers] = useState<Member[]>([]);
   const [moderators, setModerators] = useState<Moderator[]>([]);
   const [query, setQuery] = useState("");
@@ -40,7 +40,7 @@ export default function PioneerCommunityModeratorTeamPage() {
 
   async function appoint(pi_uid: string) {
     if (busy) return;
-    if (!window.confirm("Appoint this verified CyberTrust member as a Pioneer Community moderator?")) return;
+    if (!window.confirm("Appoint this verified member as a community moderator?")) return;
     setBusy(pi_uid); setError(""); setNotice("");
     try {
       const response = await fetch("/api/pi/community/moderation/team", {
@@ -81,20 +81,20 @@ export default function PioneerCommunityModeratorTeamPage() {
         <header className="ct-team-hero">
           <div className="ct-team-kicker"><Users size={16}/> COMMUNITY LEADERSHIP</div>
           <h1>Moderator Management</h1>
-          <p>Appoint trusted CyberTrust members and manage who can access the Pioneer Community Moderation Centre.</p>
+          <p>Appoint trusted CyberTrust members and manage who can access the Community Moderation Centre.</p>
         </header>
         {error && <div className="ct-team-message error" role="alert">{error}</div>}
         {notice && <div className="ct-team-message success" role="status">{notice}</div>}
 
         <section className="ct-team-panel">
-          <div className="ct-team-heading"><div><h2>Appoint a moderator</h2><p>Search existing CyberTrust members by Pi username or Pi UID.</p></div><ShieldCheck size={22}/></div>
+          <div className="ct-team-heading"><div><h2>Appoint a moderator</h2><p>Search existing members by username or member reference.</p></div><ShieldCheck size={22}/></div>
           <form className="ct-team-search" onSubmit={event => { event.preventDefault(); void load(); }}>
             <Search size={17}/>
             <input value={query} onChange={event => setQuery(event.target.value)} placeholder="Enter at least 2 characters…" aria-label="Search members"/>
             <button type="submit" disabled={loading || query.trim().length < 2}>Search</button>
           </form>
           {members.length > 0 && <div className="ct-team-members">{members.map(member => <div className="ct-team-member" key={member.pi_uid}>
-            <div><strong>{member.pi_username}</strong><span>Pi UID: {member.pi_uid}</span></div>
+            <div><strong>{member.pi_username}</strong></div>
             {member.is_moderator ? <span className="ct-team-existing">Already appointed</span> :
               <button onClick={() => void appoint(member.pi_uid)} disabled={!!busy}><UserPlus size={15}/> Appoint</button>}
           </div>)}</div>}
@@ -107,7 +107,7 @@ export default function PioneerCommunityModeratorTeamPage() {
           {loading ? <div className="ct-team-empty">Loading moderator roster…</div> :
             moderators.length === 0 ? <div className="ct-team-empty">No moderator appointments have been recorded yet.</div> :
             <div className="ct-team-roster">{moderators.map(mod => <article className="ct-team-card" key={mod.pi_uid}>
-              <div className="ct-team-card-top"><div><strong>{mod.username}</strong><span>Pi UID: {mod.pi_uid}</span></div>
+              <div className="ct-team-card-top"><div><strong>{mod.username}</strong></div>
                 <span className={"ct-team-status " + (mod.is_active ? "active" : "inactive")}>{mod.is_active ? "Active" : "Inactive"}</span></div>
               <div className="ct-team-meta">Appointed {dateLabel(mod.granted_at)} · By {mod.appointed_by}</div>
               <div className="ct-team-card-actions">{mod.is_active
