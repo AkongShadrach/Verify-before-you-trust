@@ -24,7 +24,7 @@ const dateLabel = (value: string) => new Intl.DateTimeFormat("en-NG", {
   dateStyle: "medium", timeStyle: "short"
 }).format(new Date(value));
 
-export default function PioneerCommunityModerationPage() {
+export default function CommunityModerationPage() {
   const [reports, setReports] = useState<Report[]>([]);
   const [status, setStatus] = useState("open");
   const [loading, setLoading] = useState(true);
@@ -87,7 +87,7 @@ export default function PioneerCommunityModerationPage() {
 
   async function moderateContent(reportId: string, action: "remove_content" | "lock_topic" | "unlock_topic" | "pin_topic" | "unpin_topic", topicId?: string) {
     const prompt = action === "remove_content"
-      ? "Remove this reported content from the Pioneer Community? This is a soft removal and can be reviewed later."
+      ? "Remove this reported content from the community? This is a soft removal and can be reviewed later."
       : action === "lock_topic"
         ? "Lock this discussion? Members will no longer be able to add replies."
         : action === "unlock_topic"
@@ -121,7 +121,7 @@ export default function PioneerCommunityModerationPage() {
     <CyberTrustNavigation />
     <main className="ct-community-main">
       <div className="ct-mod-wrap">
-        <Link href="/pi/dashboard/community" className="ct-mod-back"><ArrowLeft size={16}/> Pioneer Community</Link>
+        <Link href="/pi/dashboard/community" className="ct-mod-back"><ArrowLeft size={16}/> Community</Link>
         <header className="ct-mod-hero">
           <div className="ct-mod-kicker"><ShieldCheck size={16}/> COMMUNITY SAFETY</div>
           <h1>Moderation Centre</h1>
@@ -158,11 +158,11 @@ export default function PioneerCommunityModerationPage() {
                 {item ? <>
                   {item.title && <h3>{item.title}</h3>}
                   <p className="ct-mod-content">{item.content}</p>
-                  <div className="ct-mod-author">Posted by <strong>{item.pi_username}</strong> · Pi UID: {item.pi_uid}</div>
+                  <div className="ct-mod-author">Posted by <strong>{item.pi_username}</strong></div>
                   {item.status !== "published" && <div className="ct-mod-warning">This content is currently marked “{item.status}”.</div>}
                 </> : <div className="ct-mod-warning">The reported content is no longer available.</div>}
                 {report.details && <div className="ct-mod-details"><strong>Report details</strong><p>{report.details}</p></div>}
-                <div className="ct-mod-meta">Reported {dateLabel(report.created_at)} · Reporter Pi UID: {report.reporter_pi_uid}</div>
+                <div className="ct-mod-meta">Reported {dateLabel(report.created_at)}</div>
                 <div className="ct-mod-actions">
                   {report.status === "open" && <button onClick={() => void updateReport(report.id,"reviewing")} disabled={!!busy}><Eye size={15}/> Mark reviewing</button>}
                   {(report.status === "open" || report.status === "reviewing") && <>
