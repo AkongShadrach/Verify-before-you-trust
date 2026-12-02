@@ -20,7 +20,7 @@ function dateLabel(value: string) {
   return new Intl.DateTimeFormat("en-NG", { dateStyle: "medium" }).format(new Date(value));
 }
 
-function PioneerCommunityContent() {
+function CommunityContent() {
   const router = useRouter();
   const pathname = usePathname();
   const params = useSearchParams();
@@ -58,7 +58,7 @@ function PioneerCommunityContent() {
       if (!response.ok) throw new Error(data.error || "The community could not be loaded.");
       setFeed(data as Feed);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "The Pioneer Community could not be loaded.");
+      setError(err instanceof Error ? err.message : "The community could not be loaded.");
     } finally { setLoading(false); }
   }, [category, search, sort, page]);
 
@@ -172,6 +172,6 @@ function PioneerCommunityContent() {
 
 function UsersIcon() { return <MessageCircle size={17} aria-hidden="true"/>; }
 
-export default function PioneerCommunityPage() {
-  return <Suspense fallback={<main className="ct-community-empty">Loading CybaKong Community...</main>}><PioneerCommunityContent/></Suspense>;
+export default function CommunityPage() {
+  return <Suspense fallback={<main className="ct-community-empty">Loading CybaKong Community...</main>}><CommunityContent/></Suspense>;
 }
