@@ -87,7 +87,7 @@ export default function CyberTrustCompetitionInvitationsPage() {
         {error && <div className="ct-invite-alert error" role="alert">{error}</div>}
 
         <section className="ct-invite-card">
-          <div className="ct-invite-card-heading"><span className="ct-invite-icon"><Search size={20}/></span><div><span className="ct-invite-label">NEW CHALLENGE</span><h2>Find a pioneer</h2></div></div>
+          <div className="ct-invite-card-heading"><span className="ct-invite-icon"><Search size={20}/></span><div><span className="ct-invite-label">NEW CHALLENGE</span><h2>Find a member</h2></div></div>
           <form className="ct-invite-search" onSubmit={searchPlayers}>
             <input value={query} onChange={e => setQuery(e.target.value)} placeholder="Search by username" aria-label="Search by username" maxLength={60}/>
             <button type="submit" disabled={searching}><Search size={16}/>{searching ? "Searching…" : "Search"}</button>
