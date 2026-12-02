@@ -63,10 +63,10 @@ export default function CyberTrustCommunityCompetitionsPage() {
   }
 
   return <div className="ct-communities-page"><CyberTrustNavigation/><main className="ct-communities-main"><div className="ct-communities-wrap">
-    <header className="ct-communities-hero"><div className="ct-communities-kicker"><Users size={16}/> CYBAKONG · PIONEER NETWORK</div><h1>Community <span>Competitions</span></h1><p>Build a team of pioneers, grow cybersecurity skills together and represent your school, organisation or group in the CybaKong network.</p><div className="ct-communities-hero-stats"><span><Users size={15}/> {data?.communities.length ?? "—"} communities joined</span><span><Trophy size={15}/> XP-powered team standings</span></div></header>
+    <header className="ct-communities-hero"><div className="ct-communities-kicker"><Users size={16}/> CYBAKONG · COMMUNITY COMPETITIONS</div><h1>Community <span>Competitions</span></h1><p>Build a team of members, grow cybersecurity skills together and represent your school, organisation or group in the CybaKong network.</p><div className="ct-communities-hero-stats"><span><Users size={15}/> {data?.communities.length ?? "—"} communities joined</span><span><Trophy size={15}/> XP-powered team standings</span></div></header>
 
     <section className="ct-community-navigation-grid" aria-label="Community services">
-      <Link href="/pi/dashboard/competition/communities/discover"><span>PUBLIC DIRECTORY</span><strong>Discover communities</strong><small>Find publicly discoverable schools, organisations and pioneer groups.</small><b>Explore directory →</b></Link>
+      <Link href="/pi/dashboard/competition/communities/discover"><span>PUBLIC DIRECTORY</span><strong>Discover communities</strong><small>Find publicly discoverable schools, organisations and community groups.</small><b>Explore directory →</b></Link>
       <Link href="/pi/dashboard/competition/communities/connections"><span>PARTNERSHIPS</span><strong>Manage connections</strong><small>Review requests, approve partnerships and manage existing connections.</small><b>Open connections →</b></Link>
       <Link href="/pi/dashboard/competition/intercommunity"><span>COMMUNITY VS COMMUNITY</span><strong>Competitions</strong><small>Send direct invitations, accept challenges and follow team XP.</small><b>Open competitions →</b></Link>
     </section>
@@ -75,7 +75,7 @@ export default function CyberTrustCommunityCompetitionsPage() {
     {error && <div className="ct-communities-error" role="alert">{error}<button onClick={() => void load()}>Try again</button></div>}
 
     <div className="ct-communities-action-grid">
-      <section className="ct-communities-panel"><div className="ct-communities-kicker"><Plus size={15}/> START A TEAM</div><h2>Create a community</h2><p>Set up a team and invite pioneers using a private join code.</p>
+      <section className="ct-communities-panel"><div className="ct-communities-kicker"><Plus size={15}/> START A TEAM</div><h2>Create a community</h2><p>Set up a team and invite members using a private join code.</p>
         <form onSubmit={createCommunity}>
           <label>Community name<input value={name} onChange={e=>setName(e.target.value)} minLength={3} maxLength={80} required placeholder="e.g. Yakurr Cyber Safety Club"/></label>
           <label>Community type<select value={type} onChange={e=>setType(e.target.value as typeof type)}><option value="group">Friends or community group</option><option value="school">School</option><option value="organization">Organisation</option></select></label>
@@ -88,7 +88,7 @@ export default function CyberTrustCommunityCompetitionsPage() {
           <label>Community join code<input className="ct-communities-code-input" value={joinCode} onChange={e=>setJoinCode(e.target.value.toUpperCase().replace(/[^A-F0-9]/g,"").slice(0,12))} minLength={12} maxLength={12} required placeholder="12-character code"/></label>
           <button className="ct-communities-secondary" disabled={busy}><LogIn size={16}/>{busy ? "Joining…" : "Join community"}</button>
         </form>
-        <div className="ct-communities-callout">Your community identity is linked to your verified Pi account. Never share your Pi password, wallet passphrase or private keys with a community administrator.</div>
+        <div className="ct-communities-callout">Your community identity is linked to your CybaKong account. Never share your password or sensitive account credentials with a community administrator.</div>
       </section>
     </div>
 
