@@ -55,7 +55,7 @@ function PioneerCommunityContent() {
       const query = new URLSearchParams({ category, q: search, sort, page: String(page) });
       const response = await fetch("/api/pi/community/topics?" + query.toString(), { credentials: "same-origin", cache: "no-store" });
       const data = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error(data.error || "The Pioneer Community could not be loaded.");
+      if (!response.ok) throw new Error(data.error || "The community could not be loaded.");
       setFeed(data as Feed);
     } catch (err) {
       setError(err instanceof Error ? err.message : "The Pioneer Community could not be loaded.");
@@ -92,6 +92,7 @@ function PioneerCommunityContent() {
   }
 
   const categories = feed?.categories ?? ["General Security", "Scam Alerts", "Pi Network & Crypto", "Wallet & Account Security", "Payments & Transactions", "Privacy & Identity", "Business Security", "Community Updates"];
+  const categoryLabel = (value: string) => value === "Pi Network & Crypto" ? "Cryptocurrency & Digital Wallets" : value;
   const totalPages = feed?.pagination.totalPages ?? 1;
 
   return <main className="ct-dashboard-app ct-pioneer-community">
@@ -99,12 +100,12 @@ function PioneerCommunityContent() {
     <section className="ct-main-area">
     <div className="ct-community-shell">
       <header className="ct-community-hero">
-        <div className="ct-community-eyebrow"><UsersIcon /> CYBAKONG · PIONEER NETWORK</div>
-        <h1>Pioneer <span>Community</span></h1>
-        <p>Connect with fellow pioneers, exchange cybersecurity knowledge, discuss Pi safety and help build a more secure community.</p>
+        <div className="ct-community-eyebrow"><UsersIcon /> CYBAKONG · COMMUNITY</div>
+        <h1><span>Community</span></h1>
+        <p>Connect with other members, exchange cybersecurity knowledge, discuss digital safety and help build a more secure community.</p>
         <div className="ct-community-hero-actions">
           <button type="button" className="ct-primary-button" onClick={() => setComposerOpen(v => !v)}><Plus size={18}/>{composerOpen ? "Close composer" : "Start a discussion"}</button>
-          <a className="ct-secondary-button" href="#pioneer-discussions">Explore discussions <ArrowRight size={17}/></a>
+          <a className="ct-secondary-button" href="#community-discussions">Explore discussions <ArrowRight size={17}/></a>
         </div>
       </header>
 
@@ -117,7 +118,7 @@ function PioneerCommunityContent() {
       </section>
 
       {composerOpen && <form ref={composerRef} className="ct-community-composer" onSubmit={publish}>
-        <div className="ct-section-kicker">NEW PIONEER DISCUSSION</div><h2>Start a useful conversation</h2>
+        <div className="ct-section-kicker">NEW COMMUNITY DISCUSSION</div><h2>Start a useful conversation</h2>
         <label>Category<select value={newCategory} onChange={e => setNewCategory(e.target.value)}>{categories.map(item => <option key={item}>{item}</option>)}</select></label>
         <label>Discussion title<input ref={titleInputRef} value={title} onChange={e => setTitle(e.target.value)} maxLength={180} placeholder="What would you like to discuss?"/></label>
         <label>Your discussion<textarea value={body} onChange={e => setBody(e.target.value)} maxLength={10000} rows={6} placeholder="Share the question, experience or security lesson. Do not include private credentials."/></label>
@@ -125,18 +126,18 @@ function PioneerCommunityContent() {
         <div className="ct-community-form-actions"><button className="ct-primary-button" disabled={saving}>{saving ? "Publishing..." : "Publish discussion"}</button><button className="ct-secondary-button" type="button" onClick={() => setComposerOpen(false)}>Cancel</button></div>
       </form>}
 
-      <section id="pioneer-discussions" className="ct-community-feed">
-        <div className="ct-community-section-heading"><div><div className="ct-section-kicker">PIONEER NETWORK</div><h2>Discussions & conversations</h2><p>Ask questions, share experience and learn from other pioneers.</p></div><span className="ct-community-count">{feed?.pagination.total ?? "—"} POSTS</span></div>
+      <section id="community-discussions" className="ct-community-feed">
+        <div className="ct-community-section-heading"><div><div className="ct-section-kicker">COMMUNITY</div><h2>Discussions & conversations</h2><p>Ask questions, share experience and learn from other members.</p></div><span className="ct-community-count">{feed?.pagination.total ?? "—"} POSTS</span></div>
         <div className="ct-community-filters">
           <div className="ct-community-search"><Search size={18}/><input aria-label="Search discussions" placeholder="Search discussions..." value={search} onChange={e => updateFilters({ q: e.target.value, page: "1" })}/></div>
           <select aria-label="Sort discussions" value={sort} onChange={e => updateFilters({ sort: e.target.value, page: "1" })}><option value="latest">Latest first</option><option value="oldest">Oldest first</option></select>
         </div>
-        <div className="ct-community-categories"><button className={category === "All" ? "active" : ""} onClick={() => updateFilters({ category: "All", page: "1" })}>All topics</button>{categories.map(item => <button key={item} className={category === item ? "active" : ""} onClick={() => updateFilters({ category: item, page: "1" })}>{item}</button>)}</div>
+        <div className="ct-community-categories"><button className={category === "All" ? "active" : ""} onClick={() => updateFilters({ category: "All", page: "1" })}>All topics</button>{categories.map(item => <button key={item} className={category === item ? "active" : ""} onClick={() => updateFilters({ category: item, page: "1" })}>{categoryLabel(item)}</button>)}</div>
         {error && <div className="ct-community-error" role="alert">{error}<button onClick={() => void loadFeed()}>Try again</button></div>}
-        {loading ? <div className="ct-community-empty">Loading pioneer discussions...</div> : !error && feed?.topics.length === 0 ? <div className="ct-community-empty"><MessageCircle size={30}/><h3>No discussions yet</h3><p>Be among the first pioneers to start a useful conversation.</p><button className="ct-primary-button" onClick={() => setComposerOpen(true)}>Start a discussion</button></div> : <div className="ct-community-topic-list">{feed?.topics.map(topic => <article className="ct-community-topic" key={topic.id}>
+        {loading ? <div className="ct-community-empty">Loading community discussions...</div> : !error && feed?.topics.length === 0 ? <div className="ct-community-empty"><MessageCircle size={30}/><h3>No discussions yet</h3><p>Be among the first members to start a useful conversation.</p><button className="ct-primary-button" onClick={() => setComposerOpen(true)}>Start a discussion</button></div> : <div className="ct-community-topic-list">{feed?.topics.map(topic => <article className="ct-community-topic" key={topic.id}>
           <div className="ct-topic-meta"><span>{topic.category}</span>{topic.is_pinned && <b>PINNED</b>}</div>
           <h3><Link href={"/pi/dashboard/community/"+topic.id}>{topic.title}</Link></h3><p>{topic.excerpt || topic.content.slice(0, 220)}</p>
-          <div className="ct-topic-footer"><span className="ct-topic-avatar">{(topic.pi_username || "P").slice(0,1).toUpperCase()}</span><strong>{topic.pi_username || "Pioneer"}</strong><span>·</span><span>{dateLabel(topic.created_at)}</span><span>·</span><span>{topic.replies} {topic.replies === 1 ? "reply" : "replies"}</span><span>·</span><span>{topic.view_count} views</span></div>
+          <div className="ct-topic-footer"><span className="ct-topic-avatar">{(topic.pi_username || "M").slice(0,1).toUpperCase()}</span><strong>{topic.pi_username || "Member"}</strong><span>·</span><span>{dateLabel(topic.created_at)}</span><span>·</span><span>{topic.replies} {topic.replies === 1 ? "reply" : "replies"}</span><span>·</span><span>{topic.view_count} views</span></div>
         </article>)}</div>}
         {totalPages > 1 && <nav className="ct-community-pagination" aria-label="Discussion pages"><button disabled={page <= 1} onClick={() => updateFilters({ page: String(page - 1) })}><ChevronLeft size={17}/> Previous</button><span>Page {page} of {totalPages}</span><button disabled={page >= totalPages} onClick={() => updateFilters({ page: String(page + 1) })}>Next <ChevronRight size={17}/></button></nav>}
       </section>
@@ -172,5 +173,5 @@ function PioneerCommunityContent() {
 function UsersIcon() { return <MessageCircle size={17} aria-hidden="true"/>; }
 
 export default function PioneerCommunityPage() {
-  return <Suspense fallback={<main className="ct-community-empty">Loading CybaKong Pioneer Community...</main>}><PioneerCommunityContent/></Suspense>;
+  return <Suspense fallback={<main className="ct-community-empty">Loading CybaKong Community...</main>}><PioneerCommunityContent/></Suspense>;
 }
