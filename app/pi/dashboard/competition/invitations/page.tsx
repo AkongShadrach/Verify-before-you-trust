@@ -45,7 +45,7 @@ export default function CyberTrustCompetitionInvitationsPage() {
       const data = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(data.error || "Player search is unavailable.");
       setPlayers(data.players || []);
-      if (!data.players?.length) setMessage("No pioneers found. Try another Pi username.");
+      if (!data.players?.length) setMessage("No members found. Try another username.");
     } catch (err) { setError(err instanceof Error ? err.message : "Player search failed."); }
     finally { setSearching(false); }
   }
@@ -79,8 +79,8 @@ export default function CyberTrustCompetitionInvitationsPage() {
         <header className="ct-invite-hero">
           <span className="ct-invite-eyebrow"><Swords size={15}/> INDIVIDUAL COMPETITIONS</span>
           <h1>Challenge a <span>Friend</span></h1>
-          <p>Find another CybaKong pioneer, send a head-to-head challenge and manage the invitations you receive.</p>
-          <div className="ct-invite-trust"><Trophy size={16}/> Private invitations · Verified Pi identities</div>
+          <p>Find another CybaKong member, send a head-to-head challenge and manage the invitations you receive.</p>
+          <div className="ct-invite-trust"><Trophy size={16}/> Private invitations · Verified CybaKong accounts</div>
         </header>
 
         {message && <div className="ct-invite-alert success" role="status">{message}</div>}
@@ -89,19 +89,19 @@ export default function CyberTrustCompetitionInvitationsPage() {
         <section className="ct-invite-card">
           <div className="ct-invite-card-heading"><span className="ct-invite-icon"><Search size={20}/></span><div><span className="ct-invite-label">NEW CHALLENGE</span><h2>Find a pioneer</h2></div></div>
           <form className="ct-invite-search" onSubmit={searchPlayers}>
-            <input value={query} onChange={e => setQuery(e.target.value)} placeholder="Search by Pi username" aria-label="Search by Pi username" maxLength={60}/>
+            <input value={query} onChange={e => setQuery(e.target.value)} placeholder="Search by username" aria-label="Search by username" maxLength={60}/>
             <button type="submit" disabled={searching}><Search size={16}/>{searching ? "Searching…" : "Search"}</button>
           </form>
-          <p className="ct-invite-hint">Search for an existing CybaKong member by their Pi username.</p>
+          <p className="ct-invite-hint">Search for an existing CybaKong member by their username.</p>
           {players.length > 0 && <div className="ct-invite-list">{players.map(player => <article className="ct-invite-player" key={player.pi_uid}>
-            <span className="ct-invite-avatar">{player.username.slice(0,1).toUpperCase()}</span><div className="ct-invite-person"><strong>@{player.username}</strong><small>CybaKong Pioneer</small></div>
+            <span className="ct-invite-avatar">{player.username.slice(0,1).toUpperCase()}</span><div className="ct-invite-person"><strong>@{player.username}</strong><small>CybaKong Member</small></div>
             <button className="ct-invite-send" onClick={() => void act("send",player)} disabled={busy === player.pi_uid}><Send size={15}/>{busy === player.pi_uid ? "Sending…" : "Invite"}</button>
           </article>)}</div>}
         </section>
 
         <section className="ct-invite-card">
           <div className="ct-invite-section-head"><div><span className="ct-invite-label">YOUR INBOX</span><h2>Incoming invitations</h2></div><span className="ct-invite-count">{pendingIncoming} pending</span></div>
-          {loading ? <p className="ct-invite-empty">Loading invitations…</p> : incoming.length === 0 ? <p className="ct-invite-empty">No invitations yet. Challenges from other pioneers will appear here.</p> :
+          {loading ? <p className="ct-invite-empty">Loading invitations…</p> : incoming.length === 0 ? <p className="ct-invite-empty">No invitations yet. Challenges from other members will appear here.</p> :
             <div className="ct-invite-list">{incoming.map(item => <article className="ct-invite-row" key={item.id}>
               <div className="ct-invite-player"><span className="ct-invite-avatar"><Trophy size={16}/></span><div className="ct-invite-person"><strong>@{item.other_username}</strong><small>Received {new Date(item.created_at).toLocaleDateString()}</small></div></div>
               <div className="ct-invite-actions">{item.status === "pending" ? <><button className="ct-invite-accept" disabled={busy === item.id} onClick={() => void act("respond",undefined,item,"accepted")}><Check size={15}/> Accept</button><button className="ct-invite-decline" disabled={busy === item.id} onClick={() => void act("respond",undefined,item,"declined")}><X size={15}/> Decline</button></> : <span className={"ct-invite-status " + item.status}>{item.status}</span>}</div>
@@ -116,7 +116,7 @@ export default function CyberTrustCompetitionInvitationsPage() {
               <span className={"ct-invite-status " + item.status}>{item.status === "pending" ? "Awaiting response" : item.status}</span>
             </article>)}</div>}
         </section>
-        <div className="ct-invite-foot"><strong>What happens after acceptance?</strong><p>Once your challenge is accepted, a match room is created for both pioneers. You can enter the room, confirm your readiness and follow the competition as it begins.</p></div>
+        <div className="ct-invite-foot"><strong>What happens after acceptance?</strong><p>Once your challenge is accepted, a match room is created for both members. You can enter the room, confirm your readiness and follow the competition as it begins.</p></div>
         <button className="ct-invite-refresh" onClick={() => void load()} disabled={loading}><RefreshCw size={15}/> Refresh invitations</button>
       </div>
     </section>
