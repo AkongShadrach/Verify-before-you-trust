@@ -60,8 +60,6 @@ export default function CyberTrustProfilePage() {
   const router = useRouter();
   const [data, setData] = useState<ProfileData | null>(null);
   const [loading, setLoading] = useState(true);
-  const [copyLabel, setCopyLabel] = useState("Copy UID");
-  const [showFullUid, setShowFullUid] = useState(false);
 
   const loadProfile = useCallback(async () => {
     try {
@@ -113,22 +111,12 @@ export default function CyberTrustProfilePage() {
     return { lessonRate, xpPerLevel, xpInLevel, xpRemaining: maxLevelReached ? 0 : xpPerLevel - xpInLevel, maxLevelReached };
   }, [data]);
 
-  async function copyUid() {
-    if (!data?.user.uid) return;
-    try {
-      await navigator.clipboard.writeText(data.user.uid);
-      setCopyLabel("Copied!");
-      window.setTimeout(() => setCopyLabel("Copy UID"), 1800);
-    } catch { setCopyLabel("Copy unavailable"); }
-  }
-
   if (loading || !data || !stats) {
     return <CyberTrustLoading message="Loading your CybaKong profile…" />;
   }
 
   const { user, profile, progress, achievements, activity } = data;
   const initial = user.username.slice(0, 1).toUpperCase();
-  const maskedUid = user.uid.length > 14 ? user.uid.slice(0, 6) + "••••••" + user.uid.slice(-5) : user.uid;
   const earnedCount = achievements.filter((item) => item.achievement).length;
 
   return (
@@ -152,7 +140,7 @@ export default function CyberTrustProfilePage() {
                 <Link href="/pi/dashboard/activity" className="ct-profile-action ct-profile-action-primary">◷ <span>Activity history</span></Link>
                 <Link href="/pi/dashboard/settings" className="ct-profile-action">⚙ <span>Settings</span></Link>
               </div>
-              <div className="ct-profile-meta"><span>◷ Joined {formatDate(profile?.createdAt)}</span><span>◉ Pi Network verified</span></div>
+              <div className="ct-profile-meta"><span>◷ Joined {formatDate(profile?.createdAt)}</span></div>
               <div className="ct-profile-meta ct-profile-region-meta">
                 <span>◎ {profile?.countryName || "Country not set"}{profile?.region ? ` · ${profile.region}` : ""}</span>
                 <span>Language: {(profile?.preferredLanguage || "en").toUpperCase()}</span>
@@ -205,18 +193,8 @@ export default function CyberTrustProfilePage() {
             <div className="ct-profile-data-note">{profile?.countryName ? `${profile.countryName}${profile.region ? `, ${profile.region}` : ""}` : "No regional preference selected yet."} · Used to personalise relevant examples and learning content. Your selection is not a verified location.</div>
           </section>
 
-          <section className="ct-profile-section-v2 ct-profile-account-section">
-            <div className="ct-profile-section-title"><div><span className="ct-eyebrow">ACCOUNT CENTRE</span><h2>Pi Network account</h2></div><span className="ct-profile-verified">● Connected</span></div>
-            <div className="ct-account-detail-grid">
-              <div><span>Pi username</span><strong>{user.username}</strong></div>
-              <div><span>Pi Network UID</span><strong className="ct-uid-value">{showFullUid ? user.uid : maskedUid}</strong><button type="button" className="ct-copy-button" onClick={() => setShowFullUid((value) => !value)}>{showFullUid ? "Hide UID" : "Show UID"}</button><button type="button" className="ct-copy-button" onClick={copyUid}>{copyLabel}</button></div>
-              <div><span>Profile created</span><strong>{formatDate(profile?.createdAt)}</strong></div>
-              <div><span>Last successful sign-in</span><strong>{formatDate(profile?.lastLoginAt)}</strong></div>
-            </div>
-          </section>
-
-          <section className="ct-profile-security-note"><span className="ct-security-symbol">◇</span><div><strong>Protect your Pi identity</strong><p>CybaKong will never request your wallet passphrase, private keys or recovery phrase. Keep those credentials private.</p></div></section>
-          <footer className="ct-dashboard-footer"><span>CybaKong</span><span>Built by Verify Before You Trust Ltd.</span><span>Account identity verified by Pi Network.</span></footer>
+          <section className="ct-profile-security-note"><span className="ct-security-symbol">◇</span><div><strong>Protect your account</strong><p>Use a strong, unique password and keep your sign-in details private. CybaKong will never ask you to share sensitive account credentials.</p></div></section>
+          <footer className="ct-dashboard-footer"><span>CybaKong</span><span>Developed by Verify Before You Trust Ltd.</span><span>STOP. VERIFY. STAY SAFE.</span></footer>
         </div>
       </section>
     </main>
