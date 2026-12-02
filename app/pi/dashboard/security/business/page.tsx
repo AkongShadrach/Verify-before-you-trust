@@ -1,9 +1,17 @@
+"use client";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import {ArrowLeft,ArrowRight,Building2,ClipboardList,ShieldCheck} from "lucide-react";
 import CyberTrustNavigation from "@/components/pi/CyberTrustNavigation";
 export default function BusinessSecurityPage(){
+ const [isPublicHost, setIsPublicHost] = useState(false);
+ useEffect(() => {
+  const hostname = window.location.hostname.toLowerCase();
+  const configuredPublicHost = process.env.NEXT_PUBLIC_CYBAKONG_PUBLIC_HOST?.trim().toLowerCase();
+  setIsPublicHost(hostname.endsWith(".vercel.app") || Boolean(configuredPublicHost && hostname === configuredPublicHost));
+ }, []);
  return <main className="ct-dashboard-app"><CyberTrustNavigation/><section className="ct-main-area">
-  <header className="ct-dashboard-topbar"><div><span className="ct-breadcrumb-muted">My Security Clinic</span><span className="ct-breadcrumb-divider">/</span><strong>Business Security</strong></div><span className="ct-network-pill"><i/> PI NETWORK · TESTNET</span></header>
+  <header className="ct-dashboard-topbar"><div><span className="ct-breadcrumb-muted">My Security Clinic</span><span className="ct-breadcrumb-divider">/</span><strong>Business Security</strong></div>{!isPublicHost && <span className="ct-network-pill"><i/> PI NETWORK · TESTNET</span>}</header>
   <div className="ct-dashboard-content" style={{maxWidth:980,margin:"auto",paddingBottom:"4rem"}}>
    <Link href="/pi/dashboard/security" style={{display:"inline-flex",alignItems:"center",gap:8,color:"#83dcd4",textDecoration:"none",fontWeight:800,fontSize:13,margin:"10px 0 20px"}}><ArrowLeft size={16}/> My Security Clinic</Link>
    <section style={{padding:"clamp(24px,5vw,46px)",borderRadius:22,border:"1px solid rgba(83,198,189,.25)",background:"radial-gradient(circle at 85% 10%,rgba(83,198,189,.18),transparent 20rem),linear-gradient(135deg,#09283a,#0c4352)"}}>
