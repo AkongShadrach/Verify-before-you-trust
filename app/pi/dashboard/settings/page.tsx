@@ -163,7 +163,7 @@ export default function CyberTrustSettingsPage() {
           <div className="ct-settings-intro">
             <span className="ct-eyebrow">PREFERENCES & ACCOUNT</span>
             <h1>Settings</h1>
-            <p>Manage your CybaKong preferences, Pi account security and session.</p>
+            <p>Manage your CybaKong preferences, account and session.</p>
           </div>
 
           <section className="ct-settings-section">
@@ -193,22 +193,6 @@ export default function CyberTrustSettingsPage() {
               <PreferenceToggle disabled={!loaded} label="Cybersecurity alerts" description="Important scam warnings, threat notices and security guidance." icon={ShieldAlert} tone="teal" checked={preferences.security} onChange={(value) => updatePreference("security", value)} />
             </div>
             <p className="ct-settings-footnote"><Info size={14}/> These are saved notification preferences. Push and email delivery will be connected when those services are implemented.</p>
-          </section>
-
-          <section className="ct-settings-section">
-            <div className="ct-settings-section-heading"><span className="ct-eyebrow">PI ACCOUNT & SECURITY</span><p>Your CybaKong identity is authenticated through Pi Network.</p></div>
-            <div className="ct-settings-group">
-              <div className="ct-settings-row">
-                <span className="ct-settings-icon tone-teal"><Wallet size={22}/></span>
-                <span className="ct-settings-row-copy"><strong>Pi Network sign-in</strong><small>Pi is your sign-in method. CybaKong does not store a separate password.</small></span>
-                <span className="ct-settings-status"><i/> Connected</span>
-              </div>
-              <div className="ct-settings-row">
-                <span className="ct-settings-icon tone-violet"><LockKeyhole size={22}/></span>
-                <span className="ct-settings-row-copy"><strong>Account protection</strong><small>Never share your Pi wallet passphrase, private keys or recovery phrase.</small></span>
-                <ShieldCheck className="ct-settings-trailing-icon" size={21}/>
-              </div>
-            </div>
           </section>
 
           <section className="ct-settings-section">
