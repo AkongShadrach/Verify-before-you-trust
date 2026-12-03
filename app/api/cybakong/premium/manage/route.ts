@@ -28,6 +28,7 @@ export async function POST(request: NextRequest) {
       .select("id,paystack_subscription_code,status,current_period_end")
       .eq("user_id", user.id)
       .in("status", ["active", "past_due"])
+      .gt("current_period_end", new Date().toISOString())
       .order("created_at", { ascending: false })
       .limit(1)
       .maybeSingle();
