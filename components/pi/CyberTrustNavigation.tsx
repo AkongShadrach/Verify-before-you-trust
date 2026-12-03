@@ -37,7 +37,7 @@ export default function CyberTrustNavigation() {
   const [isPublicHost, setIsPublicHost] = useState(false);
   const [publicAvatarUrl, setPublicAvatarUrl] = useState<string | null>(null);
   const [publicUsername, setPublicUsername] = useState("");
-  const academyActive = pathname === "/pi/dashboard/academy" ||
+  const academyActive = pathname === "/cybakong/academy" || pathname.startsWith("/cybakong/academy/") || pathname === "/cybakong/assessment" || pathname === "/pi/dashboard/academy" ||
     pathname.startsWith("/pi/dashboard/academy/") ||
     pathname === "/pi/dashboard/assessment" ||
     pathname.startsWith("/pi/dashboard/assessment/");
@@ -153,7 +153,7 @@ export default function CyberTrustNavigation() {
             <ChevronDown className={academyExpanded ? "ct-academy-chevron is-open" : "ct-academy-chevron"} size={17} aria-hidden="true"/>
           </button>
           {academyExpanded && <div id="ct-academy-submenu" className="ct-academy-submenu">
-            <a href="/pi/dashboard/academy" className={pathname === "/pi/dashboard/academy" || pathname.startsWith("/pi/dashboard/academy/") ? "ct-academy-subnav-link active" : "ct-academy-subnav-link"} aria-current={pathname === "/pi/dashboard/academy" || pathname.startsWith("/pi/dashboard/academy/") ? "page" : undefined} onClick={() => setMobileOpen(false)}>
+            <a href={isPublicHost ? "/cybakong/academy" : "/pi/dashboard/academy"} className={(isPublicHost ? pathname === "/cybakong/academy" || pathname.startsWith("/cybakong/academy/") : pathname === "/pi/dashboard/academy" || pathname.startsWith("/pi/dashboard/academy/")) ? "ct-academy-subnav-link active" : "ct-academy-subnav-link"} aria-current={(isPublicHost ? pathname === "/cybakong/academy" || pathname.startsWith("/cybakong/academy/") : pathname === "/pi/dashboard/academy" || pathname.startsWith("/pi/dashboard/academy/")) ? "page" : undefined} onClick={() => setMobileOpen(false)}>
               <BookOpen size={17}/><span>Lessons</span>
             </a>
             <a href={isPublicHost ? "/cybakong/assessment" : "/pi/dashboard/assessment"} className={(isPublicHost ? pathname === "/cybakong/assessment" : pathname === "/pi/dashboard/assessment" || pathname.startsWith("/pi/dashboard/assessment/")) ? "ct-academy-subnav-link active" : "ct-academy-subnav-link"} aria-current={(isPublicHost ? pathname === "/cybakong/assessment" : pathname === "/pi/dashboard/assessment" || pathname.startsWith("/pi/dashboard/assessment/")) ? "page" : undefined} onClick={() => setMobileOpen(false)}>
