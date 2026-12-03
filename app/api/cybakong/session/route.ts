@@ -55,6 +55,55 @@ function noStore(body: unknown, status = 200) {
   return NextResponse.json(body, { status, headers: { "Cache-Control": "no-store" } });
 }
 
+export async function GET(request: NextRequest) {
+  if (!isPublicCybaKongHost(request)) return noStore({ error: "This account method is not available on this host." }, 404);
+
+  try {
+    const authClient = await createSupabaseServerClient();
+    const { data: { user }, error: authError } = await authClient.auth.getUser();
+    if (authError || !user || !user.email) {
+      return noStore({ authenticated: false }, 401);
+    }
+
+    // The canonical website profile is the source of truth for public
+    // CybaKong identity. Do not derive editable profile fields from metadata
+    // or from the separate Pi profile tables.
+    const { data: profile, error: profileError } = await authClient
+      .from("profiles")
+      .select("username, display_name, avatar_url, account_status")
+      .eq("id", user.id)
+      .maybeSingle();
+
+    if (profileError) {
+      console.error("[CybaKong public session] Canonical profile read failed:", profileError.message);
+      return noStore({ error: "Your account profile could not be loaded." }, 503);
+    }
+    if (!profile || profile.account_status && profile.account_status !== "active") {
+      return noStore({ error: "This account is not currently active." }, 403);
+    }
+
+    const username = profile.username || profile.display_name || user.email.split("@")[0] || "CybaKong member";
+    return noStore({
+      authenticated: true,
+      user: {
+        uid: "public:" + user.id,
+        username,
+        email: user.email,
+        displayName: profile.display_name || username,
+        avatarUrl: profile.avatar_url || null,
+      },
+      profile: {
+        username: profile.username || null,
+        displayName: profile.display_name || "",
+        avatarUrl: profile.avatar_url || null,
+      },
+    });
+  } catch (error) {
+    console.error("[CybaKong public session] Profile read failed:", error);
+    return noStore({ error: "Your account profile could not be loaded." }, 503);
+  }
+}
+
 export async function POST(request: NextRequest) {
   if (!isPublicCybaKongHost(request)) return noStore({ error: "This sign-in method is not available on this host." }, 404);
   const origin = request.headers.get("origin");
@@ -68,15 +117,20 @@ export async function POST(request: NextRequest) {
     const { data: { user }, error: authError } = await authClient.auth.getUser();
     if (authError || !user || !user.email) return noStore({ error: "Sign in with your email to continue." }, 401);
 
+    const { data: canonicalProfile, error: canonicalProfileError } = await authClient
+      .from("profiles")
+      .select("username, display_name, avatar_url, account_status")
+      .eq("id", user.id)
+      .maybeSingle();
+    if (canonicalProfileError || !canonicalProfile ||
+        (canonicalProfile.account_status && canonicalProfile.account_status !== "active")) {
+      console.error("[CybaKong public session] Canonical profile unavailable:", canonicalProfileError?.message);
+      return noStore({ error: "Your shared account profile could not be loaded." }, 503);
+    }
+
     const uid = "public:" + user.id;
-    const metadata = user.user_metadata && typeof user.user_metadata === "object"
-      ? user.user_metadata as Record<string, unknown>
-      : {};
-    const metadataName = [metadata.username, metadata.preferred_username, metadata.full_name, metadata.name]
-      .find((value): value is string => typeof value === "string" && value.trim().length > 0);
-    const emailName = user.email.split("@")[0] || "CybaKong member";
-    const rawUsername = metadataName || emailName;
-    const username = rawUsername.trim().replace(/[^a-zA-Z0-9_.-]/g, "_").slice(0, 30) || "CybaKong member";
+    const username = canonicalProfile.username || canonicalProfile.display_name ||
+      user.email.split("@")[0] || "CybaKong member";
     const admin = getSupabaseAdmin();
     const now = new Date().toISOString();
 
