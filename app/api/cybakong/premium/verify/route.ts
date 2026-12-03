@@ -22,7 +22,7 @@ type VerifiedTransaction = {
   customer?: { email?: string; customer_code?: string };
   authorization?: { authorization_code?: string };
   plan_object?: { plan_code?: string };
-  subscription?: { subscription_code?: string };
+  subscription?: { subscription_code?: string; next_payment_date?: string };
 };
 
 export async function POST(request: NextRequest) {
@@ -69,10 +69,16 @@ export async function POST(request: NextRequest) {
     }
 
     const now = new Date(transaction.paid_at || Date.now());
-    const end = getPublicPremiumPeriodEnd(
+    const calculatedEnd = getPublicPremiumPeriodEnd(
       now,
       payment.plan_key as "premium_monthly" | "premium_annual",
     );
+    const nextPaymentDate = transaction.subscription?.next_payment_date;
+    const parsedNextPayment = typeof nextPaymentDate === "string" ? new Date(nextPaymentDate) : null;
+    const end = parsedNextPayment && Number.isFinite(parsedNextPayment.getTime()) &&
+      parsedNextPayment.getTime() > now.getTime()
+      ? parsedNextPayment
+      : calculatedEnd;
 
     const { error: updatePaymentError } = await admin
       .from("cybakong_public_payments")
