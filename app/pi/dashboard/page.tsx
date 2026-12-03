@@ -107,7 +107,6 @@ export default function CyberTrustDashboardPage() {
     );
   }
 
-  const initial = user.username.slice(0, 1).toUpperCase();
   const isPublicHost = typeof window !== "undefined" && (window.location.hostname.endsWith(".vercel.app") || window.location.hostname === process.env.NEXT_PUBLIC_CYBAKONG_PUBLIC_HOST?.trim().toLowerCase());
 
   const completedAchievements = achievements.filter((item) => item.achievement).slice(0, 3);
@@ -122,7 +121,6 @@ export default function CyberTrustDashboardPage() {
       <section className="ct-main-area">
         <header className="ct-dashboard-topbar">
           <div className="ct-overview-breadcrumb"><span className="ct-breadcrumb-muted">Workspace</span><span className="ct-breadcrumb-divider">/</span><strong>Command Centre</strong></div>
-          <Link href="/pi/dashboard/profile" className="ct-overview-user" aria-label="Open your profile"><span className="ct-avatar">{initial}</span><span>{user.username}</span></Link>
         </header>
         <div className="ct-dashboard-content ct-overview-content">
           <section className="ct-overview-hero">
