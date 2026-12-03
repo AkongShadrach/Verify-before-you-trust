@@ -76,7 +76,7 @@ export default function CybaKongPaymentMethodPage() {
         @media(max-width:540px){.cbk-payment-page{padding:20px 12px 40px}.cbk-payment-method{grid-template-columns:42px minmax(0,1fr);gap:11px;padding:15px}.cbk-payment-icon{width:40px;height:40px}.cbk-payment-method button{grid-column:1/-1;width:100%}}
       `}</style>
       <div className="cbk-payment-wrap">
-        <Link href={backTo} className="cbk-payment-back"><ArrowLeft size={17}/> Back to Premium plans</Link>
+        <Link href={backTo} className="cbk-payment-back"><ArrowLeft size={17}/> {backTo === "/cybakong/assessment" ? "Back to assessment" : "Back to Premium plans"}</Link>
         <section className="cbk-payment-panel">
           <div className="cbk-payment-kicker"><ShieldCheck size={17}/> SECURE CHECKOUT</div>
           <h1>Choose your payment method</h1>
