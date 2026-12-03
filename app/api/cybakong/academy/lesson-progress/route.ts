@@ -75,7 +75,9 @@ export async function POST(request: NextRequest) {
           .select("module_slug").eq("user_id", user.id);
         if (priorError) throw priorError;
         const usedModules = new Set((priorRows ?? []).map((row) => row.module_slug));
-        if (!isPremium && !usedModules.has(module.slug) && usedModules.size >= 1) {
+        const moduleSlugs = new Set([module.slug, ...module.legacySlugs]);
+        const hasUsedThisModule = [...usedModules].some((slug) => moduleSlugs.has(slug));
+        if (!isPremium && !hasUsedThisModule && usedModules.size >= 1) {
           return json({
             error: "Your free Academy access includes one complete module. Your saved progress is safe; additional modules will be available with CybaKong Premium.",
             code: "PREMIUM_REQUIRED",
