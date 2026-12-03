@@ -1,7 +1,7 @@
 import { createClient } from "@supabase/supabase-js";
 import { NextRequest, NextResponse } from "next/server";
 import { createSupabaseServerClient } from "@/lib/supabase-server";
-import { getAcademyLesson, getAcademyLessonContent } from "@/lib/academy";
+import { ACADEMY_MODULES, getAcademyLesson, getAcademyLessonContent } from "@/lib/academy";
 import { hasPublicCybaKongPremium } from "@/lib/cybakong-public-entitlements";
 
 export const runtime = "nodejs";
@@ -74,10 +74,12 @@ export async function POST(request: NextRequest) {
         const { data: priorRows, error: priorError } = await client.from(TABLE)
           .select("module_slug").eq("user_id", user.id);
         if (priorError) throw priorError;
-        const usedModules = new Set((priorRows ?? []).map((row) => row.module_slug));
-        const moduleSlugs = new Set([module.slug, ...module.legacySlugs]);
-        const hasUsedThisModule = [...usedModules].some((slug) => moduleSlugs.has(slug));
-        if (!isPremium && !hasUsedThisModule && usedModules.size >= 1) {
+        const canonicalModuleSlug = (slug: string) =>
+          ACADEMY_MODULES.find((candidate) =>
+            candidate.slug === slug || candidate.legacySlugs.includes(slug)
+          )?.slug ?? slug;
+        const usedModules = new Set((priorRows ?? []).map((row) => canonicalModuleSlug(row.module_slug)));
+        if (!isPremium && !usedModules.has(module.slug) && usedModules.size >= 1) {
           return json({
             error: "Your free Academy access includes one complete module. Your saved progress is safe; additional modules will be available with CybaKong Premium.",
             code: "PREMIUM_REQUIRED",
