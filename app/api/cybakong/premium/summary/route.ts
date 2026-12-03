@@ -14,7 +14,8 @@ export async function GET() {
   try {
     const db = getBillingAdminClient();
     const now = new Date().toISOString();
-    const [activeSubscriptionResult, latestSubscriptionResult, paymentResult, isPremium] = await Promise.all([
+    const isPremium = await hasPublicCybaKongPremium(db, user.id);
+    const [activeSubscriptionResult, latestSubscriptionResult, paymentResult] = await Promise.all([
       db.from("cybakong_public_subscriptions")
         .select("id,plan_key,currency,amount_minor,billing_interval,status,starts_at,current_period_start,current_period_end,next_payment_at,cancel_at_period_end,cancelled_at,created_at")
         .eq("user_id", user.id).in("status", ["active", "past_due"])
@@ -26,7 +27,6 @@ export async function GET() {
       db.from("cybakong_public_payments")
         .select("id,reference,amount_minor,currency,status,paid_at,created_at,plan_key")
         .eq("user_id", user.id).order("created_at", { ascending: false }).limit(10),
-      hasPublicCybaKongPremium(db, user.id),
     ]);
     if (activeSubscriptionResult.error) throw activeSubscriptionResult.error;
     if (latestSubscriptionResult.error) throw latestSubscriptionResult.error;
