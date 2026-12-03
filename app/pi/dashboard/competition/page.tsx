@@ -32,6 +32,7 @@ export default function CyberTrustCompetitionPage() {
     setLoading(true);
     setError("");
     try {
+      if (isPublicHost) { setLoading(false); return; }
       const response = await fetch("/api/pi/auth", { method: "GET", credentials: "same-origin", cache: "no-store" });
       const data = await response.json().catch(() => ({}));
       if (!response.ok || !data.authenticated || !data.user?.uid) throw new Error(data.error || "Your CybaKong session could not be verified.");
@@ -63,7 +64,16 @@ export default function CyberTrustCompetitionPage() {
       setLeaderboardLoading(false);
     }
   }
-  useEffect(() => { void load(); void loadLeaderboard(); }, []);
+  useEffect(() => {
+    const hostname = window.location.hostname.toLowerCase();
+    const configuredPublicHost = (process.env.NEXT_PUBLIC_CYBAKONG_PUBLIC_HOST || "").trim().toLowerCase().split(":")[0];
+    const publicMode = hostname !== "pi.verifybeforeyoutrust.com" &&
+      hostname !== (process.env.NEXT_PUBLIC_PI_APP_HOST || "").trim().toLowerCase() &&
+      (hostname.endsWith(".vercel.app") || Boolean(configuredPublicHost && hostname === configuredPublicHost));
+    setIsPublicHost(publicMode);
+    if (publicMode) setLoading(false); else void load();
+    void loadLeaderboard(publicMode);
+  }, []);
 
   return <div className="ct-competition-app">
     <CyberTrustNavigation />
@@ -117,7 +127,7 @@ export default function CyberTrustCompetitionPage() {
               leaderboardError ? <div className="ct-pi-leader-state"><strong>Rankings are temporarily unavailable.</strong><span>{leaderboardError}</span><button type="button" onClick={() => void loadLeaderboard()}>Try again</button></div> :
               leaders.length === 0 ? <div className="ct-pi-leader-state"><strong>The leaderboard is ready for its first members.</strong><span>Complete CybaKong learning and security activities to earn XP and appear here.</span></div> : <>
                 <div className={`ct-pi-podium ${leaders.length === 1 ? "single-player" : leaders.length === 2 ? "two-players" : ""}`}>
-                  {leaders.slice(0,3).map((leader,index)=><article className={`ct-pi-podium-card place-${index+1}`} key={leader.pi_uid}>
+                  {leaders.slice(0,3).map((leader,index)=><article className={`ct-pi-podium-card place-${index+1}`} key={leader.id}>
                     <div className="ct-pi-podium-avatar">{leader.avatar_url ? <img src={leader.avatar_url} alt={leader.username}/> : <UserRound size={34}/>}</div>
                     <span className="ct-pi-podium-medal">{index===0?<Crown size={31}/>:<Medal size={29}/>}</span>
                     <b className="ct-pi-place-label">{["1ST PLACE","2ND PLACE","3RD PLACE"][index]}</b>
