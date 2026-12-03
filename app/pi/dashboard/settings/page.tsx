@@ -6,10 +6,11 @@ import CyberTrustNavigation from "@/components/pi/CyberTrustNavigation";
 import CyberTrustLoading from "@/components/pi/CyberTrustLoading";
 import { useRouter } from "next/navigation";
 import { CYBERTRUST_COUNTRIES } from "@/lib/cybertrust/countries";
+import { createClient } from "@/lib/browser-client";
 import {
   LayoutDashboard, UserRound, GraduationCap, ShieldCheck, Zap, Award, Activity, Settings,
   Bell, ShieldAlert, LockKeyhole, Wallet, ExternalLink, LifeBuoy, LogOut, ChevronRight,
-  Info, ArrowLeft, CreditCard, Globe2, MapPin, Save,
+  Info, ArrowLeft, CreditCard, Globe2, MapPin, Save, Camera, User, Mail, KeyRound,
 } from "lucide-react";
 
 type Preferences = { general: boolean; security: boolean };
@@ -57,6 +58,17 @@ export default function CyberTrustSettingsPage() {
   const [locationLoading, setLocationLoading] = useState(true);
   const [locationSaving, setLocationSaving] = useState(false);
   const [locationMessage, setLocationMessage] = useState("");
+  const [accountLoading, setAccountLoading] = useState(true);
+  const [accountSaving, setAccountSaving] = useState(false);
+  const [avatarSaving, setAvatarSaving] = useState(false);
+  const [passwordSending, setPasswordSending] = useState(false);
+  const [accountMessage, setAccountMessage] = useState("");
+  const [accountError, setAccountError] = useState("");
+  const [accountEmail, setAccountEmail] = useState("");
+  const [accountUsername, setAccountUsername] = useState("");
+  const [accountDisplayName, setAccountDisplayName] = useState("");
+  const [accountAvatar, setAccountAvatar] = useState("");
+  const [accountUid, setAccountUid] = useState("");
 
   useEffect(() => {
     try {
@@ -91,6 +103,79 @@ export default function CyberTrustSettingsPage() {
       .finally(() => { if (active) { setLocationLoading(false); setAuthLoading(false); } });
     return () => { active = false; };
   }, [router]);
+
+  useEffect(() => {
+    let active = true;
+    fetch("/api/cybakong/session", { credentials: "same-origin", cache: "no-store" })
+      .then(async (response) => {
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok || !data.authenticated || !data.user?.uid) throw new Error(data.error || "Your account information could not be loaded.");
+        if (!active) return;
+        setAccountUid(String(data.user.uid).replace(/^public:/, ""));
+        setAccountEmail(data.user.email || "");
+        setAccountUsername(data.profile?.username || data.user.username || "");
+        setAccountDisplayName(data.profile?.displayName || data.user.displayName || "");
+        setAccountAvatar(data.profile?.avatarUrl || data.user.avatarUrl || "");
+      })
+      .catch((e) => { if (active) setAccountError(e instanceof Error ? e.message : "Your account information could not be loaded."); })
+      .finally(() => { if (active) setAccountLoading(false); });
+    return () => { active = false; };
+  }, []);
+
+  async function saveAccount(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault(); setAccountSaving(true); setAccountError(""); setAccountMessage("");
+    try {
+      const response = await fetch("/api/cybakong/profile", { method: "PATCH", credentials: "same-origin", cache: "no-store", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ username: accountUsername, displayName: accountDisplayName }) });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(result.error || "Your profile could not be updated.");
+      setAccountUsername(result.profile.username || ""); setAccountDisplayName(result.profile.displayName || ""); setAccountMessage("Your profile details have been updated.");
+    } catch (e) { setAccountError(e instanceof Error ? e.message : "Your profile could not be updated."); }
+    finally { setAccountSaving(false); }
+  }
+
+  async function uploadAvatar(file?: File) {
+    if (!file) return;
+    setAccountError(""); setAccountMessage("");
+    if (!/^image\\/(jpeg|png|webp|gif)$/.test(file.type)) { setAccountError("Choose a JPG, PNG, WebP or GIF image."); return; }
+    if (file.size > 5 * 1024 * 1024) { setAccountError("Your profile picture must be 5 MB or smaller."); return; }
+    setAvatarSaving(true);
+    try {
+      const supabase = createClient();
+      const extension = file.type === "image/jpeg" ? "jpg" : file.type.split("/")[1];
+      const path = `${accountUid}/avatar-${Date.now()}.${extension}`;
+      const { error: uploadError } = await supabase.storage.from("avatars").upload(path, file, { cacheControl: "3600", upsert: true, contentType: file.type });
+      if (uploadError) throw uploadError;
+      const { data } = supabase.storage.from("avatars").getPublicUrl(path);
+      const response = await fetch("/api/cybakong/profile", { method: "PATCH", credentials: "same-origin", cache: "no-store", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ avatarUrl: data.publicUrl }) });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(result.error || "Your profile picture could not be saved.");
+      setAccountAvatar(data.publicUrl); setAccountMessage("Your profile picture has been updated.");
+    } catch (e) { setAccountError(e instanceof Error ? e.message : "Your profile picture could not be uploaded."); }
+    finally { setAvatarSaving(false); }
+  }
+
+  async function removeAvatar() {
+    setAvatarSaving(true); setAccountError(""); setAccountMessage("");
+    try {
+      const response = await fetch("/api/cybakong/profile", { method: "PATCH", credentials: "same-origin", cache: "no-store", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ avatarUrl: null }) });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(result.error || "Your profile picture could not be removed.");
+      setAccountAvatar(""); setAccountMessage("Your profile picture has been removed.");
+    } catch (e) { setAccountError(e instanceof Error ? e.message : "Your profile picture could not be removed."); }
+    finally { setAvatarSaving(false); }
+  }
+
+  async function sendPasswordReset() {
+    if (!accountEmail) return;
+    setPasswordSending(true); setAccountError(""); setAccountMessage("");
+    try {
+      const supabase = createClient();
+      const { error: resetError } = await supabase.auth.resetPasswordForEmail(accountEmail, { redirectTo: `${window.location.origin}/reset-password` });
+      if (resetError) throw resetError;
+      setAccountMessage("A secure password-reset link has been sent if this email is registered. Check your inbox.");
+    } catch (e) { setAccountError(e instanceof Error ? e.message : "We could not send the password-reset email."); }
+    finally { setPasswordSending(false); }
+  }
 
   async function saveLocation(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -165,6 +250,26 @@ export default function CyberTrustSettingsPage() {
             <h1>Settings</h1>
             <p>Manage your CybaKong preferences, account and session.</p>
           </div>
+
+          <section className="ct-settings-section ct-account-management">
+            <div className="ct-settings-section-heading"><span className="ct-eyebrow">ACCOUNT MANAGEMENT</span><p>Update the identity details connected to your shared Verify Before You Trust account.</p></div>
+            <div className="ct-settings-group">
+              <div className="ct-account-avatar-row">
+                <div className="ct-account-avatar-preview">{accountAvatar ? <img src={accountAvatar} alt="Your profile" /> : <User size={34} />}</div>
+                <div className="ct-account-avatar-copy"><strong>Profile picture</strong><small>JPG, PNG, WebP or GIF, up to 5 MB.</small><div className="ct-account-avatar-actions"><label className="ct-account-upload-button"><Camera size={16}/>{avatarSaving ? "Uploading…" : "Upload photo"}<input type="file" accept="image/jpeg,image/png,image/webp,image/gif" disabled={accountLoading || avatarSaving} onChange={(event) => { void uploadAvatar(event.target.files?.[0]); event.currentTarget.value = ""; }}/></label>{accountAvatar && <button type="button" className="ct-account-text-button" onClick={removeAvatar} disabled={avatarSaving}>Remove photo</button>}</div></div>
+              </div>
+              <form className="ct-account-form" onSubmit={saveAccount}>
+                <label><span><User size={16}/> Username</span><input value={accountUsername} onChange={(event) => setAccountUsername(event.target.value)} minLength={3} maxLength={24} pattern="[A-Za-z0-9_]+" placeholder="Choose a username" required disabled={accountLoading || accountSaving}/><small>3–24 characters. Letters, numbers and underscores only.</small></label>
+                <label><span><User size={16}/> Display name</span><input value={accountDisplayName} onChange={(event) => setAccountDisplayName(event.target.value)} maxLength={80} placeholder="Your name" disabled={accountLoading || accountSaving}/></label>
+                <label><span><Mail size={16}/> Registered email</span><input type="email" value={accountEmail} readOnly disabled/><small>Your email is managed by your secure account provider.</small></label>
+                <button type="submit" className="ct-account-save" disabled={accountLoading || accountSaving || !accountUsername.trim()}><Save size={16}/>{accountSaving ? "Saving profile…" : "Save profile details"}</button>
+              </form>
+              <div className="ct-account-password-row"><span className="ct-settings-icon tone-violet"><KeyRound size={22}/></span><span className="ct-settings-row-copy"><strong>Password</strong><small>Receive a secure link to reset your account password.</small></span><button type="button" className="ct-account-reset-button" onClick={sendPasswordReset} disabled={accountLoading || passwordSending || !accountEmail}>{passwordSending ? "Sending…" : "Reset password"}</button></div>
+            </div>
+            {accountLoading && <p className="ct-settings-footnote">Loading your account details…</p>}
+            {accountError && <p className="ct-settings-error" role="alert">{accountError}</p>}
+            {accountMessage && <p className="ct-settings-footnote" role="status">{accountMessage}</p>}
+          </section>
 
           <section className="ct-settings-section">
             <div className="ct-settings-section-heading"><span className="ct-eyebrow">REGIONAL EXPERIENCE</span><p>Choose where CybaKong should centre regional examples, scam patterns and learning scenarios.</p></div>
