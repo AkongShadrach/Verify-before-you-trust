@@ -31,6 +31,7 @@ export default function CybaKongPremiumPage() {
   const [payments, setPayments] = useState<Payment[]>([]);
   const [loading, setLoading] = useState(true);
   const [checkout, setCheckout] = useState<Plan | null>(null);
+  const [manageLoading, setManageLoading] = useState(false);
   const [error, setError] = useState("");
   const load = useCallback(async () => {
     setLoading(true);
@@ -62,6 +63,22 @@ export default function CybaKongPremiumPage() {
     } catch (err) {
       setError(err instanceof Error ? err.message : "Payment could not be started.");
       setCheckout(null);
+    }
+  }
+
+  async function manageSubscription() {
+    setError("");
+    setManageLoading(true);
+    try {
+      const response = await fetch("/api/cybakong/premium/manage", { method: "POST" });
+      const data = await response.json();
+      if (!response.ok || typeof data.url !== "string") {
+        throw new Error(data.error || "Subscription management is unavailable.");
+      }
+      window.location.assign(data.url);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "We could not open subscription management.");
+      setManageLoading(false);
     }
   }
 
@@ -124,6 +141,10 @@ export default function CybaKongPremiumPage() {
           <div className="cbk-premium-status-head"><h2><BadgeCheck size={18} style={{display:"inline",verticalAlign:"middle",marginRight:7}}/>Your Premium subscription</h2><span className="cbk-premium-badge">{subscription.status.replace("_"," ")}</span></div>
           <p>{subscription.plan_key === "premium_annual" ? "Annual" : "Monthly"} plan · {money(subscription.amount_minor / 100, subscription.currency)} · {subscription.cancel_at_period_end ? "Scheduled to end" : "Next renewal"} {subscription.current_period_end ? new Date(subscription.current_period_end).toLocaleDateString() : "pending"}</p>
           {subscription.cancel_at_period_end && <p>Your Premium access remains available until the current billing period ends.</p>}
+          <button type="button" onClick={() => void manageSubscription()} disabled={manageLoading}
+            style={{marginTop:16,border:0,borderRadius:11,padding:"11px 15px",background:"#edf2f5",color:"#0b3d5c",fontWeight:850,cursor:manageLoading?"wait":"pointer"}}>
+            {manageLoading ? "Opening secure billing…" : "Manage subscription / payment method"}
+          </button>
         </section>
       ) : null}
 
