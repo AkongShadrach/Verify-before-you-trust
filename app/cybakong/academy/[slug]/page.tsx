@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { createSupabaseServerClient } from "@/lib/supabase-server";
+import { getBillingAdminClient } from "@/lib/cybakong-public-payments";
+import { hasPublicCybaKongPremium } from "@/lib/cybakong-public-entitlements";
 import { getAcademyModule, getAcademyLessonContent } from "@/lib/academy";
 import { ArrowLeft, CheckCircle2, LockKeyhole } from "lucide-react";
 
@@ -15,12 +17,13 @@ export default async function PublicAcademyModulePage({ params }: { params: Prom
   const { data: { user }, error } = await supabase.auth.getUser();
   if (error || !user) redirect(`/login?next=${encodeURIComponent(`/cybakong/academy/${slug}`)}`);
 
+  const isPremium = await hasPublicCybaKongPremium(getBillingAdminClient(), user.id);
   const { data: rows, error: progressError } = await supabase.from("cybakong_public_lesson_progress")
     .select("lesson_id,status,module_slug").eq("user_id", user.id);
   const progress = rows ?? [];
   const moduleRows = progress.filter((row) => [module.slug, ...module.legacySlugs].includes(row.module_slug));
   const otherModules = new Set(progress.filter((row) => row.module_slug !== module.slug && !module.legacySlugs.includes(row.module_slug)).map((row) => row.module_slug));
-  const hasAccess = moduleRows.length > 0 || otherModules.size === 0;
+  const hasAccess = isPremium || moduleRows.length > 0 || otherModules.size === 0;
   const completedCount = module.lessons.filter((lesson) => moduleRows.some((row) => row.lesson_id === lesson.id && row.status === "completed")).length;
 
   return (
@@ -38,7 +41,7 @@ export default async function PublicAcademyModulePage({ params }: { params: Prom
       {progressError && <p role="status" className="cybakong-academy-premium">Your saved progress could not be loaded. Refresh to try again.</p>}
       {!hasAccess && <aside className="cybakong-academy-premium">
         <strong><LockKeyhole size={16} style={{display:"inline",verticalAlign:"middle"}}/> Free access includes one complete Academy module.</strong>
-        <p>Choose a lesson in your first module to begin. Other modules will require a Premium plan when public billing is introduced. Your progress remains saved.</p>
+        <p>Your saved progress is safe. Upgrade to CybaKong Premium to unlock this module and the rest of the Academy.</p>
       </aside>}
       <div className="cybakong-academy-lesson-list">
         {module.lessons.map((lesson) => {
