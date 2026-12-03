@@ -6,6 +6,7 @@ import { ArrowLeft, ArrowRight, Volume2, VolumeX, ShieldCheck, RotateCcw, CheckC
 import { createClient } from "@/lib/browser-client";
 import styles from "./experience.module.css";
 import ChallengeFriend from "@/components/ChallengeFriend";
+import PublicPremiumGate from "@/components/cybakong/PublicPremiumGate";
 import { playGameAmbience, playGameSound, setGameAudioEnabled, stopGameAmbience, unlockGameAudio } from "./game-audio";
 
 const GAME_AVATAR_KEY = "vbyt-game-avatar-v1";
@@ -992,6 +993,7 @@ export default function InteractiveExperiencePage() {
   const [lastResult, setLastResult] = useState<Outcome | null>(null);
   const [retryMode, setRetryMode] = useState(false);
   const [replayMode, setReplayMode] = useState(false);
+  const [premiumGateOpen, setPremiumGateOpen] = useState(false);
 
   useEffect(() => {
     setGameAudioEnabled(soundOn);
@@ -1295,6 +1297,10 @@ export default function InteractiveExperiencePage() {
         body: JSON.stringify({ action: "start" }),
       });
       const payload = await response.json().catch(() => ({}));
+      if (response.status === 402 && payload.code === "PREMIUM_REQUIRED") {
+        setPremiumGateOpen(true);
+        return false;
+      }
       if (!response.ok) throw new Error(payload.error ?? "Unable to enter this challenge.");
       setAttemptId(payload.attempt_id);
       setChallengeStartedAt(typeof payload.started_at === "string" ? payload.started_at : new Date().toISOString());
@@ -1637,6 +1643,12 @@ export default function InteractiveExperiencePage() {
         )}
       </section>
       <footer className={styles.footer}><span>TRAIN YOUR INSTINCTS. VERIFY BEFORE YOU TRUST.</span><span>EPISODE {missionNumberLabel} · PROGRESS SAVED TO YOUR ACCOUNT</span></footer>
+      <PublicPremiumGate
+        open={premiumGateOpen}
+        onClose={() => setPremiumGateOpen(false)}
+        returnTo={`/missions/experience?mission=${encodeURIComponent(missionSlug)}`}
+        message="Season 1 is included free. Upgrade to CybaKong Premium to unlock every later Adventure season."
+      />
     </main>
   );
 }
