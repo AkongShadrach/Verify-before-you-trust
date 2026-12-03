@@ -52,7 +52,7 @@ export default function CybaKongPremiumPage() {
 
   function startCheckout(plan: Plan) {
     setError(""); setCheckout(plan);
-    const params = new URLSearchParams({ plan, currency, returnTo: "/cybakong/dashboard" });
+    const params = new URLSearchParams({ plan, currency, returnTo: "/cybakong/dashboard", backTo: "/cybakong/premium" });
     window.location.assign(`/cybakong/premium/payment?${params.toString()}`);
   }
 
