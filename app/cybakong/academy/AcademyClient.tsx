@@ -10,8 +10,8 @@ type Progress = { lessons_started: number; lessons_completed: number; total_xp: 
 type ModuleProgressRecord = { module_slug: string; completed_at: string | null; last_opened_at?: string };
 type IndividualLessonRecord = { lesson_id: string; module_slug: string; status: "started" | "completed" };
 
-export default function CyberTrustAcademyPage() {
-  const [progress, setProgress] = useState<Progress | null>({ lessons_started: 0, lessons_completed: 0, total_xp: 0, current_level: 1 });
+export default function CyberTrustAcademyPage({ initialProgress }: { initialProgress: Progress }) {
+  const [progress, setProgress] = useState<Progress | null>(initialProgress);
   const [moduleRecords, setModuleRecords] = useState<ModuleProgressRecord[] | null>(null);
   const [individualLessons, setIndividualLessons] = useState<IndividualLessonRecord[] | null>(null);
   const [query, setQuery] = useState("");
@@ -30,7 +30,7 @@ export default function CyberTrustAcademyPage() {
         if (lessonResponse.ok && Array.isArray(lessonData.lessons)) {
           const rows = lessonData.lessons as IndividualLessonRecord[];
           setIndividualLessons(rows);
-          setModuleRecords(rows.map((row) => ({ module_slug: row.module_slug, completed_at: row.status === "completed" ? "completed" : null })));
+          setModuleRecords([]);
         }
       } catch {
         // Keep the learning snapshot in its loading state if the service is unavailable.
