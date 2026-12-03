@@ -82,9 +82,16 @@ export default function PublicPremiumGate({
           </ul>
         </div>
 
-        <div style={{display:"flex",flexWrap:"wrap",gap:5,padding:4,background:"#071d29",border:"1px solid #ffffff17",borderRadius:12,width:"fit-content",marginBottom:16}}>
-          <button type="button" aria-pressed={currency==="NGN"} onClick={()=>setCurrency("NGN")} style={{border:0,borderRadius:9,padding:"10px 13px",background:currency==="NGN"?"#1b5964":"transparent",color:"#f1ffff",fontWeight:850}}>Nigeria · NGN</button>
-          <button type="button" aria-pressed={currency==="USD"} onClick={()=>setCurrency("USD")} style={{border:0,borderRadius:9,padding:"10px 13px",background:currency==="USD"?"#1b5964":"transparent",color:"#f1ffff",fontWeight:850}}>International · USD</button>
+        <div style={{display:"grid",gridTemplateColumns:"1fr",gap:10,padding:"13px 14px",background:"#071d29",border:"1px solid #ffffff20",borderRadius:14,width:"100%",marginBottom:16}}>
+          <span style={{color:"#d7e9ef",fontSize:13,fontWeight:850,letterSpacing:".035em"}}>Select currency</span>
+          <div role="group" aria-label="Select currency" style={{display:"grid",gridTemplateColumns:"repeat(2,minmax(0,1fr))",gap:9}}>
+            <button type="button" aria-pressed={currency==="NGN"} onClick={()=>setCurrency("NGN")} style={{minWidth:0,border:currency==="NGN"?"1px solid #70e0d1":"1px solid #ffffff35",borderRadius:10,padding:"12px 10px",background:currency==="NGN"?"linear-gradient(135deg,#1b6972,#164c5b)":"rgba(255,255,255,.035)",color:"#f1ffff",fontWeight:900,fontSize:14,cursor:"pointer",boxShadow:currency==="NGN"?"0 0 0 2px rgba(112,224,209,.13),inset 0 0 0 1px rgba(112,224,209,.12)":"none",display:"flex",alignItems:"center",justifyContent:"center",gap:6}}>
+              <span aria-hidden="true">₦</span> NGN <span style={{fontWeight:650,color:currency==="NGN"?"#c8fff5":"#a9c2cd"}}>(Naira)</span>{currency==="NGN"&&<Check size={15}/>}
+            </button>
+            <button type="button" aria-pressed={currency==="USD"} onClick={()=>setCurrency("USD")} style={{minWidth:0,border:currency==="USD"?"1px solid #70e0d1":"1px solid #ffffff35",borderRadius:10,padding:"12px 10px",background:currency==="USD"?"linear-gradient(135deg,#1b6972,#164c5b)":"rgba(255,255,255,.035)",color:"#f1ffff",fontWeight:900,fontSize:14,cursor:"pointer",boxShadow:currency==="USD"?"0 0 0 2px rgba(112,224,209,.13),inset 0 0 0 1px rgba(112,224,209,.12)":"none",display:"flex",alignItems:"center",justifyContent:"center",gap:6}}>
+              <span aria-hidden="true">$</span> USD <span style={{fontWeight:650,color:currency==="USD"?"#c8fff5":"#a9c2cd"}}>(Dollar)</span>{currency==="USD"&&<Check size={15}/>}
+            </button>
+          </div>
         </div>
         <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,260px),1fr))",gap:13}}>
           {(["premium_monthly","premium_annual"] as Plan[]).map((plan)=>(
