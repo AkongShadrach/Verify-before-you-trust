@@ -146,7 +146,9 @@ export async function POST(request: NextRequest) {
       message: xpAwarded ? "Module completed. 25 XP awarded." : "Lesson progress saved. Complete all six lessons in this module to earn 25 XP.",
     });
   } catch (cause) {
-    const message = cause && typeof cause === "object" && "message" in cause\n      ? String((cause as { message: unknown }).message)\n      : cause instanceof Error ? cause.message : "";
+    const message = cause && typeof cause === "object" && "message" in cause
+      ? String((cause as { message: unknown }).message)
+      : cause instanceof Error ? cause.message : "";
     if (message.includes("Public Academy free allowance exhausted")) {
       return json({ error: "Your free Academy access includes one complete module. Upgrade to CybaKong Premium to unlock additional modules.", code: "PREMIUM_REQUIRED" }, 402);
     }
