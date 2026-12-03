@@ -1689,3 +1689,10 @@
   .ct-profile-hero-copy{width:100%;text-align:center}
   .ct-profile-email,.ct-profile-handle{overflow-wrap:anywhere;word-break:break-word}
 }
+
+
+/* Avatar crop refinements: independently size the compact topbar portrait
+   and bias the large portrait upward so the full forehead remains visible. */
+.ct-topbar-user .ct-avatar{position:relative;display:block;flex:0 0 34px;width:34px;height:34px;min-width:34px;min-height:34px;padding:0;border-radius:50%;overflow:hidden;isolation:isolate}
+.ct-topbar-user .ct-avatar img{position:absolute;inset:0;display:block!important;width:100%!important;height:100%!important;min-width:100%;min-height:100%;max-width:none!important;max-height:none!important;object-fit:cover!important;object-position:center 28%!important;border-radius:50%;clip-path:circle(50% at 50% 50%)}
+.ct-profile-avatar-xl img{object-position:center 24%!important;transform:scale(1.02);transform-origin:center 24%}
