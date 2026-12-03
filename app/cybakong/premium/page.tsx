@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, BadgeCheck, Check, CreditCard, Crown, Loader2, ShieldCheck } from "lucide-react";
+import { ArrowLeft, BadgeCheck, Check, CreditCard, Crown, Loader2, ShieldCheck } from "lucide-react";
 
 type Currency = "NGN" | "USD";
 type Plan = "premium_monthly" | "premium_annual";
@@ -167,7 +167,7 @@ export default function CybaKongPremiumPage() {
               <li><Check size={17}/> Progress monitoring, XP, levels and achievements</li>
             </ul>
             <button type="button" onClick={()=>void startCheckout(plan)} disabled={checkout!==null || loading || !!active}>
-              {checkout===plan?<><Loader2 size={17}/> Opening payment options…</>:active?"Premium already active":<>Continue to payment <ArrowRight size={17}/></>}
+              {checkout===plan?<><Loader2 size={17}/> Opening payment options…</>:active?"Premium already active":<>Continue to payment</>}
             </button>
           </article>
         ))}
