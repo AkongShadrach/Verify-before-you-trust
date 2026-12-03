@@ -19,16 +19,21 @@ function money(amount: number, currency: Currency) {
 
 export default function PublicPremiumGate({
   open,
+  initialOpen = false,
   onClose,
   returnTo,
   message = "You've used your free access. Upgrade to continue with CybaKong.",
 }: {
-  open: boolean;
-  onClose: () => void;
+  open?: boolean;
+  initialOpen?: boolean;
+  onClose?: () => void;
   returnTo: string;
   message?: string;
 }) {
-  const [localOpen, setLocalOpen] = useState(initialOpen);\n  const isOpen = open ?? localOpen;\n  const close = () => { setLocalOpen(false); onClose?.(); };\n  const [currency, setCurrency] = useState<Currency>("NGN");
+  const [localOpen, setLocalOpen] = useState(initialOpen);
+  const isOpen = open ?? localOpen;
+  const close = () => { setLocalOpen(false); onClose?.(); };
+  const [currency, setCurrency] = useState<Currency>("NGN");
   const [checkout, setCheckout] = useState<Plan | null>(null);
   const [error, setError] = useState("");
 
