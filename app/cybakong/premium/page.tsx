@@ -44,7 +44,9 @@ export default function CybaKongPremiumPage() {
   }, []);
   useEffect(() => { void load(); }, [load]);
 
-  const active = subscription?.status === "active" || subscription?.status === "past_due";
+  const active = subscription?.status === "active" &&
+    typeof subscription.current_period_end === "string" &&
+    Date.parse(subscription.current_period_end) > Date.now();
   const currencySymbol = useMemo(() => currency === "NGN" ? "₦" : "$", [currency]);
 
   async function startCheckout(plan: Plan) {
