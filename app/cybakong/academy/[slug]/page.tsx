@@ -27,7 +27,7 @@ export default async function PublicAcademyModulePage({ params }: { params: Prom
   const completedCount = module.lessons.filter((lesson) => moduleRows.some((row) => row.lesson_id === lesson.id && row.status === "completed")).length;
 
   return (
-    <main className="cybakong-academy-page">\n      <PublicPremiumGate open={!hasAccess} onClose={() => {}} returnTo={`/cybakong/academy/${module.slug}`} message="Your free Academy module has been used. Upgrade to unlock this learning path and the rest of the Academy."/>
+    <main className="cybakong-academy-page">\n      <PublicPremiumGate initialOpen={!hasAccess} returnTo={`/cybakong/academy/${module.slug}`} message="Your free Academy module has been used. Upgrade to unlock this learning path and the rest of the Academy."/>
       <Link href="/cybakong/academy" className="cybakong-academy-back"><ArrowLeft size={16}/> All learning paths</Link>
       <header className="cybakong-academy-heading">
         <div className="eyebrow">MODULE {module.number} · CYBAKONG ACADEMY</div>
