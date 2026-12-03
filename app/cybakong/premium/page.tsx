@@ -27,6 +27,7 @@ function money(amount: number, currency: Currency) {
 export default function CybaKongPremiumPage() {
   const [currency, setCurrency] = useState<Currency>("NGN");
   const [subscription, setSubscription] = useState<Subscription | null>(null);
+  const [isPremium, setIsPremium] = useState(false);
   const [payments, setPayments] = useState<Payment[]>([]);
   const [loading, setLoading] = useState(true);
   const [checkout, setCheckout] = useState<Plan | null>(null);
@@ -38,15 +39,14 @@ export default function CybaKongPremiumPage() {
       if (!response.ok) throw new Error("Sign in to view or manage your Premium subscription.");
       const data = await response.json();
       setSubscription(data.subscription ?? null);
+      setIsPremium(Boolean(data.entitlement?.isPremium));
       setPayments(data.payments ?? []);
     } catch (err) { setError(err instanceof Error ? err.message : "Could not load your subscription."); }
     finally { setLoading(false); }
   }, []);
   useEffect(() => { void load(); }, [load]);
 
-  const active = subscription?.status === "active" &&
-    typeof subscription.current_period_end === "string" &&
-    Date.parse(subscription.current_period_end) > Date.now();
+  const active = isPremium;
   const currencySymbol = useMemo(() => currency === "NGN" ? "₦" : "$", [currency]);
 
   async function startCheckout(plan: Plan) {
