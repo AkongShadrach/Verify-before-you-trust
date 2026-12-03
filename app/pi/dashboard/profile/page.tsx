@@ -171,7 +171,6 @@ export default function CyberTrustProfilePage() {
       <section className="ct-main-area">
         <header className="ct-dashboard-topbar">
           <div><span className="ct-breadcrumb-muted">Workspace</span><span className="ct-breadcrumb-divider">/</span><strong>My profile</strong></div>
-          <div className="ct-topbar-user"><span className="ct-avatar">{avatar}</span><span>{user.username}</span></div>
         </header>
 
         <div className="ct-dashboard-content ct-profile-content ct-profile-v2-content">
