@@ -136,7 +136,7 @@ export default function CyberTrustSettingsPage() {
   async function uploadAvatar(file?: File) {
     if (!file) return;
     setAccountError(""); setAccountMessage("");
-    if (!/^image\\/(jpeg|png|webp|gif)$/.test(file.type)) { setAccountError("Choose a JPG, PNG, WebP or GIF image."); return; }
+    if (!/^image\/(jpeg|png|webp|gif)$/.test(file.type)) { setAccountError("Choose a JPG, PNG, WebP or GIF image."); return; }
     if (file.size > 5 * 1024 * 1024) { setAccountError("Your profile picture must be 5 MB or smaller."); return; }
     setAvatarSaving(true);
     try {
