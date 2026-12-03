@@ -1,6 +1,6 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
-import { getBillingAdminClient } from "@/lib/cybakong-public-payments";
+import { getBillingAdminClient, getPublicPremiumPeriodEnd } from "@/lib/cybakong-public-payments";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -58,28 +58,98 @@ export async function POST(request: NextRequest) {
       .eq("id", inbox.id);
 
     if (event.event === "charge.success" && typeof data.reference === "string") {
-      const { data: payment, error: paymentError } = await admin
+      const subscriptionCode = typeof data.subscription?.subscription_code === "string"
+        ? data.subscription.subscription_code
+        : null;
+      const { data: existingPayment, error: paymentError } = await admin
         .from("cybakong_public_payments")
-        .select("id,user_id,subscription_id,amount_minor,currency,status")
+        .select("id,user_id,subscription_id,amount_minor,currency,status,plan_key")
         .eq("reference", data.reference)
         .maybeSingle();
       if (paymentError) throw paymentError;
+
+      let payment = existingPayment;
+      // Paystack creates a new transaction reference for each recurring
+      // charge. Those references do not exist in our checkout ledger yet,
+      // so associate subsequent charges through the verified subscription code.
+      if (!payment && subscriptionCode) {
+        const { data: linkedSubscription, error: subscriptionLookupError } = await admin
+          .from("cybakong_public_subscriptions")
+          .select("id,user_id,plan_key,currency,amount_minor,paystack_customer_code")
+          .eq("paystack_subscription_code", subscriptionCode)
+          .maybeSingle();
+        if (subscriptionLookupError) throw subscriptionLookupError;
+
+        const amountMatches = linkedSubscription &&
+          Number(data.amount) === Number(linkedSubscription.amount_minor) &&
+          data.currency === linkedSubscription.currency;
+        const customerMatches = !linkedSubscription?.paystack_customer_code ||
+          !data.customer?.customer_code ||
+          data.customer.customer_code === linkedSubscription.paystack_customer_code;
+
+        if (linkedSubscription && data.status === "success" && amountMatches && customerMatches) {
+          const { data: insertedPayment, error: insertPaymentError } = await admin
+            .from("cybakong_public_payments")
+            .insert({
+              user_id: linkedSubscription.user_id,
+              subscription_id: linkedSubscription.id,
+              reference: data.reference,
+              provider_transaction_id: data.id ? String(data.id) : null,
+              amount_minor: Number(data.amount),
+              currency: data.currency,
+              plan_key: linkedSubscription.plan_key,
+              status: "success",
+              paid_at: data.paid_at || new Date().toISOString(),
+              verified_at: new Date().toISOString(),
+              gateway_response: data.gateway_response || "Successful recurring payment",
+              channel: data.channel || null,
+              fees_minor: typeof data.fees === "number" ? data.fees : null,
+              raw_verification: data,
+            })
+            .select("id,user_id,subscription_id,amount_minor,currency,status,plan_key")
+            .single();
+          if (insertPaymentError?.code === "23505") {
+            const { data: racedPayment, error: racedLookupError } = await admin
+              .from("cybakong_public_payments")
+              .select("id,user_id,subscription_id,amount_minor,currency,status,plan_key")
+              .eq("reference", data.reference)
+              .maybeSingle();
+            if (racedLookupError) throw racedLookupError;
+            payment = racedPayment;
+          } else {
+            if (insertPaymentError) throw insertPaymentError;
+            payment = insertedPayment;
+          }
+        }
+      }
 
       if (payment && data.status === "success" &&
           Number(data.amount) === Number(payment.amount_minor) &&
           data.currency === payment.currency) {
         const paidAt = data.paid_at || new Date().toISOString();
-        const end = new Date(paidAt);
-        const { data: subscription } = payment.subscription_id
+        const { data: subscription, error: subscriptionLookupError } = payment.subscription_id
           ? await admin.from("cybakong_public_subscriptions")
-              .select("plan_key").eq("id", payment.subscription_id).maybeSingle()
-          : { data: null };
-        if (subscription?.plan_key === "premium_annual") end.setUTCFullYear(end.getUTCFullYear() + 1);
-        else end.setUTCMonth(end.getUTCMonth() + 1);
+              .select("id,plan_key,current_period_start,paystack_subscription_code")
+              .eq("id", payment.subscription_id)
+              .eq("user_id", payment.user_id)
+              .maybeSingle()
+          : { data: null, error: null };
+        if (subscriptionLookupError) throw subscriptionLookupError;
 
-        await admin.from("cybakong_public_payments").update({
+        const planKey = payment.plan_key as "premium_monthly" | "premium_annual";
+        const nextPaymentDate = data.subscription?.next_payment_date;
+        const parsedNextPayment = typeof nextPaymentDate === "string"
+          ? new Date(nextPaymentDate)
+          : null;
+        const calculatedPeriodEnd = getPublicPremiumPeriodEnd(new Date(paidAt), planKey);
+        const periodEnd = parsedNextPayment && Number.isFinite(parsedNextPayment.getTime()) &&
+          parsedNextPayment.getTime() > new Date(paidAt).getTime()
+          ? parsedNextPayment
+          : calculatedPeriodEnd;
+
+        const { error: updatePaymentError } = await admin.from("cybakong_public_payments").update({
           status: "success",
-          provider_transaction_id: String(data.id),
+          provider_transaction_id: data.id ? String(data.id) : null,
           paid_at: paidAt,
           verified_at: new Date().toISOString(),
           gateway_response: data.gateway_response || "Successful",
@@ -87,28 +157,44 @@ export async function POST(request: NextRequest) {
           fees_minor: typeof data.fees === "number" ? data.fees : null,
           raw_verification: data,
         }).eq("id", payment.id);
+        if (updatePaymentError) throw updatePaymentError;
 
         if (payment.subscription_id) {
-          await admin.from("cybakong_public_subscriptions").update({
-            status: "active",
-            starts_at: paidAt,
-            current_period_start: paidAt,
-            current_period_end: end.toISOString(),
-            next_payment_at: end.toISOString(),
-            paystack_customer_code: data.customer?.customer_code || null,
-            paystack_subscription_code: data.subscription?.subscription_code || null,
-            authorization_code: data.authorization?.authorization_code || null,
-            updated_at: new Date().toISOString(),
-          }).eq("id", payment.subscription_id);
+          const { error: updateSubscriptionError } = await admin
+            .from("cybakong_public_subscriptions")
+            .update({
+              status: "active",
+              starts_at: paidAt,
+              current_period_start: paidAt,
+              current_period_end: periodEnd.toISOString(),
+              next_payment_at: periodEnd.toISOString(),
+              paystack_subscription_code: subscriptionCode || subscription?.paystack_subscription_code || null,
+              paystack_customer_code: data.customer?.customer_code || null,
+              authorization_code: data.authorization?.authorization_code || null,
+              updated_at: new Date().toISOString(),
+            })
+            .eq("id", payment.subscription_id)
+            .eq("user_id", payment.user_id);
+          if (updateSubscriptionError) throw updateSubscriptionError;
 
-          await admin.from("cybakong_public_entitlement_events").insert({
-            user_id: payment.user_id,
-            subscription_id: payment.subscription_id,
-            payment_id: payment.id,
-            event_type: "subscription_activated",
-            source: "paystack_webhook",
-            details: { reference: data.reference, transaction_id: data.id },
-          });
+          const eventType = subscription?.current_period_start
+            ? "subscription_renewed"
+            : "subscription_activated";
+          const { error: entitlementEventError } = await admin
+            .from("cybakong_public_entitlement_events")
+            .insert({
+              user_id: payment.user_id,
+              subscription_id: payment.subscription_id,
+              payment_id: payment.id,
+              event_type: eventType,
+              source: "paystack_webhook",
+              details: {
+                reference: data.reference,
+                transaction_id: data.id,
+                current_period_end: periodEnd.toISOString(),
+              },
+            });
+          if (entitlementEventError) throw entitlementEventError;
         }
       }
     } else if (event.event === "invoice.payment_failed" && data.subscription?.subscription_code) {
