@@ -14,9 +14,33 @@ export async function hasPublicCybaKongPremium(
 ): Promise<boolean> {
   if (!userId.trim()) throw new Error("A public CybaKong user ID is required.");
 
+  const nowIso = now.toISOString();
+  const { data: expired, error: expiryError } = await client
+    .from("cybakong_public_subscriptions")
+    .update({ status: "expired", ended_at: nowIso, updated_at: nowIso })
+    .eq("user_id", userId)
+    .in("status", ["active", "past_due"])
+    .lte("current_period_end", nowIso)
+    .select("id");
+
+  if (expiryError) throw expiryError;
+
+  if (expired?.length) {
+    const { error: eventError } = await client
+      .from("cybakong_public_entitlement_events")
+      .insert(expired.map((subscription: { id: string }) => ({
+        user_id: userId,
+        subscription_id: subscription.id,
+        event_type: "subscription_expired",
+        source: "system",
+        details: { expired_at: nowIso },
+      })));
+    if (eventError) throw eventError;
+  }
+
   const { data, error } = await client.rpc("cybakong_public_user_has_premium", {
     p_user_id: userId,
-    p_now: now.toISOString(),
+    p_now: nowIso,
   });
 
   if (error) throw error;
