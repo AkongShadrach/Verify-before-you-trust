@@ -85,7 +85,9 @@ export async function POST(request: NextRequest) {
       });
     if (paymentError) throw paymentError;
 
-    const callback = new URL("/cybakong/premium/complete", request.nextUrl.origin);\n    callback.searchParams.set("returnTo", returnTo);\n    const callbackUrl = callback.toString();
+    const callback = new URL("/cybakong/premium/complete", request.nextUrl.origin);
+    callback.searchParams.set("returnTo", returnTo);
+    const callbackUrl = callback.toString();
     const planCode = getPaystackPlanCode(selectedCurrency, selectedPlan);
     const checkout = await paystackRequest<InitializeResponse>("/transaction/initialize", {
       method: "POST",
