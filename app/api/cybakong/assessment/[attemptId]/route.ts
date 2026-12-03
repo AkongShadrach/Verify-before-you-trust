@@ -1,6 +1,7 @@
 import { createClient } from "@supabase/supabase-js";
 import { NextRequest, NextResponse } from "next/server";
 import { createSupabaseServerClient } from "@/lib/supabase-server";
+import { hasPublicCybaKongPremium } from "@/lib/cybakong-public-entitlements";
 
 export const runtime = "nodejs";
 type Context = { params: Promise<{ attemptId: string }> };
@@ -69,10 +70,19 @@ export async function POST(request: NextRequest, context: Context) {
   try {
     const client = admin();
     const { data: attempt, error: attemptError } = await client.from(ATTEMPTS)
-      .select("id,status,question_count").eq("id", attemptId).eq("user_id", user.id).maybeSingle();
+      .select("id,status,question_count,assessment_mode,free_slot_claimed").eq("id", attemptId).eq("user_id", user.id).maybeSingle();
     if (attemptError) throw attemptError;
     if (!attempt) return json({ error: "Assessment attempt was not found." }, 404);
     if (attempt.status === "submitted") return json({ error: "This assessment has already been submitted. Refresh to view your result." }, 409);
+    if (attempt.question_count < 10) return json({ error: "Every assessment must contain at least 10 questions." }, 400);
+    const isPremium = await hasPublicCybaKongPremium(client, user.id);
+    const { data: priorFreeAssessment, error: priorFreeError } = await client.from(ATTEMPTS)
+      .select("id").eq("user_id", user.id).eq("free_slot_claimed", true).eq("status", "submitted").neq("id", attemptId).limit(1).maybeSingle();
+    if (priorFreeError) throw priorFreeError;
+    if (!isPremium && priorFreeAssessment) return json({
+      error: "Your free assessment allowance has already been used. Further assessments require CybaKong Premium.",
+      code: "PREMIUM_REQUIRED",
+    }, 402);
     const { data: rows, error: rowsError } = await client.from(ANSWERS)
       .select("question_id,question_order,question_snapshot,correct_option_id_snapshot")
       .eq("attempt_id", attemptId).order("question_order");
@@ -96,11 +106,17 @@ export async function POST(request: NextRequest, context: Context) {
     }
     const score = Math.round((correctCount / rows.length) * 100);
     const { data: completed, error: completeError } = await client.from(ATTEMPTS).update({
-      status: "submitted", answered_count: rows.length, correct_count: correctCount,
+      status: "submitted", free_slot_claimed: !isPremium, answered_count: rows.length, correct_count: correctCount,
       score_percent: score, submitted_at: new Date().toISOString(), updated_at: new Date().toISOString(),
     }).eq("id", attemptId).eq("user_id", user.id).eq("status", "in_progress")
       .select("id,status,question_count,answered_count,correct_count,score_percent,submitted_at").maybeSingle();
-    if (completeError) throw completeError;
+    if (completeError) {
+      if (completeError.code === "23505" && !isPremium) return json({
+        error: "Your free assessment allowance has already been used. Further assessments require CybaKong Premium.",
+        code: "PREMIUM_REQUIRED",
+      }, 402);
+      throw completeError;
+    }
     if (!completed) return json({ error: "This assessment was submitted in another session. Refresh to view your result." }, 409);
     const { data: reviewRows, error: reviewError } = await client.from(ANSWERS)
       .select("question_id,question_order,selected_option_id,is_correct,question_snapshot,correct_option_id_snapshot")
