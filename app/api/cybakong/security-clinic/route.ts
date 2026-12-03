@@ -3,6 +3,7 @@ import { createClient } from "@supabase/supabase-js";
 import { createSupabaseServerClient } from "@/lib/supabase-server";
 import { PERSONAL_SECURITY_DOMAINS } from "@/lib/cybertrust-security/personal-assessment";
 import { BUSINESS_SECURITY_DOMAINS } from "@/lib/cybertrust-security/business-assessment";
+import { hasPublicCybaKongPremium } from "@/lib/cybakong-public-entitlements";
 
 export const runtime="nodejs";
 export const dynamic="force-dynamic";
@@ -17,8 +18,8 @@ function admin(){const url=process.env.SUPABASE_URL||process.env.NEXT_PUBLIC_SUP
 async function learner(){const supabase=await createSupabaseServerClient();const {data:{user}}=await supabase.auth.getUser();return user;}
 export async function GET(){
  const user=await learner();if(!user)return response("Sign in to use the Security Clinic.",401);
- try{const db=admin();const {data:history,error}=await db.from("cybakong_public_clinic_assessments").select("id,assessment_type,domain_id,domain_title,organisation_name,overall_score,risk_level,completed_at,recommendations,strengths,improvement_areas").eq("user_id",user.id).order("completed_at",{ascending:false}).limit(30);if(error)throw error;
- return NextResponse.json({personalDomains:PERSONAL_SECURITY_DOMAINS.map(d=>({id:d.id,title:d.title,description:d.description,questions:d.questions.map(q=>({id:q.id,title:q.title,prompt:q.prompt,why:q.why,recommendation:q.recommendation,weight:q.weight}))})),businessDomains:BUSINESS_SECURITY_DOMAINS.map(d=>({id:d.id,title:d.title,description:d.description,questions:d.questions.map(q=>({id:q.id,title:q.title,prompt:q.prompt,why:q.why,recommendation:q.recommendation,weight:q.weight}))})),history:history||[]},{headers:{"Cache-Control":"private,no-store"}})
+ try{const db=admin();const [historyResult,personalCountResult,businessCountResult,isPremium]=await Promise.all([db.from("cybakong_public_clinic_assessments").select("id,assessment_type,domain_id,domain_title,organisation_name,overall_score,risk_level,completed_at,recommendations,strengths,improvement_areas").eq("user_id",user.id).order("completed_at",{ascending:false}).limit(30),db.from("cybakong_public_clinic_assessments").select("id",{count:"exact",head:true}).eq("user_id",user.id).eq("assessment_type","personal"),db.from("cybakong_public_clinic_assessments").select("id",{count:"exact",head:true}).eq("user_id",user.id).eq("assessment_type","business"),hasPublicCybaKongPremium(db,user.id)]);if(historyResult.error)throw historyResult.error;if(personalCountResult.error)throw personalCountResult.error;if(businessCountResult.error)throw businessCountResult.error;
+ return NextResponse.json({personalDomains:PERSONAL_SECURITY_DOMAINS.map(d=>({id:d.id,title:d.title,description:d.description,questions:d.questions.map(q=>({id:q.id,title:q.title,prompt:q.prompt,why:q.why,recommendation:q.recommendation,weight:q.weight}))})),businessDomains:BUSINESS_SECURITY_DOMAINS.map(d=>({id:d.id,title:d.title,description:d.description,questions:d.questions.map(q=>({id:q.id,title:q.title,prompt:q.prompt,why:q.why,recommendation:q.recommendation,weight:q.weight}))})),history:historyResult.data||[],entitlement:{isPremium},usage:{personalAssessments:personalCountResult.count||0,businessAssessments:businessCountResult.count||0}},{headers:{"Cache-Control":"private,no-store"}})
  }catch(e){console.error("[CybaKong Clinic] load",e);return response("The Security Clinic could not be loaded.",503);}
 }
 export async function POST(req:NextRequest){
@@ -43,8 +44,9 @@ export async function POST(req:NextRequest){
  const improvementAreas=rows.filter(r=>r.points!==null&&Number(r.points)<50).map(r=>({questionId:r.questionId,title:r.title}));
  try{
   const db=admin();
-  if(type==="personal"){const {count,error}=await db.from("cybakong_public_clinic_assessments").select("id",{count:"exact",head:true}).eq("user_id",user.id).eq("assessment_type","personal");if(error)throw error;if((count||0)>=2)return response("Your two free Personal Clinic domains have been used. Additional paid-plan access is not enabled in this public build yet.",402);}
-  else {const {count,error}=await db.from("cybakong_public_clinic_assessments").select("id",{count:"exact",head:true}).eq("user_id",user.id).eq("assessment_type","business");if(error)throw error;if((count||0)>=1)return response("Your free Business Security Assessment has been used. Additional paid-plan access is not enabled in this public build yet.",402);}
+  const isPremium=await hasPublicCybaKongPremium(db,user.id);
+  if(!isPremium&&type==="personal"){const {count,error}=await db.from("cybakong_public_clinic_assessments").select("id",{count:"exact",head:true}).eq("user_id",user.id).eq("assessment_type","personal");if(error)throw error;if((count||0)>=2)return response("Your two free Personal Clinic domains have been used. Upgrade to CybaKong Premium for continued access.",402);}
+  else if(!isPremium&&type==="business"){const {count,error}=await db.from("cybakong_public_clinic_assessments").select("id",{count:"exact",head:true}).eq("user_id",user.id).eq("assessment_type","business");if(error)throw error;if((count||0)>=1)return response("Your free Business Security Assessment has been used. Upgrade to CybaKong Premium for continued access.",402);}
   const organisationName=typeof body.organisationName==="string"?body.organisationName.trim():"";
   if(type==="business"&&(organisationName.length<2||organisationName.length>120))return response("Enter an organisation name between 2 and 120 characters.");
   if(type==="business"&&!organisationTypes.includes(body.organisationType as typeof organisationTypes[number]))return response("Choose a valid organisation type.");
@@ -53,5 +55,5 @@ export async function POST(req:NextRequest){
   const {data:attempt,error}=await db.from("cybakong_public_clinic_assessments").insert(payload).select("id,assessment_type,domain_id,domain_title,organisation_name,overall_score,risk_level,completed_at,recommendations,strengths,improvement_areas").single();if(error){if(error.code==="23505")return response("This personal domain has already been assessed on your free plan.",409);throw error;}
   const {data:reward,error:rewardError}=await db.rpc("complete_cybakong_public_clinic_assessment",{p_user_id:user.id,p_assessment_id:attempt.id,p_xp:25});if(rewardError)throw rewardError;
   return NextResponse.json({attempt,reward},{status:201,headers:{"Cache-Control":"no-store"}});
- }catch(e){const message=e instanceof Error?e.message:"";if(message.includes("free allowance exhausted"))return response("Your free Security Clinic allowance has been used. Additional paid-plan access is not enabled in this public build yet.",402);console.error("[CybaKong Clinic] submit",e);return response("Your assessment could not be saved. Please try again.",503);}
+ }catch(e){const message=e instanceof Error?e.message:"";if(message.includes("free allowance exhausted"))return response("Your free Security Clinic allowance has been used. Upgrade to CybaKong Premium for continued access.",402);console.error("[CybaKong Clinic] submit",e);return response("Your assessment could not be saved. Please try again.",503);}
 }
