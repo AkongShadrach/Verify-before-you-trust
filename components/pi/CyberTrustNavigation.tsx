@@ -35,6 +35,8 @@ export default function CyberTrustNavigation() {
   const [canModerate, setCanModerate] = useState(false);
   const [canAccessRootAdmin, setCanAccessRootAdmin] = useState(false);
   const [isPublicHost, setIsPublicHost] = useState(false);
+  const [publicAvatarUrl, setPublicAvatarUrl] = useState<string | null>(null);
+  const [publicUsername, setPublicUsername] = useState("");
   const academyActive = pathname === "/pi/dashboard/academy" ||
     pathname.startsWith("/pi/dashboard/academy/") ||
     pathname === "/pi/dashboard/assessment" ||
@@ -59,6 +61,24 @@ export default function CyberTrustNavigation() {
       Boolean(configuredPublicHost && hostname === configuredPublicHost)
     );
   }, []);
+
+  useEffect(() => {
+    if (!isPublicHost) {
+      setPublicAvatarUrl(null);
+      setPublicUsername("");
+      return;
+    }
+    let active = true;
+    fetch("/api/cybakong/session", { credentials: "same-origin", cache: "no-store" })
+      .then(async (response) => {
+        const data = await response.json().catch(() => ({}));
+        if (!active || !response.ok || !data.authenticated) return;
+        setPublicAvatarUrl(data.user?.avatarUrl || null);
+        setPublicUsername(data.user?.username || data.user?.displayName || "");
+      })
+      .catch(() => undefined);
+    return () => { active = false; };
+  }, [isPublicHost]);
 
   useEffect(() => {
     if (isPublicHost) {
@@ -191,12 +211,17 @@ export default function CyberTrustNavigation() {
       <div className="ct-nav-divider"/>
       <div className="ct-workspace-label ct-account-label">ACCOUNT</div>
       <nav className="ct-side-nav" aria-label="Account navigation">{links(account)}</nav>
-      <div className="ct-sidebar-bottom">{isPublicHost ? <div className="ct-network-pill"><i/> PUBLIC PLATFORM</div> : <div className="ct-network-pill"><i/> PI NETWORK · TESTNET</div>}<p>Stop. Verify. Stay Safe.</p></div>
+      <div className="ct-sidebar-bottom">{isPublicHost && <a href="/pi/dashboard/settings" className="ct-public-account-chip" title="Manage account">{publicAvatarUrl ? <img src={publicAvatarUrl} alt="" referrerPolicy="no-referrer"/> : <UserRound size={18}/>}<span>{publicUsername || "My account"}</span></a>}{isPublicHost ? <div className="ct-network-pill"><i/> PUBLIC PLATFORM</div> : <div className="ct-network-pill"><i/> PI NETWORK · TESTNET</div>}<p>Stop. Verify. Stay Safe.</p></div>
     </aside>
     <style jsx>{`
       .ct-topbar-notifications{position:fixed;top:9px;right:11px;z-index:190;display:flex;align-items:center}
       @media(max-width:600px){.ct-topbar-notifications{top:9px;right:11px}}
       .ct-mobile-menu-trigger{position:relative}
+      .ct-public-account-chip{display:flex;align-items:center;gap:9px;min-width:0;margin:0 0 12px;padding:9px 10px;border:1px solid #214653;border-radius:10px;color:#d8eeee;text-decoration:none;font-size:13px;font-weight:650}
+      .ct-public-account-chip img{width:28px;height:28px;object-fit:cover;border-radius:50%}
+      .ct-public-account-chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+      .ct-sidebar.is-collapsed .ct-public-account-chip{justify-content:center;padding:8px}
+      .ct-sidebar.is-collapsed .ct-public-account-chip span{display:none}
       .ct-tools-nav-group{width:100%}
       .ct-tools-nav-trigger{width:100%;min-height:45px;padding:0 12px;border:1px solid transparent;border-radius:9px;background:transparent;text-align:left;cursor:pointer;font:inherit;display:flex;align-items:center;gap:12px;box-sizing:border-box}
       .ct-tools-nav-trigger .ct-tools-chevron{flex:0 0 auto;margin-left:auto;opacity:1!important;transition:transform .2s ease,color .2s ease;color:#83e2d8!important;stroke:#83e2d8!important}
