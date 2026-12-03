@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import CyberTrustNavigation from "@/components/pi/CyberTrustNavigation";
 import CyberTrustLoading from "@/components/pi/CyberTrustLoading";
@@ -69,6 +69,12 @@ export default function CyberTrustSettingsPage() {
   const [accountDisplayName, setAccountDisplayName] = useState("");
   const [accountAvatar, setAccountAvatar] = useState("");
   const [accountUid, setAccountUid] = useState("");
+  const accountFeedbackRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!accountError && !accountMessage) return;
+    accountFeedbackRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+  }, [accountError, accountMessage]);
 
   useEffect(() => {
     try {
@@ -267,8 +273,7 @@ export default function CyberTrustSettingsPage() {
               <div className="ct-account-password-row"><span className="ct-settings-icon tone-violet"><KeyRound size={22}/></span><span className="ct-settings-row-copy"><strong>Password</strong><small>Receive a secure link to reset your account password.</small></span><button type="button" className="ct-account-reset-button" onClick={sendPasswordReset} disabled={accountLoading || passwordSending || !accountEmail}>{passwordSending ? "Sending…" : "Reset password"}</button></div>
             </div>
             {accountLoading && <p className="ct-settings-footnote">Loading your account details…</p>}
-            {accountError && <p className="ct-settings-error" role="alert">{accountError}</p>}
-            {accountMessage && <p className="ct-settings-footnote" role="status">{accountMessage}</p>}
+            {(accountError || accountMessage) && <div ref={accountFeedbackRef} className="ct-account-feedback" aria-live="polite">{accountError ? <p className="ct-settings-error" role="alert">{accountError}</p> : <p className="ct-settings-footnote" role="status">{accountMessage}</p>}</div>}
           </section>
 
           <section className="ct-settings-section">
