@@ -102,7 +102,7 @@ export default function CyberTrustAssessmentPage() {
     setAnswers({});
     setReview(false);
     try {
-      const response = await fetch("/api/pi/assessment", {
+      const response = await fetch("/api/cybakong/assessment", {
         method: "POST",
         credentials: "same-origin",
         headers: { "Content-Type": "application/json" },
@@ -211,7 +211,7 @@ export default function CyberTrustAssessmentPage() {
                   <div className="ct-assessment-review-icon"><ClipboardCheck size={25}/></div>
                   <h3>No published assessment questions are available</h3>
                   <p>Academy lesson knowledge checks can be reused after their source and structure are validated. This source-acceptance process is separate from formal editorial review, so a question can be published for assessment use while editorial review remains pending. Your Academy lessons remain available.</p>
-                  <Link href="/pi/dashboard/academy">Continue learning <ChevronRight size={16}/></Link>
+                  <Link href="/cybakong/academy">Continue learning <ChevronRight size={16}/></Link>
                 </div>
               ) : (
                 <>
