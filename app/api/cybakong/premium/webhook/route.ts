@@ -20,7 +20,7 @@ function validSignature(rawBody: string, signature: string | null) {
 
 export async function POST(request: NextRequest) {
   const rawBody = await request.text();
-  if (!validSignature(rawBody, request.headers.get("x-paystack-signature"))) {
+  if (!validSignature(rawBody, request.headers.get("paystack-signature") || request.headers.get("x-paystack-signature"))) {
     return json({ error: "Invalid webhook signature." }, 401);
   }
 
@@ -129,7 +129,7 @@ export async function POST(request: NextRequest) {
         const paidAt = data.paid_at || new Date().toISOString();
         const { data: subscription, error: subscriptionLookupError } = payment.subscription_id
           ? await admin.from("cybakong_public_subscriptions")
-              .select("id,plan_key,current_period_start,paystack_subscription_code")
+              .select("id,plan_key,current_period_start,paystack_subscription_code,paystack_customer_code")
               .eq("id", payment.subscription_id)
               .eq("user_id", payment.user_id)
               .maybeSingle()
@@ -169,7 +169,7 @@ export async function POST(request: NextRequest) {
               current_period_end: periodEnd.toISOString(),
               next_payment_at: periodEnd.toISOString(),
               paystack_subscription_code: subscriptionCode || subscription?.paystack_subscription_code || null,
-              paystack_customer_code: data.customer?.customer_code || null,
+              paystack_customer_code: data.customer?.customer_code || subscription?.paystack_customer_code || null,
               authorization_code: data.authorization?.authorization_code || null,
               updated_at: new Date().toISOString(),
             })
