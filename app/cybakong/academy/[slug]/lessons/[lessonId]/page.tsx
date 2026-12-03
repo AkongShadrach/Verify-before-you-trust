@@ -5,7 +5,8 @@ import { useParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { ArrowLeft, GraduationCap, ShieldCheck } from "lucide-react";
 import { ACADEMY_MODULES, getAcademyLesson, getAcademyLessonContent } from "@/lib/academy";
-import LessonContentRenderer from "@/components/pi/academy/LessonContentRenderer";\nimport PublicPremiumGate from "@/components/cybakong/PublicPremiumGate";
+import LessonContentRenderer from "@/components/pi/academy/LessonContentRenderer";
+import PublicPremiumGate from "@/components/cybakong/PublicPremiumGate";
 
 type SavedLesson = { lesson_id: string; status: "in_progress" | "completed" };
 
@@ -16,7 +17,8 @@ export default function PublicAcademyLessonPage() {
   const [loading, setLoading] = useState(true);
   const [ready, setReady] = useState(false);
   const [completed, setCompleted] = useState(false);
-  const [premiumRequired, setPremiumRequired] = useState(false);\n  const [premiumGateOpen, setPremiumGateOpen] = useState(false);
+  const [premiumRequired, setPremiumRequired] = useState(false);
+  const [premiumGateOpen, setPremiumGateOpen] = useState(false);
   const [message, setMessage] = useState("");
 
   const startLesson = useCallback(async () => {
@@ -70,7 +72,8 @@ export default function PublicAcademyLessonPage() {
     : `/cybakong/academy/${module.slug}`;
 
   return (
-    <main className="cybakong-academy-page">\n      <PublicPremiumGate open={premiumGateOpen} onClose={() => setPremiumGateOpen(false)} returnTo={`/cybakong/academy/${module.slug}/lessons/${lesson.id}`} message={message || "Your free Academy access has been used. Upgrade to continue learning."}/>
+    <main className="cybakong-academy-page">
+      <PublicPremiumGate open={premiumGateOpen} onClose={() => setPremiumGateOpen(false)} returnTo={`/cybakong/academy/${module.slug}/lessons/${lesson.id}`} message={message || "Your free Academy access has been used. Upgrade to continue learning."}/>
       <Link href={`/cybakong/academy/${module.slug}`} className="cybakong-academy-back"><ArrowLeft size={16}/> Back to Module {module.number}</Link>
       <header className="cybakong-academy-heading">
         <div className="eyebrow"><GraduationCap size={15} style={{display:"inline",verticalAlign:"middle"}}/> MODULE {module.number} · LESSON {String(lesson.sequence).padStart(2,"0")}</div>
