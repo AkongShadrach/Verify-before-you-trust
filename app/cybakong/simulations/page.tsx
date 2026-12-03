@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "next/link";\nimport PublicPremiumGate from "@/components/cybakong/PublicPremiumGate";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { ArrowLeft, ArrowRight, CheckCircle2, LockKeyhole, ShieldCheck } from "lucide-react";
 
@@ -24,7 +24,7 @@ export default function PublicSimulationsPage() {
   const [feedback, setFeedback] = useState<Feedback | null>(null);
   const [saving, setSaving] = useState(false);
   const [completed, setCompleted] = useState<{ score: number; xpAwarded: number } | null>(null);
-  const [premiumRequired, setPremiumRequired] = useState(false);
+  const [premiumRequired, setPremiumRequired] = useState(false);\n  const [premiumGateOpen, setPremiumGateOpen] = useState(false);
   const [isPremium, setIsPremium] = useState(false);
 
   const load = useCallback(async () => {
@@ -57,7 +57,7 @@ export default function PublicSimulationsPage() {
         body: JSON.stringify({ action: "start", scenarioId: scenario.id }),
       });
       const data = await response.json().catch(() => ({}));
-      if (response.status === 402) { setPremiumRequired(true); setError(data.error || "Premium access is required."); return; }
+      if (response.status === 402) { setPremiumRequired(true); setPremiumGateOpen(true); setError(""); return; }
       if (!response.ok) throw new Error(data.error || "Could not start this scenario.");
       setActive(scenario); setAttemptId(data.attemptId); setSelected(null); setFeedback(null); setCompleted(null);
     } catch (cause) { setError(cause instanceof Error ? cause.message : "Could not start this scenario."); }
@@ -103,7 +103,7 @@ export default function PublicSimulationsPage() {
   if (loading) return <main className="cybakong-academy-page"><p>Loading your Simulation Lab…</p></main>;
 
   return (
-    <main className="cybakong-academy-page">
+    <main className="cybakong-academy-page">\n      <PublicPremiumGate open={premiumGateOpen} onClose={() => setPremiumGateOpen(false)} returnTo="/cybakong/simulations" message="Your two free unique scenarios have been used. Choose a plan to continue practising in the Simulation Lab."/>
       <Link href="/cybakong/dashboard" className="cybakong-academy-back"><ArrowLeft size={16}/> Back to dashboard</Link>
       <header className="cybakong-academy-heading">
         <div className="eyebrow"><ShieldCheck size={15} style={{display:"inline",verticalAlign:"middle"}}/> CYBAKONG SIMULATION LAB</div>
@@ -154,7 +154,7 @@ export default function PublicSimulationsPage() {
         <div style={{display:"flex",flexWrap:"wrap",gap:8,margin:"22px 0"}}>
           {categories.map((item)=><button key={item} type="button" onClick={()=>setCategory(item)} className="ct-lesson-check-answer" aria-pressed={category===item} style={{background:category===item?"#0b3d5c":"#edf3f6",color:category===item?"white":"#24465a"}}>{item}</button>)}
         </div>
-        {premiumRequired && <aside className="cybakong-academy-premium"><strong><LockKeyhole size={16} style={{display:"inline",verticalAlign:"middle"}}/> Free scenario allowance used</strong><p>Your first two unique scenarios are free. CybaKong Premium unlocks the wider Simulation Lab.</p><Link href="/cybakong/premium" className="cybakong-academy-back">Explore Premium →</Link></aside>}
+        {premiumRequired && <aside className="cybakong-academy-premium"><strong><LockKeyhole size={16} style={{display:"inline",verticalAlign:"middle"}}/> Free scenario allowance used</strong><p>Your first two unique scenarios are free. The Premium checkout is ready when you are.</p><button type="button" className="cybakong-academy-back" onClick={() => setPremiumGateOpen(true)}>View Premium plans →</button></aside>}
         <div className="cybakong-academy-modules">
           {visible.map((scenario)=><article className="cybakong-academy-module" key={scenario.id}>
             <small>{scenario.securityArea} · {scenario.difficulty}</small>
