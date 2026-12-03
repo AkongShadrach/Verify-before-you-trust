@@ -22,9 +22,11 @@ export default function CyberTrustAcademyPage({ initialProgress }: { initialProg
     let active = true;
     async function loadLearningData() {
       try {
-        const [authResponse, progressResponse, lessonResponse] = await Promise.all([
-          fetch("/api/cybakong/academy/lesson-progress", { method: "GET", credentials: "same-origin", cache: "no-store" }),
-        ]);
+        const lessonResponse = await fetch("/api/cybakong/academy/lesson-progress", {
+          method: "GET",
+          credentials: "same-origin",
+          cache: "no-store",
+        });
         const lessonData = await lessonResponse.json().catch(() => ({}));
         if (!active) return;
         if (lessonResponse.ok && Array.isArray(lessonData.lessons)) {
