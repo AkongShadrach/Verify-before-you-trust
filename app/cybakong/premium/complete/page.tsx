@@ -7,7 +7,7 @@ import { BadgeCheck, Loader2, ShieldAlert } from "lucide-react";
 
 function PremiumCompleteContent() {
   const params = useSearchParams();
-  const reference = params.get("reference") || params.get("trxref");
+  const reference = params.get("reference") || params.get("trxref");\n  const requestedReturnTo = params.get("returnTo") || "/cybakong/dashboard";\n  const returnTo = requestedReturnTo.startsWith("/") && !requestedReturnTo.startsWith("//") && !requestedReturnTo.includes("\\\\") ? requestedReturnTo : "/cybakong/dashboard";
   const [status, setStatus] = useState<"checking"|"success"|"error">("checking");
   const [message, setMessage] = useState("We’re confirming your payment with Paystack.");
 
@@ -46,7 +46,7 @@ function PremiumCompleteContent() {
       {reference&&<p style={{fontSize:".75rem",color:"#87939b",overflowWrap:"anywhere"}}>Reference: {reference}</p>}
       <div style={{display:"flex",justifyContent:"center",gap:10,flexWrap:"wrap",marginTop:25}}>
         <Link href="/cybakong/premium" style={{padding:"12px 17px",borderRadius:11,background:"#0b3d5c",color:"#fff",fontWeight:850,textDecoration:"none"}}>View subscription</Link>
-        <Link href="/cybakong/dashboard" style={{padding:"12px 17px",borderRadius:11,background:"#edf2f5",color:"#0b3d5c",fontWeight:850,textDecoration:"none"}}>Back to dashboard</Link>
+        <Link href={returnTo} style={{padding:"12px 17px",borderRadius:11,background:"#edf2f5",color:"#0b3d5c",fontWeight:850,textDecoration:"none"}}>Return to where you left off</Link>
       </div>
     </main>
   );
