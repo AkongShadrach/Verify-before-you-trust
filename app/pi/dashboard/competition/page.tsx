@@ -7,7 +7,7 @@ import { Trophy, Users, Swords, Medal, ArrowRight, ShieldCheck, Crown, Activity,
 
 type PiUser = { uid: string; username: string };
 type PiProgress = { total_xp: number; current_level: number; current_streak?: number };
-type Leader = { rank: number; pi_uid: string; username: string; avatar_url?: string | null; total_xp: number; current_level: number; current_streak: number; is_current_user: boolean };
+type Leader = { rank: number | null; id: string; username: string; avatar_url?: string | null; total_xp: number; current_level: number; current_streak: number; is_current_user: boolean };
 
 const competitionAreas = [
   { title: "Challenge a Friend", description: "Find another CybaKong member, send a competition invitation and compete head-to-head.", href: "/pi/dashboard/competition/invitations", label: "Find a competitor", Icon: Swords, tag: "INDIVIDUAL" },
@@ -26,6 +26,7 @@ export default function CyberTrustCompetitionPage() {
   const [myRank, setMyRank] = useState<Leader | null>(null);
   const [leaderboardLoading, setLeaderboardLoading] = useState(true);
   const [leaderboardError, setLeaderboardError] = useState("");
+  const [isPublicHost, setIsPublicHost] = useState(false);
 
   async function load() {
     setLoading(true);
@@ -43,22 +44,25 @@ export default function CyberTrustCompetitionPage() {
     }
   }
 
-  async function loadLeaderboard() {
+  async function loadLeaderboard(publicMode = isPublicHost) {
     setLeaderboardLoading(true);
     setLeaderboardError("");
     try {
-      const response = await fetch("/api/pi/competition/leaderboard", { credentials: "same-origin", cache: "no-store" });
+      const endpoint = publicMode ? "/api/cybakong/competition/leaderboard" : "/api/pi/competition/leaderboard";
+      const response = await fetch(endpoint, { credentials: "same-origin", cache: "no-store" });
       const data = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(data.error || "The leaderboard could not be loaded.");
-      setLeaders(data.leaders ?? []);
-      setMyRank(data.currentPlayer ?? data.leaders?.find((leader: Leader) => leader.is_current_user) ?? (data.leaders?.length === 1 ? data.leaders[0] : null));
+      const normalized = (data.leaders ?? []).map((leader: any) => ({ ...leader, id: publicMode ? leader.user_id : leader.pi_uid })) as Leader[];
+      setLeaders(normalized);
+      const current = data.currentPlayer ?? normalized.find((leader: Leader) => leader.is_current_user) ?? (normalized.length === 1 ? normalized[0] : null);
+      setMyRank(current ? { ...current, id: current.id || (publicMode ? current.user_id : current.pi_uid) } : null);
+      if (publicMode) setProgress(data.progress ?? null);
     } catch (err) {
       setLeaderboardError(err instanceof Error ? err.message : "The leaderboard could not be loaded.");
     } finally {
       setLeaderboardLoading(false);
     }
   }
-
   useEffect(() => { void load(); void loadLeaderboard(); }, []);
 
   return <div className="ct-competition-app">
