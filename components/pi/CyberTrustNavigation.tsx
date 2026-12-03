@@ -156,7 +156,7 @@ export default function CyberTrustNavigation() {
             <a href="/pi/dashboard/academy" className={pathname === "/pi/dashboard/academy" || pathname.startsWith("/pi/dashboard/academy/") ? "ct-academy-subnav-link active" : "ct-academy-subnav-link"} aria-current={pathname === "/pi/dashboard/academy" || pathname.startsWith("/pi/dashboard/academy/") ? "page" : undefined} onClick={() => setMobileOpen(false)}>
               <BookOpen size={17}/><span>Lessons</span>
             </a>
-            <a href="/pi/dashboard/assessment" className={pathname === "/pi/dashboard/assessment" || pathname.startsWith("/pi/dashboard/assessment/") ? "ct-academy-subnav-link active" : "ct-academy-subnav-link"} aria-current={pathname === "/pi/dashboard/assessment" || pathname.startsWith("/pi/dashboard/assessment/") ? "page" : undefined} onClick={() => setMobileOpen(false)}>
+            <a href={isPublicHost ? "/cybakong/assessment" : "/pi/dashboard/assessment"} className={(isPublicHost ? pathname === "/cybakong/assessment" : pathname === "/pi/dashboard/assessment" || pathname.startsWith("/pi/dashboard/assessment/")) ? "ct-academy-subnav-link active" : "ct-academy-subnav-link"} aria-current={(isPublicHost ? pathname === "/cybakong/assessment" : pathname === "/pi/dashboard/assessment" || pathname.startsWith("/pi/dashboard/assessment/")) ? "page" : undefined} onClick={() => setMobileOpen(false)}>
               <ClipboardCheck size={17}/><span>Assessment</span>
             </a>
           </div>}
