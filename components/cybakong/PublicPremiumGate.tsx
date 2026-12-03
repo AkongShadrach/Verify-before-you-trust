@@ -28,7 +28,7 @@ export default function PublicPremiumGate({
   returnTo: string;
   message?: string;
 }) {
-  const [currency, setCurrency] = useState<Currency>("NGN");
+  const [localOpen, setLocalOpen] = useState(initialOpen);\n  const isOpen = open ?? localOpen;\n  const close = () => { setLocalOpen(false); onClose?.(); };\n  const [currency, setCurrency] = useState<Currency>("NGN");
   const [checkout, setCheckout] = useState<Plan | null>(null);
   const [error, setError] = useState("");
 
@@ -53,16 +53,16 @@ export default function PublicPremiumGate({
     }
   }
 
-  if (!open) return null;
+  if (!isOpen) return null;
 
   return (
-    <div role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget && !checkout) onClose(); }}
+    <div role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget && !checkout) close(); }}
       style={{position:"fixed",inset:0,zIndex:1000,background:"rgba(5,24,38,.68)",display:"grid",placeItems:"center",padding:16}}>
       <section role="dialog" aria-modal="true" aria-labelledby="cbk-premium-gate-title"
         style={{width:"min(100%,620px)",maxHeight:"90vh",overflowY:"auto",background:"#fff",color:"#17212b",borderRadius:22,padding:24,boxShadow:"0 24px 80px #061a2b55"}}>
         <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:12}}>
           <span style={{display:"inline-flex",alignItems:"center",gap:8,color:"#12618d",fontWeight:900,fontSize:12,letterSpacing:".12em"}}><Crown size={17}/> CYBAKONG PREMIUM</span>
-          <button type="button" onClick={onClose} aria-label="Close Premium checkout" disabled={checkout!==null}
+          <button type="button" onClick={close} aria-label="Close Premium checkout" disabled={checkout!==null}
             style={{border:0,background:"#edf2f5",borderRadius:10,width:36,height:36,display:"grid",placeItems:"center",cursor:"pointer"}}><X size={18}/></button>
         </div>
         <h2 id="cbk-premium-gate-title" style={{fontSize:"clamp(1.5rem,4vw,2rem)",letterSpacing:"-.04em",color:"#0b3d5c",margin:"17px 0 8px"}}>Unlock the full CybaKong experience</h2>
