@@ -37,6 +37,7 @@ export async function POST(request: NextRequest) {
   const data = event.data as Record<string, any>;
   const eventKey = `${event.event}:${String(data.id || data.reference || data.subscription_code || "unknown")}`;
   const admin = getBillingAdminClient();
+  let inboxId: string | null = null;
 
   try {
     const { data: inbox, error: insertError } = await admin
@@ -45,17 +46,47 @@ export async function POST(request: NextRequest) {
         provider_event_key: eventKey,
         event_type: event.event,
         payload: event,
-        processing_status: "received",
+        processing_status: "processing",
+        processing_attempts: 1,
       })
       .select("id")
       .maybeSingle();
 
-    if (insertError?.code === "23505") return json({ received: true, duplicate: true });
-    if (insertError || !inbox) throw insertError || new Error("WEBHOOK_INBOX_WRITE_FAILED");
+    if (insertError?.code === "23505") {
+      const { data: existingInbox, error: inboxLookupError } = await admin
+        .from("cybakong_public_payment_webhook_events")
+        .select("id,processing_status,processing_attempts,received_at")
+        .eq("provider_event_key", eventKey)
+        .maybeSingle();
+      if (inboxLookupError) throw inboxLookupError;
+      if (!existingInbox) throw new Error("WEBHOOK_DUPLICATE_LOOKUP_FAILED");
+      if (existingInbox.processing_status === "processed") {
+        return json({ received: true, duplicate: true });
+      }
 
-    await admin.from("cybakong_public_payment_webhook_events")
-      .update({ processing_status: "processing", processing_attempts: 1 })
-      .eq("id", inbox.id);
+      const ageMs = Date.now() - new Date(existingInbox.received_at).getTime();
+      if (existingInbox.processing_status === "processing" && ageMs < 5 * 60 * 1000) {
+        return json({ received: true, duplicate: true, processing: true });
+      }
+
+      const { data: claimedInbox, error: claimError } = await admin
+        .from("cybakong_public_payment_webhook_events")
+        .update({
+          processing_status: "processing",
+          processing_attempts: Number(existingInbox.processing_attempts || 0) + 1,
+          last_error: null,
+        })
+        .eq("id", existingInbox.id)
+        .eq("processing_attempts", existingInbox.processing_attempts)
+        .select("id")
+        .maybeSingle();
+      if (claimError) throw claimError;
+      if (!claimedInbox) return json({ received: true, duplicate: true, processing: true });
+      inboxId = claimedInbox.id;
+    } else {
+      if (insertError || !inbox) throw insertError || new Error("WEBHOOK_INBOX_WRITE_FAILED");
+      inboxId = inbox.id;
+    }
 
     if (event.event === "charge.success" && typeof data.reference === "string") {
       const subscriptionCode = typeof data.subscription?.subscription_code === "string"
@@ -220,10 +251,17 @@ export async function POST(request: NextRequest) {
       processing_status: "processed",
       processed_at: new Date().toISOString(),
       last_error: null,
-    }).eq("id", inbox.id);
+    }).eq("id", inboxId);
 
     return json({ received: true, processed: true });
   } catch (error) {
+    if (inboxId) {
+      const message = error instanceof Error ? error.message : "Unknown webhook processing error";
+      await admin.from("cybakong_public_payment_webhook_events").update({
+        processing_status: "failed",
+        last_error: message.slice(0, 1000),
+      }).eq("id", inboxId);
+    }
     console.error("[CybaKong public Premium] Webhook processing failed:", error);
     return json({ received: true, processed: false }, 500);
   }
