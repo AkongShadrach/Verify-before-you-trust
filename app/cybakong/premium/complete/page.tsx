@@ -7,7 +7,9 @@ import { BadgeCheck, Loader2, ShieldAlert } from "lucide-react";
 
 function PremiumCompleteContent() {
   const params = useSearchParams();
-  const reference = params.get("reference") || params.get("trxref");\n  const requestedReturnTo = params.get("returnTo") || "/cybakong/dashboard";\n  const returnTo = requestedReturnTo.startsWith("/") && !requestedReturnTo.startsWith("//") && !requestedReturnTo.includes("\\\\") ? requestedReturnTo : "/cybakong/dashboard";
+  const reference = params.get("reference") || params.get("trxref");
+  const requestedReturnTo = params.get("returnTo") || "/cybakong/dashboard";
+  const returnTo = requestedReturnTo.startsWith("/") && !requestedReturnTo.startsWith("//") && !requestedReturnTo.includes("\\\\") ? requestedReturnTo : "/cybakong/dashboard";
   const [status, setStatus] = useState<"checking"|"success"|"error">("checking");
   const [message, setMessage] = useState("We’re confirming your payment with Paystack.");
 
