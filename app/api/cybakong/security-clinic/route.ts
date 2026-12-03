@@ -13,7 +13,7 @@ const personalPoints:Record<string,number|null>={consistently:100,sometimes:50,n
 const businessPoints:Record<string,number|null>={implemented:100,partially_implemented:50,not_implemented:0,not_known:0,not_applicable:null};
 const organisationTypes=["small_business","medium_business","school","nonprofit","community_group","other"] as const;
 const respondentRoles=["owner","director","it_admin","operations","staff","consultant","other"] as const;
-function response(message:string,status=400){return NextResponse.json({error:message},{status,headers:{"Cache-Control":"no-store"}});}
+function response(message:string,status=400,code?:string){return NextResponse.json({error:message,...(code?{code}:{})},{status,headers:{"Cache-Control":"no-store"}});}
 function admin(){const url=process.env.SUPABASE_URL||process.env.NEXT_PUBLIC_SUPABASE_URL;const key=process.env.SUPABASE_SECRET_KEY;if(!url||!key)throw new Error("Clinic storage is not configured.");return createClient(url,key,{auth:{autoRefreshToken:false,persistSession:false}});}
 async function learner(){const supabase=await createSupabaseServerClient();const {data:{user}}=await supabase.auth.getUser();return user;}
 export async function GET(){
@@ -45,8 +45,8 @@ export async function POST(req:NextRequest){
  try{
   const db=admin();
   const isPremium=await hasPublicCybaKongPremium(db,user.id);
-  if(!isPremium&&type==="personal"){const {count,error}=await db.from("cybakong_public_clinic_assessments").select("id",{count:"exact",head:true}).eq("user_id",user.id).eq("assessment_type","personal");if(error)throw error;if((count||0)>=2)return response("Your two free Personal Clinic domains have been used. Upgrade to CybaKong Premium for continued access.",402);}
-  else if(!isPremium&&type==="business"){const {count,error}=await db.from("cybakong_public_clinic_assessments").select("id",{count:"exact",head:true}).eq("user_id",user.id).eq("assessment_type","business");if(error)throw error;if((count||0)>=1)return response("Your free Business Security Assessment has been used. Upgrade to CybaKong Premium for continued access.",402);}
+  if(!isPremium&&type==="personal"){const {count,error}=await db.from("cybakong_public_clinic_assessments").select("id",{count:"exact",head:true}).eq("user_id",user.id).eq("assessment_type","personal");if(error)throw error;if((count||0)>=2)return response("Your two free Personal Clinic domains have been used. Upgrade to CybaKong Premium for continued access.",402,"PREMIUM_REQUIRED");}
+  else if(!isPremium&&type==="business"){const {count,error}=await db.from("cybakong_public_clinic_assessments").select("id",{count:"exact",head:true}).eq("user_id",user.id).eq("assessment_type","business");if(error)throw error;if((count||0)>=1)return response("Your free Business Security Assessment has been used. Upgrade to CybaKong Premium for continued access.",402,"PREMIUM_REQUIRED");}
   const organisationName=typeof body.organisationName==="string"?body.organisationName.trim():"";
   if(type==="business"&&(organisationName.length<2||organisationName.length>120))return response("Enter an organisation name between 2 and 120 characters.");
   if(type==="business"&&!organisationTypes.includes(body.organisationType as typeof organisationTypes[number]))return response("Choose a valid organisation type.");
@@ -55,5 +55,5 @@ export async function POST(req:NextRequest){
   const {data:attempt,error}=await db.from("cybakong_public_clinic_assessments").insert(payload).select("id,assessment_type,domain_id,domain_title,organisation_name,overall_score,risk_level,completed_at,recommendations,strengths,improvement_areas").single();if(error){if(error.code==="23505")return response("This personal domain has already been assessed on your free plan.",409);throw error;}
   const {data:reward,error:rewardError}=await db.rpc("complete_cybakong_public_clinic_assessment",{p_user_id:user.id,p_assessment_id:attempt.id,p_xp:25});if(rewardError)throw rewardError;
   return NextResponse.json({attempt,reward},{status:201,headers:{"Cache-Control":"no-store"}});
- }catch(e){const message=e&&typeof e==="object"&&"message" in e?String((e as {message:unknown}).message):e instanceof Error?e.message:"";if(message.includes("free allowance exhausted"))return response("Your free Security Clinic allowance has been used. Upgrade to CybaKong Premium for continued access.",402);console.error("[CybaKong Clinic] submit",e);return response("Your assessment could not be saved. Please try again.",503);}
+ }catch(e){const message=e&&typeof e==="object"&&"message" in e?String((e as {message:unknown}).message):e instanceof Error?e.message:"";if(message.includes("free allowance exhausted"))return response("Your free Security Clinic allowance has been used. Upgrade to CybaKong Premium for continued access.",402,"PREMIUM_REQUIRED");console.error("[CybaKong Clinic] submit",e);return response("Your assessment could not be saved. Please try again.",503);}
 }
