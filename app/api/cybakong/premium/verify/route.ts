@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createSupabaseServerClient } from "@/lib/supabase-server";
-import { getBillingAdminClient, paystackRequest } from "@/lib/cybakong-public-payments";
+import { getBillingAdminClient, getPublicPremiumPeriodEnd, paystackRequest } from "@/lib/cybakong-public-payments";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -69,9 +69,10 @@ export async function POST(request: NextRequest) {
     }
 
     const now = new Date(transaction.paid_at || Date.now());
-    const end = new Date(now);
-    if (payment.plan_key === "premium_annual") end.setUTCFullYear(end.getUTCFullYear() + 1);
-    else end.setUTCMonth(end.getUTCMonth() + 1);
+    const end = getPublicPremiumPeriodEnd(
+      now,
+      payment.plan_key as "premium_monthly" | "premium_annual",
+    );
 
     const { error: updatePaymentError } = await admin
       .from("cybakong_public_payments")
