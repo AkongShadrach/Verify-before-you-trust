@@ -14,6 +14,7 @@ export default function CybaKongPaymentMethodPage() {
   const [plan, setPlan] = useState<Plan>("premium_monthly");
   const [currency, setCurrency] = useState<Currency>("NGN");
   const [returnTo, setReturnTo] = useState("/cybakong/dashboard");
+  const [backTo, setBackTo] = useState("/cybakong/premium");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
@@ -22,9 +23,11 @@ export default function CybaKongPaymentMethodPage() {
     const selectedPlan = params.get("plan");
     const selectedCurrency = params.get("currency");
     const requestedReturn = params.get("returnTo");
+    const requestedBack = params.get("backTo");
     if (selectedPlan === "premium_monthly" || selectedPlan === "premium_annual") setPlan(selectedPlan);
     if (selectedCurrency === "NGN" || selectedCurrency === "USD") setCurrency(selectedCurrency);
     if (requestedReturn?.startsWith("/") && !requestedReturn.startsWith("//") && !requestedReturn.includes("\\\\")) setReturnTo(requestedReturn);
+    if (requestedBack?.startsWith("/") && !requestedBack.startsWith("//") && !requestedBack.includes("\\\\")) setBackTo(requestedBack);
   }, []);
 
   async function payWithPaystack() {
@@ -73,7 +76,7 @@ export default function CybaKongPaymentMethodPage() {
         @media(max-width:540px){.cbk-payment-page{padding:20px 12px 40px}.cbk-payment-method{grid-template-columns:42px minmax(0,1fr);gap:11px;padding:15px}.cbk-payment-icon{width:40px;height:40px}.cbk-payment-method button{grid-column:1/-1;width:100%}}
       `}</style>
       <div className="cbk-payment-wrap">
-        <Link href="/cybakong/premium" className="cbk-payment-back"><ArrowLeft size={17}/> Back to Premium plans</Link>
+        <Link href={backTo} className="cbk-payment-back"><ArrowLeft size={17}/> Back to Premium plans</Link>
         <section className="cbk-payment-panel">
           <div className="cbk-payment-kicker"><ShieldCheck size={17}/> SECURE CHECKOUT</div>
           <h1>Choose your payment method</h1>
