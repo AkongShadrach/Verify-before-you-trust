@@ -83,7 +83,8 @@ security definer
 set search_path = ''
 as $function$
 declare
-  v_used_modules integer;\n  v_target_module text;
+  v_used_modules integer;
+  v_target_module text;
 begin
   if public.cybakong_public_user_has_premium(new.user_id) then
     return new;
@@ -93,7 +94,9 @@ begin
     hashtextextended(new.user_id::text || ':public-academy-modules', 0)
   );
 
-  select count(distinct module_slug)::integer
+  v_target_module := public.cybakong_public_academy_module_key(new.module_slug);
+
+  select count(distinct public.cybakong_public_academy_module_key(module_slug))::integer
     into v_used_modules
     from public.cybakong_public_lesson_progress
    where user_id = new.user_id;
@@ -102,7 +105,7 @@ begin
     select 1
       from public.cybakong_public_lesson_progress
      where user_id = new.user_id
-       and module_slug = new.module_slug
+       and public.cybakong_public_academy_module_key(module_slug) = v_target_module
   ) and v_used_modules >= 1 then
     raise exception 'Public Academy free allowance exhausted'
       using errcode = 'P0001';
