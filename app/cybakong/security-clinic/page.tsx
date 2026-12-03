@@ -5,7 +5,7 @@ import {ArrowLeft,CheckCircle2,ShieldCheck,LockKeyhole,Building2,UserRound,Histo
 type Question={id:string;title:string;prompt:string;why:string;recommendation:string;weight:number};
 type Domain={id:string;title:string;description:string;questions:Question[]};
 type Attempt={id:string;assessment_type:string;domain_id:string;domain_title:string;organisation_name:string|null;overall_score:number;risk_level:string;completed_at:string;recommendations:{title:string;recommendation:string;reason:string}[]};
-type Data={personalDomains:Domain[];businessDomains:Domain[];history:Attempt[]};
+type Data={personalDomains:Domain[];businessDomains:Domain[];history:Attempt[];entitlement:{isPremium:boolean};usage:{personalAssessments:number;businessAssessments:number}};
 const personal=[["consistently","Yes, consistently"],["sometimes","Sometimes"],["no","No"],["not_sure","Not sure"],["not_applicable","Not applicable"]];
 const business=[["implemented","Implemented"],["partially_implemented","Partially implemented"],["not_implemented","Not implemented"],["not_known","Not sure"],["not_applicable","Not applicable"]];
 export default function SecurityClinicPage(){
@@ -14,7 +14,7 @@ export default function SecurityClinicPage(){
  useEffect(()=>{void load();},[load]);
  const domains=type==="personal"?data?.personalDomains||[]:data?.businessDomains||[];
  const domain=domains.find(d=>d.id===domainId);
- const usedPersonal=data?.history.filter(a=>a.assessment_type==="personal").length||0,usedBusiness=data?.history.filter(a=>a.assessment_type==="business").length||0;
+ const isPremium=Boolean(data?.entitlement?.isPremium);\n const usedPersonal=data?.usage.personalAssessments||0,usedBusiness=data?.usage.businessAssessments||0;
  const options=type==="personal"?personal:business;
  const complete=!!domain&&domain.questions.every(q=>answers[q.id]);
  function chooseType(next:"personal"|"business"){setType(next);setDomainId("");setAnswers({});setResult(null);setError("");}
@@ -24,7 +24,7 @@ export default function SecurityClinicPage(){
  <header className="cybakong-academy-heading"><div className="eyebrow">CYBERSECURITY HEALTH CHECK</div><h1>Security Clinic</h1><p>Assess your personal or organisation's security practices, understand your risk and get practical steps to improve.</p></header>
  {loading?<p>Loading your Security Clinic…</p>:<>
  <div className="clinic-switch"><button className={type==="personal"?"active":""} onClick={()=>chooseType("personal")}><UserRound size={17}/> Personal</button><button className={type==="business"?"active":""} onClick={()=>chooseType("business")}><Building2 size={17}/> Business</button></div>
- <div className="clinic-allowance"><LockKeyhole size={17}/> Free plan: {type==="personal"?Math.max(0,2-usedPersonal)+" of 2 personal domains remaining":"1 business assessment included"} · Each completed assessment earns 25 XP.</div>
+ <div className="clinic-allowance"><LockKeyhole size={17}/> {isPremium?"Premium access: unlimited Personal and Business assessments.":type==="personal"?Math.max(0,2-usedPersonal)+" of 2 free personal domains remaining":Math.max(0,1-usedBusiness)+" of 1 free business assessment remaining"} · Each completed assessment earns 25 XP.</div>
  {result?<section className="clinic-result"><CheckCircle2 size={30}/><div className="eyebrow">ASSESSMENT COMPLETED</div><h2>{result.domain_title}</h2><div className="clinic-score">{result.overall_score}<small>/100</small></div><strong className="clinic-risk">{result.risk_level.toUpperCase()} RISK</strong><p>You've earned {reward} XP. Use the recommendations below to strengthen your security.</p><h3>Recommended improvements</h3>{(result.recommendations||[]).map((r,i)=><article key={i}><strong>{r.title}</strong><p>{r.recommendation}</p><small>{r.reason}</small></article>)}<button onClick={()=>{setResult(null);setAnswers({});setDomainId("");}}>Start another assessment</button></section>:<>
  <section className="clinic-panel"><h2>1. Choose an assessment</h2><div className="clinic-domains">{domains.map(d=><button key={d.id} className={domainId===d.id?"selected":""} onClick={()=>{setDomainId(d.id);setAnswers({});setError("");}}><strong>{d.title}</strong><small>{d.description}</small><span>{d.questions.length} controls</span></button>)}</div>
  {type==="business"&&<div className="clinic-business-fields">
