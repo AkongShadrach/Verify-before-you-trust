@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createSupabaseServerClient } from "@/lib/supabase-server";
+import { hasPublicCybaKongPremium } from "@/lib/cybakong-public-entitlements";
 import {
   getBillingAdminClient,
   getPaystackPlanCode,
@@ -48,6 +49,10 @@ export async function POST(request: NextRequest) {
   const admin = getBillingAdminClient();
 
   try {
+    if (await hasPublicCybaKongPremium(admin, user.id)) {
+      return json({ error: "Your CybaKong Premium subscription is already active." }, 409);
+    }
+
     const { data: subscription, error: subscriptionError } = await admin
       .from("cybakong_public_subscriptions")
       .insert({
