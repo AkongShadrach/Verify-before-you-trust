@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { createSupabaseServerClient } from "@/lib/supabase-server";
 import { createSupabaseAdminClient } from "@/lib/supabase-admin";
 import { getGameLevel } from "@/lib/game-levels";
+import { hasPublicCybaKongPremium } from "@/lib/cybakong-public-entitlements";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -231,6 +232,46 @@ export async function POST(
     if (!challenge) return jsonError("Challenge not found.", 404);
 
     if (body.action === "start") {
+      // Public CybaKong Adventure uses this legacy challenge API.
+      // Pi Adventure uses separate /api/pi/adventure routes.
+      if (challenge.mission_id) {
+        const { data: mission, error: missionError } = await admin
+          .from("challenge_missions")
+          .select("campaign_id")
+          .eq("id", challenge.mission_id)
+          .maybeSingle();
+        if (missionError) throw new Error(missionError.message);
+
+        if (mission?.campaign_id) {
+          const { data: campaign, error: campaignError } = await admin
+            .from("challenge_campaigns")
+            .select("id,sort_order")
+            .eq("id", mission.campaign_id)
+            .eq("active", true)
+            .maybeSingle();
+          if (campaignError) throw new Error(campaignError.message);
+
+          const { data: firstCampaign, error: firstCampaignError } = await admin
+            .from("challenge_campaigns")
+            .select("sort_order")
+            .eq("active", true)
+            .order("sort_order", { ascending: true })
+            .limit(1)
+            .maybeSingle();
+          if (firstCampaignError) throw new Error(firstCampaignError.message);
+
+          if (campaign && firstCampaign && campaign.sort_order > firstCampaign.sort_order) {
+            const hasPremium = await hasPublicCybaKongPremium(admin, user.id);
+            if (!hasPremium) {
+              return NextResponse.json(
+                { code: "PREMIUM_REQUIRED", error: "Season 1 is free. Upgrade to CybaKong Premium to enter later seasons." },
+                { status: 402, headers: { "Cache-Control": "private, no-store" } },
+              );
+            }
+          }
+        }
+      }
+
       const missionUnlocked = await isMissionUnlocked(admin, user.id, challenge.mission_id);
       if (!missionUnlocked) {
         return jsonError("Complete the previous mission before starting this one.", 403);
