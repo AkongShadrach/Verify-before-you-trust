@@ -81,33 +81,27 @@ export default function CyberTrustProfilePage() {
           router.replace("/login?next=%2Fdashboard%2Fprofile");
           return;
         }
-        const progressResponse = await fetch("/api/cybakong/progress", {
+        // Match the same compatibility progress source used by the public
+        // Command Centre. The dedicated public progress tables are not yet
+        // deployed to the live project, so the profile must not depend on them.
+        const progressResponse = await fetch("/api/pi/auth", {
           method: "GET", cache: "no-store", credentials: "same-origin",
         });
         const progressData = await progressResponse.json().catch(() => ({}));
-        if (!progressResponse.ok) {
-          throw new Error(progressData.error || "Your learning progress could not be loaded.");
+        if (!progressResponse.ok || !progressData.authenticated || !progressData.progress) {
+          throw new Error(progressData.error || "Your CybaKong progress could not be loaded.");
         }
         setData({
-          user: result.user,
+          user: { ...progressData.user, ...result.user },
           profile: {
+            ...(progressData.profile || {}),
+            username: result.profile?.username || progressData.profile?.username,
             createdAt: progressData.profile?.createdAt || "",
-            lastLoginAt: "",
+            lastLoginAt: progressData.profile?.lastLoginAt || "",
             updatedAt: progressData.profile?.updatedAt || "",
           },
           progress: progressData.progress,
-          achievements: (progressData.achievements || []).map((item: any) => ({
-            earned_at: item.earned_at,
-            achievement: item.achievement ? {
-              id: item.achievement.achievement_key,
-              title: item.achievement.title,
-              description: item.achievement.description,
-              category: item.achievement.category,
-              rarity: "common",
-              icon: item.achievement.icon_key || "award",
-              xp_reward: item.achievement.xp_reward || 0,
-            } : null,
-          })),
+          achievements: progressData.achievements || [],
           activity: progressData.activity || [],
         });
         return;
