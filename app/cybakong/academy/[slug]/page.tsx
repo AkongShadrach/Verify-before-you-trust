@@ -42,6 +42,7 @@ export default async function PublicAcademyModulePage({ params }: { params: Prom
       {!hasAccess && <aside className="cybakong-academy-premium">
         <strong><LockKeyhole size={16} style={{display:"inline",verticalAlign:"middle"}}/> Free access includes one complete Academy module.</strong>
         <p>Your saved progress is safe. Upgrade to CybaKong Premium to unlock this module and the rest of the Academy.</p>
+        <Link href="/cybakong/premium" className="cybakong-academy-back">Explore Premium →</Link>
       </aside>}
       <div className="cybakong-academy-lesson-list">
         {module.lessons.map((lesson) => {
