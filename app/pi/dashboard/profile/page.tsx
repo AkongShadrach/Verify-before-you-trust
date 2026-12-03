@@ -22,7 +22,7 @@ type Progress = {
   modules_completed: number;
 };
 type ProfileData = {
-  user: { uid: string; username: string };
+  user: { uid: string; username: string; displayName?: string; email?: string; avatarUrl?: string | null };
   profile: { createdAt: string; lastLoginAt: string; updatedAt: string; countryCode?: string | null; countryName?: string | null; region?: string | null; preferredLanguage?: string | null } | null;
   progress: Progress;
   achievements: Achievement[];
@@ -63,6 +63,39 @@ export default function CyberTrustProfilePage() {
 
   const loadProfile = useCallback(async () => {
     try {
+      const hostname = window.location.hostname.toLowerCase();
+      const configuredPublicHost = process.env.NEXT_PUBLIC_CYBAKONG_PUBLIC_HOST?.trim().toLowerCase();
+      const isPiHost = hostname === "pi.verifybeforeyoutrust.com" ||
+        hostname === (process.env.NEXT_PUBLIC_PI_APP_HOST?.trim().toLowerCase() || "");
+      const isPublicHost = !isPiHost && (
+        hostname.endsWith(".vercel.app") ||
+        Boolean(configuredPublicHost && hostname === configuredPublicHost)
+      );
+
+      if (isPublicHost) {
+        const response = await fetch("/api/cybakong/session", {
+          method: "GET", cache: "no-store", credentials: "same-origin",
+        });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok || !result.authenticated || !result.user?.uid) {
+          router.replace("/login?next=%2Fdashboard%2Fprofile");
+          return;
+        }
+        setData({
+          user: result.user,
+          profile: { createdAt: "", lastLoginAt: "", updatedAt: "" },
+          progress: {
+            total_xp: 0, current_level: 1, lessons_started: 0, lessons_completed: 0,
+            simulations_completed: 0, simulations_total: 0, simulations_started: 0,
+            adventure_episodes_completed: 0, flags_found: 0, current_streak: 0,
+            longest_streak: 0, last_activity_at: null, modules_completed: 0,
+          },
+          achievements: [],
+          activity: [],
+        });
+        return;
+      }
+
       // Refresh competition achievement eligibility first. The statistics API
       // awards qualifying badges idempotently into the shared Pi achievement
       // tables, which the profile response below already reads.
@@ -116,7 +149,8 @@ export default function CyberTrustProfilePage() {
   }
 
   const { user, profile, progress, achievements, activity } = data;
-  const initial = user.username.slice(0, 1).toUpperCase();
+  const initial = (user.displayName || user.username || user.email || "U").slice(0, 1).toUpperCase();
+  const avatar = user.avatarUrl ? <img src={user.avatarUrl} alt="Profile avatar" referrerPolicy="no-referrer" /> : initial;
   const earnedCount = achievements.filter((item) => item.achievement).length;
 
   return (
@@ -126,15 +160,17 @@ export default function CyberTrustProfilePage() {
       <section className="ct-main-area">
         <header className="ct-dashboard-topbar">
           <div><span className="ct-breadcrumb-muted">Workspace</span><span className="ct-breadcrumb-divider">/</span><strong>My profile</strong></div>
-          <div className="ct-topbar-user"><span className="ct-avatar">{initial}</span><span>{user.username}</span></div>
+          <div className="ct-topbar-user"><span className="ct-avatar">{avatar}</span><span>{user.username}</span></div>
         </header>
 
         <div className="ct-dashboard-content ct-profile-content ct-profile-v2-content">
           <section className="ct-profile-hero">
-            <div className="ct-profile-orbit"><div className="ct-profile-avatar-xl">{initial}</div><span className="ct-level-chip">LVL {progress.current_level}</span></div>
+            <div className="ct-profile-orbit"><div className="ct-profile-avatar-xl">{avatar}</div><span className="ct-level-chip">LVL {progress.current_level}</span></div>
             <div className="ct-profile-hero-copy">
               <span className="ct-eyebrow">YOUR CYBAKONG IDENTITY</span>
-              <h1>{user.username}</h1>
+              <h1>{user.displayName || user.username}</h1>
+              {user.email && <p className="ct-profile-email">{user.email}</p>}
+              {user.username && <p className="ct-profile-handle">@{user.username}</p>}
               <div className="ct-profile-rank"><span>◎</span> CYBERSECURITY LEARNER</div>
               <div className="ct-profile-hero-actions">
                 <Link href="/pi/dashboard/activity" className="ct-profile-action ct-profile-action-primary">◷ <span>Activity history</span></Link>
