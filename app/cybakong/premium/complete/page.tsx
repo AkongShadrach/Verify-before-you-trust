@@ -9,7 +9,7 @@ function PremiumCompleteContent() {
   const params = useSearchParams();
   const reference = params.get("reference") || params.get("trxref");
   const requestedReturnTo = params.get("returnTo") || "/cybakong/dashboard";
-  const returnTo = requestedReturnTo.startsWith("/") && !requestedReturnTo.startsWith("//") && !requestedReturnTo.includes("\\\\") ? requestedReturnTo : "/cybakong/dashboard";
+  const returnTo = requestedReturnTo.startsWith("/") && !requestedReturnTo.startsWith("//") && !requestedReturnTo.includes("\\") ? requestedReturnTo : "/cybakong/dashboard";
   const [status, setStatus] = useState<"checking"|"success"|"error">("checking");
   const [message, setMessage] = useState("We’re confirming your payment with Paystack.");
 
