@@ -5,7 +5,7 @@ import Link from "next/link";
 import { AlertCircle, ArrowLeft, Award, CheckCircle2, ChevronRight, ClipboardCheck, Loader2, ShieldCheck } from "lucide-react";
 import CyberTrustNavigation from "@/components/pi/CyberTrustNavigation";
 import PublicPremiumGate from "@/components/cybakong/PublicPremiumGate";
-import "../academy/academy-v2.css";
+import "../../pi/dashboard/academy/academy-v2.css";
 
 type Mode = "full" | "module" | "domain";
 type Option = string | { id?: string; label?: string; text?: string };
