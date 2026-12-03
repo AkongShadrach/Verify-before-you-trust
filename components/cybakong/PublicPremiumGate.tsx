@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowRight, Check, Crown, Loader2, X } from "lucide-react";
+import { ArrowRight, Check, Crown, Loader2, ShieldCheck, X } from "lucide-react";
 
 type Plan = "premium_monthly" | "premium_annual";
 type Currency = "NGN" | "USD";
@@ -10,6 +10,19 @@ const prices = {
   NGN: { premium_monthly: 3000, premium_annual: 30000 },
   USD: { premium_monthly: 3, premium_annual: 30 },
 };
+
+const benefits = [
+  "Full access to all Cybersecurity Academy learning paths",
+  "Adventure mode and all available story missions",
+  "Expanded hands-on Simulation Lab scenarios",
+  "Scam Analyzer for suspicious offers and online activity",
+  "URL and link checker for risky websites",
+  "Message and email analyzer for phishing and impersonation",
+  "Crypto Safety Checker for wallets, transactions and digital assets",
+  "Personal Security Checker and guided security assessments",
+  "Security Clinic access for deeper personal security reviews",
+  "Learning progress monitoring, XP, levels and achievements",
+];
 
 function money(amount: number, currency: Currency) {
   return new Intl.NumberFormat(currency === "NGN" ? "en-NG" : "en-US", {
@@ -35,66 +48,57 @@ export default function PublicPremiumGate({
   const close = () => { setLocalOpen(false); onClose?.(); };
   const [currency, setCurrency] = useState<Currency>("NGN");
   const [checkout, setCheckout] = useState<Plan | null>(null);
-  const [error, setError] = useState("");
 
-  async function startCheckout(plan: Plan) {
+  function continueToPayment(plan: Plan) {
     setCheckout(plan);
-    setError("");
-    try {
-      const response = await fetch("/api/cybakong/premium/initialize", {
-        method: "POST",
-        credentials: "same-origin",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ plan, currency, returnTo }),
-      });
-      const data = await response.json().catch(() => ({}));
-      if (!response.ok || typeof data.authorizationUrl !== "string") {
-        throw new Error(data.error || "Could not start secure checkout.");
-      }
-      window.location.assign(data.authorizationUrl);
-    } catch (cause) {
-      setError(cause instanceof Error ? cause.message : "Payment could not be started.");
-      setCheckout(null);
-    }
+    const params = new URLSearchParams({
+      plan,
+      currency,
+      returnTo: returnTo.startsWith("/") && !returnTo.startsWith("//") ? returnTo : "/cybakong/dashboard",
+    });
+    window.location.assign(`/cybakong/premium/payment?${params.toString()}`);
   }
 
   if (!isOpen) return null;
 
   return (
     <div role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget && !checkout) close(); }}
-      style={{position:"fixed",inset:0,zIndex:1000,background:"rgba(5,24,38,.68)",display:"grid",placeItems:"center",padding:16}}>
+      style={{position:"fixed",inset:0,zIndex:1000,background:"rgba(3,15,25,.82)",backdropFilter:"blur(8px)",display:"grid",placeItems:"center",padding:12}}>
       <section role="dialog" aria-modal="true" aria-labelledby="cbk-premium-gate-title"
-        style={{width:"min(100%,620px)",maxHeight:"90vh",overflowY:"auto",background:"#fff",color:"#17212b",borderRadius:22,padding:24,boxShadow:"0 24px 80px #061a2b55"}}>
+        style={{width:"min(100%,760px)",maxHeight:"94dvh",overflowY:"auto",background:"linear-gradient(155deg,#0b2635 0%,#102f40 55%,#0b2230 100%)",color:"#f4fbff",border:"1px solid rgba(95,220,205,.3)",borderRadius:24,padding:"clamp(18px,4vw,30px)",boxShadow:"0 28px 90px rgba(0,0,0,.48)"}}>
         <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:12}}>
-          <span style={{display:"inline-flex",alignItems:"center",gap:8,color:"#12618d",fontWeight:900,fontSize:12,letterSpacing:".12em"}}><Crown size={17}/> CYBAKONG PREMIUM</span>
+          <span style={{display:"inline-flex",alignItems:"center",gap:8,color:"#75e1d1",fontWeight:950,fontSize:12,letterSpacing:".14em"}}><Crown size={18}/> CYBAKONG PREMIUM</span>
           <button type="button" onClick={close} aria-label="Close Premium checkout" disabled={checkout!==null}
-            style={{border:0,background:"#edf2f5",borderRadius:10,width:36,height:36,display:"grid",placeItems:"center",cursor:"pointer"}}><X size={18}/></button>
+            style={{border:"1px solid #ffffff24",background:"#ffffff10",color:"#eafcff",borderRadius:10,width:38,height:38,display:"grid",placeItems:"center",cursor:"pointer"}}><X size={18}/></button>
         </div>
-        <h2 id="cbk-premium-gate-title" style={{fontSize:"clamp(1.5rem,4vw,2rem)",letterSpacing:"-.04em",color:"#0b3d5c",margin:"17px 0 8px"}}>Unlock the full CybaKong experience</h2>
-        <p style={{color:"#60717d",lineHeight:1.6,margin:"0 0 18px"}}>{message}</p>
-        <div style={{display:"flex",gap:5,padding:4,background:"#edf2f5",borderRadius:12,width:"fit-content",marginBottom:16}}>
-          <button type="button" aria-pressed={currency==="NGN"} onClick={()=>setCurrency("NGN")} style={{border:0,borderRadius:9,padding:"9px 12px",background:currency==="NGN"?"#fff":"transparent",color:"#0b3d5c",fontWeight:850}}>Nigeria · NGN</button>
-          <button type="button" aria-pressed={currency==="USD"} onClick={()=>setCurrency("USD")} style={{border:0,borderRadius:9,padding:"9px 12px",background:currency==="USD"?"#fff":"transparent",color:"#0b3d5c",fontWeight:850}}>International · USD</button>
+        <h2 id="cbk-premium-gate-title" style={{fontSize:"clamp(1.65rem,5vw,2.35rem)",letterSpacing:"-.045em",lineHeight:1.12,color:"#fff",margin:"18px 0 10px"}}>Unlock the full CybaKong experience</h2>
+        <p style={{color:"#c0d5df",lineHeight:1.65,margin:"0 0 20px"}}>{message}</p>
+
+        <div style={{border:"1px solid rgba(104,224,210,.24)",background:"linear-gradient(135deg,rgba(28,89,103,.5),rgba(8,34,48,.72))",borderRadius:18,padding:"18px 18px 16px",marginBottom:20}}>
+          <div style={{display:"flex",alignItems:"center",gap:8,color:"#7ce3d5",fontWeight:900,fontSize:12,letterSpacing:".12em",marginBottom:13}}><ShieldCheck size={17}/> YOUR PREMIUM BENEFITS</div>
+          <ul style={{listStyle:"none",padding:0,margin:0,display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,260px),1fr))",gap:"11px 18px"}}>
+            {benefits.map((benefit)=><li key={benefit} style={{display:"flex",alignItems:"flex-start",gap:9,color:"#e3f0f4",fontSize:13,lineHeight:1.5}}><Check size={16} style={{flex:"0 0 auto",color:"#69dfc7",marginTop:1}}/>{benefit}</li>)}
+          </ul>
         </div>
-        <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(210px,1fr))",gap:12}}>
+
+        <div style={{display:"flex",flexWrap:"wrap",gap:5,padding:4,background:"#071d29",border:"1px solid #ffffff17",borderRadius:12,width:"fit-content",marginBottom:16}}>
+          <button type="button" aria-pressed={currency==="NGN"} onClick={()=>setCurrency("NGN")} style={{border:0,borderRadius:9,padding:"10px 13px",background:currency==="NGN"?"#1b5964":"transparent",color:"#f1ffff",fontWeight:850}}>Nigeria · NGN</button>
+          <button type="button" aria-pressed={currency==="USD"} onClick={()=>setCurrency("USD")} style={{border:0,borderRadius:9,padding:"10px 13px",background:currency==="USD"?"#1b5964":"transparent",color:"#f1ffff",fontWeight:850}}>International · USD</button>
+        </div>
+        <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,260px),1fr))",gap:13}}>
           {(["premium_monthly","premium_annual"] as Plan[]).map((plan)=>(
-            <article key={plan} style={{border:"1px solid #d8e3e9",borderRadius:16,padding:17}}>
-              <strong style={{color:"#0b3d5c"}}>{plan==="premium_monthly"?"Monthly Premium":"Annual Premium"}</strong>
-              <div style={{fontSize:"2rem",fontWeight:950,letterSpacing:"-.05em",color:"#0b3d5c",margin:"8px 0"}}>{money(prices[currency][plan],currency)}<small style={{fontSize:12,fontWeight:650,letterSpacing:0,color:"#60717d"}}> / {plan==="premium_monthly"?"month":"year"}</small></div>
-              <ul style={{padding:0,listStyle:"none",display:"grid",gap:8,color:"#435765",fontSize:13}}>
-                <li><Check size={15} style={{display:"inline",color:"#16835a",verticalAlign:"middle"}}/> Full Academy access</li>
-                <li><Check size={15} style={{display:"inline",color:"#16835a",verticalAlign:"middle"}}/> Expanded simulations</li>
-                <li><Check size={15} style={{display:"inline",color:"#16835a",verticalAlign:"middle"}}/> Security Clinic access</li>
-              </ul>
-              <button type="button" disabled={checkout!==null} onClick={()=>void startCheckout(plan)}
-                style={{width:"100%",border:0,borderRadius:11,padding:12,background:"#0b3d5c",color:"#fff",fontWeight:900,cursor:checkout?"wait":"pointer",display:"flex",justifyContent:"center",alignItems:"center",gap:8}}>
-                {checkout===plan?<><Loader2 size={16}/> Connecting…</> : <>Continue to Paystack <ArrowRight size={16}/></>}
+            <article key={plan} style={{border:"1px solid rgba(114,220,208,.35)",background:"linear-gradient(155deg,#153b4b,#0c2938)",borderRadius:18,padding:18,boxShadow:plan==="premium_annual"?"inset 0 0 0 1px rgba(114,220,208,.12)":"none"}}>
+              <strong style={{color:"#a4eee3",fontSize:15}}>{plan==="premium_monthly"?"Monthly Premium":"Annual Premium"}</strong>
+              <div style={{fontSize:"clamp(2rem,7vw,2.5rem)",fontWeight:950,letterSpacing:"-.055em",color:"#fff",margin:"9px 0 3px"}}>{money(prices[currency][plan],currency)}<small style={{fontSize:12,fontWeight:650,letterSpacing:0,color:"#a9c2cd"}}> / {plan==="premium_monthly"?"month":"year"}</small></div>
+              {plan==="premium_annual"&&<p style={{color:"#7ce3d5",fontSize:12,fontWeight:800,margin:"0 0 12px"}}>Best value · 2 months free compared with monthly billing</p>}
+              <button type="button" disabled={checkout!==null} onClick={()=>continueToPayment(plan)}
+                style={{width:"100%",border:"1px solid #70e0d1",borderRadius:12,padding:"13px 12px",background:"linear-gradient(100deg,#1a7a80,#14556c)",color:"#fff",fontWeight:950,cursor:checkout?"wait":"pointer",display:"flex",justifyContent:"center",alignItems:"center",gap:8,boxShadow:"0 8px 22px rgba(0,0,0,.18)"}}>
+                {checkout===plan?<><Loader2 size={16}/> Opening payment options…</> : <>Continue to payment <ArrowRight size={16}/></>}
               </button>
             </article>
           ))}
         </div>
-        {error&&<p role="alert" style={{padding:12,background:"#fff2e8",color:"#8a4b00",borderRadius:10,marginTop:14}}>{error}</p>}
-        <p style={{fontSize:11,color:"#82909a",margin:"14px 0 0"}}>Secure payment powered by Paystack. Your card details are not stored by CybaKong.</p>
+        <p style={{fontSize:11,color:"#9bb7c2",margin:"16px 0 0",lineHeight:1.6}}>Choose your plan first. You will select an available payment method on the next page. Secure payment processing is handled by the selected provider.</p>
       </section>
     </div>
   );
