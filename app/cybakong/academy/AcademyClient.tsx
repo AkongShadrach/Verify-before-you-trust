@@ -197,6 +197,71 @@ export default function CyberTrustAcademyPage({ initialProgress }: { initialProg
           </section>
         </div>
       </section>
+      <style jsx global>{`
+        @media (max-width: 900px) {
+          .ct-dashboard-app.ct-academy-app { display:block!important; width:100%; min-width:0; overflow-x:clip; }
+          .ct-academy-app .ct-sidebar.ct-shared-sidebar {
+            position:fixed!important; inset:0 auto 0 0!important; z-index:220!important;
+            display:flex!important; flex-direction:column!important; width:min(86vw,320px)!important;
+            max-width:320px!important; height:100dvh!important; max-height:100dvh!important;
+            overflow-x:hidden!important; overflow-y:auto!important; overscroll-behavior:contain;
+            transform:translateX(-105%)!important; transition:transform .24s ease!important;
+            visibility:hidden; box-shadow:0 18px 55px rgba(0,0,0,.35);
+          }
+          .ct-academy-app .ct-sidebar.ct-shared-sidebar.is-mobile-open {
+            transform:translateX(0)!important; visibility:visible!important;
+          }
+          .ct-academy-app .ct-sidebar-heading { display:flex!important; align-items:center!important; justify-content:space-between!important; gap:10px!important; min-height:64px; padding:14px 16px!important; }
+          .ct-academy-app .ct-logo { display:flex!important; align-items:center!important; gap:10px!important; min-width:0; }
+          .ct-academy-app .ct-logo-word { white-space:nowrap; }
+          .ct-academy-app .ct-sidebar-collapse { display:none!important; }
+          .ct-academy-app .ct-mobile-nav-close { display:inline-flex!important; align-items:center; justify-content:center; flex:0 0 40px; width:40px; height:40px; }
+          .ct-academy-app .ct-mobile-menu-trigger {
+            position:fixed!important; top:12px!important; left:12px!important; z-index:230!important;
+            display:flex!important; align-items:center!important; justify-content:center!important;
+            width:42px!important; height:42px!important; border-radius:10px!important;
+          }
+          .ct-academy-app .ct-mobile-nav-backdrop { position:fixed!important; inset:0!important; z-index:210!important; display:block!important; background:rgba(3,12,20,.58)!important; }
+          .ct-academy-app .ct-main-area { width:100%!important; min-width:0!important; margin:0!important; }
+          .ct-academy-app .ct-dashboard-topbar { min-height:62px; padding:12px 16px 12px 66px!important; gap:10px; flex-wrap:wrap; }
+          .ct-academy-app .ct-academy-top-label { display:none!important; }
+          .ct-academy-app .ct-dashboard-content.ct-academy-content { width:100%!important; max-width:100%!important; min-width:0!important; padding:20px 16px 48px!important; box-sizing:border-box; }
+          .ct-academy-app .ct-academy-hero { display:grid!important; grid-template-columns:minmax(0,1fr)!important; gap:20px!important; }
+          .ct-academy-app .ct-academy-hero-copy, .ct-academy-app .ct-academy-progress-card { min-width:0!important; width:100%!important; }
+          .ct-academy-app .ct-academy-hero-copy h1 { font-size:clamp(2rem,8vw,2.8rem)!important; line-height:1.12!important; overflow-wrap:anywhere; }
+          .ct-academy-app .ct-academy-hero-copy p { font-size:1rem!important; line-height:1.7!important; }
+          .ct-academy-app .ct-academy-progress-card { display:grid!important; gap:12px!important; padding:18px!important; box-sizing:border-box; }
+          .ct-academy-app .ct-academy-progress-number { display:block!important; line-height:1.35!important; }
+          .ct-academy-app .ct-academy-progress-number small { display:block!important; margin-top:4px!important; font-size:.82rem!important; }
+          .ct-academy-app .ct-academy-progress-foot { display:grid!important; grid-template-columns:repeat(2,minmax(0,1fr))!important; gap:8px 12px!important; line-height:1.5!important; }
+          .ct-academy-app .ct-academy-progress-foot > * { min-width:0; overflow-wrap:anywhere; }
+          .ct-academy-app .ct-academy-continue-card { display:grid!important; gap:10px!important; min-width:0; padding:15px!important; }
+          .ct-academy-app .ct-academy-continue-card strong,
+          .ct-academy-app .ct-academy-continue-lesson { display:block!important; min-width:0; line-height:1.6!important; overflow-wrap:anywhere; }
+          .ct-academy-app .ct-academy-continue-card a { display:inline-flex!important; align-items:center; justify-content:center; gap:7px; width:100%; min-height:44px; box-sizing:border-box; }
+          .ct-academy-app .ct-academy-section { min-width:0; margin-top:28px!important; }
+          .ct-academy-app .ct-academy-section-heading { display:grid!important; gap:12px!important; min-width:0; }
+          .ct-academy-app .ct-academy-section-heading h2 { font-size:clamp(1.5rem,6vw,2rem)!important; line-height:1.2!important; }
+          .ct-academy-app .ct-academy-section-heading p { line-height:1.65!important; }
+          .ct-academy-app .ct-academy-count { font-size:.72rem!important; line-height:1.5!important; }
+          .ct-academy-app .ct-academy-path-grid,
+          .ct-academy-app .ct-academy-module-grid { display:grid!important; grid-template-columns:minmax(0,1fr)!important; gap:12px!important; width:100%!important; }
+          .ct-academy-app .ct-academy-path { display:grid!important; grid-template-columns:28px minmax(0,1fr)!important; align-items:start!important; gap:8px 11px!important; width:100%!important; min-width:0!important; padding:16px!important; text-align:left!important; box-sizing:border-box; }
+          .ct-academy-app .ct-academy-path-icon { grid-row:span 2; }
+          .ct-academy-app .ct-academy-path strong,
+          .ct-academy-app .ct-academy-path small { min-width:0; overflow-wrap:anywhere; line-height:1.55!important; }
+          .ct-academy-app .ct-academy-module-card { min-width:0!important; padding:17px!important; }
+          .ct-academy-app .ct-academy-module-card h3,
+          .ct-academy-app .ct-academy-module-card p { overflow-wrap:anywhere; }
+          .ct-academy-app .ct-academy-module-meta { display:flex; flex-wrap:wrap; gap:7px 12px!important; }
+          .ct-academy-app .ct-academy-search { width:100%!important; box-sizing:border-box; }
+          .ct-academy-app .ct-academy-search input { min-width:0!important; width:100%!important; }
+        }
+        @media (max-width: 380px) {
+          .ct-academy-app .ct-dashboard-content.ct-academy-content { padding-inline:12px!important; }
+          .ct-academy-app .ct-academy-progress-foot { grid-template-columns:minmax(0,1fr)!important; }
+        }
+      `}</style>
     </main>
   );
 }
