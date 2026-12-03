@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, BadgeCheck, CalendarClock, Check, CreditCard, Crown, Loader2, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowLeft, ArrowRight, BadgeCheck, Check, CreditCard, Crown, Loader2, ShieldCheck } from "lucide-react";
 
 type Currency = "NGN" | "USD";
 type Plan = "premium_monthly" | "premium_annual";
