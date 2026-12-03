@@ -54,6 +54,7 @@ export async function POST(request: NextRequest) {
     const transaction = await paystackRequest<VerifiedTransaction>(
       `/transaction/verify/${encodeURIComponent(reference)}`
     );
+    const wasAlreadyVerified = payment.status === "success";
     if (transaction.reference !== reference ||
         transaction.status !== "success" ||
         transaction.amount !== Number(payment.amount_minor) ||
@@ -113,24 +114,27 @@ export async function POST(request: NextRequest) {
         .eq("user_id", user.id);
       if (subscriptionError) throw subscriptionError;
 
-      await admin.from("cybakong_public_entitlement_events").insert([
-        {
-          user_id: user.id,
-          subscription_id: payment.subscription_id,
-          payment_id: payment.id,
-          event_type: "payment_verified",
-          source: "system",
-          details: { reference, transaction_id: transaction.id },
-        },
-        {
-          user_id: user.id,
-          subscription_id: payment.subscription_id,
-          payment_id: payment.id,
-          event_type: "subscription_activated",
-          source: "system",
-          details: { current_period_end: end.toISOString() },
-        },
-      ]);
+      if (!wasAlreadyVerified) {
+        const { error: eventError } = await admin.from("cybakong_public_entitlement_events").insert([
+          {
+            user_id: user.id,
+            subscription_id: payment.subscription_id,
+            payment_id: payment.id,
+            event_type: "payment_verified",
+            source: "system",
+            details: { reference, transaction_id: transaction.id },
+          },
+          {
+            user_id: user.id,
+            subscription_id: payment.subscription_id,
+            payment_id: payment.id,
+            event_type: "subscription_activated",
+            source: "system",
+            details: { current_period_end: end.toISOString() },
+          },
+        ]);
+        if (eventError) throw eventError;
+      }
     }
 
     return json({ verified: true, status: "active", reference });
