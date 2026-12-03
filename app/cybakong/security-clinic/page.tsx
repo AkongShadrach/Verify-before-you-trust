@@ -1,5 +1,5 @@
 "use client";
-import Link from "next/link";
+import Link from "next/link";\nimport PublicPremiumGate from "@/components/cybakong/PublicPremiumGate";
 import {useCallback,useEffect,useState} from "react";
 import {ArrowLeft,CheckCircle2,ShieldCheck,LockKeyhole,Building2,UserRound,History,LoaderCircle} from "lucide-react";
 type Question={id:string;title:string;prompt:string;why:string;recommendation:string;weight:number};
@@ -9,7 +9,7 @@ type Data={personalDomains:Domain[];businessDomains:Domain[];history:Attempt[];e
 const personal=[["consistently","Yes, consistently"],["sometimes","Sometimes"],["no","No"],["not_sure","Not sure"],["not_applicable","Not applicable"]];
 const business=[["implemented","Implemented"],["partially_implemented","Partially implemented"],["not_implemented","Not implemented"],["not_known","Not sure"],["not_applicable","Not applicable"]];
 export default function SecurityClinicPage(){
- const [data,setData]=useState<Data|null>(null),[type,setType]=useState<"personal"|"business">("personal"),[domainId,setDomainId]=useState(""),[answers,setAnswers]=useState<Record<string,string>>({}),[organisation,setOrganisation]=useState(""),[organisationType,setOrganisationType]=useState(""),[respondentRole,setRespondentRole]=useState(""),[busy,setBusy]=useState(false),[error,setError]=useState(""),[result,setResult]=useState<Attempt|null>(null),[reward,setReward]=useState(0),[loading,setLoading]=useState(true);
+ const [data,setData]=useState<Data|null>(null),[type,setType]=useState<"personal"|"business">("personal"),[domainId,setDomainId]=useState(""),[answers,setAnswers]=useState<Record<string,string>>({}),[organisation,setOrganisation]=useState(""),[organisationType,setOrganisationType]=useState(""),[respondentRole,setRespondentRole]=useState(""),[busy,setBusy]=useState(false),[error,setError]=useState(""),[result,setResult]=useState<Attempt|null>(null),[reward,setReward]=useState(0),[loading,setLoading]=useState(true),[premiumGateOpen,setPremiumGateOpen]=useState(false),[premiumMessage,setPremiumMessage]=useState("");
  const load=useCallback(async()=>{setLoading(true);try{const r=await fetch("/api/cybakong/security-clinic",{cache:"no-store"});if(r.status===401){location.href="/login?next=%2Fcybakong%2Fsecurity-clinic";return;}const j=await r.json();if(!r.ok)throw new Error(j.error);setData(j);}catch(e){setError(e instanceof Error?e.message:"Could not load Clinic.");}finally{setLoading(false);}},[]);
  useEffect(()=>{void load();},[load]);
  const domains=type==="personal"?data?.personalDomains||[]:data?.businessDomains||[];
@@ -19,7 +19,7 @@ export default function SecurityClinicPage(){
  const options=type==="personal"?personal:business;
  const complete=!!domain&&domain.questions.every(q=>answers[q.id]);
  function chooseType(next:"personal"|"business"){setType(next);setDomainId("");setAnswers({});setResult(null);setError("");}
- async function submit(){if(!domain||!complete)return;setBusy(true);setError("");try{const r=await fetch("/api/cybakong/security-clinic",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({type,domainId,answers,organisationName:organisation,organisationType,respondentRole})});const j=await r.json();if(!r.ok)throw new Error(j.error);setResult(j.attempt);setReward(j.reward?.xpAwarded||0);await load();}catch(e){setError(e instanceof Error?e.message:"Assessment could not be submitted.");}finally{setBusy(false);}}
+ async function submit(){if(!domain||!complete)return;setBusy(true);setError("");try{const r=await fetch("/api/cybakong/security-clinic",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({type,domainId,answers,organisationName:organisation,organisationType,respondentRole})});const j=await r.json();if(!r.ok){if(r.status===402&&j.code==="PREMIUM_REQUIRED"){setPremiumMessage(j.error||"Your free Security Clinic allowance has been used.");setPremiumGateOpen(true);return;}throw new Error(j.error);}setResult(j.attempt);setReward(j.reward?.xpAwarded||0);await load();}catch(e){setError(e instanceof Error?e.message:"Assessment could not be submitted.");}finally{setBusy(false);}}
  return <main className="cybakong-academy-page">
  <Link href="/cybakong/dashboard" className="cybakong-academy-back"><ArrowLeft size={17}/> Dashboard</Link>
  <header className="cybakong-academy-heading"><div className="eyebrow">CYBERSECURITY HEALTH CHECK</div><h1>Security Clinic</h1><p>Assess your personal or organisation's security practices, understand your risk and get practical steps to improve.</p></header>
