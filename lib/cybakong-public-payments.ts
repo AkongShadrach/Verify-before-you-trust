@@ -56,3 +56,28 @@ export async function paystackRequest<T>(path: string, init: RequestInit = {}): 
   }
   return payload.data as T;
 }
+
+/** Calculate a calendar billing period without JavaScript month-end rollover. */
+export function getPublicPremiumPeriodEnd(start: Date, plan: PublicPremiumPlan): Date {
+  const end = new Date(start);
+  if (plan === "premium_annual") {
+    const month = end.getUTCMonth();
+    const day = end.getUTCDate();
+    end.setUTCDate(1);
+    end.setUTCFullYear(end.getUTCFullYear() + 1);
+    end.setUTCMonth(month);
+    const lastDay = new Date(Date.UTC(end.getUTCFullYear(), month + 1, 0)).getUTCDate();
+    end.setUTCDate(Math.min(day, lastDay));
+    return end;
+  }
+
+  // Paystack bills monthly plans created on days 29–31 on the 28th
+  // of subsequent months, so retain day 28 for those start dates.
+  const billingDay = Math.min(end.getUTCDate(), 28);
+  const nextMonth = end.getUTCMonth() + 1;
+  end.setUTCDate(1);
+  end.setUTCMonth(nextMonth);
+  const lastDay = new Date(Date.UTC(end.getUTCFullYear(), end.getUTCMonth() + 1, 0)).getUTCDate();
+  end.setUTCDate(Math.min(billingDay, lastDay));
+  return end;
+}
