@@ -1,0 +1,58 @@
+import { createClient } from "@supabase/supabase-js";
+
+export type PublicPremiumPlan = "premium_monthly" | "premium_annual";
+export type PublicPremiumCurrency = "NGN" | "USD";
+
+export const PUBLIC_PREMIUM_PLANS = {
+  NGN: {
+    premium_monthly: { amountMinor: 300000, interval: "monthly" as const, env: "PAYSTACK_PLAN_NGN_MONTHLY" },
+    premium_annual: { amountMinor: 3000000, interval: "annually" as const, env: "PAYSTACK_PLAN_NGN_ANNUAL" },
+  },
+  USD: {
+    premium_monthly: { amountMinor: 300, interval: "monthly" as const, env: "PAYSTACK_PLAN_USD_MONTHLY" },
+    premium_annual: { amountMinor: 3000, interval: "annually" as const, env: "PAYSTACK_PLAN_USD_ANNUAL" },
+  },
+} as const;
+
+export function getBillingAdminClient() {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL || process.env.SUPABASE_URL;
+  const secret = process.env.SUPABASE_SECRET_KEY;
+  if (!url || !secret) throw new Error("PUBLIC_BILLING_STORAGE_NOT_CONFIGURED");
+  return createClient(url, secret, {
+    auth: { autoRefreshToken: false, persistSession: false, detectSessionInUrl: false },
+  });
+}
+
+export function getPaystackSecret() {
+  const secret = process.env.PAYSTACK_SECRET_KEY;
+  if (!secret) throw new Error("PAYSTACK_NOT_CONFIGURED");
+  return secret;
+}
+
+export function getPaystackPlanCode(currency: PublicPremiumCurrency, plan: PublicPremiumPlan) {
+  const envName = PUBLIC_PREMIUM_PLANS[currency][plan].env;
+  const code = process.env[envName];
+  if (!code) throw new Error(`PAYSTACK_PLAN_NOT_CONFIGURED:${envName}`);
+  return code;
+}
+
+export function createPaymentReference() {
+  return `CBK-${Date.now()}-${crypto.randomUUID().replace(/-/g, "").slice(0, 12)}`;
+}
+
+export async function paystackRequest<T>(path: string, init: RequestInit = {}): Promise<T> {
+  const response = await fetch(`https://api.paystack.co${path}`, {
+    ...init,
+    headers: {
+      Authorization: `Bearer ${getPaystackSecret()}`,
+      "Content-Type": "application/json",
+      ...(init.headers || {}),
+    },
+    cache: "no-store",
+  });
+  const payload = await response.json().catch(() => null);
+  if (!response.ok || !payload?.status) {
+    throw new Error(payload?.message || "PAYSTACK_REQUEST_FAILED");
+  }
+  return payload.data as T;
+}
