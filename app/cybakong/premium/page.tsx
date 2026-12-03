@@ -50,20 +50,10 @@ export default function CybaKongPremiumPage() {
   const active = isPremium;
   const currencySymbol = useMemo(() => currency === "NGN" ? "₦" : "$", [currency]);
 
-  async function startCheckout(plan: Plan) {
+  function startCheckout(plan: Plan) {
     setError(""); setCheckout(plan);
-    try {
-      const response = await fetch("/api/cybakong/premium/initialize", {
-        method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ plan, currency }),
-      });
-      const data = await response.json();
-      if (!response.ok || !data.authorizationUrl) throw new Error(data.error || "Could not start checkout.");
-      window.location.assign(data.authorizationUrl);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Payment could not be started.");
-      setCheckout(null);
-    }
+    const params = new URLSearchParams({ plan, currency, returnTo: "/cybakong/dashboard" });
+    window.location.assign(`/cybakong/premium/payment?${params.toString()}`);
   }
 
   async function manageSubscription() {
@@ -131,7 +121,7 @@ export default function CybaKongPremiumPage() {
         <h1>Go further with your cyber skills.</h1>
         <p>Unlock the full learning experience and get more room to practise, assess your security habits and grow your confidence.</p>
         <div className="cbk-premium-perks">
-          <span><Check size={16}/> Full Academy access</span><span><Check size={16}/> Expanded simulations</span><span><Check size={16}/> Security Clinic access</span>
+          <span><Check size={16}/> Full Academy access</span><span><Check size={16}/> Adventure mode</span><span><Check size={16}/> Scam and link analysis tools</span><span><Check size={16}/> Crypto safety checks</span><span><Check size={16}/> Personal security and progress monitoring</span>
         </div>
       </section>
 
@@ -163,13 +153,18 @@ export default function CybaKongPremiumPage() {
             <div className="cbk-premium-price">{currencySymbol}{prices[currency][plan].toLocaleString()} <small>/{plan==="premium_monthly"?"month":"year"}</small></div>
             <p>{plan==="premium_annual"?"One payment for a full year of Premium access.":"Flexible monthly access to the complete learning experience."}</p>
             <ul>
-              <li><Check size={17}/> Full Academy learning paths</li>
-              <li><Check size={17}/> Expanded practical simulations</li>
-              <li><Check size={17}/> Security Clinic assessments</li>
-              <li><Check size={17}/> Progress, XP and achievements</li>
+              <li><Check size={17}/> Full access to all Academy learning paths</li>
+              <li><Check size={17}/> Adventure mode and story missions</li>
+              <li><Check size={17}/> Expanded practical Simulation Lab scenarios</li>
+              <li><Check size={17}/> Scam Analyzer for suspicious offers and activity</li>
+              <li><Check size={17}/> URL and link checker for risky websites</li>
+              <li><Check size={17}/> Message and email analyzer for phishing and impersonation</li>
+              <li><Check size={17}/> Crypto Safety Checker for wallets and transactions</li>
+              <li><Check size={17}/> Personal Security Checker and Security Clinic</li>
+              <li><Check size={17}/> Progress monitoring, XP, levels and achievements</li>
             </ul>
             <button type="button" onClick={()=>void startCheckout(plan)} disabled={checkout!==null || loading || !!active}>
-              {checkout===plan?<><Loader2 size={17}/> Connecting to Paystack…</>:active?"Premium already active":<>Continue to secure payment <ArrowRight size={17}/></>}
+              {checkout===plan?<><Loader2 size={17}/> Opening payment options…</>:active?"Premium already active":<>Continue to payment <ArrowRight size={17}/></>}
             </button>
           </article>
         ))}
@@ -184,7 +179,7 @@ export default function CybaKongPremiumPage() {
           </div>
         ))}
       </section>
-      <p style={{marginTop:18,color:"#64727d",fontSize:".75rem",display:"flex",gap:7,alignItems:"center"}}><ShieldCheck size={15}/> Payments are processed securely by Paystack. Your card details are not stored by CybaKong.</p>
+      <p style={{marginTop:18,color:"#64727d",fontSize:".75rem",display:"flex",gap:7,alignItems:"center"}}><ShieldCheck size={15}/> Payments are processed securely by the payment provider you select. Your card details are not stored by CybaKong.</p>
     </main>
   );
 }
