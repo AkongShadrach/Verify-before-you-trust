@@ -14,7 +14,8 @@ export default function SecurityClinicPage(){
  useEffect(()=>{void load();},[load]);
  const domains=type==="personal"?data?.personalDomains||[]:data?.businessDomains||[];
  const domain=domains.find(d=>d.id===domainId);
- const isPremium=Boolean(data?.entitlement?.isPremium);\n const usedPersonal=data?.usage.personalAssessments||0,usedBusiness=data?.usage.businessAssessments||0;
+ const isPremium=Boolean(data?.entitlement?.isPremium);
+ const usedPersonal=data?.usage.personalAssessments||0,usedBusiness=data?.usage.businessAssessments||0;
  const options=type==="personal"?personal:business;
  const complete=!!domain&&domain.questions.every(q=>answers[q.id]);
  function chooseType(next:"personal"|"business"){setType(next);setDomainId("");setAnswers({});setResult(null);setError("");}
