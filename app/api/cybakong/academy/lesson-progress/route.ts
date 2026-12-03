@@ -2,6 +2,7 @@ import { createClient } from "@supabase/supabase-js";
 import { NextRequest, NextResponse } from "next/server";
 import { createSupabaseServerClient } from "@/lib/supabase-server";
 import { getAcademyLesson, getAcademyLessonContent } from "@/lib/academy";
+import { hasPublicCybaKongPremium } from "@/lib/cybakong-public-entitlements";
 
 export const runtime = "nodejs";
 const TABLE = "cybakong_public_lesson_progress";
@@ -61,6 +62,7 @@ export async function POST(request: NextRequest) {
 
   try {
     const client = admin();
+    const isPremium = await hasPublicCybaKongPremium(client, user.id);
     const now = new Date().toISOString();
     const { data: existing, error: readError } = await client.from(TABLE)
       .select("status,started_at,completed_at")
@@ -73,7 +75,7 @@ export async function POST(request: NextRequest) {
           .select("module_slug").eq("user_id", user.id);
         if (priorError) throw priorError;
         const usedModules = new Set((priorRows ?? []).map((row) => row.module_slug));
-        if (!usedModules.has(module.slug) && usedModules.size >= 1) {
+        if (!isPremium && !usedModules.has(module.slug) && usedModules.size >= 1) {
           return json({
             error: "Your free Academy access includes one complete module. Your saved progress is safe; additional modules will be available with CybaKong Premium.",
             code: "PREMIUM_REQUIRED",
@@ -142,6 +144,10 @@ export async function POST(request: NextRequest) {
       message: xpAwarded ? "Module completed. 25 XP awarded." : "Lesson progress saved. Complete all six lessons in this module to earn 25 XP.",
     });
   } catch (cause) {
+    const message = cause instanceof Error ? cause.message : "";
+    if (message.includes("Public Academy free allowance exhausted")) {
+      return json({ error: "Your free Academy access includes one complete module. Upgrade to CybaKong Premium to unlock additional modules.", code: "PREMIUM_REQUIRED" }, 402);
+    }
     console.error("[CybaKong public Academy] Progress write failed:", cause);
     return json({ error: "We could not save your lesson progress. Please try again." }, 503);
   }
