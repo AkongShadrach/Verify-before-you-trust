@@ -144,7 +144,15 @@ export default function CyberTrustAssessmentPage() {
         body: JSON.stringify({ answers }),
       });
       const data = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error(data.error || "Your answers could not be submitted.");
+      if (!response.ok) {
+        if (response.status === 402 && data.code === "PREMIUM_REQUIRED") {
+          setPremiumRequired(true);
+          setAttempt(null);
+          setQuestions([]);
+          return;
+        }
+        throw new Error(data.error || "Your answers could not be submitted.");
+      }
       setAttempt(data.attempt);
       setQuestions(data.questions ?? []);
       setReview(true);
@@ -230,15 +238,7 @@ export default function CyberTrustAssessmentPage() {
                   {mode === "module" && <label className="ct-assessment-field">Academy module<select value={moduleNumber} onChange={(event) => setModuleNumber(event.target.value)}>{availability.modules.map((item) => <option key={item.moduleNumber} value={item.moduleNumber}>Module {item.moduleNumber} · {item.count} questions</option>)}</select></label>}
                   {mode === "domain" && <label className="ct-assessment-field">Security domain<select value={domain} onChange={(event) => setDomain(event.target.value)}>{availability.domains.map((item) => <option key={item.domain} value={item.domain}>{item.domain} · {item.count} questions</option>)}</select></label>}
                   <label className="ct-assessment-field">Number of questions<select value={questionCount} onChange={(event) => setQuestionCount(event.target.value)}>{questionCountOptions.map((count) => <option key={count} value={count}>{count} questions</option>)}</select></label>
-                  <div className="ct-assessment-start-row"><span>{eligibleCount} published questions match your selection</span><button type="button" onClick={startAssessment} disabled={busy || eligibleCount < 1 || Number(questionCount) > eligibleCount}>{busy ? <Loader2 className="ct-spin" size={17}/> : "Start assessment"} <ChevronRight size={17}/></button></div>
-                  {premiumRequired && (
-                    <div className="ct-assessment-review-note" role="status" ref={premiumCardRef} style={{ scrollMarginTop: "100px" }}>
-                      <span className="ct-eyebrow">CYBAKONG PREMIUM</span>
-                      <h3>Unlock unlimited assessments.</h3>
-                      <p>You have used your one free full assessment. Your saved results remain available; additional full assessments require CybaKong Premium.</p>
-                      <PublicPremiumGate initialOpen={true} returnTo="/cybakong/assessment" message="You have used your one free full assessment. Your saved results remain available; additional full assessments require CybaKong Premium. Premium unlocks unlimited full assessments, expanded Academy learning, more simulations and Security Clinic access." onClose={() => setPremiumRequired(false)} />
-                    </div>
-                  )}
+                  <div className="ct-assessment-start-row"><span>{eligibleCount} published questions match your selection</span><button type="button" onClick={startAssessment} disabled={busy || eligibleCount < 10 || Number(questionCount) < 10 || Number(questionCount) > eligibleCount}>{busy ? <Loader2 className="ct-spin" size={17}/> : "Start assessment"} <ChevronRight size={17}/></button></div>
                 </>
               )}
             </section>
@@ -283,6 +283,12 @@ export default function CyberTrustAssessmentPage() {
           )}
         </div>
       </section>
+      <PublicPremiumGate
+        open={premiumRequired}
+        returnTo="/cybakong/assessment"
+        message="You have completed your one free assessment of at least 10 questions. Your saved results remain available; further full, module and domain assessments require CybaKong Premium."
+        onClose={() => setPremiumRequired(false)}
+      />
     </main>
   );
 }
