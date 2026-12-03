@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, CreditCard, LockKeyhole, ShieldCheck, Wallet } from "lucide-react";
+import { ArrowLeft, CreditCard, LockKeyhole, ShieldCheck, Wallet } from "lucide-react";
 
 type Currency = "NGN" | "USD";
 type Plan = "premium_monthly" | "premium_annual";
@@ -57,7 +57,7 @@ export default function CybaKongPaymentMethodPage() {
         .cbk-payment-back{display:inline-flex;align-items:center;gap:8px;color:#b9e8e3;text-decoration:none;font-weight:800;font-size:.9rem}
         .cbk-payment-panel{margin:26px auto 0;padding:clamp(20px,5vw,34px);border:1px solid rgba(115,224,210,.28);border-radius:25px;background:linear-gradient(150deg,rgba(19,57,73,.97),rgba(8,31,45,.98));box-shadow:0 24px 70px rgba(0,0,0,.3)}
         .cbk-payment-kicker{display:flex;align-items:center;gap:8px;color:#7ce3d5;font-size:.75rem;font-weight:950;letter-spacing:.14em}
-        .cbk-payment-panel h1{font-size:clamp(1.9rem,6vw,2.65rem);line-height:1.1;letter-spacing:-.045em;margin:17px 0 10px}
+        .cbk-payment-panel h1{color:#f4fbff!important;font-weight:950;text-shadow:0 1px 0 rgba(0,0,0,.12);font-size:clamp(1.9rem,6vw,2.65rem);line-height:1.1;letter-spacing:-.045em;margin:17px 0 10px}
         .cbk-payment-intro{color:#bdd2dc;line-height:1.65;margin:0}
         .cbk-payment-summary{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin:24px 0;padding:16px;border-radius:15px;background:#071e2b;border:1px solid #ffffff17}
         .cbk-payment-summary span{display:block;color:#a9c5d0;font-size:.8rem;margin-bottom:5px}
@@ -89,7 +89,7 @@ export default function CybaKongPaymentMethodPage() {
           <article className="cbk-payment-method">
             <div className="cbk-payment-icon"><CreditCard size={23}/></div>
             <div><h2>Paystack</h2><p>Pay securely using the payment methods supported for your country, including available cards and bank options.</p></div>
-            <button type="button" onClick={()=>void payWithPaystack()} disabled={loading}>{loading ? "Connecting…" : <>Continue with Paystack <ArrowRight size={16}/></>}</button>
+            <button type="button" onClick={()=>void payWithPaystack()} disabled={loading}>{loading ? "Connecting…" : "Continue with Paystack"}</button>
           </article>
 
           <article className="cbk-payment-method is-disabled">
