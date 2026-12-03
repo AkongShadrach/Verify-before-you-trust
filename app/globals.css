@@ -14571,3 +14571,36 @@ html body .security-command-nav .security-command-nav-utility-row .security-hub-
   color:#65dfbd;
 }
 .ct-sim-card-completion.is-completed svg{color:#65dfbd}
+
+
+/* CybaKong account management */
+.ct-account-management .ct-settings-group { padding: 22px; }
+.ct-account-avatar-row { display:flex; align-items:center; gap:18px; padding:4px 0 22px; border-bottom:1px solid rgba(125,155,174,.18); }
+.ct-account-avatar-preview { width:88px; height:88px; flex:0 0 88px; border-radius:50%; overflow:hidden; display:grid; place-items:center; color:#68d2c6; background:#09202c; border:3px solid #42bdb1; }
+.ct-account-avatar-preview img { width:100%; height:100%; display:block; object-fit:cover; object-position:center; }
+.ct-account-avatar-copy { min-width:0; display:flex; flex-direction:column; gap:5px; }
+.ct-account-avatar-copy strong { color:#f3f8fc; font-size:1rem; }
+.ct-account-avatar-copy small,.ct-account-form label small { color:#9aafbd; font-size:.78rem; line-height:1.5; }
+.ct-account-avatar-actions { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-top:6px; }
+.ct-account-upload-button,.ct-account-save,.ct-account-reset-button { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:42px; border:0; border-radius:11px; padding:10px 15px; background:linear-gradient(110deg,#19b98f,#55c9bd); color:#05232a; font-weight:850; cursor:pointer; }
+.ct-account-upload-button input { display:none; }
+.ct-account-text-button { border:0; background:transparent; color:#f29b9b; font-weight:750; cursor:pointer; }
+.ct-account-form { display:grid; gap:16px; padding:22px 0; }
+.ct-account-form label { display:grid; gap:7px; color:#eaf3f8; font-weight:750; }
+.ct-account-form label > span { display:flex; align-items:center; gap:8px; }
+.ct-account-form input { width:100%; min-height:50px; border:1px solid #34495a; border-radius:12px; background:#f7fafc; color:#14212b; padding:12px 15px; outline:none; }
+.ct-account-form input:focus { border-color:#55c9bd; box-shadow:0 0 0 3px rgba(85,201,189,.15); }
+.ct-account-form input:disabled { opacity:.72; }
+.ct-account-save { justify-self:start; margin-top:2px; }
+.ct-account-password-row { display:flex; align-items:center; gap:14px; padding-top:18px; border-top:1px solid rgba(125,155,174,.18); }
+.ct-account-password-row .ct-settings-row-copy { flex:1; min-width:0; }
+.ct-account-reset-button { flex:0 0 auto; white-space:nowrap; }
+.ct-account-upload-button:disabled,.ct-account-save:disabled,.ct-account-reset-button:disabled,.ct-account-text-button:disabled { opacity:.55; cursor:not-allowed; }
+@media (max-width:560px) {
+  .ct-account-management .ct-settings-group { padding:16px; }
+  .ct-account-avatar-row { align-items:flex-start; gap:13px; }
+  .ct-account-avatar-preview { width:72px; height:72px; flex-basis:72px; }
+  .ct-account-password-row { flex-wrap:wrap; }
+  .ct-account-password-row .ct-settings-row-copy { flex:1 1 calc(100% - 60px); }
+  .ct-account-reset-button { margin-left:58px; }
+}
