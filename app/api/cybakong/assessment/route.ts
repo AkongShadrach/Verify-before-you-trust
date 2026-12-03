@@ -64,7 +64,7 @@ export async function GET() {
       if (row.module_number != null) modules.set(row.module_number, (modules.get(row.module_number) ?? 0) + 1);
       if (row.primary_domain) domains.set(row.primary_domain, (domains.get(row.primary_domain) ?? 0) + 1);
     }
-    const fullFreeUsed = (attempts ?? []).some((item) => item.assessment_mode === "full" && item.free_slot_claimed);
+    const freeAssessmentUsed = (attempts ?? []).some((item) => item.status === "submitted" && item.free_slot_claimed);
     return json({
       available: (rows?.length ?? 0) > 0,
       publishedQuestionCount: rows?.length ?? 0,
@@ -72,7 +72,7 @@ export async function GET() {
       domains: [...domains].sort((a,b)=>a[0].localeCompare(b[0])).map(([domain,count])=>({domain,count})),
       attempts: attempts ?? [],
       entitlement: { isPremium },
-      usage: { fullFreeUsed, freeFullAssessmentLimit: 1 },
+      usage: { freeAssessmentUsed, freeAssessmentLimit: 1, minimumQuestions: 10 },
     });
   } catch (cause) {
     console.error("[CybaKong public assessment] Availability read failed:", cause);
@@ -92,7 +92,7 @@ export async function POST(request: NextRequest) {
   const moduleNumber = input.moduleNumber;
   const primaryDomain = input.primaryDomain;
   if (mode !== "full" && mode !== "module" && mode !== "domain") return json({ error: "Choose a valid assessment mode." }, 400);
-  if (typeof questionCount !== "number" || !Number.isInteger(questionCount) || questionCount < 1 || questionCount > 100) return json({ error: "Choose between 1 and 100 questions." }, 400);
+  if (typeof questionCount !== "number" || !Number.isInteger(questionCount) || questionCount < 10 || questionCount > 100) return json({ error: "Every assessment must contain at least 10 questions." }, 400);
   if (mode === "module" && (typeof moduleNumber !== "number" || !Number.isInteger(moduleNumber) || moduleNumber < 1 || moduleNumber > 40)) return json({ error: "Choose a valid module." }, 400);
   if (mode === "domain" && (typeof primaryDomain !== "string" || !primaryDomain.trim() || primaryDomain.length > 120)) return json({ error: "Choose a valid security domain." }, 400);
   if (mode !== "module" && moduleNumber != null) return json({ error: "Module selection does not match the assessment mode." }, 400);
@@ -101,7 +101,13 @@ export async function POST(request: NextRequest) {
   try {
     const client = admin();
     const isPremium = await hasPublicCybaKongPremium(client, user.id);
-    const fullFree = mode === "full" && !isPremium;
+    const { data: priorFreeAssessment, error: priorFreeError } = await client.from(ATTEMPTS)
+      .select("id").eq("user_id", user.id).eq("free_slot_claimed", true).eq("status", "submitted").limit(1).maybeSingle();
+    if (priorFreeError) throw priorFreeError;
+    if (!isPremium && priorFreeAssessment) return json({
+      error: "You have completed your one free assessment of at least 10 questions. Further assessments require CybaKong Premium.",
+      code: "PREMIUM_REQUIRED",
+    }, 402);
     let query = client.from("cybertrust_assessment_questions")
       .select("question_id,module_number,primary_domain,prompt,options,explanation,correct_option_id")
       .eq("active", true).eq("publication_status", "published")
@@ -124,11 +130,11 @@ export async function POST(request: NextRequest) {
       primary_domain: mode === "domain" ? (primaryDomain as string).trim() : null,
       status: "in_progress",
       question_count: selected.length,
-      free_slot_claimed: fullFree,
+      free_slot_claimed: false,
     }).select("id,assessment_mode,module_number,primary_domain,question_count,status,started_at").single();
     if (attemptError) {
-      if (fullFree && attemptError.code === "23505") return json({
-        error: "You have used your one free full assessment. Your saved results remain available; additional full assessments require CybaKong Premium.",
+      if (attemptError.code === "23505") return json({
+        error: "Your free assessment allowance has already been used. Further assessments require CybaKong Premium.",
         code: "PREMIUM_REQUIRED",
       }, 402);
       throw attemptError;
