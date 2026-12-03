@@ -5,19 +5,12 @@ import { createSupabaseServerClient } from "@/lib/supabase-server";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-type PublicProgressRow = {
-  user_id: string;
+type PublicCompatProgress = {
+  pi_uid: string;
   total_xp: number | null;
   current_level: number | null;
   current_streak: number | null;
-  last_activity_at: string | null;
-};
-
-type PublicProfileRow = {
-  id: string;
-  username: string | null;
-  display_name: string | null;
-  avatar_url: string | null;
+  profile: { pi_username: string } | { pi_username: string }[] | null;
 };
 
 function isPublicCybaKongHost(request: NextRequest) {
@@ -42,68 +35,80 @@ function adminClient() {
   });
 }
 
+function profileName(profile: PublicCompatProgress["profile"]) {
+  const row = Array.isArray(profile) ? profile[0] : profile;
+  return row?.pi_username?.trim() || "CybaKong Member";
+}
+
 export async function GET(request: NextRequest) {
   if (!isPublicCybaKongHost(request)) {
     return noStore({ error: "The public CybaKong leaderboard is not available on this host." }, 404);
   }
 
   try {
+    // The live project has not yet received the dedicated public progress
+    // migrations. Public email accounts currently have a namespaced
+    // compatibility UID (public:<Supabase Auth UUID>) in the legacy progress
+    // table. Restrict every query to that namespace so Pioneer UIDs never enter
+    // the public leaderboard. This route is read-only.
     const authClient = await createSupabaseServerClient();
     const { data: { user }, error: authError } = await authClient.auth.getUser();
     if (authError || !user) return noStore({ error: "Sign in with your email account to view the leaderboard." }, 401);
 
+    const publicUid = "public:" + user.id;
     const db = adminClient();
-    const [{ data: activeRows, error: leaderboardError }, { data: ownProgress, error: ownProgressError }] = await Promise.all([
-      db.from("cybakong_public_progress")
-        .select("user_id,total_xp,current_level,current_streak,last_activity_at")
-        .not("last_activity_at", "is", null)
-        .order("total_xp", { ascending: false })
-        .order("updated_at", { ascending: true })
-        .limit(500),
-      db.from("cybakong_public_progress")
-        .select("user_id,total_xp,current_level,current_streak,last_activity_at")
-        .eq("user_id", user.id)
-        .maybeSingle(),
-    ]);
-    if (leaderboardError) throw leaderboardError;
-    if (ownProgressError) throw ownProgressError;
+    const { data: ownProfile, error: ownProfileError } = await db.from("cybertrust_pi_profiles")
+      .select("pi_uid").eq("pi_uid", publicUid).maybeSingle();
+    if (ownProfileError) throw ownProfileError;
+    if (!ownProfile) return noStore({ error: "Your public CybaKong profile could not be verified." }, 403);
 
-    const rows = (activeRows || []) as PublicProgressRow[];
-    const own = (ownProgress || null) as PublicProgressRow | null;
-    const ids = [...new Set([...rows.map((row) => row.user_id), ...(own ? [own.user_id] : [])])];
-    const { data: profiles, error: profilesError } = ids.length
-      ? await db.from("profiles").select("id,username,display_name,avatar_url").in("id", ids)
-      : { data: [], error: null };
-    if (profilesError) throw profilesError;
+    const { data, error } = await db.from("cybertrust_pi_progress")
+      .select("pi_uid,total_xp,current_level,current_streak,profile:cybertrust_pi_profiles!inner(pi_username)")
+      .like("pi_uid", "public:%")
+      .gt("total_xp", 0)
+      .order("total_xp", { ascending: false })
+      .order("updated_at", { ascending: true })
+      .limit(500);
+    if (error) throw error;
 
-    const profileById = new Map(((profiles || []) as PublicProfileRow[]).map((profile) => [profile.id, profile]));
-    const toPlayer = (row: PublicProgressRow, rank: number | null) => {
-      const profile = profileById.get(row.user_id);
-      const displayName = profile?.display_name?.trim();
-      const username = profile?.username?.trim();
+    const rows = (data || []) as unknown as PublicCompatProgress[];
+    const usernames = [...new Set(rows.map((row) => profileName(row.profile)).filter((name) => name !== "CybaKong Member"))];
+    const { data: publicProfiles } = usernames.length
+      ? await db.from("community_public_profiles").select("username,avatar_url").in("username", usernames)
+      : { data: [] };
+    const avatarByUsername = new Map((publicProfiles || []).map((profile) => [profile.username.toLowerCase(), profile.avatar_url]));
+
+    const toPlayer = (row: PublicCompatProgress, rank: number | null) => {
+      const username = profileName(row.profile);
       return {
-        user_id: row.user_id,
+        user_id: row.pi_uid.slice("public:".length),
         rank,
-        username: username || displayName || "CybaKong Member",
-        avatar_url: profile?.avatar_url || null,
+        username,
+        avatar_url: avatarByUsername.get(username.toLowerCase()) || null,
         total_xp: Number(row.total_xp || 0),
         current_level: Number(row.current_level || 1),
         current_streak: Number(row.current_streak || 0),
-        is_current_user: row.user_id === user.id,
+        is_current_user: row.pi_uid === publicUid,
       };
     };
 
     const leaders = rows.map((row, index) => toPlayer(row, index + 1));
-    const currentPlayer = leaders.find((player) => player.user_id === user.id) ||
-      (own ? toPlayer(own, null) : null);
+    let currentPlayer = leaders.find((player) => player.is_current_user) || null;
+    if (!currentPlayer) {
+      const { data: ownProgress, error: ownProgressError } = await db.from("cybertrust_pi_progress")
+        .select("pi_uid,total_xp,current_level,current_streak,profile:cybertrust_pi_profiles!inner(pi_username)")
+        .eq("pi_uid", publicUid).maybeSingle();
+      if (ownProgressError) throw ownProgressError;
+      if (ownProgress) currentPlayer = toPlayer(ownProgress as unknown as PublicCompatProgress, null);
+    }
 
     return noStore({
       leaders,
       currentPlayer,
-      progress: own ? {
-        total_xp: Number(own.total_xp || 0),
-        current_level: Number(own.current_level || 1),
-        current_streak: Number(own.current_streak || 0),
+      progress: currentPlayer ? {
+        total_xp: currentPlayer.total_xp,
+        current_level: currentPlayer.current_level,
+        current_streak: currentPlayer.current_streak,
       } : null,
       totalPlayers: leaders.length,
       updatedAt: new Date().toISOString(),
