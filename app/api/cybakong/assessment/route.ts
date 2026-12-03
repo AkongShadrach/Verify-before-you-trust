@@ -52,7 +52,7 @@ export async function GET() {
         .eq("active", true).eq("publication_status", "published")
         .or("editorial_review_status.eq.approved,source_acceptance_status.eq.accepted_from_academy"),
       client.from(ATTEMPTS)
-        .select("id,assessment_mode,module_number,primary_domain,status,question_count,answered_count,correct_count,score_percent,started_at,submitted_at")
+        .select("id,assessment_mode,module_number,primary_domain,status,question_count,answered_count,correct_count,score_percent,free_slot_claimed,started_at,submitted_at")
         .eq("user_id", user.id).order("created_at", { ascending: false }).limit(50),
       hasPublicCybaKongPremium(client, user.id),
     ]);
