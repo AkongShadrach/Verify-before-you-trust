@@ -75,44 +75,47 @@ export default function CybaKongPremiumPage() {
   return (
     <main className="cbk-premium">
       <style>{`
-        .cbk-premium{max-width:1080px;margin:0 auto;padding:38px 22px 75px;color:#17212b}
-        .cbk-premium a{text-decoration:none}.cbk-premium-back{display:inline-flex;align-items:center;gap:8px;color:#416174;font-size:.86rem;font-weight:800}
-        .cbk-premium-hero{margin:27px 0 24px;padding:34px;border-radius:25px;background:linear-gradient(125deg,#0b3d5c,#12618d);color:#fff;position:relative;overflow:hidden}
-        .cbk-premium-hero:after{content:"";position:absolute;width:280px;height:280px;border:1px solid #ffffff26;border-radius:50%;right:-80px;top:-125px;box-shadow:0 0 0 35px #ffffff09,0 0 0 70px #ffffff08}
-        .cbk-premium-kicker{color:#f4c64e;font-size:.7rem;letter-spacing:.16em;font-weight:950;text-transform:uppercase}
-        .cbk-premium-hero h1{font-size:clamp(2.2rem,5vw,3.7rem);letter-spacing:-.06em;line-height:1.02;margin:12px 0}
-        .cbk-premium-hero p{max-width:650px;color:#e1edf3;line-height:1.7;margin:0}
-        .cbk-premium-perks{display:flex;flex-wrap:wrap;gap:13px;margin-top:22px;color:#fff;font-size:.8rem;font-weight:750}
-        .cbk-premium-perks span{display:flex;align-items:center;gap:6px}
-        .cbk-premium-status{padding:22px;border:1px solid #d9e2e8;border-radius:18px;margin:20px 0;background:#fff}
+        .cbk-premium{min-height:100dvh;max-width:none;margin:0;padding:30px 16px 70px;box-sizing:border-box;color:#f4fbff;background:radial-gradient(ellipse at 50% -15%,#1b5965 0%,#102f40 38%,#071b28 78%)}
+        .cbk-premium>*{max-width:1040px;margin-left:auto;margin-right:auto}
+        .cbk-premium a{text-decoration:none}
+        .cbk-premium-back{display:inline-flex;align-items:center;gap:8px;color:#b9e8e3;font-size:.9rem;font-weight:850}
+        .cbk-premium-hero{margin-top:26px;margin-bottom:24px;padding:clamp(24px,5vw,38px);border:1px solid rgba(115,224,210,.3);border-radius:26px;background:linear-gradient(145deg,#164d63 0%,#12618a 60%,#174f68 100%);color:#fff;position:relative;overflow:hidden;box-shadow:0 22px 55px rgba(0,0,0,.2)}
+        .cbk-premium-hero:after{content:"";position:absolute;width:280px;height:280px;border:1px solid #ffffff26;border-radius:50%;right:-80px;top:-125px;box-shadow:0 0 0 35px #ffffff09,0 0 0 70px #ffffff08;pointer-events:none}
+        .cbk-premium-kicker{color:#82e5d8;font-size:.72rem;letter-spacing:.16em;font-weight:950;text-transform:uppercase}
+        .cbk-premium-hero h1{font-size:clamp(2.1rem,5vw,3.5rem);letter-spacing:-.055em;line-height:1.06;margin:14px 0;color:#fff!important;position:relative;z-index:1}
+        .cbk-premium-hero p{max-width:650px;color:#d2e7ed;line-height:1.7;margin:0;position:relative;z-index:1}
+        .cbk-premium-perks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:13px 18px;margin-top:24px;color:#f4ffff;font-size:.85rem;font-weight:800;position:relative;z-index:1}
+        .cbk-premium-perks span{display:flex;align-items:flex-start;gap:8px}.cbk-premium-perks svg{color:#80e6d7;flex:0 0 auto}
+        .cbk-premium-status{padding:22px;border:1px solid rgba(115,224,210,.28);border-radius:18px;margin-top:20px;margin-bottom:22px;background:linear-gradient(150deg,#153d4e,#0d2b3a);color:#effaff}
         .cbk-premium-status-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-        .cbk-premium-status h2{font-size:1.1rem;margin:0;color:#0b3d5c}
-        .cbk-premium-status p{font-size:.85rem;color:#64727d;margin:9px 0 0}
-        .cbk-premium-badge{padding:6px 10px;border-radius:99px;background:#e8f6ef;color:#187044;font-size:.72rem;font-weight:900;text-transform:capitalize}
-        .cbk-premium-controls{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;margin:28px 0 18px}
-        .cbk-premium-controls h2{font-size:1.25rem;margin:0;color:#0b3d5c}
-        .cbk-premium-currency{display:flex;gap:4px;padding:4px;background:#edf2f5;border-radius:12px}
-        .cbk-premium-currency button{border:0;background:transparent;padding:9px 13px;border-radius:9px;font-weight:850;font-size:.78rem;color:#526575;cursor:pointer}
-        .cbk-premium-currency button[aria-pressed=true]{background:#fff;color:#0b3d5c;box-shadow:0 2px 7px #0b3d5c12}
+        .cbk-premium-status h2{font-size:1.1rem;margin:0;color:#fff}
+        .cbk-premium-status p{font-size:.85rem;color:#bdd2dc;margin:9px 0 0}
+        .cbk-premium-badge{padding:6px 10px;border-radius:99px;background:#164f48;color:#a2f0d4;font-size:.72rem;font-weight:900;text-transform:capitalize}
+        .cbk-premium-controls{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;margin-top:28px;margin-bottom:18px}
+        .cbk-premium-controls h2{font-size:1.35rem;margin:0;color:#eafaff}
+        .cbk-premium-currency{display:flex;gap:4px;padding:4px;background:#0a2634;border:1px solid #ffffff17;border-radius:12px}
+        .cbk-premium-currency button{border:0;background:transparent;padding:10px 13px;border-radius:9px;font-weight:850;font-size:.78rem;color:#a9c4ce;cursor:pointer}
+        .cbk-premium-currency button[aria-pressed=true]{background:#1b5964;color:#f4ffff;box-shadow:0 2px 9px #0003}
         .cbk-premium-plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-        .cbk-premium-plan{border:1px solid #d9e2e8;border-radius:20px;padding:25px;background:#fff;position:relative}
-        .cbk-premium-plan.featured{border:2px solid #12618d;box-shadow:0 12px 32px #0b3d5c10}
-        .cbk-premium-plan h3{font-size:1.1rem;color:#0b3d5c;margin:0 0 9px}
-        .cbk-premium-price{font-size:2.5rem;letter-spacing:-.06em;font-weight:950;color:#0b3d5c}
-        .cbk-premium-price small{font-size:.8rem;letter-spacing:0;color:#64727d;font-weight:650}
-        .cbk-premium-plan p{font-size:.83rem;color:#64727d;line-height:1.6}
-        .cbk-premium-plan ul{list-style:none;padding:0;margin:19px 0;display:grid;gap:11px}
-        .cbk-premium-plan li{display:flex;gap:9px;align-items:flex-start;font-size:.83rem;color:#344653}
-        .cbk-premium-plan li svg{color:#16835a;flex:0 0 auto}
-        .cbk-premium-plan button{width:100%;border:0;border-radius:12px;padding:13px;background:#0b3d5c;color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
+        .cbk-premium-plan{border:1px solid rgba(115,224,210,.3);border-radius:20px;padding:clamp(19px,3vw,26px);background:linear-gradient(155deg,#153c4d,#0c2938);color:#eaf6fa;position:relative;box-shadow:0 14px 35px rgba(0,0,0,.16)}
+        .cbk-premium-plan.featured{border:2px solid #69cfc5;box-shadow:0 12px 36px rgba(0,0,0,.22),inset 0 0 0 1px #69cfc51c}
+        .cbk-premium-plan h3{font-size:1.1rem;color:#a5eee3;margin:0 0 9px}
+        .cbk-premium-price{font-size:clamp(2rem,5vw,2.5rem);letter-spacing:-.06em;font-weight:950;color:#fff}
+        .cbk-premium-price small{font-size:.8rem;letter-spacing:0;color:#b3cbd4;font-weight:650}
+        .cbk-premium-plan p{font-size:.83rem;color:#b9cfd8;line-height:1.6}
+        .cbk-premium-plan ul{list-style:none;padding:0;margin:19px 0;display:grid;gap:12px}
+        .cbk-premium-plan li{display:flex;gap:9px;align-items:flex-start;font-size:.84rem;line-height:1.5;color:#e0edf1}
+        .cbk-premium-plan li svg{color:#72dfca;flex:0 0 auto;margin-top:1px}
+        .cbk-premium-plan button{width:100%;border:1px solid #70e0d1;border-radius:12px;padding:14px 12px;background:linear-gradient(100deg,#1b8585,#155b70);color:#fff;font-weight:950;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
         .cbk-premium-plan button:disabled{opacity:.65;cursor:wait}
-        .cbk-premium-error{padding:13px 15px;background:#fff4e8;color:#895400;border-radius:12px;font-size:.84rem;margin:16px 0}
-        .cbk-premium-history{margin-top:28px;padding:22px;border:1px solid #d9e2e8;border-radius:18px}
-        .cbk-premium-history h2{font-size:1.08rem;color:#0b3d5c;margin:0 0 12px}
-        .cbk-premium-payment{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #edf1f3;font-size:.82rem}
-        .cbk-premium-payment:last-child{border:0}.cbk-premium-payment small{display:block;color:#64727d;margin-top:3px}
-        .cbk-premium-empty{padding:15px;background:#f4f7f9;border-radius:12px;color:#64727d;font-size:.84rem}
-        @media(max-width:650px){.cbk-premium{padding:25px 15px 55px}.cbk-premium-hero{padding:25px 21px}.cbk-premium-plans{grid-template-columns:1fr}.cbk-premium-price{font-size:2.2rem}}
+        .cbk-premium-error{padding:13px 15px;background:#482d25;color:#ffe1cc;border:1px solid #a45e42;border-radius:12px;font-size:.84rem;margin:16px auto}
+        .cbk-premium-history{margin-top:28px;padding:22px;border:1px solid rgba(115,224,210,.25);border-radius:18px;background:#102f40;color:#eaf6fa}
+        .cbk-premium-history h2{font-size:1.08rem;color:#fff;margin:0 0 12px}
+        .cbk-premium-payment{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #ffffff17;font-size:.82rem}
+        .cbk-premium-payment:last-child{border:0}.cbk-premium-payment small{display:block;color:#a9c3cd;margin-top:3px}
+        .cbk-premium-empty{padding:15px;background:#0a2634;border:1px solid #ffffff16;border-radius:12px;color:#b9cfd8;font-size:.84rem}
+        .cbk-premium>p{color:#a9c3cd!important}
+        @media(max-width:650px){.cbk-premium{padding:22px 12px 52px}.cbk-premium-hero{padding:24px 20px}.cbk-premium-plans{grid-template-columns:1fr}.cbk-premium-controls{align-items:flex-start}.cbk-premium-price{font-size:2.25rem}}
       `}</style>
 
       <Link href="/cybakong/dashboard" className="cbk-premium-back"><ArrowLeft size={17}/> Back to dashboard</Link>
