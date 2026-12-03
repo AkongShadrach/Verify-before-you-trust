@@ -81,17 +81,34 @@ export default function CyberTrustProfilePage() {
           router.replace("/login?next=%2Fdashboard%2Fprofile");
           return;
         }
+        const progressResponse = await fetch("/api/cybakong/progress", {
+          method: "GET", cache: "no-store", credentials: "same-origin",
+        });
+        const progressData = await progressResponse.json().catch(() => ({}));
+        if (!progressResponse.ok) {
+          throw new Error(progressData.error || "Your learning progress could not be loaded.");
+        }
         setData({
           user: result.user,
-          profile: { createdAt: "", lastLoginAt: "", updatedAt: "" },
-          progress: {
-            total_xp: 0, current_level: 1, lessons_started: 0, lessons_completed: 0,
-            simulations_completed: 0, simulations_total: 0, simulations_started: 0,
-            adventure_episodes_completed: 0, flags_found: 0, current_streak: 0,
-            longest_streak: 0, last_activity_at: null, modules_completed: 0,
+          profile: {
+            createdAt: progressData.profile?.createdAt || "",
+            lastLoginAt: "",
+            updatedAt: progressData.profile?.updatedAt || "",
           },
-          achievements: [],
-          activity: [],
+          progress: progressData.progress,
+          achievements: (progressData.achievements || []).map((item: any) => ({
+            earned_at: item.earned_at,
+            achievement: item.achievement ? {
+              id: item.achievement.achievement_key,
+              title: item.achievement.title,
+              description: item.achievement.description,
+              category: item.achievement.category,
+              rarity: "common",
+              icon: item.achievement.icon_key || "award",
+              xp_reward: item.achievement.xp_reward || 0,
+            } : null,
+          })),
+          activity: progressData.activity || [],
         });
         return;
       }
