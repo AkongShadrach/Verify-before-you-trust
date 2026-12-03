@@ -24,7 +24,8 @@ export default function PublicSimulationsPage() {
   const [feedback, setFeedback] = useState<Feedback | null>(null);
   const [saving, setSaving] = useState(false);
   const [completed, setCompleted] = useState<{ score: number; xpAwarded: number } | null>(null);
-  const [premiumRequired, setPremiumRequired] = useState(false);\n  const [isPremium, setIsPremium] = useState(false);
+  const [premiumRequired, setPremiumRequired] = useState(false);
+  const [isPremium, setIsPremium] = useState(false);
 
   const load = useCallback(async () => {
     setLoading(true); setError("");
@@ -34,7 +35,8 @@ export default function PublicSimulationsPage() {
       if (response.status === 401) { window.location.href = "/login?next=%2Fcybakong%2Fsimulations"; return; }
       if (!response.ok) throw new Error(data.error || "We could not load the Simulation Lab.");
       setScenarios(Array.isArray(data.scenarios) ? data.scenarios : []);
-      setAttempts(Array.isArray(data.attempts) ? data.attempts : []);\n      setIsPremium(Boolean(data.entitlement?.isPremium));
+      setAttempts(Array.isArray(data.attempts) ? data.attempts : []);
+      setIsPremium(Boolean(data.entitlement?.isPremium));
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "We could not load simulations.");
     } finally { setLoading(false); }
