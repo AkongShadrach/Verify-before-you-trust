@@ -24,7 +24,7 @@ export default function PublicSimulationsPage() {
   const [feedback, setFeedback] = useState<Feedback | null>(null);
   const [saving, setSaving] = useState(false);
   const [completed, setCompleted] = useState<{ score: number; xpAwarded: number } | null>(null);
-  const [premiumRequired, setPremiumRequired] = useState(false);
+  const [premiumRequired, setPremiumRequired] = useState(false);\n  const [isPremium, setIsPremium] = useState(false);
 
   const load = useCallback(async () => {
     setLoading(true); setError("");
@@ -34,7 +34,7 @@ export default function PublicSimulationsPage() {
       if (response.status === 401) { window.location.href = "/login?next=%2Fcybakong%2Fsimulations"; return; }
       if (!response.ok) throw new Error(data.error || "We could not load the Simulation Lab.");
       setScenarios(Array.isArray(data.scenarios) ? data.scenarios : []);
-      setAttempts(Array.isArray(data.attempts) ? data.attempts : []);
+      setAttempts(Array.isArray(data.attempts) ? data.attempts : []);\n      setIsPremium(Boolean(data.entitlement?.isPremium));
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "We could not load simulations.");
     } finally { setLoading(false); }
@@ -112,7 +112,7 @@ export default function PublicSimulationsPage() {
       <section className="cybakong-academy-progress">
         <span><strong>{completedIds.size}</strong> scenarios completed</span>
         <span><strong>{attempts.length}</strong> attempts recorded</span>
-        <span><strong>{Math.min(usedCount,2)}</strong> / 2 free scenarios used</span>
+        <span><strong>{isPremium ? "Unlimited" : Math.min(usedCount,2) + " / 2"}</strong> {isPremium ? "Premium scenarios" : "free scenarios used"}</span>
         <span><strong>50 XP</strong> first completion reward</span>
       </section>
 
@@ -152,7 +152,7 @@ export default function PublicSimulationsPage() {
         <div style={{display:"flex",flexWrap:"wrap",gap:8,margin:"22px 0"}}>
           {categories.map((item)=><button key={item} type="button" onClick={()=>setCategory(item)} className="ct-lesson-check-answer" aria-pressed={category===item} style={{background:category===item?"#0b3d5c":"#edf3f6",color:category===item?"white":"#24465a"}}>{item}</button>)}
         </div>
-        {premiumRequired && <aside className="cybakong-academy-premium"><strong><LockKeyhole size={16} style={{display:"inline",verticalAlign:"middle"}}/> Free scenario allowance used</strong><p>Your first two unique scenarios are free. Premium access will unlock the wider library when public billing is connected.</p></aside>}
+        {premiumRequired && <aside className="cybakong-academy-premium"><strong><LockKeyhole size={16} style={{display:"inline",verticalAlign:"middle"}}/> Free scenario allowance used</strong><p>Your first two unique scenarios are free. CybaKong Premium unlocks the wider Simulation Lab.</p><Link href="/cybakong/premium" className="cybakong-academy-back">Explore Premium →</Link></aside>}
         <div className="cybakong-academy-modules">
           {visible.map((scenario)=><article className="cybakong-academy-module" key={scenario.id}>
             <small>{scenario.securityArea} · {scenario.difficulty}</small>
