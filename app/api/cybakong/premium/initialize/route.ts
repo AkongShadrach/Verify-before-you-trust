@@ -45,7 +45,7 @@ export async function POST(request: NextRequest) {
   const requestedReturnTo = input.returnTo;
   const returnTo = typeof requestedReturnTo === "string" &&
     requestedReturnTo.startsWith("/") && !requestedReturnTo.startsWith("//") &&
-    !requestedReturnTo.includes("\\\\") ? requestedReturnTo : "/cybakong/dashboard";
+    !requestedReturnTo.includes("\\") ? requestedReturnTo : "/cybakong/dashboard";
 
   const selectedPlan = plan as PublicPremiumPlan;
   const selectedCurrency = currency as PublicPremiumCurrency;
