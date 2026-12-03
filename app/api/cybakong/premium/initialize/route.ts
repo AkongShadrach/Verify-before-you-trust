@@ -42,6 +42,11 @@ export async function POST(request: NextRequest) {
     return json({ error: "The selected Premium plan or currency is not supported." }, 400);
   }
 
+  const requestedReturnTo = input.returnTo;
+  const returnTo = typeof requestedReturnTo === "string" &&
+    requestedReturnTo.startsWith("/") && !requestedReturnTo.startsWith("//") &&
+    !requestedReturnTo.includes("\\\\") ? requestedReturnTo : "/cybakong/dashboard";
+
   const selectedPlan = plan as PublicPremiumPlan;
   const selectedCurrency = currency as PublicPremiumCurrency;
   const pricing = PUBLIC_PREMIUM_PLANS[selectedCurrency][selectedPlan];
@@ -80,7 +85,7 @@ export async function POST(request: NextRequest) {
       });
     if (paymentError) throw paymentError;
 
-    const callbackUrl = new URL("/cybakong/premium/complete", request.nextUrl.origin).toString();
+    const callback = new URL("/cybakong/premium/complete", request.nextUrl.origin);\n    callback.searchParams.set("returnTo", returnTo);\n    const callbackUrl = callback.toString();
     const planCode = getPaystackPlanCode(selectedCurrency, selectedPlan);
     const checkout = await paystackRequest<InitializeResponse>("/transaction/initialize", {
       method: "POST",
