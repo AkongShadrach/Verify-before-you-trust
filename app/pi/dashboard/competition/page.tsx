@@ -136,7 +136,7 @@ export default function CyberTrustCompetitionPage() {
                     <span className="ct-pi-podium-level">Level {leader.current_level}</span>
                   </article>)}
                 </div>
-                <div className="ct-pi-leader-list">{leaders.map((leader)=><article className={leader.is_current_user?"is-you":""} key={leader.pi_uid}>
+                <div className="ct-pi-leader-list">{leaders.map((leader)=><article className={leader.is_current_user?"is-you":""} key={leader.id}>
                   <span className="ct-pi-leader-rank">{leader.rank}</span>
                   <span className="ct-pi-leader-avatar">{leader.avatar_url?<img src={leader.avatar_url} alt={leader.username}/>:<UserRound size={24}/>}</span>
                   <span className="ct-pi-leader-person"><strong>{leader.username}{leader.is_current_user?" (You)":""}</strong><small>Level {leader.current_level} · {leader.current_streak} day streak</small></span>
