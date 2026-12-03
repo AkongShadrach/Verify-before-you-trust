@@ -1,6 +1,7 @@
 "use client";
 
-import Link from "next/link";\nimport PublicPremiumGate from "@/components/cybakong/PublicPremiumGate";
+import Link from "next/link";
+import PublicPremiumGate from "@/components/cybakong/PublicPremiumGate";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { ArrowLeft, ArrowRight, CheckCircle2, LockKeyhole, ShieldCheck } from "lucide-react";
 
@@ -24,7 +25,8 @@ export default function PublicSimulationsPage() {
   const [feedback, setFeedback] = useState<Feedback | null>(null);
   const [saving, setSaving] = useState(false);
   const [completed, setCompleted] = useState<{ score: number; xpAwarded: number } | null>(null);
-  const [premiumRequired, setPremiumRequired] = useState(false);\n  const [premiumGateOpen, setPremiumGateOpen] = useState(false);
+  const [premiumRequired, setPremiumRequired] = useState(false);
+  const [premiumGateOpen, setPremiumGateOpen] = useState(false);
   const [isPremium, setIsPremium] = useState(false);
 
   const load = useCallback(async () => {
@@ -103,7 +105,8 @@ export default function PublicSimulationsPage() {
   if (loading) return <main className="cybakong-academy-page"><p>Loading your Simulation Lab…</p></main>;
 
   return (
-    <main className="cybakong-academy-page">\n      <PublicPremiumGate open={premiumGateOpen} onClose={() => setPremiumGateOpen(false)} returnTo="/cybakong/simulations" message="Your two free unique scenarios have been used. Choose a plan to continue practising in the Simulation Lab."/>
+    <main className="cybakong-academy-page">
+      <PublicPremiumGate open={premiumGateOpen} onClose={() => setPremiumGateOpen(false)} returnTo="/cybakong/simulations" message="Your two free unique scenarios have been used. Choose a plan to continue practising in the Simulation Lab."/>
       <Link href="/cybakong/dashboard" className="cybakong-academy-back"><ArrowLeft size={16}/> Back to dashboard</Link>
       <header className="cybakong-academy-heading">
         <div className="eyebrow"><ShieldCheck size={15} style={{display:"inline",verticalAlign:"middle"}}/> CYBAKONG SIMULATION LAB</div>
