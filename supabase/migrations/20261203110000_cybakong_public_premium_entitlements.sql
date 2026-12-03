@@ -32,6 +32,48 @@ grant execute on function public.cybakong_public_user_has_premium(uuid, timestam
 comment on function public.cybakong_public_user_has_premium(uuid, timestamptz) is
   'Returns whether a public Supabase Auth learner has a paid-through Premium period. Used by trusted server routes and feature-limit enforcement.';
 
+-- Canonicalise historical Academy module slugs so old progress rows count
+-- against the same module as their current curriculum slug.
+create or replace function public.cybakong_public_academy_module_key(p_module_slug text)
+returns text
+language sql
+immutable
+set search_path = ''
+as $function$
+  select case p_module_slug
+    when 'verify-before-you-trust' then 'the-verification-mindset'
+    when 'recognize-proof-vs-appearance' then 'the-verification-mindset'
+    when 'slow-down-under-pressure' then 'recognising-pressure-and-manipulation'
+    when 'protect-the-email-gateway' then 'password-security'
+    when 'build-strong-authentication' then 'strong-authentication-and-mfa'
+    when 'secure-account-recovery' then 'secure-account-recovery'
+    when 'verify-before-you-pay' then 'account-sessions-and-connected-applications'
+    when 'payment-screenshots-are-not-proof' then 'payment-confirmation-and-evidence'
+    when 'check-the-pos-amount' then 'pos-transaction-safety-in-nigeria'
+    when 'protect-your-personal-information' then 'banking-transfer-and-marketplace-scams'
+    when 'identity-information' then 'identity-documents-and-verification'
+    when 'clean-up-your-digital-exposure' then 'privacy-permissions-and-digital-exposure'
+    when 'spot-a-phishing-message' then 'recognise-phishing-messages'
+    when 'verify-a-person-separately' then 'impersonation-and-fake-support'
+    when 'recognize-fake-offers' then 'recognise-fake-opportunities'
+    when 'secure-your-phone' then 'specialised-social-engineering-scams'
+    when 'think-before-installing' then 'safe-applications-and-permissions'
+    when 'verify-the-website' then 'sim-and-mobile-security'
+    when 'protect-your-recovery-phrase' then 'protect-your-wallet-recovery-phrase'
+    when 'verify-a-crypto-transaction' then 'verify-crypto-transactions'
+    when 'first-response-when-something-goes-wrong' then 'understand-blockchain-networks-and-rpcs'
+    when 'preserve-evidence-and-report' then 'account-and-device-compromise'
+    when 'business-account-security' then 'business-security-foundations'
+    when 'verify-business-payments' then 'business-access-management'
+    else p_module_slug
+  end;
+$function$;
+
+revoke all on function public.cybakong_public_academy_module_key(text)
+  from public, anon, authenticated;
+grant execute on function public.cybakong_public_academy_module_key(text)
+  to service_role;
+
 -- Academy: allow a Premium learner to open additional modules. Existing
 -- progress is untouched; the free allowance applies only to new module starts.
 create or replace function public.enforce_cybakong_public_academy_free_allowance()
@@ -41,7 +83,7 @@ security definer
 set search_path = ''
 as $function$
 declare
-  v_used_modules integer;
+  v_used_modules integer;\n  v_target_module text;
 begin
   if public.cybakong_public_user_has_premium(new.user_id) then
     return new;
