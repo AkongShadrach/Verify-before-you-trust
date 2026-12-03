@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, CheckCircle2, CreditCard, LockKeyhole, ShieldCheck, Wallet } from "lucide-react";
+import { ArrowLeft, ArrowRight, CreditCard, LockKeyhole, ShieldCheck, Wallet } from "lucide-react";
 
 type Currency = "NGN" | "USD";
 type Plan = "premium_monthly" | "premium_annual";
