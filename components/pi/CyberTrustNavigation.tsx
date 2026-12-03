@@ -113,8 +113,16 @@ export default function CyberTrustNavigation() {
   }, [mobileOpen]);
 
   const links = (items: typeof sections) => items.map(({ label, href, Icon }) => {
-    const active = href === "/pi/dashboard" ? pathname === href : pathname === href || pathname.startsWith(href + "/");
-    return <a key={href} href={href} title={collapsed ? label : undefined}
+    const publicHref = isPublicHost
+      ? label === "Command Centre" ? "/cybakong/dashboard"
+        : label === "My Security Clinic" ? "/cybakong/security-clinic"
+        : label === "Simulation Lab" ? "/cybakong/simulations"
+        : href
+      : href;
+    const active = publicHref === "/cybakong/dashboard" || publicHref === "/pi/dashboard"
+      ? pathname === publicHref
+      : pathname === publicHref || pathname.startsWith(publicHref + "/");
+    return <a key={href} href={publicHref} title={collapsed ? label : undefined}
       aria-current={active ? "page" : undefined}
       className={active ? "ct-nav-link active" : "ct-nav-link"}
       onClick={() => setMobileOpen(false)}>
