@@ -46,7 +46,7 @@ export async function GET() {
   if (!user) return json({ error: "Sign in to use the Learning Assessment." }, 401);
   try {
     const client = admin();
-    const [{ data: rows, error }, { data: attempts, error: attemptsError }, isPremium] = await Promise.all([
+    const [{ data: rows, error }, { data: attempts, error: attemptsError }, { data: freeClaim, error: freeClaimError }, isPremium] = await Promise.all([
       client.from("cybertrust_assessment_questions")
         .select("module_number,primary_domain")
         .eq("active", true).eq("publication_status", "published")
@@ -54,17 +54,19 @@ export async function GET() {
       client.from(ATTEMPTS)
         .select("id,assessment_mode,module_number,primary_domain,status,question_count,answered_count,correct_count,score_percent,free_slot_claimed,started_at,submitted_at")
         .eq("user_id", user.id).order("created_at", { ascending: false }).limit(50),
+      client.from(ATTEMPTS).select("id").eq("user_id", user.id).eq("free_slot_claimed", true).eq("status", "submitted").limit(1).maybeSingle(),
       hasPublicCybaKongPremium(client, user.id),
     ]);
     if (error) throw error;
     if (attemptsError) throw attemptsError;
+    if (freeClaimError) throw freeClaimError;
     const modules = new Map<number, number>();
     const domains = new Map<string, number>();
     for (const row of rows ?? []) {
       if (row.module_number != null) modules.set(row.module_number, (modules.get(row.module_number) ?? 0) + 1);
       if (row.primary_domain) domains.set(row.primary_domain, (domains.get(row.primary_domain) ?? 0) + 1);
     }
-    const freeAssessmentUsed = (attempts ?? []).some((item) => item.status === "submitted" && item.free_slot_claimed);
+    const freeAssessmentUsed = Boolean(freeClaim);
     return json({
       available: (rows?.length ?? 0) > 0,
       publishedQuestionCount: rows?.length ?? 0,
