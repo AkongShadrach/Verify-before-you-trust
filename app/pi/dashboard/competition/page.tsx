@@ -93,7 +93,7 @@ export default function CyberTrustCompetitionPage() {
           <div className="ct-pi-rank-summary">
             <article className="ct-pi-rank-card">
               <span>YOUR LEADERBOARD RANK</span>
-              <strong className="ct-pi-rank-number">{myRank ? `#${myRank.rank}` : "—"}</strong>
+              <strong className="ct-pi-rank-number">{myRank?.rank ? `#${myRank.rank}` : "—"}</strong>
               {myRank && myRank.rank === 1 && <b className="ct-pi-first-place"><Crown size={17}/> 1st Place</b>}
               <p>Based on the players currently listed</p>
             </article>
