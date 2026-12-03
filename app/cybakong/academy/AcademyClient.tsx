@@ -8,7 +8,7 @@ import { ACADEMY_MODULES, ACADEMY_PATHS, ACADEMY_CURRICULUM_SUMMARY } from "@/li
 
 type Progress = { lessons_started: number; lessons_completed: number; total_xp: number; current_level: number };
 type ModuleProgressRecord = { module_slug: string; completed_at: string | null; last_opened_at?: string };
-type IndividualLessonRecord = { lesson_id: string; module_slug: string; status: "started" | "completed" };
+type IndividualLessonRecord = { lesson_id: string; module_slug: string; status: "in_progress" | "started" | "completed" };
 
 export default function CyberTrustAcademyPage({ initialProgress }: { initialProgress: Progress }) {
   const [progress, setProgress] = useState<Progress | null>(initialProgress);
