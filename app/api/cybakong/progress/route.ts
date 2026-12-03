@@ -40,10 +40,6 @@ export async function GET() {
     const simulations = simulationsResult.data ?? [];
     const clinics = clinicResult.data ?? [];
     const xpEvents = xpResult.data ?? [];
-    const completedModules = new Set(
-      lessons.filter((lesson) => lesson.status === "completed").map((lesson) => lesson.module_slug)
-    );
-
     const activity = [
       ...xpEvents.map((event) => ({
         id: event.id,
@@ -77,7 +73,7 @@ export async function GET() {
         current_streak: progress?.current_streak ?? 0,
         longest_streak: progress?.longest_streak ?? 0,
         last_activity_at: progress?.last_activity_at ?? null,
-        modules_completed: completedModules.size,
+        modules_completed: 0,
         assessments_completed: progress?.assessments_completed ?? clinics.length,
       },
       achievements: earnedResult.data ?? [],
