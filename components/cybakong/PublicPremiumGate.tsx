@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowRight, Check, Crown, Loader2, ShieldCheck, X } from "lucide-react";
+import { Check, Crown, Loader2, ShieldCheck, X } from "lucide-react";
 
 type Plan = "premium_monthly" | "premium_annual";
 type Currency = "NGN" | "USD";
@@ -101,7 +101,7 @@ export default function PublicPremiumGate({
               {plan==="premium_annual"&&<p style={{color:"#7ce3d5",fontSize:12,fontWeight:800,margin:"0 0 12px"}}>Best value · 2 months free compared with monthly billing</p>}
               <button type="button" disabled={checkout!==null} onClick={()=>continueToPayment(plan)}
                 style={{width:"100%",border:"1px solid #70e0d1",borderRadius:12,padding:"13px 12px",background:"linear-gradient(100deg,#1a7a80,#14556c)",color:"#fff",fontWeight:950,cursor:checkout?"wait":"pointer",display:"flex",justifyContent:"center",alignItems:"center",gap:8,boxShadow:"0 8px 22px rgba(0,0,0,.18)"}}>
-                {checkout===plan?<><Loader2 size={16}/> Opening payment options…</> : <>Continue to payment <ArrowRight size={16}/></>}
+                {checkout===plan?<><Loader2 size={16}/> Opening payment options…</> : <>Continue to payment</>}
               </button>
             </article>
           ))}
