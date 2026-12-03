@@ -1,11 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { BadgeCheck, Loader2, ShieldAlert } from "lucide-react";
 
-export default function CybaKongPremiumCompletePage() {
+function PremiumCompleteContent() {
   const params = useSearchParams();
   const reference = params.get("reference") || params.get("trxref");
   const [status, setStatus] = useState<"checking"|"success"|"error">("checking");
@@ -50,4 +50,9 @@ export default function CybaKongPremiumCompletePage() {
       </div>
     </main>
   );
+}
+
+
+export default function CybaKongPremiumCompletePage() {
+  return <Suspense fallback={<main style={{maxWidth:620,margin:"70px auto",padding:"28px 20px",textAlign:"center"}}>Loading payment confirmation…</main>}><PremiumCompleteContent /></Suspense>;
 }
