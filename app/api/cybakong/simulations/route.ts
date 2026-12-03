@@ -1,6 +1,7 @@
 import { createClient } from "@supabase/supabase-js";
 import { NextRequest, NextResponse } from "next/server";
 import { createSupabaseServerClient } from "@/lib/supabase-server";
+import { hasPublicCybaKongPremium } from "@/lib/cybakong-public-entitlements";
 
 export const runtime = "nodejs";
 const ATTEMPTS = "cybakong_public_simulation_attempts";
@@ -35,6 +36,8 @@ export async function GET() {
     ]);
     if (scenarioError) throw scenarioError;
     if (attemptError) throw attemptError;
+    const isPremium = await hasPublicCybaKongPremium(client, user.id);
+    const usedScenarios = new Set((attempts ?? []).map((attempt) => attempt.scenario_id)).size;
     const areaNames = new Map((areas ?? []).map((area) => [area.id, area.name]));
     const safeScenarios = (scenarios ?? []).filter((scenario) =>
       Array.isArray(scenario.choices) && scenario.choices.length > 1 &&
@@ -55,7 +58,7 @@ export async function GET() {
       warningSigns: Array.isArray(scenario.warning_signs) ? scenario.warning_signs : [],
       skills: Array.isArray(scenario.skills) ? scenario.skills : [],
     }));
-    return json({ scenarios: safeScenarios, attempts: attempts ?? [] });
+    return json({ scenarios: safeScenarios, attempts: attempts ?? [], entitlement: { isPremium }, usage: { scenariosUsed: usedScenarios, freeScenarioLimit: 2 } });
   } catch (cause) {
     console.error("[CybaKong public Simulation Lab] Read failed:", cause);
     return json({ error: "We could not load simulations right now." }, 503);
