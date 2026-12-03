@@ -55,6 +55,7 @@ export default function PublicPremiumGate({
       plan,
       currency,
       returnTo: returnTo.startsWith("/") && !returnTo.startsWith("//") ? returnTo : "/cybakong/dashboard",
+      backTo: returnTo.startsWith("/") && !returnTo.startsWith("//") ? returnTo : "/cybakong/assessment",
     });
     window.location.assign(`/cybakong/premium/payment?${params.toString()}`);
   }
