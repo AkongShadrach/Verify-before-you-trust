@@ -12,23 +12,24 @@ export default function CybaKongFooter() {
           color:#E8F1F5;
         }
         .cybakong-brand-footer{
-          width:min(100% - 32px, 1180px);
+          width:min(100% - 40px, 1180px);
           box-sizing:border-box;
-          margin:22px auto 18px;
-          padding:28px 18px 24px;
+          margin:0 auto;
+          padding:30px 18px 28px;
           display:flex;
           flex-direction:column;
           align-items:center;
           justify-content:center;
           gap:10px;
-          background:rgba(13, 39, 54, .42);
-          -webkit-backdrop-filter:blur(14px);
-          backdrop-filter:blur(14px);
-          border:1px solid rgba(120, 166, 190, .22);
-          border-radius:18px;
+          /* Continuation of the page's final content card, not a separate footer card. */
+          background:#0D2736;
+          -webkit-backdrop-filter:none;
+          backdrop-filter:none;
+          border:0;
+          border-radius:0;
           color:#E8F1F5;
           text-align:center;
-          box-shadow:inset 0 1px 0 rgba(220, 240, 248, .035);
+          box-shadow:none;
         }
         .cybakong-brand-footer strong{
           display:block;
