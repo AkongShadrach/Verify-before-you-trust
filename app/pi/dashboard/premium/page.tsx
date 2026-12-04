@@ -63,7 +63,24 @@ export default function PremiumManagementPage() {
     }
   }, [router]);
 
-  useEffect(() => { void load(); }, [load]);
+  useEffect(() => {
+    const hostname = window.location.hostname.toLowerCase();
+    const configuredPublicHost = process.env.NEXT_PUBLIC_CYBAKONG_PUBLIC_HOST?.trim().toLowerCase();
+    const isPiHost = hostname === "pi.verifybeforeyoutrust.com" ||
+      hostname === (process.env.NEXT_PUBLIC_PI_APP_HOST?.trim().toLowerCase() || "");
+    const isPublicHost = !isPiHost && (
+      hostname.endsWith(".vercel.app") ||
+      Boolean(configuredPublicHost && hostname === configuredPublicHost)
+    );
+
+    // Public CybaKong uses the Paystack-backed public billing experience.
+    // Never load the Pi UID summary or show Pioneer-specific payment copy here.
+    if (isPublicHost) {
+      router.replace("/cybakong/premium");
+      return;
+    }
+    void load();
+  }, [load, router]);
 
   const active = summary?.membership.subscription;
   const daysRemaining = active?.expiresAt ? Math.max(0, Math.ceil((new Date(active.expiresAt).getTime() - Date.now()) / 86400000)) : 0;
