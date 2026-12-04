@@ -81,28 +81,40 @@ export default function CyberTrustProfilePage() {
           router.replace("/login?next=%2Fdashboard%2Fprofile");
           return;
         }
-        // Match the same compatibility progress source used by the public
-        // Command Centre. The dedicated public progress tables are not yet
-        // deployed to the live project, so the profile must not depend on them.
-        const progressResponse = await fetch("/api/pi/auth", {
-          method: "GET", cache: "no-store", credentials: "same-origin",
-        });
-        const progressData = await progressResponse.json().catch(() => ({}));
-        if (!progressResponse.ok || !progressData.authenticated || !progressData.progress) {
+        // Keep the compatible Pi-UID endpoint for public account metadata and
+        // historical activity, but use the unified public progress endpoint for
+        // learner totals. It combines public Academy records with compatible
+        // Simulation Lab records without counting retries twice.
+        const [compatibilityResponse, progressResponse] = await Promise.all([
+          fetch("/api/pi/auth", {
+            method: "GET", cache: "no-store", credentials: "same-origin",
+          }),
+          fetch("/api/cybakong/progress", {
+            method: "GET", cache: "no-store", credentials: "same-origin",
+          }),
+        ]);
+        const [compatibilityData, progressData] = await Promise.all([
+          compatibilityResponse.json().catch(() => ({})),
+          progressResponse.json().catch(() => ({})),
+        ]);
+        if (!compatibilityResponse.ok || !compatibilityData.authenticated) {
+          throw new Error(compatibilityData.error || "Your CybaKong account details could not be loaded.");
+        }
+        if (!progressResponse.ok || !progressData.progress) {
           throw new Error(progressData.error || "Your CybaKong progress could not be loaded.");
         }
         setData({
-          user: { ...progressData.user, ...result.user },
+          user: { ...compatibilityData.user, ...result.user },
           profile: {
-            ...(progressData.profile || {}),
-            username: result.profile?.username || progressData.profile?.username,
-            createdAt: progressData.profile?.createdAt || "",
-            lastLoginAt: progressData.profile?.lastLoginAt || "",
-            updatedAt: progressData.profile?.updatedAt || "",
+            ...(compatibilityData.profile || {}),
+            username: result.profile?.username || compatibilityData.profile?.username,
+            createdAt: compatibilityData.profile?.createdAt || "",
+            lastLoginAt: compatibilityData.profile?.lastLoginAt || "",
+            updatedAt: compatibilityData.profile?.updatedAt || "",
           },
           progress: progressData.progress,
-          achievements: progressData.achievements || [],
-          activity: progressData.activity || [],
+          achievements: compatibilityData.achievements || [],
+          activity: compatibilityData.activity || [],
         });
         return;
       }
