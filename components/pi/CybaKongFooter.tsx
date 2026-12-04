@@ -14,8 +14,8 @@ export default function CybaKongFooter() {
         .cybakong-brand-footer{
           width:min(calc(100% - 42px), 1180px);
           box-sizing:border-box;
-          /* Sit directly against the final content card so its outline continues around the footer. */
-          margin:-1px auto 18px;
+          /* Shared footer sits flush beneath the final page content, with matching side edges. */
+          margin:-52px auto 18px;
           padding:30px 18px 32px;
           display:flex;
           flex-direction:column;
@@ -31,6 +31,15 @@ export default function CybaKongFooter() {
           color:#E8F1F5;
           text-align:center;
           box-shadow:none;
+        }
+        @media(max-width:760px){
+          .cybakong-brand-footer{
+            width:calc(100vw - 42px);
+            max-width:1180px;
+            position:relative;
+            left:50%;
+            transform:translateX(-50%);
+          }
         }
         .cybakong-brand-footer strong{
           display:block;
