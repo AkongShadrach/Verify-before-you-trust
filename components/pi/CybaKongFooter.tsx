@@ -16,7 +16,7 @@ export default function CybaKongFooter() {
           align-items:center;
           justify-content:center;
           gap:10px;
-          background:transparent;
+          background:#071621;
           border:0;
           color:inherit;
           text-align:center;
