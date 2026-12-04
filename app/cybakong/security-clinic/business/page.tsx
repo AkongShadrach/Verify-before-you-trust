@@ -1,5 +1,5 @@
-import SecurityClinicAssessment from "@/components/cybakong-public/SecurityClinicAssessment";
+import { redirect } from "next/navigation";
 
 export default function BusinessSecurityPage() {
-  return <SecurityClinicAssessment type="business" />;
+  redirect("/pi/dashboard/security/business");
 }
