@@ -5,7 +5,6 @@ import { ArrowRight, Eye, FlaskConical, RotateCcw, ShieldCheck, Sparkles } from 
 import type { CyberTrustScenarioDraft } from "@/lib/cybertrust-simulations/scenario-draft";
 import { toScenarioPreviewStages } from "@/lib/cybertrust-simulations/scenario-draft";
 import { applySimulationRiskDelta, SIMULATION_STARTING_RISK } from "@/lib/cybertrust-simulations/risk-engine";
-import PremiumCheckout from "@/components/pi/PremiumCheckout";
 
 type Props = {
   draft: CyberTrustScenarioDraft;
@@ -63,33 +62,7 @@ export default function ScenarioDraftPreview({ draft, categoryLabel, nextScenari
   const [xpAwarded, setXpAwarded] = useState<number | null>(null);
   const [completionFailed, setCompletionFailed] = useState(false);
   const [premiumRequired, setPremiumRequired] = useState(false);
-  const [premiumNotice, setPremiumNotice] = useState(false);
-  const premiumDialogRef = useRef<HTMLDivElement | null>(null);
-  const premiumPlansRef = useRef<HTMLDivElement | null>(null);
 
-  useEffect(() => {
-    if (!premiumNotice) return;
-    let firstFrame = 0;
-    let secondFrame = 0;
-    firstFrame = window.requestAnimationFrame(() => {
-      secondFrame = window.requestAnimationFrame(() => {
-        const dialog = premiumDialogRef.current;
-        const plans = premiumPlansRef.current;
-        if (!dialog || !plans) return;
-        // The scrollable element is the inner dialog card, not the fixed overlay.
-        // Move that card all the way to its bottom so both plan buttons and the
-        // return action are visible after Unlock Premium is tapped.
-        dialog.scrollTo({
-          top: dialog.scrollHeight,
-          behavior: "smooth",
-        });
-      });
-    });
-    return () => {
-      window.cancelAnimationFrame(firstFrame);
-      window.cancelAnimationFrame(secondFrame);
-    };
-  }, [premiumNotice]);
   const current = previewStages.find((stage) => stage.id === currentStageId) ?? entry ?? null;
   const isTerminal = current?.type === "outcome";
 
@@ -438,7 +411,7 @@ export default function ScenarioDraftPreview({ draft, categoryLabel, nextScenari
             background: "rgba(3, 13, 22, 0.82)", backdropFilter: "blur(8px)",
           }}
         >
-          <div ref={premiumDialogRef} style={{
+          <div style={{
             width: "min(100%, 460px)", maxHeight: "calc(100dvh - 32px)", overflowY: "auto",
             overscrollBehavior: "contain", WebkitOverflowScrolling: "touch", margin: "auto 0",
             borderRadius: "24px", padding: "28px 24px",
@@ -459,7 +432,7 @@ export default function ScenarioDraftPreview({ draft, categoryLabel, nextScenari
               You've completed your free simulations.
             </div>
             <p style={{ color: "#B8CBD4", lineHeight: 1.7, margin: "14px 0 20px", fontSize: "14px" }}>
-              You've used your two free Simulation Lab scenarios. Upgrade to Premium to unlock more scenarios and continue practising.
+              You've used your two free Simulation Lab scenarios. Premium upgrade options are being updated. Your saved progress and rewards remain safe.
             </p>
             <div style={{
               borderRadius: "14px", padding: "15px 16px", marginBottom: "20px",
@@ -481,28 +454,6 @@ export default function ScenarioDraftPreview({ draft, categoryLabel, nextScenari
               </div>
               <div style={{ color: "#83D9C9", fontSize: "12px", marginTop: "10px" }}>Your existing progress and rewards are safe.</div>
             </div>
-            <button type="button" onClick={() => setPremiumNotice(true)} style={{
-              width: "100%", minHeight: "52px", border: 0, borderRadius: "12px",
-              background: "linear-gradient(100deg, #E7C36E, #F2D99B)", color: "#172631",
-              fontSize: "15px", fontWeight: 800, cursor: "pointer",
-            }}>
-              Unlock Premium
-            </button>
-            {premiumNotice && (
-              <div ref={premiumPlansRef}>
-                <PremiumCheckout
-                  onClose={() => setPremiumNotice(false)}
-                  onSuccess={() => {
-                    // The completion API has already verified Pi's transaction
-                    // and persisted the subscription. Remove the paywall and
-                    // resume this exact scenario without a browser refresh.
-                    setPremiumNotice(false);
-                    setPremiumRequired(false);
-                    void startOrResume();
-                  }}
-                />
-              </div>
-            )}
             <button type="button" onClick={onReturnToLab} style={{
               width: "100%", minHeight: "48px", marginTop: "12px",
               border: "1px solid rgba(157,190,202,.35)", borderRadius: "12px",
