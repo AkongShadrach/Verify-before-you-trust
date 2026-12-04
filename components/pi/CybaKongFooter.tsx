@@ -6,6 +6,11 @@ export default function CybaKongFooter() {
       <span className="cybakong-brand-tagline">Stop. Verify. Stay Safe.</span>
       <small>© 2026 Verify Before You Trust Ltd. All rights reserved.</small>
       <style>{`
+        .cybakong-workspace-root{
+          min-height:100vh;
+          background:#071521;
+          color:#E8F1F5;
+        }
         .cybakong-brand-footer{
           width:100%;
           box-sizing:border-box;
