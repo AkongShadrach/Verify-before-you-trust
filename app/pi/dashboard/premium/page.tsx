@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import CyberTrustNavigation from "@/components/pi/CyberTrustNavigation";
 import CyberTrustLoading from "@/components/pi/CyberTrustLoading";
+import { CybaKongFooterContent } from "@/components/pi/CybaKongFooter";
 import { ArrowLeft, Crown, CreditCard, CalendarDays, ShieldCheck, Clock3, RefreshCw } from "lucide-react";
 
 type Subscription = { id: string; planKey: string; planLabel: string; status: string; startsAt: string | null; expiresAt: string | null; createdAt: string };
@@ -76,7 +77,8 @@ export default function PremiumManagementPage() {
         <header className="ct-dashboard-topbar ct-settings-topbar">
           <div><Link href="/pi/dashboard/settings" aria-label="Back to settings"><ArrowLeft size={20} /></Link><strong>Premium management</strong></div>
         </header>
-        <div className="ct-dashboard-content ct-settings-content">
+        <div className="ct-dashboard-content">
+          <div className="ct-settings-content" style={{ position: "relative", isolation: "isolate", width: "100%", maxWidth: "1160px", margin: "0 auto", padding: "clamp(22px,4.5vw,52px)", border: "1px solid rgba(83,198,189,.27)", borderRadius: "24px", background: "radial-gradient(ellipse at 88% 0%,rgba(66,174,180,.16),transparent 34rem),linear-gradient(155deg,#102f40 0%,#0b2534 52%,#091e2b 100%)", boxShadow: "0 22px 55px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.055)" }}>
           <div className="ct-settings-intro">
             <span className="ct-eyebrow">MEMBERSHIP & BILLING</span>
             <h1>CybaKong Premium</h1>
@@ -145,10 +147,13 @@ export default function PremiumManagementPage() {
             </section>
             <div className="ct-premium-refresh"><span><Clock3 size={15}/> Account details are loaded securely from your CybaKong account.</span><button type="button" onClick={() => void load(true)} disabled={refreshing}><RefreshCw size={15}/>{refreshing ? "Refreshing…" : "Refresh"}</button></div>
           </>}
-          <footer className="ct-dashboard-footer"><span>CybaKong</span><span>Built by Verify Before You Trust Ltd.</span><span>Stop. Verify. Stay Safe.</span></footer>
+          <div className="ct-premium-footer-divider" aria-hidden="true" />
+          <CybaKongFooterContent />
+          </div>
         </div>
       </section>
       <style jsx>{`
+        .ct-premium-footer-divider{width:100%;height:1px;margin:28px 0 0;background:rgba(207,225,239,.2);box-shadow:0 1px 0 rgba(255,255,255,.025)}.ct-settings-content .cybakong-brand-footer-content{margin:14px 0 0}
         .ct-premium-hero{margin:22px 0;padding:24px;border:1px solid rgba(245,213,139,.42);border-radius:18px;background:linear-gradient(145deg,#172f42,#10232f);color:#eff8fb;box-shadow:0 16px 40px rgba(0,0,0,.18)}
         .ct-premium-hero-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;gap:12px}
         .ct-premium-crown{width:48px;height:48px;display:grid;place-items:center;border-radius:14px;background:rgba(245,213,139,.14);color:#f5d58b}
