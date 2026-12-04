@@ -4,7 +4,6 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { AlertCircle, ArrowLeft, Award, CheckCircle2, ChevronRight, ClipboardCheck, Loader2, ShieldCheck } from "lucide-react";
 import CyberTrustNavigation from "@/components/pi/CyberTrustNavigation";
-import PremiumCheckout from "@/components/pi/PremiumCheckout";
 import "../academy/academy-v2.css";
 
 type Mode = "full" | "module" | "domain";
@@ -235,13 +234,7 @@ export default function CyberTrustAssessmentPage() {
                       <span className="ct-eyebrow">CYBAKONG PREMIUM</span>
                       <h3>Unlock unlimited assessments.</h3>
                       <p>You have used your two free assessment attempts. Upgrade to Premium to continue, with your saved learning progress and assessment history preserved.</p>
-                      <PremiumCheckout
-                        onClose={() => setPremiumRequired(false)}
-                        onSuccess={() => {
-                          setPremiumRequired(false);
-                          void startAssessment();
-                        }}
-                      />
+                      <p>The Premium upgrade experience is being updated. Your free assessment allowance and saved assessment history remain unchanged.</p>
                     </div>
                   )}
                 </>
