@@ -71,44 +71,13 @@ $function$;
 revoke all on function public.consume_cybakong_public_tool_usage(uuid,text,integer,timestamptz) from public,anon,authenticated;
 grant execute on function public.consume_cybakong_public_tool_usage(uuid,text,integer,timestamptz) to service_role;
 
--- Reserve assessment question slots across every mode. A learner gets ten
--- question slots in total, not ten per full/module/domain mode.
-drop index if exists public.cybakong_public_one_free_full_assessment_per_user;
-
-create or replace function public.enforce_cybakong_public_assessment_question_allowance()
-returns trigger
-language plpgsql
-security definer
-set search_path = ''
-as $function$
-declare
-  v_used integer;
-begin
-  perform pg_catalog.pg_advisory_xact_lock(
-    pg_catalog.hashtextextended(new.user_id::text || ':public-assessment-questions', 0)
-  );
-
-  if public.cybakong_public_user_has_premium(new.user_id, now()) then
-    return new;
-  end if;
-
-  select coalesce(sum(question_count),0)::integer into v_used
-    from public.cybakong_public_assessment_attempts
-   where user_id = new.user_id;
-
-  if v_used + new.question_count > 10 then
-    raise exception 'Public Learning Assessment free question allowance exhausted'
-      using errcode = 'P0001';
-  end if;
-
-  return new;
-end;
-$function$;
-
+-- A free learner may complete one 10-question assessment in any mode.
+-- Starting an attempt does not consume the allowance; submission claims it.
 drop trigger if exists cybakong_public_assessment_question_allowance
   on public.cybakong_public_assessment_attempts;
-create trigger cybakong_public_assessment_question_allowance
-before insert on public.cybakong_public_assessment_attempts
-for each row execute function public.enforce_cybakong_public_assessment_question_allowance();
+drop function if exists public.enforce_cybakong_public_assessment_question_allowance();
+drop index if exists public.cybakong_public_one_free_full_assessment_per_user;
+create unique index if not exists cybakong_public_one_free_assessment_per_user
+  on public.cybakong_public_assessment_attempts(user_id)
+  where free_slot_claimed = true;
 
-revoke all on function public.enforce_cybakong_public_assessment_question_allowance() from public,anon,authenticated;
