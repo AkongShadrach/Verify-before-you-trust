@@ -8,7 +8,7 @@ import { CybaKongFooterContent } from "@/components/pi/CybaKongFooter";
 import { useRouter } from "next/navigation";
 import { Activity, Award, FlaskConical, Gamepad2, GraduationCap, ShieldCheck, Trophy, UserRound, LayoutDashboard, Settings, Zap } from "lucide-react";
 
-type PiUser = { uid: string; username: string };
+type PiUser = { uid: string; username: string; displayName?: string };
 type PiProgress = { total_xp: number; current_level: number; lessons_started: number; lessons_completed: number; challenges_attempted: number; challenges_completed: number; simulations_started: number; simulations_completed: number; adventure_episodes_completed: number };
 type Achievement = { earned_at: string; achievement: { id: string; title: string; description: string; category: string; rarity: "common" | "rare" | "epic" | "legendary"; icon: string; xp_reward: number } | null };
 
@@ -66,20 +66,41 @@ export default function CyberTrustDashboardPage() {
           hostname.endsWith(".vercel.app") ||
           Boolean(configuredPublicHost && hostname === configuredPublicHost)
         );
+        let dashboardUser: PiUser = data.user;
         if (isPublicHost) {
-          const progressResponse = await fetch("/api/cybakong/progress", {
-            method: "GET", cache: "no-store", credentials: "same-origin",
-          });
-          const unifiedData = await progressResponse.json().catch(() => ({}));
+          // The public account's canonical profile owns the editable display
+          // name. The compatibility Pi session only carries the username,
+          // which must not be shown as the member's greeting/identity label.
+          const [progressResponse, profileResponse] = await Promise.all([
+            fetch("/api/cybakong/progress", {
+              method: "GET", cache: "no-store", credentials: "same-origin",
+            }),
+            fetch("/api/cybakong/session", {
+              method: "GET", cache: "no-store", credentials: "same-origin",
+            }),
+          ]);
+          const [unifiedData, profileData] = await Promise.all([
+            progressResponse.json().catch(() => ({})),
+            profileResponse.json().catch(() => ({})),
+          ]);
           if (!progressResponse.ok || !unifiedData.progress) {
             if (active) setLoadError(unifiedData.error || "Your learning progress could not be loaded. Please try again.");
             return;
           }
+          if (!profileResponse.ok || !profileData.authenticated || !profileData.user) {
+            if (active) setLoadError(profileData.error || "Your account identity could not be loaded. Please try again.");
+            return;
+          }
           learnerProgress = { ...learnerProgress, ...unifiedData.progress };
+          dashboardUser = {
+            ...data.user,
+            ...profileData.user,
+            displayName: profileData.user.displayName || profileData.profile?.displayName || profileData.user.username,
+          };
         }
 
         if (active) {
-          setUser(data.user);
+          setUser(dashboardUser);
           setProgress(learnerProgress);
           setAchievements(Array.isArray(data.achievements) ? data.achievements : []);
         }
@@ -155,7 +176,7 @@ export default function CyberTrustDashboardPage() {
             <div className="ct-overview-hero-grid">
               <div className="ct-overview-intro">
                 <span className="ct-overview-eyebrow"><span /> CYBAKONG COMMAND CENTRE</span>
-                <h1>Good to have you back,<br /><span>{user.username}</span></h1>
+                <h1>Good to have you back,<br /><span>{user.displayName || user.username}</span></h1>
                 <p>Your cybersecurity workspace. Monitor your development, strengthen your security posture and continue building practical skills for a safer digital life.</p>
                 <div className="ct-overview-actions">
                   <Link href="/pi/dashboard/security/progress" className="ct-overview-primary"><Activity size={17} /> View performance report <span aria-hidden="true">→</span></Link>
@@ -164,7 +185,7 @@ export default function CyberTrustDashboardPage() {
               </div>
               <aside className="ct-overview-identity" aria-label={isPublicHost ? "Email account" : "Pi Network account"}>
                 <div className="ct-overview-identity-head"><span className="ct-overview-identity-icon"><ShieldCheck size={25} /></span><span className="ct-overview-status"><i /> ACCOUNT VERIFIED</span></div>
-                <span className="ct-overview-label">{isPublicHost ? "EMAIL ACCOUNT" : "PI NETWORK IDENTITY"}</span><strong>{user.username}</strong>
+                <span className="ct-overview-label">{isPublicHost ? "EMAIL ACCOUNT" : "PI NETWORK IDENTITY"}</span><strong>{user.displayName || user.username}</strong>
                 <span className="ct-overview-identity-foot">Connected account</span>
                 <Link href="/pi/dashboard/profile">View account profile <span aria-hidden="true">↗</span></Link>
               </aside>
