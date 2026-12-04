@@ -150,6 +150,7 @@ export default function CyberTrustDashboardPage() {
           <div className="ct-overview-breadcrumb"><span className="ct-breadcrumb-muted">Workspace</span><span className="ct-breadcrumb-divider">/</span><strong>Command Centre</strong></div>
         </header>
         <div className="ct-dashboard-content ct-overview-content">
+          <div className="ct-overview-shell">
           <section className="ct-overview-hero">
             <div className="ct-overview-hero-grid">
               <div className="ct-overview-intro">
@@ -225,11 +226,28 @@ export default function CyberTrustDashboardPage() {
             <div className="ct-overview-panel ct-overview-security-note">
               <span className="ct-overview-eyebrow">SECURITY PRINCIPLE</span><span className="ct-overview-note-icon"><ShieldCheck size={24} /></span>
               <h2>Verify before you trust.</h2><p>Never share your Pi wallet passphrase or private keys. No legitimate support agent, website or CybaKong activity needs them.</p>
-              <CybaKongFooterContent />
             </div>
           </section>
+          <CybaKongFooterContent />
+          </div>
         </div>
       </section>
+      <style jsx>{`
+        .ct-overview-shell{
+          position:relative;isolation:isolate;max-width:1160px;margin:0 auto;
+          padding:clamp(22px,4.5vw,52px);
+          border:1px solid rgba(83,198,189,.27);border-radius:24px;
+          background:radial-gradient(ellipse at 88% 0%,rgba(66,174,180,.16),transparent 34rem),linear-gradient(155deg,#102f40 0%,#0b2534 52%,#091e2b 100%);
+          box-shadow:0 22px 55px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.055);
+        }
+        .ct-overview-shell .cybakong-brand-footer-content{
+          margin:36px 0 0;padding:24px 0 2px;border-top:1px solid rgba(207,225,239,.13);
+        }
+        @media(max-width:680px){
+          .ct-overview-shell{padding:24px 18px!important;border-radius:20px!important}
+          .ct-overview-shell .cybakong-brand-footer-content{margin-top:32px;padding-top:22px}
+        }
+      `}</style>
     </main>
   );
 }
