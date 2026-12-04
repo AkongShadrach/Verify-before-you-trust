@@ -29,12 +29,51 @@ export async function GET() {
   if (!user) return json({ error: "Sign in to access your learning progress." }, 401);
   try {
     const client = admin();
-    const { data, error } = await client.from(TABLE)
-      .select("lesson_id,module_slug,status,started_at,completed_at,updated_at")
-      .eq("user_id", user.id)
-      .order("updated_at", { ascending: false });
-    if (error) throw error;
-    return json({ lessons: data ?? [] });
+    const [lessonsResult, progressResult, legacyProgressResult] = await Promise.all([
+      client.from(TABLE)
+        .select("lesson_id,module_slug,status,started_at,completed_at,updated_at")
+        .eq("user_id", user.id)
+        .order("updated_at", { ascending: false }),
+      client.from("cybakong_public_progress")
+        .select("total_xp,current_level")
+        .eq("user_id", user.id)
+        .maybeSingle(),
+      client.from("cybertrust_pi_progress")
+        .select("total_xp,current_level")
+        .eq("pi_uid", "public:" + user.id)
+        .maybeSingle(),
+    ]);
+    if (lessonsResult.error || progressResult.error || legacyProgressResult.error) {
+      throw lessonsResult.error ?? progressResult.error ?? legacyProgressResult.error;
+    }
+
+    const lessons = lessonsResult.data ?? [];
+    const moduleProgress = ACADEMY_MODULES.flatMap((module) => {
+      const aliases = [module.slug, ...module.legacySlugs];
+      const moduleLessons = lessons.filter((row) => aliases.includes(row.module_slug));
+      const complete = module.lessons.length === 6 &&
+        module.lessons.every((lesson) => moduleLessons.some((row) =>
+          row.lesson_id === lesson.id && row.status === "completed"
+        ));
+      if (!complete) return [];
+      const completedAt = moduleLessons
+        .filter((row) => row.status === "completed" && row.completed_at)
+        .map((row) => row.completed_at as string)
+        .sort()
+        .at(-1) ?? null;
+      return [{ module_slug: module.slug, completed_at: completedAt, xp_awarded: 25 }];
+    });
+
+    return json({
+      lessons,
+      moduleProgress,
+      progress: {
+        lessons_started: lessons.length,
+        lessons_completed: lessons.filter((row) => row.status === "completed").length,
+        total_xp: (progressResult.data?.total_xp ?? 0) + (legacyProgressResult.data?.total_xp ?? 0),
+        current_level: Math.max(progressResult.data?.current_level ?? 1, legacyProgressResult.data?.current_level ?? 1),
+      },
+    });
   } catch (cause) {
     console.error("[CybaKong public Academy] Progress read failed:", cause);
     return json({ error: "Your Academy progress is temporarily unavailable." }, 503);
