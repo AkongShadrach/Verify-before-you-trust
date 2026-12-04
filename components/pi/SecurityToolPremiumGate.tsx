@@ -20,7 +20,6 @@ export function useSecurityToolPremiumGate() {
 
 export default function SecurityToolPremiumCard({
   onClose,
-  title = "Unlock unlimited security tool checks.",
   description = "You have used your three free security tool checks for this month. Choose a CybaKong Premium plan to continue using the security tools, while keeping your saved progress and history.",
 }: {
   cardRef: React.RefObject<HTMLElement | null>;
@@ -29,11 +28,17 @@ export default function SecurityToolPremiumCard({
   title?: string;
   description?: string;
 }) {
+  const [returnTo, setReturnTo] = useState("/pi/dashboard/tools/message-email-analyzer");
+
+  useEffect(() => {
+    setReturnTo(window.location.pathname + window.location.search);
+  }, []);
+
   return (
     <PublicPremiumGate
       open
       onClose={onClose}
-      returnTo="/pi/dashboard/tools/message-email-analyzer"
+      returnTo={returnTo}
       message={description}
     />
   );
