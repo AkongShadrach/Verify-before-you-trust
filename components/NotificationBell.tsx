@@ -281,7 +281,7 @@ export default function NotificationBell({ placement = "floating", menuVisible =
         .notification-dismiss-layer{position:fixed;inset:0;z-index:80;border:0;background:transparent;cursor:default}
         .notification-popover{position:fixed;top:50%;left:50%;right:auto;transform:translate(-50%,-50%);width:min(52rem,calc(100vw - 2rem));max-height:min(78vh,42rem);display:flex;flex-direction:column;overflow:hidden;border:1px solid rgba(103,217,255,.3);border-radius:1.1rem;background:#071b2a;box-shadow:0 24px 80px rgba(0,0,0,.62);z-index:100;color:#effaff}
         .notification-popover-head{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.9rem 1rem;border-bottom:1px solid rgba(120,190,214,.16);background:#0b2638}
-        .notification-popover-head strong{display:block;font-size:.92rem}.notification-popover-head small{display:block;margin-top:.2rem;color:#8eafbd;font-size:.68rem}
+        .notification-popover-head strong{display:block;font-size:.92rem;color:#effaff!important}.notification-popover-head small{display:block;margin-top:.2rem;color:#8eafbd!important;font-size:.68rem}
         .notification-head-actions{display:flex;gap:.35rem}.notification-head-actions button{display:grid;place-items:center;width:2rem;height:2rem;border:1px solid rgba(117,205,230,.18);border-radius:.6rem;background:rgba(255,255,255,.04);color:#bfeeff;cursor:pointer}
         .notification-action-message{margin:0;padding:.55rem .9rem;background:rgba(255,112,112,.1);color:#ffc3c3;font-size:.7rem;line-height:1.4;border-bottom:1px solid rgba(255,112,112,.2)}
         .notification-list{overflow:auto;padding:.45rem;display:grid;gap:.35rem}
