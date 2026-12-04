@@ -16,11 +16,12 @@ export function CybaKongPageShell({ children }: { children: ReactNode }) {
         .ct-page-shell{
           box-sizing:border-box;
           min-width:0;
-          min-height:calc(100vh - 32px);
-          margin:16px 18px 36px 0;
+          min-height:calc(100vh - 104px);
+          margin:0 18px 0 0;
           overflow:hidden;
           border:1px solid rgba(101,209,197,.24);
-          border-radius:24px;
+          border-top:0;
+          border-radius:0 0 24px 24px;
           background:radial-gradient(ellipse at 100% 0%,rgba(83,198,189,.075),transparent 38%),linear-gradient(145deg,rgba(16,43,57,.96),rgba(8,27,40,.97));
           box-shadow:0 18px 42px rgba(0,0,0,.14),inset 0 1px rgba(255,255,255,.025);
         }
@@ -54,9 +55,9 @@ export function CybaKongPageShell({ children }: { children: ReactNode }) {
         }
         @media(max-width:680px){
           .ct-page-shell{
-            min-height:calc(100vh - 86px);
-            margin:10px 11px 82px;
-            border-radius:20px;
+            min-height:calc(100vh - 144px);
+            margin:0 11px 0;
+            border-radius:0 0 20px 20px;
           }
           .ct-page-shell-footer-divider{
             width:calc(100% - 42px);
