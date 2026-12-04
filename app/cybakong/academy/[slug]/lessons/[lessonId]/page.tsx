@@ -18,7 +18,6 @@ export default function PublicAcademyLessonPage() {
   const [ready, setReady] = useState(false);
   const [completed, setCompleted] = useState(false);
   const [premiumRequired, setPremiumRequired] = useState(false);
-  const [premiumGateOpen, setPremiumGateOpen] = useState(false);
   const [message, setMessage] = useState("");
 
   const startLesson = useCallback(async () => {
@@ -73,7 +72,7 @@ export default function PublicAcademyLessonPage() {
 
   return (
     <main className="cybakong-academy-page">
-      <PublicPremiumGate open={premiumGateOpen} onClose={() => setPremiumGateOpen(false)} returnTo={`/cybakong/academy/${module.slug}/lessons/${lesson.id}`} message={message || "Your free Academy access has been used. Upgrade to continue learning."}/>
+      <PublicPremiumGate open={premiumRequired} onClose={() => setPremiumRequired(false)} returnTo={`/cybakong/academy/${module.slug}/lessons/${lesson.id}`} message={message || "Your free Academy access has been used. Upgrade to continue learning."}/>
       <Link href={`/cybakong/academy/${module.slug}`} className="cybakong-academy-back"><ArrowLeft size={16}/> Back to Module {module.number}</Link>
       <header className="cybakong-academy-heading">
         <div className="eyebrow"><GraduationCap size={15} style={{display:"inline",verticalAlign:"middle"}}/> MODULE {module.number} · LESSON {String(lesson.sequence).padStart(2,"0")}</div>
@@ -81,7 +80,7 @@ export default function PublicAcademyLessonPage() {
         <p>{module.description}</p>
         <div className="cybakong-academy-progress"><span>{lesson.id}</span><span>{content?.estimatedMinutes ?? 10} minute lesson</span><span>{loading ? "Checking progress…" : completed ? "Completed" : "In progress"}</span></div>
       </header>
-      {premiumRequired ? <aside className="cybakong-academy-premium"><strong>Unlock more of the Academy</strong><p>{message}</p><button type="button" onClick={() => setPremiumGateOpen(true)}>View Premium plans</button></aside>
+      {premiumRequired ? null
         : !ready ? <section className="cybakong-academy-premium"><strong>{loading ? "Preparing your lesson…" : "We couldn't open this lesson."}</strong><p>{message || "Your access and saved progress are being checked."}</p>{!loading && <button type="button" onClick={() => void startLesson()}>Try again</button>}</section>
         : content ? <LessonContentRenderer
             content={content}
