@@ -64,11 +64,11 @@ export default async function CybaKongPublicDashboard() {
   return (
     <main className="ct-dashboard-app ct-overview-v2">
       <CyberTrustNavigation />
-      <CybaKongPageShell>
       <section className="ct-main-area">
         <header className="ct-dashboard-topbar">
           <div className="ct-overview-breadcrumb"><span className="ct-breadcrumb-muted">Workspace</span><span className="ct-breadcrumb-divider">/</span><strong>Command Centre</strong></div>
         </header>
+        <CybaKongPageShell>
         <div className="ct-dashboard-content ct-overview-content">
           <section className="ct-overview-hero">
             <div className="ct-overview-hero-grid">
@@ -126,8 +126,8 @@ export default async function CybaKongPublicDashboard() {
             </div>
           </section>
         </div>
+        </CybaKongPageShell>
       </section>
-      </CybaKongPageShell>
     </main>
   );
 }
