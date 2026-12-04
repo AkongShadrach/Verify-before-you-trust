@@ -348,6 +348,11 @@ export default function CyberTrustSettingsPage() {
           {error && <p className="ct-settings-error" role="alert">{error}</p>}
           <div className="ct-settings-footer-divider" aria-hidden="true" />
           <CybaKongFooterContent />
+          <style jsx global>{`
+            .ct-settings-footer-divider{width:100%;height:1px;margin:72px 0 0;background:rgba(207,225,239,.2);box-shadow:0 1px 0 rgba(255,255,255,.025)}
+            .ct-settings-content .cybakong-brand-footer-content{margin:14px 0 0}
+            @media(max-width:680px){.ct-settings-footer-divider{margin-top:64px}}
+          `}</style>
         </div>
       </section>
     </main>
