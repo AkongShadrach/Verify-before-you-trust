@@ -12,21 +12,22 @@ export default function CybaKongFooter() {
           color:#E8F1F5;
         }
         .cybakong-brand-footer{
-          width:min(100% - 40px, 1180px);
+          width:min(calc(100% - 42px), 1180px);
           box-sizing:border-box;
-          margin:0 auto;
-          padding:30px 18px 28px;
+          /* Sit directly against the final content card so its outline continues around the footer. */
+          margin:-1px auto 18px;
+          padding:30px 18px 32px;
           display:flex;
           flex-direction:column;
           align-items:center;
           justify-content:center;
           gap:10px;
-          /* Continuation of the page's final content card, not a separate footer card. */
           background:#0D2736;
           -webkit-backdrop-filter:none;
           backdrop-filter:none;
-          border:0;
-          border-radius:0;
+          border:1px solid rgba(120, 166, 190, .22);
+          border-top:0;
+          border-radius:0 0 18px 18px;
           color:#E8F1F5;
           text-align:center;
           box-shadow:none;
