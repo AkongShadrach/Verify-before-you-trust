@@ -16,23 +16,23 @@ export default function CybaKongFooter() {
           align-items:center;
           justify-content:center;
           gap:10px;
-          background:#071621;
+          background:transparent;
           border:0;
-          color:inherit;
+          color:#E8F1F5;
           text-align:center;
         }
         .cybakong-brand-footer strong{
           display:block;
           margin:0;
-          color:inherit;
+          color:#F4F8FA;
           font-size:1rem;
           line-height:1.4;
           font-weight:850;
         }
         .cybakong-brand-footer span{
           display:block;
-          color:inherit;
-          opacity:.82;
+          color:#C4D4DE;
+          opacity:1;
           font-size:.9rem;
           line-height:1.55;
         }
@@ -43,8 +43,8 @@ export default function CybaKongFooter() {
         .cybakong-brand-footer small{
           display:block;
           margin-top:5px;
-          color:inherit;
-          opacity:.65;
+          color:#9FB4C1;
+          opacity:1;
           font-size:.76rem;
           line-height:1.6;
         }
