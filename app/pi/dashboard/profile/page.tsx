@@ -60,6 +60,7 @@ export default function CyberTrustProfilePage() {
   const router = useRouter();
   const [data, setData] = useState<ProfileData | null>(null);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
 
   const loadProfile = useCallback(async () => {
     try {
@@ -144,8 +145,8 @@ export default function CyberTrustProfilePage() {
         achievements: result.achievements ?? [],
         activity: result.activity ?? [],
       });
-    } catch {
-      router.replace("/");
+    } catch (error) {
+      setLoadError(error instanceof Error ? error.message : "Your CybaKong profile could not be loaded. Please try again.");
     } finally {
       setLoading(false);
     }
@@ -167,8 +168,29 @@ export default function CyberTrustProfilePage() {
     return { lessonRate, xpPerLevel, xpInLevel, xpRemaining: maxLevelReached ? 0 : xpPerLevel - xpInLevel, maxLevelReached };
   }, [data]);
 
-  if (loading || !data || !stats) {
+  if (loading) {
     return <CyberTrustLoading message="Loading your CybaKong profile…" />;
+  }
+
+  if (loadError || !data || !stats) {
+    return (
+      <main className="ct-dashboard-loading" role="alert" aria-live="polite">
+        <div className="ct-loading-mark"><ShieldCheck size={42} aria-hidden="true" /></div>
+        <h1>We couldn't load your profile</h1>
+        <p>{loadError || "Your profile data is temporarily unavailable."}</p>
+        <button
+          type="button"
+          className="pi-signin-button"
+          onClick={() => {
+            setLoadError(null);
+            setLoading(true);
+            void loadProfile();
+          }}
+        >
+          Try again
+        </button>
+      </main>
+    );
   }
 
   const { user, profile, progress, achievements, activity } = data;
