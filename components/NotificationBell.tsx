@@ -120,6 +120,12 @@ export default function NotificationBell({ placement = "floating", menuVisible =
           table: "user_notifications",
           filter: `user_id=eq.${uid}`,
         }, () => { void load(uid); })
+        .on("postgres_changes", {
+          event: "*",
+          schema: "public",
+          table: "cybakong_public_notifications",
+          filter: `user_id=eq.${uid}`,
+        }, () => { void load(uid); })
         .subscribe();
     });
 
