@@ -1696,3 +1696,27 @@
 .ct-topbar-user .ct-avatar{position:relative;display:block;flex:0 0 34px;width:34px;height:34px;min-width:34px;min-height:34px;padding:0;border-radius:50%;overflow:hidden;isolation:isolate}
 .ct-topbar-user .ct-avatar img{position:absolute;inset:0;display:block!important;width:100%!important;height:100%!important;min-width:100%;min-height:100%;max-width:none!important;max-height:none!important;object-fit:cover!important;object-position:center 28%!important;border-radius:50%;clip-path:circle(50% at 50% 50%)}
 .ct-profile-avatar-xl img{object-position:center 24%!important;transform:scale(1.02);transform-origin:center 24%}
+
+
+/* Fast, clean mobile drawer motion: no delayed blur or empty-panel fade. */
+@media(max-width:680px){
+  .ct-shared-sidebar{
+    transition:transform .14s cubic-bezier(.2,.75,.25,1),visibility 0s linear .14s!important;
+    will-change:transform;
+  }
+  .ct-shared-sidebar.is-mobile-open{
+    transition:transform .14s cubic-bezier(.2,.75,.25,1),visibility 0s!important;
+  }
+  .ct-mobile-nav-backdrop{
+    opacity:0!important;
+    pointer-events:none!important;
+    backdrop-filter:none!important;
+    -webkit-backdrop-filter:none!important;
+    transition:opacity .12s ease!important;
+    will-change:opacity;
+  }
+  .ct-mobile-nav-backdrop.is-visible{
+    opacity:1!important;
+    pointer-events:auto!important;
+  }
+}
