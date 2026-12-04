@@ -28,7 +28,7 @@ export async function GET() {
       db.from("cybertrust_pi_progress").select("total_xp,current_level,current_streak,longest_streak,last_activity_at").eq("pi_uid", "public:" + user.id).maybeSingle(),
       db.from("cybakong_public_lesson_progress").select("lesson_id,module_slug,status,started_at,completed_at,updated_at").eq("user_id", user.id).order("updated_at", { ascending: false }),
       db.from("cybakong_public_simulation_attempts").select("id,scenario_id,scenario_category,status,score,xp_awarded,started_at,completed_at,created_at").eq("user_id", user.id).order("created_at", { ascending: false }).limit(100),
-      db.from("cybertrust_pi_simulation_attempts").select("id,scenario_id,scenario_category,status,score,xp_awarded,started_at,completed_at").eq("pi_uid", "public:" + user.id).order("started_at", { ascending: false }).limit(100),
+      db.from("cybertrust_pi_simulation_attempts").select("id,scenario_id,scenario_category,status,xp_awarded,started_at,completed_at").eq("pi_uid", "public:" + user.id).order("started_at", { ascending: false }).limit(100),
       db.from("cybakong_public_clinic_assessments").select("id,assessment_type,domain_title,overall_score,risk_level,completed_at").eq("user_id", user.id).order("completed_at", { ascending: false }).limit(30),
       db.from("cybakong_public_xp_events").select("id,source_type,source_id,xp_delta,metadata,created_at").eq("user_id", user.id).order("created_at", { ascending: false }).limit(12),
       db.from("cybakong_public_achievements").select("achievement_key,earned_at,achievement:cybakong_public_achievement_catalog(achievement_key,title,description,category,icon_key,xp_reward)").eq("user_id", user.id).order("earned_at", { ascending: false }),
