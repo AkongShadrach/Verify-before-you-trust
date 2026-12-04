@@ -115,8 +115,8 @@ export default function CyberTrustNavigation() {
   const links = (items: typeof sections) => items.map(({ label, href, Icon }) => {
     const publicHref = isPublicHost
       ? label === "Command Centre" ? "/cybakong/dashboard"
-        : label === "My Security Clinic" ? "/cybakong/security-clinic"
-        : label === "Simulation Lab" ? "/cybakong/simulations"
+        : label === "My Security Clinic" ? "/pi/dashboard/security"
+        : label === "Simulation Lab" ? "/pi/dashboard/simulations"
         : href
       : href;
     const active = publicHref === "/cybakong/dashboard" || publicHref === "/pi/dashboard"
