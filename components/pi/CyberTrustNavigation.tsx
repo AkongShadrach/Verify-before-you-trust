@@ -4,6 +4,8 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import PiNotificationCenter from "@/components/pi/PiNotificationCenter";
+import NotificationBell from "@/components/NotificationBell";
+import { BackToTop } from "@/components/BackToTopButton";
 import {
   LayoutDashboard, GraduationCap, ShieldCheck, Hospital, FlaskConical, Gamepad2,
   Trophy, ChartNoAxesCombined, Users, UserRound, Settings, Headset, PanelLeftClose,
@@ -133,7 +135,8 @@ export default function CyberTrustNavigation() {
 
   return <>
     <button className="ct-mobile-menu-trigger" type="button" aria-label={mobileOpen ? "Close navigation" : "Open navigation"} aria-controls="cybertrust-primary-navigation" aria-expanded={mobileOpen} onClick={() => setMobileOpen((open) => !open)}><Menu size={22}/></button>
-    {!isPublicHost && <div className="ct-topbar-notifications"><PiNotificationCenter /></div>}
+    {isPublicHost ? <div className="ct-topbar-notifications"><NotificationBell placement="topbar" /></div> : <div className="ct-topbar-notifications"><PiNotificationCenter /></div>}
+    <BackToTop />
     <button className={mobileOpen ? "ct-mobile-nav-backdrop is-visible" : "ct-mobile-nav-backdrop"} aria-label="Close navigation" aria-hidden={!mobileOpen} tabIndex={mobileOpen ? 0 : -1} onClick={() => setMobileOpen(false)}/>
     <aside id="cybertrust-primary-navigation" aria-label="CybaKong navigation" className={["ct-sidebar","ct-shared-sidebar",collapsed ? "is-collapsed" : "",mobileOpen ? "is-mobile-open" : ""].join(" ")}>
       <div className="ct-sidebar-heading">
