@@ -162,13 +162,14 @@ export default function SecurityProgressPage() {
   const load = useCallback(async () => {
     setLoading(true); setError("");
     try {
-      const [personal, business, learning, simulations, adventure, auth] = await Promise.all([
+      const [personal, business, learning, simulations, adventure, auth, publicProgress] = await Promise.all([
         readJson("/api/pi/security/personal-assessment"),
         readJson("/api/pi/security/business-assessment"),
         readJson("/api/pi/learning/lesson-progress"),
         readJson("/api/pi/simulations/attempts?limit=500"),
         readJson("/api/pi/adventure/campaigns"),
         readJson("/api/pi/auth"),
+        readJson("/api/cybakong/progress"),
       ]);
       if (!auth.authenticated || !auth.user) throw new Error("Your CybaKong session has expired. Sign in with Pi again.");
       const lessonRows = Array.isArray(learning.lessons) ? learning.lessons as LessonRow[] : [];
@@ -183,7 +184,7 @@ export default function SecurityProgressPage() {
           campaigns: Number(totals.campaigns ?? 0), episodes: Number(totals.episodes ?? 0),
           completedEpisodes: Number(totals.completedEpisodes ?? 0),
         },
-        profile: auth.progress ?? emptyData.profile,
+        profile: publicProgress.progress ?? auth.progress ?? emptyData.profile,
         achievements: Array.isArray(auth.achievements) ? auth.achievements.length : 0,
       });
     } catch (cause) {
