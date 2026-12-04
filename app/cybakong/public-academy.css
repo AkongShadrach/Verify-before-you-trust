@@ -168,3 +168,32 @@
   min-height:100svh;
   background:#071521!important;
 }
+
+
+/* Dashboard-only warning: keep the data status legible and compact outside the assessment shell. */
+.cybakong-workspace-root .ct-dashboard-data-warning{
+  box-sizing:border-box;
+  display:block;
+  width:calc(100% - 2px);
+  max-width:960px;
+  margin:16px auto 4px;
+  padding:12px 15px;
+  border:1px solid rgba(232,184,91,.34);
+  border-left:3px solid #d9ad62;
+  border-radius:11px;
+  background:rgba(83,62,29,.22);
+  color:#f0d9ad!important;
+  font-size:.84rem;
+  font-weight:600;
+  line-height:1.65;
+  opacity:1!important;
+  visibility:visible!important;
+}
+@media(max-width:680px){
+  .cybakong-workspace-root .ct-dashboard-data-warning{
+    width:calc(100% - 28px);
+    margin:13px auto 2px;
+    padding:11px 12px;
+    font-size:.78rem;
+  }
+}
