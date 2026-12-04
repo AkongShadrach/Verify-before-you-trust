@@ -55,7 +55,8 @@ export default function CyberTrustAssessmentPage() {
   const [mode, setMode] = useState<Mode>("full");
   const [moduleNumber, setModuleNumber] = useState("1");
   const [domain, setDomain] = useState("");
-  const [questionCount, setQuestionCount] = useState("20");
+  const [questionCount, setQuestionCount] = useState("10");
+  const [isPremium, setIsPremium] = useState(false);
   const [attempt, setAttempt] = useState<Attempt | null>(null);
   const [questions, setQuestions] = useState<Question[]>([]);
   const [answers, setAnswers] = useState<Record<string, string>>({});
@@ -74,6 +75,7 @@ export default function CyberTrustAssessmentPage() {
       const data = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(data.error || "Assessment information could not be loaded.");
       setAvailability(data as Availability);
+      setIsPremium(data.entitlement?.isPremium === true);
       if (data.domains?.length && !domain) setDomain(data.domains[0].domain);
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "Assessment information could not be loaded.");
@@ -180,7 +182,14 @@ export default function CyberTrustAssessmentPage() {
   }, [premiumRequired]);
 
   const answeredCount = Object.keys(answers).length;
-  const questionCountOptions = [...new Set([10, 20, 24, 30, 40, 50, 60, 80, 100].filter((count) => count <= eligibleCount).concat(eligibleCount > 0 ? [eligibleCount] : []))].sort((a, b) => a - b);
+  const questionCountOptions = [...new Set([10, 20, 24, 30, 40, 50, 60, 80, 100].filter((count) => count <= eligibleCount).concat(eligibleCount >= 10 ? [eligibleCount] : []))].sort((a, b) => a - b);
+  function selectQuestionCount(count: number) {
+    if (!isPremium && count > 10) {
+      setPremiumRequired(true);
+      return;
+    }
+    setQuestionCount(String(count));
+  }
   const score = attempt?.score_percent ?? null;
 
   function reset() {
@@ -237,7 +246,8 @@ export default function CyberTrustAssessmentPage() {
                   </div>
                   {mode === "module" && <label className="ct-assessment-field">Academy module<select value={moduleNumber} onChange={(event) => setModuleNumber(event.target.value)}>{availability.modules.map((item) => <option key={item.moduleNumber} value={item.moduleNumber}>Module {item.moduleNumber} · {item.count} questions</option>)}</select></label>}
                   {mode === "domain" && <label className="ct-assessment-field">Security domain<select value={domain} onChange={(event) => setDomain(event.target.value)}>{availability.domains.map((item) => <option key={item.domain} value={item.domain}>{item.domain} · {item.count} questions</option>)}</select></label>}
-                  <label className="ct-assessment-field">Number of questions<select value={questionCount} onChange={(event) => setQuestionCount(event.target.value)}>{questionCountOptions.map((count) => <option key={count} value={count}>{count} questions</option>)}</select></label>
+                  <label className="ct-assessment-field">Number of questions<select value={questionCount} onChange={(event) => selectQuestionCount(Number(event.target.value))}>{questionCountOptions.map((count) => <option key={count} value={count}>{count} questions{!isPremium && count > 10 ? " · Premium 🔒" : ""}</option>)}</select>
+                    {!isPremium && <small className="ct-assessment-field-hint">Free access includes one 10-question assessment. Longer assessments require Premium.</small>}</label>
                   <div className="ct-assessment-start-row"><span>{eligibleCount} published questions match your selection</span><button type="button" onClick={startAssessment} disabled={busy || eligibleCount < 10 || Number(questionCount) < 10 || Number(questionCount) > eligibleCount}>{busy ? <Loader2 className="ct-spin" size={17}/> : "Start assessment"} <ChevronRight size={17}/></button></div>
                 </>
               )}
@@ -286,7 +296,7 @@ export default function CyberTrustAssessmentPage() {
       <PublicPremiumGate
         open={premiumRequired}
         returnTo="/cybakong/assessment"
-        message="You have completed your one free assessment of at least 10 questions. Your saved results remain available; further full, module and domain assessments require CybaKong Premium."
+        message="CybaKong Free includes one 10-question assessment. Upgrade to Premium to unlock longer assessments and further full, module and domain attempts."
         onClose={() => setPremiumRequired(false)}
       />
     </main>
