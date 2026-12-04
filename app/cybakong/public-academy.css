@@ -1,25 +1,29 @@
-.cybakong-academy-page{max-width:1180px;margin:0 auto;padding:36px 22px 80px;color:#17212b}
-.cybakong-academy-heading{margin:0 0 24px}
-.cybakong-academy-heading .eyebrow{font-size:.7rem;letter-spacing:.15em;font-weight:900;color:#12618d}
-.cybakong-academy-heading h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;letter-spacing:-.055em;color:#0b3d5c;margin:9px 0}
-.cybakong-academy-heading p{color:#64727d;max-width:760px}
-.cybakong-academy-progress{display:flex;flex-wrap:wrap;gap:18px;padding:17px 20px;border:1px solid #d9e2e8;border-radius:16px;background:#fff;margin:22px 0}
-.cybakong-academy-progress strong{color:#0b3d5c}
-.cybakong-academy-path{margin:28px 0}
-.cybakong-academy-path h2{font-size:1.2rem;color:#0b3d5c;margin-bottom:5px}
-.cybakong-academy-path>p{font-size:.88rem;color:#64727d}
-.cybakong-academy-modules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:15px}
-.cybakong-academy-module{display:block;padding:19px;border:1px solid #d9e2e8;border-radius:17px;background:#fff;transition:transform .18s ease,border-color .18s ease}
-.cybakong-academy-module:hover{transform:translateY(-2px);border-color:#8eafc0}
-.cybakong-academy-module small{font-size:.68rem;color:#12618d;font-weight:900;letter-spacing:.08em}
-.cybakong-academy-module h3{font-size:1rem;color:#0b3d5c;margin:7px 0}
-.cybakong-academy-module p{font-size:.8rem;color:#64727d;line-height:1.55;margin:0}
-.cybakong-academy-module-foot{display:flex;justify-content:space-between;gap:10px;margin-top:13px;font-size:.72rem;color:#64727d}
-.cybakong-academy-back{display:inline-flex;align-items:center;gap:8px;color:#12618d;font-weight:800;font-size:.85rem;margin-bottom:20px}
-.cybakong-academy-lesson-list{display:grid;gap:10px;margin-top:20px}
-.cybakong-academy-lesson{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;background:#fff;border:1px solid #d9e2e8;border-radius:14px}
-.cybakong-academy-lesson strong{display:block;font-size:.88rem;color:#0b3d5c}
-.cybakong-academy-lesson small{color:#64727d;font-size:.72rem}
-.cybakong-academy-lesson .status{font-size:.68rem;font-weight:850;color:#12618d;background:#edf5f8;padding:5px 9px;border-radius:99px;white-space:nowrap}
-.cybakong-academy-premium{margin-top:22px;padding:19px;border:1px solid #ead39a;border-radius:16px;background:#fff8e6;color:#684d00}
+/* Public CybaKong learning pages — aligned with the authenticated Pi/CyberTrust workspace palette. */
+.cybakong-academy-page{width:100%;max-width:none;min-height:100vh;margin:0;padding:36px clamp(17px,4vw,58px) 80px;background:#071521;color:#eaf2f8}
+.cybakong-academy-page>*{max-width:1180px;margin-left:auto;margin-right:auto}
+.cybakong-academy-heading{margin:0 auto 24px}
+.cybakong-academy-heading .eyebrow{font-size:.7rem;letter-spacing:.15em;font-weight:900;color:#53c6bd}
+.cybakong-academy-heading h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;letter-spacing:-.055em;color:#fff;margin:9px 0}
+.cybakong-academy-heading p{color:#a9bdcb;max-width:760px}
+.cybakong-academy-progress{display:flex;flex-wrap:wrap;gap:18px;padding:17px 20px;border:1px solid rgba(120,166,190,.2);border-radius:14px;background:linear-gradient(145deg,#102a3a,#0b202e);margin:22px auto;color:#eaf2f8}
+.cybakong-academy-progress strong{color:#53c6bd}
+.cybakong-academy-path{margin:28px auto}
+.cybakong-academy-path h2{font-size:1.2rem;color:#fff;margin-bottom:5px}
+.cybakong-academy-path>p{font-size:.88rem;color:#a9bdcb}
+.cybakong-academy-modules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:15px auto 0}
+.cybakong-academy-module{display:block;padding:19px;border:1px solid rgba(120,166,190,.2);border-radius:16px;background:linear-gradient(145deg,#102a3a,#0b202e);color:#eaf2f8;transition:transform .18s ease,border-color .18s ease}
+.cybakong-academy-module:hover{transform:translateY(-2px);border-color:rgba(83,198,189,.45)}
+.cybakong-academy-module small{font-size:.68rem;color:#53c6bd;font-weight:900;letter-spacing:.08em}
+.cybakong-academy-module h3{font-size:1rem;color:#fff;margin:7px 0}
+.cybakong-academy-module p{font-size:.8rem;color:#a9bdcb;line-height:1.55;margin:0}
+.cybakong-academy-module-foot{display:flex;justify-content:space-between;gap:10px;margin-top:13px;font-size:.72rem;color:#8fa5b4}
+.cybakong-academy-back{display:inline-flex;align-items:center;gap:8px;color:#8fd7ce;font-weight:800;font-size:.85rem;margin-bottom:20px}
+.cybakong-academy-lesson-list{display:grid;gap:10px;margin:20px auto 0}
+.cybakong-academy-lesson{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;background:linear-gradient(145deg,#102a3a,#0b202e);border:1px solid rgba(120,166,190,.2);border-radius:14px;color:#eaf2f8}
+.cybakong-academy-lesson strong{display:block;font-size:.88rem;color:#fff}
+.cybakong-academy-lesson small{color:#9fb3c1;font-size:.72rem}
+.cybakong-academy-lesson .status{font-size:.68rem;font-weight:850;color:#8fd7ce;background:rgba(83,198,189,.1);padding:5px 9px;border-radius:99px;white-space:nowrap}
+.cybakong-academy-premium{margin:22px auto 0;padding:19px;border:1px solid rgba(83,198,189,.25);border-radius:16px;background:linear-gradient(145deg,#102a3a,#0b202e);color:#eaf2f8}
+.cybakong-academy-premium strong{color:#8fd7ce}
+.cybakong-academy-premium p{color:#a9bdcb}
 @media(max-width:680px){.cybakong-academy-page{padding:25px 15px 55px}.cybakong-academy-modules{grid-template-columns:1fr}.cybakong-academy-lesson{padding:13px;align-items:flex-start}}
