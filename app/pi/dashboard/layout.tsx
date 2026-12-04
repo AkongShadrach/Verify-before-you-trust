@@ -11,9 +11,9 @@ export const revalidate = 0;
 
 export default function PiDashboardLayout({ children }: { children: React.ReactNode }) {
   return (
-    <>
+    <div className="cybakong-workspace-root">
       <PiSdkLoader />
       <PiWorkspaceAuth>{children}<CybaKongFooter /></PiWorkspaceAuth>
-    </>
+    </div>
   );
 }
