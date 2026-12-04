@@ -110,7 +110,7 @@ export default async function CybaKongPublicDashboard() {
             </div>
           </section>
 
-          {dataError && <p className="ct-assessment-alert" role="status">Some learning information could not be loaded. Your account remains accessible; refresh to try again.</p>}
+          {dataError && <p className="ct-dashboard-data-warning" role="status">Some learning information could not be loaded. Your account remains accessible; refresh to try again.</p>}
 
           <section className="ct-overview-performance" aria-labelledby="public-overview-performance">
             <div className="ct-overview-section-head"><div><span className="ct-overview-eyebrow">YOUR DEVELOPMENT</span><h2 id="public-overview-performance">Performance at a glance</h2><p>A summary of your recorded learning and practical activity.</p></div></div>
