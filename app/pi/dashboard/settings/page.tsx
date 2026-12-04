@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import CyberTrustNavigation from "@/components/pi/CyberTrustNavigation";
+import { CybaKongFooterContent } from "@/components/pi/CybaKongFooter";
 import CyberTrustLoading from "@/components/pi/CyberTrustLoading";
 import { useRouter } from "next/navigation";
 import { CYBERTRUST_COUNTRIES } from "@/lib/cybertrust/countries";
@@ -345,7 +346,8 @@ export default function CyberTrustSettingsPage() {
             )}
           </section>
           {error && <p className="ct-settings-error" role="alert">{error}</p>}
-          <footer className="ct-dashboard-footer"><span>CybaKong</span><span>Built by Verify Before You Trust Ltd.</span><span>Stop. Verify. Stay Safe.</span></footer>
+          <div className="ct-settings-footer-divider" aria-hidden="true" />
+          <CybaKongFooterContent />
         </div>
       </section>
     </main>
