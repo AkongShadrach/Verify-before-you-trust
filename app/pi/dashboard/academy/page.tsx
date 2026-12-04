@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { BookOpen, CheckCircle2, ChevronRight, GraduationCap, Search, Sparkles } from "lucide-react";
 import CyberTrustNavigation from "@/components/pi/CyberTrustNavigation";
 import { ACADEMY_MODULES, ACADEMY_PATHS, ACADEMY_CURRICULUM_SUMMARY } from "@/lib/academy";
@@ -17,38 +17,53 @@ export default function CyberTrustAcademyPage() {
   const [query, setQuery] = useState("");
   const [selectedPath, setSelectedPath] = useState("all");
   const previousSelectedPath = useRef("all");
+  const learningRequestId = useRef(0);
+
+  const refreshLearningData = useCallback(async () => {
+    const requestId = ++learningRequestId.current;
+    try {
+      const [authResponse, progressResponse, lessonResponse] = await Promise.all([
+        fetch("/api/pi/auth", { method: "GET", credentials: "same-origin", cache: "no-store" }),
+        fetch("/api/pi/learning/progress", { method: "GET", credentials: "same-origin", cache: "no-store" }),
+        fetch("/api/pi/learning/lesson-progress", { method: "GET", credentials: "same-origin", cache: "no-store" }),
+      ]);
+      const [authData, progressData, lessonData] = await Promise.all([
+        authResponse.json().catch(() => ({})),
+        progressResponse.json().catch(() => ({})),
+        lessonResponse.json().catch(() => ({})),
+      ]);
+      // Ignore older requests if a newer foreground refresh has already started.
+      if (requestId !== learningRequestId.current) return;
+      if (authResponse.ok && authData.authenticated) {
+        setProgress(authData.progress ?? { lessons_started: 0, lessons_completed: 0, total_xp: 0, current_level: 1 });
+      }
+      if (progressResponse.ok && Array.isArray(progressData.lessons)) {
+        setModuleRecords(progressData.lessons as ModuleProgressRecord[]);
+      }
+      if (lessonResponse.ok && Array.isArray(lessonData.lessons)) {
+        setIndividualLessons(lessonData.lessons as IndividualLessonRecord[]);
+      }
+    } catch {
+      // Keep the last successfully loaded snapshot if the service is temporarily unavailable.
+    }
+  }, []);
 
   useEffect(() => {
-    let active = true;
-    async function loadLearningData() {
-      try {
-        const [authResponse, progressResponse, lessonResponse] = await Promise.all([
-          fetch("/api/pi/auth", { method: "GET", credentials: "same-origin", cache: "no-store" }),
-          fetch("/api/pi/learning/progress", { method: "GET", credentials: "same-origin", cache: "no-store" }),
-          fetch("/api/pi/learning/lesson-progress", { method: "GET", credentials: "same-origin", cache: "no-store" }),
-        ]);
-        const [authData, progressData, lessonData] = await Promise.all([
-          authResponse.json().catch(() => ({})),
-          progressResponse.json().catch(() => ({})),
-          lessonResponse.json().catch(() => ({})),
-        ]);
-        if (!active) return;
-        if (authResponse.ok && authData.authenticated) {
-          setProgress(authData.progress ?? { lessons_started: 0, lessons_completed: 0, total_xp: 0, current_level: 1 });
-        }
-        if (progressResponse.ok && Array.isArray(progressData.lessons)) {
-          setModuleRecords(progressData.lessons as ModuleProgressRecord[]);
-        }
-        if (lessonResponse.ok && Array.isArray(lessonData.lessons)) {
-          setIndividualLessons(lessonData.lessons as IndividualLessonRecord[]);
-        }
-      } catch {
-        // Keep the learning snapshot in its loading state if the service is unavailable.
-      }
-    }
-    void loadLearningData();
-    return () => { active = false; };
-  }, []);
+    const refreshWhenVisible = () => {
+      if (document.visibilityState === "visible") void refreshLearningData();
+    };
+    void refreshLearningData();
+    window.addEventListener("focus", refreshWhenVisible);
+    window.addEventListener("pageshow", refreshWhenVisible);
+    window.addEventListener("popstate", refreshWhenVisible);
+    document.addEventListener("visibilitychange", refreshWhenVisible);
+    return () => {
+      window.removeEventListener("focus", refreshWhenVisible);
+      window.removeEventListener("pageshow", refreshWhenVisible);
+      window.removeEventListener("popstate", refreshWhenVisible);
+      document.removeEventListener("visibilitychange", refreshWhenVisible);
+    };
+  }, [refreshLearningData]);
 
   const completedModules = useMemo(() => {
     const completedSlugs = new Set((moduleRecords ?? [])
