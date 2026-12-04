@@ -56,11 +56,11 @@ export async function GET() {
           row.lesson_id === lesson.id && row.status === "completed"
         ));
       if (!complete) return [];
-      const completedAt = moduleLessons
+      const completionDates = moduleLessons
         .filter((row) => row.status === "completed" && row.completed_at)
         .map((row) => row.completed_at as string)
-        .sort()
-        .at(-1) ?? null;
+        .sort();
+      const completedAt = completionDates[completionDates.length - 1] ?? null;
       return [{ module_slug: module.slug, completed_at: completedAt, xp_awarded: 25 }];
     });
 
