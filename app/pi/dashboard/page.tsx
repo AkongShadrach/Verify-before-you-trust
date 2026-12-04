@@ -228,6 +228,7 @@ export default function CyberTrustDashboardPage() {
               <h2>Verify before you trust.</h2><p>Never share your Pi wallet passphrase or private keys. No legitimate support agent, website or CybaKong activity needs them.</p>
             </div>
           </section>
+          <div className="ct-overview-footer-divider" aria-hidden="true" />
           <CybaKongFooterContent />
           </div>
         </div>
@@ -240,12 +241,18 @@ export default function CyberTrustDashboardPage() {
           background:radial-gradient(ellipse at 88% 0%,rgba(66,174,180,.16),transparent 34rem),linear-gradient(155deg,#102f40 0%,#0b2534 52%,#091e2b 100%);
           box-shadow:0 22px 55px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.055);
         }
+        .ct-overview-footer-divider{
+          width:100%;height:1px;margin:68px 0 0;
+          background:rgba(207,225,239,.2);
+          box-shadow:0 1px 0 rgba(255,255,255,.025);
+        }
         .ct-overview-shell .cybakong-brand-footer-content{
-          margin:36px 0 0;padding:24px 0 2px;border-top:1px solid rgba(207,225,239,.13);
+          margin:24px 0 0;padding:0 0 2px;border:0;
         }
         @media(max-width:680px){
           .ct-overview-shell{padding:24px 18px!important;border-radius:20px!important}
-          .ct-overview-shell .cybakong-brand-footer-content{margin-top:32px;padding-top:22px}
+          .ct-overview-footer-divider{margin-top:58px}
+          .ct-overview-shell .cybakong-brand-footer-content{margin-top:22px;padding-top:0}
         }
       `}</style>
     </main>
