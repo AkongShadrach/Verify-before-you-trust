@@ -74,8 +74,6 @@ export default function CyberTrustAdventurePage() {
         <div><span className="ct-breadcrumb-muted">Workspace</span><span className="ct-breadcrumb-divider">/</span><strong>CybaKong Adventure</strong></div>
         <span className="ct-adventure-topbar-tag"><Gamepad2 size={15}/> CYBAKONG ADVENTURE</span>
       </header>
-      <div className="ct-dashboard-content" style={{ width: "100%", padding: "clamp(16px,3vw,28px)", boxSizing: "border-box" }}>
-      <div className="ct-adventure-glass-shell" style={{ position: "relative", isolation: "isolate", maxWidth: "1160px", margin: "0 auto", padding: "clamp(22px,4.5vw,52px)", border: "1px solid rgba(83,198,189,.27)", borderRadius: "24px", background: "radial-gradient(ellipse at 88% 0%,rgba(66,174,180,.16),transparent 34rem),linear-gradient(155deg,#102f40 0%,#0b2534 52%,#091e2b 100%)", boxShadow: "0 22px 55px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.055)" }}>
       <section className={`${styles.hero} ct-adventure-hero`}><div className={styles.heroInner}>
         <div className={styles.eyebrow}>CYBAKONG ADVENTURE</div>
         <h1>Your Security Adventure</h1>
@@ -135,10 +133,7 @@ export default function CyberTrustAdventurePage() {
           </div>
         </>}
       </section>
-      <div className="ct-adventure-footer-divider" aria-hidden="true" style={{ width: "100%", height: "1px", margin: "72px 0 0", background: "rgba(207,225,239,.2)", boxShadow: "0 1px 0 rgba(255,255,255,.025)" }} />
       <CybaKongFooterContent />
-      </div>
-      </div>
       </main>
     </div>
   );
