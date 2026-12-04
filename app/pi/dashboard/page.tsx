@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import CyberTrustNavigation from "@/components/pi/CyberTrustNavigation";
+import { CybaKongFooterContent } from "@/components/pi/CybaKongFooter";
 import { useRouter } from "next/navigation";
 import { Activity, Award, FlaskConical, Gamepad2, GraduationCap, ShieldCheck, Trophy, UserRound, LayoutDashboard, Settings, Zap } from "lucide-react";
 
@@ -225,6 +226,7 @@ export default function CyberTrustDashboardPage() {
               <span className="ct-overview-eyebrow">SECURITY PRINCIPLE</span><span className="ct-overview-note-icon"><ShieldCheck size={24} /></span>
               <h2>Verify before you trust.</h2><p>Never share your Pi wallet passphrase or private keys. No legitimate support agent, website or CybaKong activity needs them.</p>
               <div className="ct-overview-note-rule" /><span className="ct-overview-note-footer">STOP. VERIFY. STAY SAFE.</span>
+              <CybaKongFooterContent />
             </div>
           </section>
         </div>
