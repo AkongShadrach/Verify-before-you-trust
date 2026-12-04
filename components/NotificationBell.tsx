@@ -273,7 +273,7 @@ export default function NotificationBell({ placement = "floating", menuVisible =
         .security-hub-account-notifications .notification-popover{position:fixed;top:50%;left:50%;right:auto;transform:translate(-50%,-50%);width:min(52rem,calc(100vw - 2rem));max-height:min(78vh,42rem)}
 
         .notification-bell-wrap{position:fixed;top:200px;right:clamp(2.5rem,8vw,4rem);display:flex;align-items:center;margin:0;z-index:95}
-        .notification-bell-wrap.notification-bell-inline{position:relative;top:auto;right:auto;display:flex;align-items:center;margin:0;z-index:110}\n        .notification-bell-wrap.notification-bell-topbar{position:relative;top:auto;right:auto;display:flex;align-items:center;margin:0;z-index:1004}
+        .notification-bell-wrap.notification-bell-inline{position:relative;top:auto;right:auto;display:flex;align-items:center;margin:0;z-index:110}\n        .notification-bell-wrap.notification-bell-topbar{position:fixed!important;top:12px!important;right:12px!important;display:flex;align-items:center;margin:0;z-index:1004}
         .notification-bell-button{position:relative;display:grid;place-items:center;width:2.55rem;height:2.55rem;border:1px solid rgba(103,217,255,.24);border-radius:.8rem;background:rgba(9,42,61,.92);color:#c9f3ff;cursor:pointer}
         .notification-bell-button:hover{border-color:rgba(103,217,255,.6);background:rgba(17,66,89,.96)}
         .notification-badge{position:absolute;top:-.35rem;right:-.35rem;min-width:1.15rem;height:1.15rem;padding:0 .2rem;display:grid;place-items:center;border:2px solid #06131f;border-radius:999px;background:#ff6478;color:white;font-size:.62rem;font-weight:900}
