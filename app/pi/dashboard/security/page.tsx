@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import CyberTrustNavigation from "@/components/pi/CyberTrustNavigation";
+import { CybaKongFooterContent } from "@/components/pi/CybaKongFooter";
 import { useEffect, useState } from "react";
 import { Building2, ChevronRight, UserRound } from "lucide-react";
 
@@ -85,11 +86,8 @@ export default function PiSecurityCentrePage() {
             </div>
           </section>
 
-          <footer className="ct-dashboard-footer">
-            <span>CybaKong</span>
-            <span>Built by Verify Before You Trust Ltd.</span>
-            <span>Stop. Verify. Stay Safe.</span>
-          </footer>
+          <div className="ct-security-clinic-footer-divider" aria-hidden="true" />
+          <CybaKongFooterContent />
           </div>
         </div>
       </section>
@@ -114,8 +112,9 @@ export default function PiSecurityCentrePage() {
         .ct-security-clinic-card-grid>a.ct-security-clinic-card p{display:block!important;max-width:470px!important;margin:0 0 22px!important;color:#c4d7df!important;font-size:.88rem!important;font-weight:400!important;line-height:1.8!important;opacity:1!important}
         .ct-security-clinic-card-action{display:flex!important;align-items:center!important;gap:6px!important;margin-top:auto!important;padding-top:14px!important;border-top:1px solid rgba(207,225,239,.16)!important;color:#91eee1!important;font-size:.8rem!important;font-weight:850!important}
         .ct-security-clinic-card-action svg{color:#91eee1!important}
-        .ct-dashboard-footer{margin-top:34px!important;padding-top:22px!important;border-top:1px solid rgba(207,225,239,.13)!important}
-        @media(max-width:680px){.ct-security-clinic-shell{padding:24px 18px!important;border-radius:20px!important}.ct-security-clinic-hero>p{font-size:.88rem!important}.ct-security-clinic-choices{margin-top:28px!important}.ct-security-clinic-card-grid{grid-template-columns:1fr!important;gap:14px!important}.ct-security-clinic-card-grid>a.ct-security-clinic-card{min-height:210px!important;padding:19px!important}.ct-security-clinic-card-grid>a.ct-security-clinic-card h3{margin-top:17px!important}}
+        .ct-security-clinic-footer-divider{width:100%;height:1px;margin:72px 0 0;background:rgba(207,225,239,.2);box-shadow:0 1px 0 rgba(255,255,255,.025)}
+        .ct-security-clinic-shell .cybakong-brand-footer-content{margin:14px 0 0;padding:0 0 2px}
+        @media(max-width:680px){.ct-security-clinic-shell{padding:24px 18px!important;border-radius:20px!important}.ct-security-clinic-footer-divider{margin-top:64px!important}.ct-security-clinic-shell .cybakong-brand-footer-content{margin-top:14px!important}.ct-security-clinic-hero>p{font-size:.88rem!important}.ct-security-clinic-choices{margin-top:28px!important}.ct-security-clinic-card-grid{grid-template-columns:1fr!important;gap:14px!important}.ct-security-clinic-card-grid>a.ct-security-clinic-card{min-height:210px!important;padding:19px!important}.ct-security-clinic-card-grid>a.ct-security-clinic-card h3{margin-top:17px!important}}
       `}</style>
     </main>
   );
