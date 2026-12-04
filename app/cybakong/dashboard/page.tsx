@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createSupabaseServerClient } from "@/lib/supabase-server";
+import { createClient } from "@supabase/supabase-js";
 import CyberTrustNavigation from "@/components/pi/CyberTrustNavigation";
 import { Activity, Award, BookOpen, FlaskConical, GraduationCap, ShieldCheck, Zap } from "lucide-react";
 
@@ -11,24 +12,53 @@ export default async function CybaKongPublicDashboard() {
   const { data: { user }, error: authError } = await supabase.auth.getUser();
   if (authError || !user) redirect("/login?next=%2Fcybakong%2Fdashboard");
 
-  const [profileResult, progressResult, lessonsResult, simulationsResult, achievementsResult] = await Promise.all([
-    supabase.from("user_profiles").select("username,display_name,avatar_url").eq("id", user.id).maybeSingle(),
-    supabase.from("cybakong_public_progress").select("*").eq("user_id", user.id).maybeSingle(),
-    supabase.from("cybakong_public_lesson_progress").select("lesson_id,module_slug,status,updated_at").eq("user_id", user.id).order("updated_at", { ascending: false }).limit(5),
-    supabase.from("cybakong_public_simulation_attempts").select("id,scenario_id,scenario_category,status,score,created_at").eq("user_id", user.id).order("created_at", { ascending: false }).limit(5),
-    supabase.from("cybakong_public_achievements").select("achievement_key,earned_at,cybakong_public_achievement_catalog(title,description,category,icon_key,xp_reward)").eq("user_id", user.id).order("earned_at", { ascending: false }).limit(4),
+  const databaseUrl = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const serviceKey = process.env.SUPABASE_SECRET_KEY;
+  if (!databaseUrl || !serviceKey) throw new Error("CybaKong progress storage is not configured.");
+  // These learner tables are intentionally server-read: the public dashboard
+  // scopes every service-role query to the authenticated user's own ID.
+  const admin = createClient(databaseUrl, serviceKey, {
+    auth: { autoRefreshToken: false, persistSession: false, detectSessionInUrl: false },
+  });
+  const piUid = "public:" + user.id;
+  const [profileResult, progressResult, legacyProgressResult, lessonsResult, simulationsResult, legacySimulationsResult, achievementsResult] = await Promise.all([
+    admin.from("profiles").select("username,display_name,avatar_url").eq("id", user.id).maybeSingle(),
+    admin.from("cybakong_public_progress").select("total_xp,current_level,lessons_started,lessons_completed,simulations_started,simulations_completed").eq("user_id", user.id).maybeSingle(),
+    admin.from("cybertrust_pi_progress").select("total_xp,current_level").eq("pi_uid", piUid).maybeSingle(),
+    admin.from("cybakong_public_lesson_progress").select("lesson_id,module_slug,status,updated_at").eq("user_id", user.id).order("updated_at", { ascending: false }),
+    admin.from("cybakong_public_simulation_attempts").select("id,scenario_id,scenario_category,status,score,created_at,started_at").eq("user_id", user.id).order("created_at", { ascending: false }).limit(100),
+    admin.from("cybertrust_pi_simulation_attempts").select("id,scenario_id,scenario_category,status,score,started_at,completed_at").eq("pi_uid", piUid).order("started_at", { ascending: false }).limit(100),
+    admin.from("cybakong_public_achievements").select("achievement_key,earned_at,cybakong_public_achievement_catalog(title,description,category,icon_key,xp_reward)").eq("user_id", user.id).order("earned_at", { ascending: false }).limit(4),
   ]);
 
   const profile = profileResult.data;
-  const progress = progressResult.data;
+  const publicProgress = progressResult.data;
+  const legacyProgress = legacyProgressResult.data;
   const lessons = lessonsResult.data ?? [];
-  const simulations = simulationsResult.data ?? [];
+  const lessonStartedCount = lessons.length;
+  const lessonCompletedCount = lessons.filter((item) => item.status === "completed").length;
+  const simulationRows = [
+    ...(simulationsResult.data ?? []).map((item) => ({ ...item, activity_at: item.created_at || item.started_at })),
+    ...(legacySimulationsResult.data ?? []).map((item) => ({ ...item, created_at: item.started_at, activity_at: item.started_at })),
+  ].filter((item) => item.scenario_category !== "cybertrust_adventure");
+  const uniqueScenarios = new Map<string, (typeof simulationRows)[number]>();
+  for (const item of simulationRows) {
+    const previous = uniqueScenarios.get(item.scenario_id);
+    if (!previous || new Date(item.activity_at || 0).getTime() > new Date(previous.activity_at || 0).getTime()) {
+      uniqueScenarios.set(item.scenario_id, item);
+    }
+  }
+  const simulations = [...uniqueScenarios.values()].sort((a, b) =>
+    new Date(b.activity_at || 0).getTime() - new Date(a.activity_at || 0).getTime()
+  ).slice(0, 5);
+  const simulationsStartedCount = uniqueScenarios.size;
+  const simulationsCompletedCount = new Set(simulationRows.filter((item) => item.status === "completed").map((item) => item.scenario_id)).size;
   const achievements = achievementsResult.data ?? [];
   const displayName = profile?.display_name || profile?.username || user.email?.split("@")[0] || "Learner";
   const firstName = displayName.trim().split(/\\s+/)[0];
-  const xp = progress?.total_xp ?? 0;
-  const level = progress?.current_level ?? 1;
-  const dataError = [profileResult, progressResult, lessonsResult, simulationsResult, achievementsResult].some((result) => result.error);
+  const xp = (publicProgress?.total_xp ?? 0) + (legacyProgress?.total_xp ?? 0);
+  const level = Math.max(publicProgress?.current_level ?? 1, legacyProgress?.current_level ?? 1);
+  const dataError = [profileResult, progressResult, legacyProgressResult, lessonsResult, simulationsResult, legacySimulationsResult, achievementsResult].some((result) => result.error);
 
   return (
     <main className="ct-dashboard-app ct-overview-v2">
@@ -67,8 +97,8 @@ export default async function CybaKongPublicDashboard() {
             <div className="ct-overview-section-head"><div><span className="ct-overview-eyebrow">YOUR DEVELOPMENT</span><h2 id="public-overview-performance">Performance at a glance</h2><p>A summary of your recorded learning and practical activity.</p></div></div>
             <div className="ct-overview-metrics">
               <article className="ct-overview-xp-card"><div className="ct-overview-metric-top"><span className="ct-overview-metric-icon"><Zap size={19} /></span><span className="ct-overview-metric-tag">EXPERIENCE</span></div><span className="ct-overview-metric-label">Total experience points</span><strong>{xp.toLocaleString()} <small>XP</small></strong><div className="ct-overview-level-line"><span>Current level</span><b>{level}</b></div></article>
-              <article className="ct-overview-metric-card tone-teal"><div className="ct-overview-metric-top"><span className="ct-overview-metric-icon"><GraduationCap size={19}/></span></div><span className="ct-overview-metric-label">Lessons completed</span><strong>{(progress?.lessons_completed ?? 0).toLocaleString()}</strong><span className="ct-overview-metric-detail">{progress?.lessons_started ?? 0} started</span></article>
-              <article className="ct-overview-metric-card tone-blue"><div className="ct-overview-metric-top"><span className="ct-overview-metric-icon"><FlaskConical size={19}/></span></div><span className="ct-overview-metric-label">Simulations completed</span><strong>{(progress?.simulations_completed ?? 0).toLocaleString()}</strong><span className="ct-overview-metric-detail">{progress?.simulations_started ?? 0} attempts started</span></article>
+              <article className="ct-overview-metric-card tone-teal"><div className="ct-overview-metric-top"><span className="ct-overview-metric-icon"><GraduationCap size={19}/></span></div><span className="ct-overview-metric-label">Lessons completed</span><strong>{lessonCompletedCount.toLocaleString()}</strong><span className="ct-overview-metric-detail">{lessonStartedCount} started</span></article>
+              <article className="ct-overview-metric-card tone-blue"><div className="ct-overview-metric-top"><span className="ct-overview-metric-icon"><FlaskConical size={19}/></span></div><span className="ct-overview-metric-label">Simulations completed</span><strong>{simulationsCompletedCount.toLocaleString()}</strong><span className="ct-overview-metric-detail">{simulationsStartedCount} attempts started</span></article>
             </div>
           </section>
 
