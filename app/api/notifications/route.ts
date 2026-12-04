@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { headers } from "next/headers";
 import { createSupabaseServerClient } from "@/lib/supabase-server";
 import { createSupabaseAdminClient } from "@/lib/supabase-admin";
 
@@ -17,22 +18,40 @@ export async function GET() {
 
     const admin = createSupabaseAdminClient() as any;
     const userId = authData.user.id;
-    const [current, legacy] = await Promise.all([
-      admin.from("cybakong_public_notifications")
-        .select("id,type,title,body,data,read_at,created_at")
-        .eq("user_id", userId).order("created_at", { ascending: false }).limit(40),
-      admin.from("user_notifications")
-        .select("id,type,title,body,data,read_at,created_at")
-        .eq("user_id", userId).order("created_at", { ascending: false }).limit(40),
-    ]);
+    const requestHeaders = await headers();
+    const hostname = (requestHeaders.get("host") ?? "").split(":")[0].toLowerCase();
+    const configuredPublicHost = process.env.CYBAKONG_PUBLIC_HOST?.trim().toLowerCase();
+    const isPiHost =
+      hostname === "verify-before-you-trust-pi.vercel.app" ||
+      hostname === "pi.verifybeforeyoutrust.com";
+    const isPublicCybaKongHost =
+      !isPiHost &&
+      (hostname.endsWith(".vercel.app") ||
+        (Boolean(configuredPublicHost) && hostname === configuredPublicHost));
 
+    const current = await admin.from("cybakong_public_notifications")
+      .select("id,type,title,body,data,read_at,created_at")
+      .eq("user_id", userId).order("created_at", { ascending: false }).limit(40);
     if (current.error) throw new Error(current.error.message);
-    if (legacy.error) throw new Error(legacy.error.message);
 
-    const notifications = [
-      ...(current.data ?? []).map((item: any) => ({ ...item, source: "public" })),
-      ...(legacy.data ?? []).map((item: any) => ({ ...item, source: "legacy" })),
-    ].sort((a: any, b: any) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime()).slice(0, 40);
+    // The public CybaKong app uses its own event-driven notification centre.
+    // Do not mix in historical Verify Before You Trust notification records.
+    let notifications = (current.data ?? []).map((item: any) => ({ ...item, source: "public" }));
+
+    if (!isPublicCybaKongHost) {
+      const legacy = await admin.from("user_notifications")
+        .select("id,type,title,body,data,read_at,created_at")
+        .eq("user_id", userId).order("created_at", { ascending: false }).limit(40);
+      if (legacy.error) throw new Error(legacy.error.message);
+      notifications = [
+        ...notifications,
+        ...(legacy.data ?? []).map((item: any) => ({ ...item, source: "legacy" })),
+      ];
+    }
+
+    notifications = notifications
+      .sort((a: any, b: any) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime())
+      .slice(0, 40);
 
     return NextResponse.json({
       notifications,
