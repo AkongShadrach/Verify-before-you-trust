@@ -14655,8 +14655,9 @@ html body .security-command-nav .security-command-nav-utility-row .security-hub-
 .ct-sim-safety-note p{margin:0;font-size:.82rem;line-height:1.65}
 .ct-sim-safety-note strong{color:#e7f7f5}
 @media(max-width:700px){
-  .ct-sim-centre-hero{grid-template-columns:1fr;gap:20px;padding:23px 20px;border-radius:19px}
-  .ct-sim-hero-stat{min-height:auto;align-items:flex-start;padding:15px 17px;text-align:left}
+  .ct-sim-centre-hero{grid-template-columns:1fr;gap:20px;padding:23px 0 0;border-radius:19px}
+  .ct-sim-centre-hero>div:first-child{padding:0 24px}
+  .ct-sim-hero-stat{min-height:auto;align-items:flex-start;padding:15px 17px;margin-bottom:-1px;border-bottom-left-radius:18px;border-bottom-right-radius:18px;text-align:left}
   .ct-sim-hero-stat strong{font-size:2.4rem}
   .ct-sim-public-progress{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
   .ct-sim-public-progress>span{padding:12px}
