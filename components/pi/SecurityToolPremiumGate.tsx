@@ -34,7 +34,7 @@ export default function SecurityToolPremiumCard({
         <h2 id="ct-security-premium-title" style={{ margin: "12px 0 8px", color: "#f3fbfb", fontSize: 24 }}>{title}</h2>
         <p style={{ margin: "0 0 16px", color: "#b7cdd2", lineHeight: 1.7, fontSize: 14 }}>{description}</p>
         <PremiumCheckout onClose={onClose} onSuccess={() => onSuccess?.()} />
-      </div>
+      </section>
     </section>
   );
 }
