@@ -27,3 +27,38 @@
 .cybakong-academy-premium strong{color:#8fd7ce}
 .cybakong-academy-premium p{color:#a9bdcb}
 @media(max-width:680px){.cybakong-academy-page{padding:25px 15px 55px}.cybakong-academy-modules{grid-template-columns:1fr}.cybakong-academy-lesson{padding:13px;align-items:flex-start}}
+
+
+/* Production-aligned public CybaKong workspace styling */
+.ct-public-workspace{background:#071521!important;color:#eaf2f8!important;min-height:100vh;padding:0 0 76px!important}
+.ct-public-workspace>.cybakong-academy-back,.ct-public-workspace>.cybakong-academy-heading{max-width:1180px}
+.ct-public-workspace .cybakong-academy-heading{padding:42px clamp(18px,5vw,48px);border:1px solid rgba(83,198,189,.2);border-top:0;border-radius:0 0 20px 20px;background:radial-gradient(circle at 100% 0%,rgba(83,198,189,.11),transparent 48%),linear-gradient(145deg,#102f3d,#0b202e)}
+.ct-public-workspace .cybakong-academy-heading .eyebrow{color:#53c6bd}
+.ct-public-workspace .cybakong-academy-heading h1{color:#f2f8fb}
+.ct-public-workspace .cybakong-academy-heading p{color:#b0c7ce;line-height:1.85}
+.ct-public-clinic .clinic-switch,.ct-public-clinic .clinic-allowance,.ct-public-clinic .clinic-panel,.ct-public-clinic .clinic-result{max-width:1080px}
+.ct-public-clinic .clinic-switch button{min-height:48px;border-radius:12px;background:linear-gradient(145deg,#102a3a,#0b202e);color:#c4d9de;border-color:#294b57}
+.ct-public-clinic .clinic-switch button.active{background:#123b43;color:#a0f0e6;border-color:#69d4c9}
+.ct-public-clinic .clinic-allowance{background:linear-gradient(145deg,#302a1b,#252317);border-color:rgba(232,184,91,.34);color:#f0e4bd}
+.ct-public-clinic .clinic-allowance svg{color:#e7bd70}
+.ct-public-clinic .ct-public-panel{padding:clamp(17px,3vw,25px);border:1px solid #214653;border-radius:17px;background:linear-gradient(145deg,#102b38,#0b202b);color:#eaf2f8}
+.ct-public-clinic .ct-public-panel h2,.ct-public-clinic .ct-public-panel h3,.ct-public-clinic .ct-public-panel strong{color:#effafa}
+.ct-public-clinic .ct-public-panel p{color:#afc6cd}
+.ct-public-clinic .clinic-domains button{min-height:130px;padding:20px;border:1px solid #294b57;border-radius:13px;background:#0a202b;color:#eaf2f8}
+.ct-public-clinic .clinic-domains button.selected{border-color:#69d4c9;background:#123b43}
+.ct-public-clinic .clinic-domains small{color:#a9c3ca;font-size:.82rem;line-height:1.6}
+.ct-public-clinic .clinic-domains span{color:#83ded4}
+.ct-public-simulation .cybakong-academy-progress{max-width:1080px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;background:linear-gradient(145deg,#102a3a,#0b202e);border-color:#214653;color:#dcebed}
+.ct-public-simulation .cybakong-academy-progress strong{color:#83ded4}
+.ct-public-sim-categories{display:flex;gap:9px;overflow-x:auto;max-width:1080px;margin:30px auto 24px;padding:0 2px 12px;scrollbar-width:thin;scrollbar-color:#355763 transparent}
+.ct-public-sim-categories button{flex:0 0 auto;min-height:44px;padding:0 17px;border:1px solid #294b57;border-radius:999px;background:#0a202b;color:#c4d9de;font-weight:800}
+.ct-public-sim-categories button[aria-pressed=true]{border-color:#69d4c9;background:#123b43;color:#a0f0e6}
+.ct-public-simulation .cybakong-academy-modules{max-width:1080px;margin:20px auto;gap:14px}
+.ct-public-simulation .cybakong-academy-module{padding:21px;border:1px solid #294b57;background:linear-gradient(145deg,#102a3a,#0b202e);border-radius:15px;color:#eaf2f8}
+.ct-public-simulation .cybakong-academy-module h3{color:#f2f8fb}
+.ct-public-simulation .cybakong-academy-module p{color:#a9bdcb;line-height:1.7}
+.ct-public-simulation .cybakong-academy-lesson{background:#0a202b!important;border-color:#294b57!important;color:#eaf2f8!important}
+.ct-public-simulation .cybakong-academy-lesson strong{color:#effafa!important}
+.ct-public-simulation .cybakong-academy-premium{background:linear-gradient(145deg,#102a3a,#0b202e);border-color:rgba(83,198,189,.3);color:#eaf2f8}
+.ct-public-simulation .cybakong-academy-premium p{color:#b0c7ce}
+@media(max-width:760px){.ct-public-workspace .cybakong-academy-heading{padding:34px 18px 28px}.ct-public-clinic .clinic-domains{grid-template-columns:1fr}.ct-public-clinic .clinic-domains button{min-height:118px}.ct-public-simulation .cybakong-academy-progress{grid-template-columns:repeat(2,minmax(0,1fr));margin:18px 14px;padding:16px}.ct-public-sim-categories{margin:24px 14px 18px}.ct-public-simulation .cybakong-academy-modules{margin:15px 14px}}
