@@ -61,6 +61,23 @@ export default async function CybaKongPublicDashboard() {
   const level = Math.max(publicProgress?.current_level ?? 1, legacyProgress?.current_level ?? 1);
   const dataError = [profileResult, progressResult, legacyProgressResult, lessonsResult, simulationsResult, legacySimulationsResult, achievementsResult].some((result) => result.error);
 
+  // Keep the dashboard's friendly in-page warning, but expose the precise
+  // failing query in server logs so schema/permission errors can be diagnosed.
+  const dashboardQueries = [
+    ["profiles", profileResult.error],
+    ["public progress", progressResult.error],
+    ["legacy progress", legacyProgressResult.error],
+    ["lesson progress", lessonsResult.error],
+    ["public simulation attempts", simulationsResult.error],
+    ["legacy simulation attempts", legacySimulationsResult.error],
+    ["achievements", achievementsResult.error],
+  ] as const;
+  for (const [queryName, queryError] of dashboardQueries) {
+    if (queryError) {
+      console.error(`[CybaKong dashboard] ${queryName} query failed:`, queryError.message);
+    }
+  }
+
   return (
     <main className="ct-dashboard-app ct-overview-v2">
       <CyberTrustNavigation />
