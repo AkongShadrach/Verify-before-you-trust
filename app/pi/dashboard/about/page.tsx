@@ -101,13 +101,12 @@ export default function CyberTrustAboutPage() {
             </div>
           </section>
 
-          <div className="ct-about-footer-divider" aria-hidden="true" />
+          <div
+            className="ct-about-footer-divider"
+            aria-hidden="true"
+            style={{ width: "100%", height: "1px", margin: "72px 0 0", background: "rgba(207,225,239,.2)", boxShadow: "0 1px 0 rgba(255,255,255,.025)" }}
+          />
           <CybaKongFooterContent />
-          <style jsx global>{`
-            .ct-about-footer-divider{width:100%;height:1px;margin:72px 0 0;background:rgba(207,225,239,.2);box-shadow:0 1px 0 rgba(255,255,255,.025)}
-            .ct-about-content .cybakong-brand-footer-content{margin:14px 0 0}
-            @media(max-width:680px){.ct-about-footer-divider{margin-top:64px}}
-          `}</style>
         </div>
       </section>
     </main>
