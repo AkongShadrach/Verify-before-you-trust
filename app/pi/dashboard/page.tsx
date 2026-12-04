@@ -227,7 +227,6 @@ export default function CyberTrustDashboardPage() {
               <div className="ct-overview-note-rule" /><span className="ct-overview-note-footer">STOP. VERIFY. STAY SAFE.</span>
             </div>
           </section>
-          <footer className="ct-dashboard-footer"><span>CybaKong</span><span>Built by Verify Before You Trust Ltd.</span><span>Stop. Verify. Stay Safe.</span></footer>
         </div>
       </section>
     </main>
