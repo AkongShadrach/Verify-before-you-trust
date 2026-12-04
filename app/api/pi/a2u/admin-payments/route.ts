@@ -354,8 +354,26 @@ export async function POST(request: NextRequest) {
       return reply({ error: "The prepared payment no longer matches its recorded recipient. No transfer was submitted." }, 409);
     }
 
-    const incomplete = await pi.getIncompleteServerPayments();
-    const otherIncomplete = incomplete.filter((item: { identifier?: string }) => item.identifier !== row.pi_payment_id);
+    const incompleteResult: unknown = await pi.getIncompleteServerPayments();
+    // pi-backend versions may expose either the payment array directly or
+    // the Platform API response envelope. Normalize both without weakening
+    // the incomplete-payment safety check.
+    const incomplete = Array.isArray(incompleteResult)
+      ? incompleteResult
+      : incompleteResult && typeof incompleteResult === "object" &&
+          Array.isArray((incompleteResult as { incomplete_server_payments?: unknown }).incomplete_server_payments)
+        ? (incompleteResult as { incomplete_server_payments: unknown[] }).incomplete_server_payments
+        : null;
+    if (!incomplete) {
+      await db.from("cybakong_pi_a2u_admin_payments")
+        .update({ status: "created", error_code: "INCOMPLETE_PAYMENTS_RESPONSE_INVALID", updated_at: new Date().toISOString() })
+        .eq("id", row.id).eq("status", "initiating");
+      return reply({ error: "Pi returned an unexpected incomplete-payments response. The prepared payment remains reserved; no transfer was submitted." }, 502);
+    }
+    const otherIncomplete = incomplete.filter((item) =>
+      !item || typeof item !== "object" ||
+      (item as { identifier?: unknown }).identifier !== row.pi_payment_id
+    );
     if (otherIncomplete.length > 0) {
       await db.from("cybakong_pi_a2u_admin_payments").update({ status: "created", error_code: "OTHER_INCOMPLETE_PAYMENT", updated_at: new Date().toISOString() }).eq("id", row.id).eq("status", "initiating");
       return reply({ error: "Another incomplete server payment must be reconciled first. This prepared payment remains reserved." }, 409);
