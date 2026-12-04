@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { createSupabaseServerClient } from "@/lib/supabase-server";
 import { createClient } from "@supabase/supabase-js";
 import CyberTrustNavigation from "@/components/pi/CyberTrustNavigation";
+import { CybaKongPageShell } from "@/components/pi/CybaKongPageShell";
 import { Activity, Award, BookOpen, FlaskConical, GraduationCap, ShieldCheck, Zap } from "lucide-react";
 
 export const dynamic = "force-dynamic";
@@ -63,6 +64,7 @@ export default async function CybaKongPublicDashboard() {
   return (
     <main className="ct-dashboard-app ct-overview-v2">
       <CyberTrustNavigation />
+      <CybaKongPageShell>
       <section className="ct-main-area">
         <header className="ct-dashboard-topbar">
           <div className="ct-overview-breadcrumb"><span className="ct-breadcrumb-muted">Workspace</span><span className="ct-breadcrumb-divider">/</span><strong>Command Centre</strong></div>
@@ -125,6 +127,7 @@ export default async function CybaKongPublicDashboard() {
           </section>
         </div>
       </section>
+      </CybaKongPageShell>
     </main>
   );
 }
