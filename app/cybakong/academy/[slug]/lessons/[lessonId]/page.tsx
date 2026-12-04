@@ -81,7 +81,7 @@ export default function PublicAcademyLessonPage() {
         <div className="cybakong-academy-progress"><span>{lesson.id}</span><span>{content?.estimatedMinutes ?? 10} minute lesson</span><span>{loading ? "Checking progress…" : completed ? "Completed" : "In progress"}</span></div>
       </header>
       {premiumRequired ? null
-        : !ready ? <section className="cybakong-academy-premium"><strong>{loading ? "Preparing your lesson…" : "We couldn't open this lesson."}</strong><p>{message || "Your access and saved progress are being checked."}</p>{!loading && <button type="button" onClick={() => void startLesson()}>Try again</button>}</section>
+        : !ready ? <section className="cybakong-academy-premium"><strong>{loading ? "Preparing your lesson…" : "We couldn't open this lesson."}</strong><p>{message || "Your access and saved progress are being checked."}</p>{!loading && <button type="button" className="cybakong-academy-retry-button" onClick={() => void startLesson()}>Try again</button>}</section>
         : content ? <LessonContentRenderer
             content={content}
             lessonId={lesson.id}
