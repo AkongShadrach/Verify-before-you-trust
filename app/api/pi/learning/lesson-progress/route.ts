@@ -50,40 +50,48 @@ export async function GET(request: NextRequest) {
 
   try {
     const client = admin();
-    const { data, error: dbError } = await client
-      .from(TABLE)
-      .select("lesson_id,module_slug,module_number,lesson_sequence,status,started_at,last_opened_at,completed_at,knowledge_check_score,knowledge_check_total")
-      .eq("pi_uid", session.uid)
-      .order("last_opened_at", { ascending: false });
-
-    if (dbError) throw dbError;
-    const [moduleProgressResult, individualProgressResult] = await Promise.all([
-      client.from("cybertrust_pi_lesson_progress")
-        .select("module_slug,completed_at,xp_awarded")
-        .eq("pi_uid", session.uid),
+    // Fetch the three small, user-scoped records in parallel. The Academy
+    // snapshot needs no separate auth/profile or legacy progress requests.
+    const [lessonsResult, modulesResult, profileProgressResult] = await Promise.all([
       client.from(TABLE)
-        .select("module_slug,status")
+        .select("lesson_id,module_slug,module_number,lesson_sequence,status,started_at,last_opened_at,completed_at")
+        .eq("pi_uid", session.uid)
+        .order("last_opened_at", { ascending: false }),
+      client.from("cybertrust_pi_lesson_progress")
+        .select("module_slug,completed_at,xp_awarded,last_opened_at")
         .eq("pi_uid", session.uid),
+      client.from("cybertrust_pi_progress")
+        .select("total_xp,current_level")
+        .eq("pi_uid", session.uid)
+        .maybeSingle(),
     ]);
-    if (moduleProgressResult.error || individualProgressResult.error) {
-      throw moduleProgressResult.error ?? individualProgressResult.error;
+
+    if (lessonsResult.error || modulesResult.error || profileProgressResult.error) {
+      throw lessonsResult.error ?? modulesResult.error ?? profileProgressResult.error;
     }
-    type ModuleProgressRow = { module_slug: string; completed_at: string | null; xp_awarded: number | null };
-    type IndividualProgressRow = { module_slug: string; status: string };
-    const moduleRows = (moduleProgressResult.data ?? []) as ModuleProgressRow[];
-    const individualRows = (individualProgressResult.data ?? []) as IndividualProgressRow[];
-    const completedModules = moduleRows.filter((row: ModuleProgressRow) => Boolean(row.completed_at)).length;
+
+    const lessons = lessonsResult.data ?? [];
+    const modules = modulesResult.data ?? [];
+    const completedModules = modules.filter((row) => Boolean(row.completed_at)).length;
+
     return NextResponse.json({
-      lessons: data ?? [],
-      summary: {
-        lessonsStarted: individualRows.length,
-        lessonsCompleted: individualRows.filter((row: IndividualProgressRow) => row.status === "completed").length,
-        modulesCompleted: completedModules,
-        moduleXpAwarded: moduleRows.reduce((total: number, row: ModuleProgressRow) => total + (row.xp_awarded ?? 0), 0),
+      lessons,
+      moduleProgress: modules,
+      progress: {
+        lessons_started: lessons.length,
+        lessons_completed: lessons.filter((row) => row.status === "completed").length,
+        total_xp: profileProgressResult.data?.total_xp ?? 0,
+        current_level: profileProgressResult.data?.current_level ?? 1,
       },
-    }, { headers: { "Cache-Control": "no-store" } });
+      summary: {
+        lessonsStarted: lessons.length,
+        lessonsCompleted: lessons.filter((row) => row.status === "completed").length,
+        modulesCompleted: completedModules,
+        moduleXpAwarded: modules.reduce((total, row) => total + (row.xp_awarded ?? 0), 0),
+      },
+    }, { headers: { "Cache-Control": "no-store, max-age=0, must-revalidate" } });
   } catch (cause) {
-    console.error("[CyberTrust Academy] Individual lesson progress read failed:", cause);
+    console.error("[CyberTrust Academy] Snapshot read failed:", cause);
     return error("Your lesson progress is temporarily unavailable.", 503);
   }
 }
