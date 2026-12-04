@@ -62,3 +62,24 @@
 .ct-public-simulation .cybakong-academy-premium{background:linear-gradient(145deg,#102a3a,#0b202e);border-color:rgba(83,198,189,.3);color:#eaf2f8}
 .ct-public-simulation .cybakong-academy-premium p{color:#b0c7ce}
 @media(max-width:760px){.ct-public-workspace .cybakong-academy-heading{padding:34px 18px 28px}.ct-public-clinic .clinic-domains{grid-template-columns:1fr}.ct-public-clinic .clinic-domains button{min-height:118px}.ct-public-simulation .cybakong-academy-progress{grid-template-columns:repeat(2,minmax(0,1fr));margin:18px 14px;padding:16px}.ct-public-sim-categories{margin:24px 14px 18px}.ct-public-simulation .cybakong-academy-modules{margin:15px 14px}}
+
+
+/* Retry action on a locked Academy lesson — match CybaKong primary controls. */
+.cybakong-academy-premium .cybakong-academy-retry-button{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:46px;padding:12px 22px;border:1px solid #70e0d1;border-radius:12px;
+  background:linear-gradient(100deg,#1b8585,#155b70);color:#fff;
+  font:800 .9rem/1.2 inherit;letter-spacing:.01em;cursor:pointer;
+  box-shadow:0 8px 22px rgba(0,0,0,.18);
+  transition:transform .18s ease,filter .18s ease,box-shadow .18s ease;
+}
+.cybakong-academy-premium .cybakong-academy-retry-button:hover{
+  filter:brightness(1.1);transform:translateY(-1px);
+  box-shadow:0 10px 25px rgba(0,0,0,.24);
+}
+.cybakong-academy-premium .cybakong-academy-retry-button:focus-visible{
+  outline:3px solid rgba(112,224,209,.55);outline-offset:3px;
+}
+.cybakong-academy-premium .cybakong-academy-retry-button:disabled{
+  opacity:.65;cursor:wait;transform:none;
+}
