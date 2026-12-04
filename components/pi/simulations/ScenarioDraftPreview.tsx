@@ -5,6 +5,7 @@ import { ArrowRight, Eye, FlaskConical, RotateCcw, ShieldCheck, Sparkles } from 
 import type { CyberTrustScenarioDraft } from "@/lib/cybertrust-simulations/scenario-draft";
 import { toScenarioPreviewStages } from "@/lib/cybertrust-simulations/scenario-draft";
 import { applySimulationRiskDelta, SIMULATION_STARTING_RISK } from "@/lib/cybertrust-simulations/risk-engine";
+import PremiumCheckout from "@/components/pi/PremiumCheckout";
 
 type Props = {
   draft: CyberTrustScenarioDraft;
@@ -62,6 +63,7 @@ export default function ScenarioDraftPreview({ draft, categoryLabel, nextScenari
   const [xpAwarded, setXpAwarded] = useState<number | null>(null);
   const [completionFailed, setCompletionFailed] = useState(false);
   const [accessBlocked, setAccessBlocked] = useState(false);
+  const [premiumRequired, setPremiumRequired] = useState(false);
 
   const current = previewStages.find((stage) => stage.id === currentStageId) ?? entry ?? null;
   const isTerminal = current?.type === "outcome";
@@ -168,20 +170,18 @@ export default function ScenarioDraftPreview({ draft, categoryLabel, nextScenari
       await createFreshAttempt();
     } catch (cause) {
       if (cause instanceof ApiRequestError && cause.status === 402 && cause.code === "PREMIUM_REQUIRED") {
-        // Keep the server-side free limit, but do not render the retired
-        // Simulation Lab-specific premium modal. Return the learner to the
-        // scenario library; the shared Premium experience will be integrated
-        // separately once the legacy UI cleanup is complete.
+        // Keep the server-side entitlement guard and open the shared Pi checkout
+        // without losing the selected scenario or returning to the library.
         setAccessBlocked(true);
-        setError("You've used your two free Simulation Lab scenarios. Additional scenarios require Premium access.");
-        onReturnToLab?.();
+        setError(null);
+        setPremiumRequired(true);
       } else {
         setError(cause instanceof Error ? cause.message : "We could not start this simulation.");
       }
     } finally {
       setLoading(false);
     }
-  }, [draft.id, draft.slug, draft.title, draft.categoryId, entry?.id, restore, onReturnToLab]);
+  }, [draft.id, draft.slug, draft.title, draft.categoryId, entry?.id, restore]);
 
   useEffect(() => {
     if (initializationStartedRef.current) return;
@@ -416,6 +416,17 @@ export default function ScenarioDraftPreview({ draft, categoryLabel, nextScenari
         <ShieldCheck size={17}/>
         <span>{loading ? "Preparing your simulation…" : attempt?.status === "completed" ? "Simulation completed. Your attempt is saved in your history." : "Your decisions and evidence exercises are saved as you progress. You can safely leave and resume later."}</span>
       </div>
+      {premiumRequired && (
+        <div role="presentation" style={{ position: "fixed", inset: 0, zIndex: 1200, display: "grid", placeItems: "center", padding: 12, background: "rgba(3,15,25,.84)", backdropFilter: "blur(8px)", overflowY: "auto" }}>
+          <section role="dialog" aria-modal="true" aria-labelledby="ct-simulation-premium-title"
+            style={{ width: "min(100%,620px)", maxHeight: "94dvh", overflowY: "auto", padding: "clamp(18px,4vw,28px)", border: "1px solid rgba(95,220,205,.38)", borderRadius: 20, background: "linear-gradient(155deg,#0b2635 0%,#102f40 55%,#0b2230 100%)", color: "#eefafa", boxShadow: "0 28px 90px rgba(0,0,0,.5)" }}>
+            <span style={{ color: "#83e0d5", fontSize: 11, fontWeight: 900, letterSpacing: ".14em" }}>CYBAKONG PREMIUM</span>
+            <h2 id="ct-simulation-premium-title" style={{ margin: "12px 0 8px", color: "#f3fbfb", fontSize: 24 }}>Unlock more Simulation Lab scenarios.</h2>
+            <p style={{ margin: "0 0 16px", color: "#b7cdd2", lineHeight: 1.7, fontSize: 14 }}>You have used your two free Simulation Lab scenarios. Upgrade to Premium to continue practising with additional scenarios. Your saved attempts and progress remain available.</p>
+            <PremiumCheckout onClose={() => setPremiumRequired(false)} onSuccess={() => { setPremiumRequired(false); setAccessBlocked(false); void startOrResume(); }} />
+          </section>
+        </div>
+      )}
       {error && <div className="ct-sim-preview-error" role="alert">
         {error}
         {!attemptIdRef.current && !accessBlocked && <button type="button" onClick={() => void startOrResume()} disabled={loading}>Retry loading saved progress</button>}
