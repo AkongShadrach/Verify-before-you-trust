@@ -14,6 +14,7 @@ type NotificationRow = {
   data: Record<string, unknown> | null;
   read_at: string | null;
   created_at: string;
+  source?: "public" | "legacy";
 };
 
 function notificationDestination(item: NotificationRow): string | null {
@@ -83,19 +84,18 @@ export default function NotificationBell({ placement = "floating", menuVisible =
   const unreadCount = useMemo(() => items.filter((item) => !item.read_at).length, [items]);
   useEffect(() => { onUnreadCount?.(unreadCount); }, [unreadCount, onUnreadCount]);
 
-  const load = useCallback(async (uid?: string) => {
-    const supabase = createClient();
-    const target = uid ?? userId;
-    if (!target) return;
-    const { data, error } = await supabase
-      .from("user_notifications")
-      .select("id,type,title,body,data,read_at,created_at")
-      .eq("user_id", target)
-      .order("created_at", { ascending: false })
-      .limit(30);
-    if (!error) setItems((data ?? []) as NotificationRow[]);
-    setLoading(false);
-  }, [userId]);
+  const load = useCallback(async (_uid?: string) => {
+    try {
+      const response = await fetch("/api/notifications", { method: "GET", credentials: "same-origin", cache: "no-store", headers: { Accept: "application/json" } });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(result.error || "Notifications could not be loaded.");
+      setItems(Array.isArray(result.notifications) ? result.notifications as NotificationRow[] : []);
+      setActionMessage(null);
+    } catch (error) {
+      console.error("Load public CybaKong notifications failed:", error);
+      setActionMessage("Notifications could not be refreshed. Please try again.");
+    } finally { setLoading(false); }
+  }, []);
 
   useEffect(() => {
     let channel: ReturnType<ReturnType<typeof createClient>["channel"]> | null = null;
@@ -144,45 +144,21 @@ export default function NotificationBell({ placement = "floating", menuVisible =
       setReplacementActionMessage(error.message);
     } else {
       setReplacementActionMessage(accept ? "Replacement window opened for your community." : "Your current lineup remains unchanged.");
-      await markRead(item.id);
+      await markRead(item.id, item.source ?? "legacy");
       await load();
     }
     setUpdating(false);
   }
 
-  async function markRead(id: string): Promise<boolean> {
+  async function markRead(id: string, source: "public" | "legacy" = "legacy"): Promise<boolean> {
     if (!userId) return false;
     setActionMessage(null);
     try {
-      // Use the signed-in browser client so the database applies the user's
-      // own UPDATE policy instead of relying on a privileged server API.
-      const supabase = createClient();
-      const readAt = new Date().toISOString();
-      const { data, error } = await supabase
-        .from("user_notifications")
-        .update({ read_at: readAt })
-        .eq("id", id)
-        .eq("user_id", userId)
-        .is("read_at", null)
-        .select("id,read_at")
-        .maybeSingle();
-
-      if (error) throw error;
-      if (!data) {
-        // Confirm whether it was already marked read or whether the row is unavailable.
-        const { data: existing, error: checkError } = await supabase
-          .from("user_notifications")
-          .select("id,read_at")
-          .eq("id", id)
-          .eq("user_id", userId)
-          .maybeSingle();
-        if (checkError) throw checkError;
-        if (!existing?.read_at) throw new Error("The notification could not be updated.");
-        setItems((current) => current.map((item) => item.id === id ? { ...item, read_at: existing.read_at } : item));
-        return true;
-      }
-
-      setItems((current) => current.map((item) => item.id === id ? { ...item, read_at: data.read_at } : item));
+      const response = await fetch("/api/notifications", { method: "PATCH", credentials: "same-origin", cache: "no-store", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "read", notificationId: id, source }) });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(result.error || "The notification could not be updated.");
+      const readAt = result.read_at || new Date().toISOString();
+      setItems((current) => current.map((item) => item.id === id && (item.source ?? "legacy") === source ? { ...item, read_at: readAt } : item));
       return true;
     } catch (error) {
       console.error("Mark notification read failed:", error);
@@ -193,32 +169,16 @@ export default function NotificationBell({ placement = "floating", menuVisible =
 
   async function markAllRead() {
     if (!userId || unreadCount === 0 || updating) return;
-    setUpdating(true);
-    setActionMessage(null);
+    setUpdating(true); setActionMessage(null);
     try {
-      const supabase = createClient();
-      const readAt = new Date().toISOString();
-      const { data, error } = await supabase
-        .from("user_notifications")
-        .update({ read_at: readAt })
-        .eq("user_id", userId)
-        .is("read_at", null)
-        .select("id");
-
-      if (error) throw error;
-      const updatedIds = new Set((data ?? []).map((row) => row.id));
-      setItems((current) => current.map((item) =>
-        updatedIds.has(item.id) ? { ...item, read_at: readAt } : item
-      ));
-
-      // Re-fetch to confirm the server's persisted state, not just local UI state.
+      const response = await fetch("/api/notifications", { method: "PATCH", credentials: "same-origin", cache: "no-store", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "all" }) });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(result.error || "Notifications could not be updated.");
       await load(userId);
     } catch (error) {
       console.error("Mark all notifications read failed:", error);
       setActionMessage("We couldn't save your notifications as read. Please try again.");
-    } finally {
-      setUpdating(false);
-    }
+    } finally { setUpdating(false); }
   }
 
   if (!userId) return null;
@@ -251,7 +211,7 @@ export default function NotificationBell({ placement = "floating", menuVisible =
 
                   // Persist the read state before leaving the notifications view.
                   if (!item.read_at) {
-                    const saved = await markRead(item.id);
+                    const saved = await markRead(item.id, item.source ?? "legacy");
                     if (!saved) return;
                   }
 
