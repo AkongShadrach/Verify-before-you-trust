@@ -134,7 +134,7 @@ export default function CyberTrustNavigation() {
   return <>
     <button className="ct-mobile-menu-trigger" type="button" aria-label={mobileOpen ? "Close navigation" : "Open navigation"} aria-controls="cybertrust-primary-navigation" aria-expanded={mobileOpen} onClick={() => setMobileOpen((open) => !open)}><Menu size={22}/></button>
     {!isPublicHost && <div className="ct-topbar-notifications"><PiNotificationCenter /></div>}
-    {mobileOpen && <button className="ct-mobile-nav-backdrop" aria-label="Close navigation" onClick={() => setMobileOpen(false)}/>}
+    <button className={mobileOpen ? "ct-mobile-nav-backdrop is-visible" : "ct-mobile-nav-backdrop"} aria-label="Close navigation" aria-hidden={!mobileOpen} tabIndex={mobileOpen ? 0 : -1} onClick={() => setMobileOpen(false)}/>
     <aside id="cybertrust-primary-navigation" aria-label="CybaKong navigation" className={["ct-sidebar","ct-shared-sidebar",collapsed ? "is-collapsed" : "",mobileOpen ? "is-mobile-open" : ""].join(" ")}>
       <div className="ct-sidebar-heading">
         <a className="ct-logo" href={isPublicHost ? "/cybakong/dashboard" : "/pi/dashboard"} aria-label="CybaKong Command Centre"><span className="ct-logo-mark"><Image src="/cybertrust-shield-v2.webp" alt="" width={40} height={40} priority /></span><span className="ct-logo-word">Cyba<span>Kong</span></span></a>
