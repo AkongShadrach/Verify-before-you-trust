@@ -8,7 +8,7 @@ import { ACADEMY_MODULES, ACADEMY_PATHS, ACADEMY_CURRICULUM_SUMMARY } from "@/li
 
 type Progress = { lessons_started: number; lessons_completed: number; total_xp: number; current_level: number };
 type ModuleProgressRecord = { module_slug: string; completed_at: string | null; last_opened_at?: string };
-type IndividualLessonRecord = { lesson_id: string; module_slug: string; status: "started" | "completed" };
+type IndividualLessonRecord = { lesson_id: string; module_slug: string; status: "started" | "in_progress" | "completed" };
 
 export default function CyberTrustAcademyPage() {
   const [progress, setProgress] = useState<Progress | null>(null);
@@ -22,9 +22,21 @@ export default function CyberTrustAcademyPage() {
   const refreshLearningData = useCallback(async () => {
     const requestId = ++learningRequestId.current;
     try {
-      // One request returns the complete snapshot. Avoid waiting for three
-      // separate endpoints (including the much heavier dashboard auth route).
-      const response = await fetch("/api/pi/learning/lesson-progress", {
+      // Public CybaKong accounts use the Supabase-authenticated public
+      // learner ledger. Pi-hosted accounts use the legacy Pi-UID ledger.
+      // Select the matching source so the Academy and Command Centre agree.
+      const hostname = window.location.hostname.toLowerCase();
+      const configuredPublicHost = process.env.NEXT_PUBLIC_CYBAKONG_PUBLIC_HOST?.trim().toLowerCase();
+      const isPiHost = hostname === "pi.verifybeforeyoutrust.com" ||
+        hostname === (process.env.NEXT_PUBLIC_PI_APP_HOST?.trim().toLowerCase() || "");
+      const isPublicHost = !isPiHost && (
+        hostname.endsWith(".vercel.app") ||
+        Boolean(configuredPublicHost && hostname === configuredPublicHost)
+      );
+      const endpoint = isPublicHost
+        ? "/api/cybakong/academy/lesson-progress"
+        : "/api/pi/learning/lesson-progress";
+      const response = await fetch(endpoint, {
         method: "GET",
         credentials: "same-origin",
         cache: "no-store",
