@@ -274,7 +274,7 @@ export default function CyberTrustProfilePage() {
           </section>
 
           <section className="ct-profile-security-note"><span className="ct-security-symbol">◇</span><div><strong>Protect your account</strong><p>Use a strong, unique password and keep your sign-in details private. CybaKong will never ask you to share sensitive account credentials.</p></div></section>
-          <footer className="ct-dashboard-footer"><span>CybaKong</span><span>Developed by Verify Before You Trust Ltd.</span><span>Stop. Verify. Stay Safe.</span></footer>
+          <footer className="ct-dashboard-footer"><small>© {new Date().getFullYear()} Verify Before You Trust Ltd. All rights reserved.</small></footer>
         </div>
       </section>
     </main>
