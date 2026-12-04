@@ -26,7 +26,7 @@ export default function SecurityToolPremiumCard({
   description?: string;
 }) {
   return (
-    <div ref={cardRef as React.RefObject<HTMLDivElement>} role="presentation"
+    <section ref={cardRef} role="presentation"
       style={{ position: "fixed", inset: 0, zIndex: 1200, display: "grid", placeItems: "center", padding: 12, background: "rgba(3,15,25,.84)", backdropFilter: "blur(8px)", overflowY: "auto" }}>
       <section role="dialog" aria-modal="true" aria-labelledby="ct-security-premium-title"
         style={{ width: "min(100%,620px)", maxHeight: "94dvh", overflowY: "auto", padding: "clamp(18px,4vw,28px)", border: "1px solid rgba(95,220,205,.38)", borderRadius: 20, background: "linear-gradient(155deg,#0b2635 0%,#102f40 55%,#0b2230 100%)", color: "#eefafa", boxShadow: "0 28px 90px rgba(0,0,0,.5)" }}>
@@ -34,7 +34,7 @@ export default function SecurityToolPremiumCard({
         <h2 id="ct-security-premium-title" style={{ margin: "12px 0 8px", color: "#f3fbfb", fontSize: 24 }}>{title}</h2>
         <p style={{ margin: "0 0 16px", color: "#b7cdd2", lineHeight: 1.7, fontSize: 14 }}>{description}</p>
         <PremiumCheckout onClose={onClose} onSuccess={() => onSuccess?.()} />
-      </section>
-    </div>
+      </div>
+    </section>
   );
 }
