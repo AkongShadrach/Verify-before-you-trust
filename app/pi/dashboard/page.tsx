@@ -242,17 +242,17 @@ export default function CyberTrustDashboardPage() {
           box-shadow:0 22px 55px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.055);
         }
         .ct-overview-footer-divider{
-          width:100%;height:1px;margin:68px 0 0;
+          width:100%;height:1px;margin:84px 0 0;
           background:rgba(207,225,239,.2);
           box-shadow:0 1px 0 rgba(255,255,255,.025);
         }
         .ct-overview-shell .cybakong-brand-footer-content{
-          margin:24px 0 0;padding:0 0 2px;border:0;
+          margin:14px 0 0;padding:0 0 2px;border:0;
         }
         @media(max-width:680px){
           .ct-overview-shell{padding:24px 18px!important;border-radius:20px!important}
-          .ct-overview-footer-divider{margin-top:58px}
-          .ct-overview-shell .cybakong-brand-footer-content{margin-top:22px;padding-top:0}
+          .ct-overview-footer-divider{margin-top:72px}
+          .ct-overview-shell .cybakong-brand-footer-content{margin-top:14px;padding-top:0}
         }
       `}</style>
     </main>
