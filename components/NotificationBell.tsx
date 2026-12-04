@@ -70,7 +70,7 @@ function notificationDestination(item: NotificationRow): string | null {
   return null;
 }
 
-export default function NotificationBell({ placement = "floating", menuVisible = true, onUnreadCount, onNavigate }: { placement?: "floating" | "menu"; menuVisible?: boolean; onUnreadCount?: (count: number) => void; onNavigate?: () => void }) {
+export default function NotificationBell({ placement = "floating", menuVisible = true, onUnreadCount, onNavigate }: { placement?: "floating" | "menu" | "topbar"; menuVisible?: boolean; onUnreadCount?: (count: number) => void; onNavigate?: () => void }) {
   const router = useRouter();
   const [userId, setUserId] = useState<string | null>(null);
   const [items, setItems] = useState<NotificationRow[]>([]);
@@ -224,7 +224,7 @@ export default function NotificationBell({ placement = "floating", menuVisible =
   if (!userId) return null;
 
   return (
-    <div className={`notification-bell-wrap ${placement === "menu" ? "notification-bell-inline" : ""}`}>
+    <div className={`notification-bell-wrap ${placement === "menu" ? "notification-bell-inline" : placement === "topbar" ? "notification-bell-topbar" : ""}`}>
       {placement === "menu" ? (menuVisible && <button className="notification-menu-trigger" type="button" aria-expanded={open} onClick={() => setOpen((value) => !value)}><span className="notification-menu-icon"><Bell size={19} />{unreadCount > 0 && <span className="notification-badge">{unreadCount > 99 ? "99+" : unreadCount}</span>}</span><span>Notifications</span></button>) : <button className="notification-bell-button" type="button" aria-label={unreadCount ? `Notifications, ${unreadCount} unread` : "Notifications"} aria-expanded={open} onClick={() => setOpen((value) => !value)}><Bell size={19} />{unreadCount > 0 && <span className="notification-badge">{unreadCount > 99 ? "99+" : unreadCount}</span>}</button>}
       {open && typeof document !== "undefined" && createPortal(<>
         <button className="notification-dismiss-layer" aria-label="Close notifications" onClick={() => setOpen(false)} />
@@ -273,7 +273,7 @@ export default function NotificationBell({ placement = "floating", menuVisible =
         .security-hub-account-notifications .notification-popover{position:fixed;top:50%;left:50%;right:auto;transform:translate(-50%,-50%);width:min(52rem,calc(100vw - 2rem));max-height:min(78vh,42rem)}
 
         .notification-bell-wrap{position:fixed;top:200px;right:clamp(2.5rem,8vw,4rem);display:flex;align-items:center;margin:0;z-index:95}
-        .notification-bell-wrap.notification-bell-inline{position:relative;top:auto;right:auto;display:flex;align-items:center;margin:0;z-index:110}
+        .notification-bell-wrap.notification-bell-inline{position:relative;top:auto;right:auto;display:flex;align-items:center;margin:0;z-index:110}\n        .notification-bell-wrap.notification-bell-topbar{position:relative;top:auto;right:auto;display:flex;align-items:center;margin:0;z-index:1004}
         .notification-bell-button{position:relative;display:grid;place-items:center;width:2.55rem;height:2.55rem;border:1px solid rgba(103,217,255,.24);border-radius:.8rem;background:rgba(9,42,61,.92);color:#c9f3ff;cursor:pointer}
         .notification-bell-button:hover{border-color:rgba(103,217,255,.6);background:rgba(17,66,89,.96)}
         .notification-badge{position:absolute;top:-.35rem;right:-.35rem;min-width:1.15rem;height:1.15rem;padding:0 .2rem;display:grid;place-items:center;border:2px solid #06131f;border-radius:999px;background:#ff6478;color:white;font-size:.62rem;font-weight:900}
@@ -294,7 +294,7 @@ export default function NotificationBell({ placement = "floating", menuVisible =
         .replacement-notification-actions{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.35rem}.replacement-notification-actions button{border:1px solid rgba(103,217,255,.28);border-radius:.55rem;padding:.5rem .65rem;background:#123d52;color:#e8faff;font-size:.7rem;font-weight:800;cursor:pointer}.replacement-notification-actions button:disabled{opacity:.5;cursor:not-allowed}
         .notification-empty{padding:1.2rem .8rem;margin:0;text-align:center;color:#91afbc;font-size:.76rem;line-height:1.5}
         .notification-popover-foot{padding:.6rem .9rem;border-top:1px solid rgba(120,190,214,.13);color:#7699a8;font-size:.62rem}
-        @media(max-width:520px){.notification-popover{position:fixed;top:4.2rem;left:.65rem;right:.65rem;transform:none;width:auto;max-height:70vh}.notification-bell-wrap:not(.notification-bell-inline){top:200px;right:clamp(2.5rem,8vw,4rem);margin:0}}
+        @media(max-width:520px){.notification-popover{position:fixed;top:4.2rem;left:.65rem;right:.65rem;transform:none;width:auto;max-height:70vh}.notification-bell-wrap:not(.notification-bell-inline):not(.notification-bell-topbar){top:200px;right:clamp(2.5rem,8vw,4rem);margin:0}}
       `}</style>
     </div>
   );
