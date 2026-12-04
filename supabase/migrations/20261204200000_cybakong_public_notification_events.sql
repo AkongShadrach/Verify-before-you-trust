@@ -9,7 +9,7 @@ begin
     perform public.cybakong_public_emit_notification(
       new.user_id, 'academy_lesson_completed', 'Learning lesson completed',
       'You completed a lesson in ' || new.module_slug || '. Your learning progress has been updated.',
-      jsonb_build_object('lesson_id', new.lesson_id, 'module_slug', new.module_slug, 'href', '/academy'),
+      jsonb_build_object('lesson_id', new.lesson_id, 'module_slug', new.module_slug, 'href', '/cybakong/academy'),
       'public-academy-lesson:completed:' || new.user_id::text || ':' || new.lesson_id
     );
   end if;
@@ -32,7 +32,7 @@ begin
       'You completed a Simulation Lab scenario. Your result and XP have been recorded.',
       jsonb_build_object('attempt_id', new.id, 'scenario_id', new.scenario_id,
         'scenario_category', new.scenario_category, 'score', new.score,
-        'xp_awarded', new.xp_awarded, 'href', '/dashboard/tools'),
+        'xp_awarded', new.xp_awarded, 'href', '/cybakong/dashboard'),
       'public-simulation:completed:' || new.id::text || ':' || new.user_id::text
     );
   end if;
@@ -59,7 +59,7 @@ begin
     end,
     jsonb_build_object('assessment_id', new.id, 'assessment_type', new.assessment_type,
       'domain_id', new.domain_id, 'overall_score', new.overall_score,
-      'risk_level', new.risk_level, 'href', '/dashboard/security'),
+      'risk_level', new.risk_level, 'href', '/cybakong/security-clinic'),
     'public-security-clinic:completed:' || new.id::text || ':' || new.user_id::text
   );
   return new;
@@ -85,7 +85,7 @@ begin
     'You unlocked "' || coalesce(v_title, new.achievement_key) || '".' ||
       case when coalesce(v_xp, 0) > 0 then ' You earned ' || v_xp::text || ' XP.' else '' end,
     jsonb_build_object('achievement_key', new.achievement_key, 'achievement_title', v_title,
-      'xp_reward', v_xp, 'href', '/profile'),
+      'xp_reward', v_xp, 'href', '/cybakong/dashboard'),
     'public-achievement:unlocked:' || new.user_id::text || ':' || new.achievement_key
   );
   return new;
@@ -107,7 +107,7 @@ begin
       'Congratulations! You advanced from level ' || old.current_level::text ||
         ' to level ' || new.current_level::text || '.',
       jsonb_build_object('previous_level', old.current_level, 'current_level', new.current_level,
-        'total_xp', new.total_xp, 'href', '/profile'),
+        'total_xp', new.total_xp, 'href', '/cybakong/dashboard'),
       'public-level-up:' || new.user_id::text || ':' || new.current_level::text
     );
   end if;
@@ -143,7 +143,7 @@ begin
   perform public.cybakong_public_emit_notification(
     new.user_id, v_type, v_title, v_body,
     jsonb_build_object('payment_id', new.id, 'plan_key', new.plan_key, 'status', new.status,
-      'href', '/pi/dashboard/premium'),
+      'href', '/cybakong/premium'),
     'public-premium-payment:' || new.id::text || ':' || new.status
   );
   return new;
@@ -182,7 +182,7 @@ begin
   perform public.cybakong_public_emit_notification(
     new.user_id, v_type, v_title, v_body,
     jsonb_build_object('subscription_id', new.id, 'plan_key', new.plan_key,
-      'current_period_end', new.current_period_end, 'href', '/pi/dashboard/premium'),
+      'current_period_end', new.current_period_end, 'href', '/cybakong/premium'),
     'public-premium-subscription:' || new.id::text || ':' || new.status
   );
   return new;
