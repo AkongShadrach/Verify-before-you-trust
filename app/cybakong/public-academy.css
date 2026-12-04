@@ -83,3 +83,13 @@
 .cybakong-academy-premium .cybakong-academy-retry-button:disabled{
   opacity:.65;cursor:wait;transform:none;
 }
+
+
+/* Keep the workspace canvas dark through route transitions and below the page shell. */
+.cybakong-workspace-root{
+  display:flow-root;
+  min-height:100vh;
+  background:#071521;
+  color:#eaf2f8;
+}
+.cybakong-workspace-root .ct-dashboard-app{background:#071521;}
