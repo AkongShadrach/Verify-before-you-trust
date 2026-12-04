@@ -61,7 +61,7 @@ export default function ScenarioDraftPreview({ draft, categoryLabel, nextScenari
   const [error, setError] = useState<string | null>(null);
   const [xpAwarded, setXpAwarded] = useState<number | null>(null);
   const [completionFailed, setCompletionFailed] = useState(false);
-  const [premiumRequired, setPremiumRequired] = useState(false);
+  const [accessBlocked, setAccessBlocked] = useState(false);
 
   const current = previewStages.find((stage) => stage.id === currentStageId) ?? entry ?? null;
   const isTerminal = current?.type === "outcome";
@@ -168,15 +168,20 @@ export default function ScenarioDraftPreview({ draft, categoryLabel, nextScenari
       await createFreshAttempt();
     } catch (cause) {
       if (cause instanceof ApiRequestError && cause.status === 402 && cause.code === "PREMIUM_REQUIRED") {
-        setPremiumRequired(true);
-        setError(null);
+        // Keep the server-side free limit, but do not render the retired
+        // Simulation Lab-specific premium modal. Return the learner to the
+        // scenario library; the shared Premium experience will be integrated
+        // separately once the legacy UI cleanup is complete.
+        setAccessBlocked(true);
+        setError("You've used your two free Simulation Lab scenarios. Additional scenarios require Premium access.");
+        onReturnToLab?.();
       } else {
         setError(cause instanceof Error ? cause.message : "We could not start this simulation.");
       }
     } finally {
       setLoading(false);
     }
-  }, [draft.id, draft.slug, draft.title, draft.categoryId, entry?.id, restore]);
+  }, [draft.id, draft.slug, draft.title, draft.categoryId, entry?.id, restore, onReturnToLab]);
 
   useEffect(() => {
     if (initializationStartedRef.current) return;
@@ -399,72 +404,6 @@ export default function ScenarioDraftPreview({ draft, categoryLabel, nextScenari
 
   return (
     <section className="ct-sim-preview" aria-label="Scenario learner experience">
-      {premiumRequired && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="cybakong-premium-title"
-          style={{
-            position: "fixed", inset: 0, zIndex: 1000, display: "grid",
-            placeItems: "center", padding: "max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom))",
-            overflowY: "auto", overscrollBehavior: "contain", WebkitOverflowScrolling: "touch",
-            background: "rgba(3, 13, 22, 0.82)", backdropFilter: "blur(8px)",
-          }}
-        >
-          <div style={{
-            width: "min(100%, 460px)", maxHeight: "calc(100dvh - 32px)", overflowY: "auto",
-            overscrollBehavior: "contain", WebkitOverflowScrolling: "touch", margin: "auto 0",
-            borderRadius: "24px", padding: "28px 24px",
-            color: "#EAF4F7", background: "linear-gradient(160deg, #102B3B 0%, #091B29 100%)",
-            border: "1px solid rgba(83, 207, 190, 0.38)",
-            boxShadow: "0 28px 90px rgba(0,0,0,.48)",
-          }}>
-            <div style={{
-              display: "inline-flex", alignItems: "center", gap: "8px",
-              padding: "7px 11px", borderRadius: "999px", marginBottom: "18px",
-              color: "#F5D58B", background: "rgba(213,174,85,.13)",
-              border: "1px solid rgba(213,174,85,.35)", fontSize: "11px",
-              fontWeight: 800, letterSpacing: ".12em",
-            }}>
-              <ShieldCheck size={14}/> PREMIUM ACCESS
-            </div>
-            <div style={{ fontSize: "30px", lineHeight: 1.18, fontWeight: 850, letterSpacing: "-.035em" }} id="cybakong-premium-title">
-              You've completed your free simulations.
-            </div>
-            <p style={{ color: "#B8CBD4", lineHeight: 1.7, margin: "14px 0 20px", fontSize: "14px" }}>
-              You've used your two free Simulation Lab scenarios. Premium upgrade options are being updated. Your saved progress and rewards remain safe.
-            </p>
-            <div style={{
-              borderRadius: "14px", padding: "15px 16px", marginBottom: "20px",
-              background: "rgba(76, 128, 145, .15)", border: "1px solid rgba(112, 168, 181, .2)",
-            }}>
-              <div style={{ display: "flex", justifyContent: "space-between", gap: "12px", fontSize: "13px", marginBottom: "10px" }}>
-                <span style={{ color: "#BDD0D8" }}>Free scenarios used</span>
-                <strong style={{
-                  color: "#F5D58B", fontSize: "14px", fontWeight: 850,
-                  letterSpacing: ".02em", padding: "3px 9px",
-                  borderRadius: "7px", background: "rgba(245, 213, 139, .14)",
-                  border: "1px solid rgba(245, 213, 139, .32)",
-                  textShadow: "0 1px 8px rgba(0,0,0,.25)",
-                }}>2 of 2</strong>
-              </div>
-              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "6px" }}>
-                <span style={{ height: "7px", borderRadius: "99px", background: "#55D2BD" }}/>
-                <span style={{ height: "7px", borderRadius: "99px", background: "#55D2BD" }}/>
-              </div>
-              <div style={{ color: "#83D9C9", fontSize: "12px", marginTop: "10px" }}>Your existing progress and rewards are safe.</div>
-            </div>
-            <button type="button" onClick={onReturnToLab} style={{
-              width: "100%", minHeight: "48px", marginTop: "12px",
-              border: "1px solid rgba(157,190,202,.35)", borderRadius: "12px",
-              background: "transparent", color: "#D9E8ED", fontSize: "14px",
-              fontWeight: 650, cursor: "pointer",
-            }}>
-              Return to Simulation Lab
-            </button>
-          </div>
-        </div>
-      )}
       <div className="ct-sim-preview-header">
         <div>
           <span className="ct-sim-preview-eyebrow"><Eye size={14}/><span className="ct-sim-preview-eyebrow-text">INTERACTIVE SIMULATION <span aria-hidden="true">·</span> {categoryLabel}</span></span>
@@ -479,7 +418,7 @@ export default function ScenarioDraftPreview({ draft, categoryLabel, nextScenari
       </div>
       {error && <div className="ct-sim-preview-error" role="alert">
         {error}
-        {!attemptIdRef.current && !premiumRequired && <button type="button" onClick={() => void startOrResume()} disabled={loading}>Retry loading saved progress</button>}
+        {!attemptIdRef.current && !accessBlocked && <button type="button" onClick={() => void startOrResume()} disabled={loading}>Retry loading saved progress</button>}
       </div>}
       {saving && <p role="status" aria-live="polite">Saving your progress…</p>}
 
