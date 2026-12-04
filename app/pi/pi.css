@@ -1737,3 +1737,21 @@
     pointer-events:auto!important;
   }
 }
+
+
+/* Keep the shared CybaKong workspace header pinned while page content scrolls.
+   This includes breadcrumb/page-title content; the menu and notification controls
+   remain layered above it in their existing fixed positions. */
+.ct-dashboard-app .ct-dashboard-topbar{
+  position:sticky!important;
+  top:0!important;
+  z-index:180!important;
+  isolation:isolate;
+  background:rgba(7,25,38,.96)!important;
+  -webkit-backdrop-filter:blur(16px);
+  backdrop-filter:blur(16px);
+  box-shadow:0 8px 20px rgba(0,0,0,.12);
+}
+@supports not (position:sticky){
+  .ct-dashboard-app .ct-dashboard-topbar{position:fixed!important;left:0;right:0;top:0}
+}
