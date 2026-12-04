@@ -7,7 +7,6 @@ import { ArrowLeft, GraduationCap } from "lucide-react";
 import CyberTrustNavigation from "@/components/pi/CyberTrustNavigation";
 import { ACADEMY_MODULES, getAcademyLesson, getAcademyLessonContent } from "@/lib/academy";
 import LessonContentRenderer from "@/components/pi/academy/LessonContentRenderer";
-import PremiumCheckout from "@/components/pi/PremiumCheckout";
 import "../../../../academy-v2.css";
 
 type IndividualLessonProgress = { lesson_id: string; status: "started" | "completed"; completed_at: string | null };
@@ -110,10 +109,7 @@ export default function AcademyLessonPage() {
               <span className="ct-eyebrow">CYBAKONG PREMIUM</span>
               <h2>Unlock the full Learning Academy.</h2>
               <p>Your free Learning Academy module has been used. Upgrade to Premium to continue through the remaining modules while keeping all your saved learning progress.</p>
-              <PremiumCheckout
-                onClose={() => { setPremiumRequired(false); setAccessError("Premium is required to open this lesson. You can return to the module overview at any time."); }}
-                onSuccess={() => { void startLesson(); }}
-              />
+              <p role="status">The Premium upgrade experience is being updated. Your free Academy access and saved learning progress remain unchanged. You can return to the module overview at any time.</p>
               {accessError && <p role="status">{accessError}</p>}
             </article>
           ) : !lessonAccessReady ? (
