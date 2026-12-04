@@ -123,8 +123,13 @@ export default function NotificationBell({ placement = "floating", menuVisible =
         .subscribe();
     });
 
+    const refresh = () => { if (document.visibilityState === "visible") void load(); };
+    const interval = window.setInterval(refresh, 20000);
+    document.addEventListener("visibilitychange", refresh);
     return () => {
       active = false;
+      window.clearInterval(interval);
+      document.removeEventListener("visibilitychange", refresh);
       if (channel) void supabase.removeChannel(channel);
     };
   }, [load]);
