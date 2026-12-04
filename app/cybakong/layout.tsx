@@ -7,10 +7,9 @@ import CybaKongFooter from "@/components/pi/CybaKongFooter";
 
 export default function CybaKongLayout({ children }: { children: ReactNode }) {
   return (
-    <>
+    <div className="cybakong-workspace-root">
       {children}
       <CybaKongFooter />
-
-    </>
+    </div>
   );
 }
