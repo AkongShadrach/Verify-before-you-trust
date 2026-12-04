@@ -1,24 +1,25 @@
 "use client";
 
 import Link from "next/link";
-import { useParams } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeft, GraduationCap } from "lucide-react";
 import CyberTrustNavigation from "@/components/pi/CyberTrustNavigation";
 import { ACADEMY_MODULES, getAcademyLesson, getAcademyLessonContent } from "@/lib/academy";
 import LessonContentRenderer from "@/components/pi/academy/LessonContentRenderer";
+import PublicPremiumGate from "@/components/cybakong/PublicPremiumGate";
 import "../../../../academy-v2.css";
 
 type IndividualLessonProgress = { lesson_id: string; status: "started" | "completed"; completed_at: string | null };
 
 export default function AcademyLessonPage() {
   const params = useParams<{ slug: string; lessonId: string }>();
+  const router = useRouter();
   const record = useMemo(() => getAcademyLesson(params.lessonId), [params.lessonId]);
   const [completed, setCompleted] = useState(false);
   const [progressLoading, setProgressLoading] = useState(true);
   const [lessonAccessReady, setLessonAccessReady] = useState(false);
   const [premiumRequired, setPremiumRequired] = useState(false);
-  const premiumCardRef = useRef<HTMLElement>(null);
   const [accessError, setAccessError] = useState("");
 
   const startLesson = useCallback(async () => {
@@ -65,14 +66,6 @@ export default function AcademyLessonPage() {
     void startLesson();
   }, [startLesson]);
 
-  useEffect(() => {
-    if (!premiumRequired) return;
-    const frame = window.requestAnimationFrame(() => {
-      premiumCardRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-    });
-    return () => window.cancelAnimationFrame(frame);
-  }, [premiumRequired]);
-
   if (!record || record.module.slug !== params.slug || !record.lesson.title) {
     return <main className="ct-dashboard-loading"><div className="ct-loading-mark">C</div><p>Lesson not found or its original title is awaiting recovery.</p><Link href="/pi/dashboard/academy">Return to the Academy</Link></main>;
   }
@@ -105,13 +98,12 @@ export default function AcademyLessonPage() {
             <div className="ct-academy-lesson-tags"><span>{lesson.id}</span><span>{lessonContent?.estimatedMinutes ?? 10} minute lesson</span><span>{progressLoading ? "Checking progress…" : completed ? "Completed" : "In progress"}</span></div>
           </section>
           {premiumRequired ? (
-            <article ref={premiumCardRef} style={{ scrollMarginTop: "100px" }} className="ct-academy-module-overview-card ct-academy-content-production">
-              <span className="ct-eyebrow">CYBAKONG PREMIUM</span>
-              <h2>Unlock the full Learning Academy.</h2>
-              <p>Your free Learning Academy module has been used. Upgrade to Premium to continue through the remaining modules while keeping all your saved learning progress.</p>
-              <p role="status">The Premium upgrade experience is being updated. Your free Academy access and saved learning progress remain unchanged. You can return to the module overview at any time.</p>
-              {accessError && <p role="status">{accessError}</p>}
-            </article>
+            <PublicPremiumGate
+              open
+              onClose={() => router.push(`/pi/dashboard/academy/module/${module.slug}`)}
+              returnTo={`/pi/dashboard/academy/module/${module.slug}/lessons/${lesson.id}`}
+              message="Your free Learning Academy module has been used. Choose a CybaKong Premium plan to continue through the remaining modules. Your saved learning progress remains available."
+            />
           ) : !lessonAccessReady ? (
             <article className="ct-academy-module-overview-card ct-academy-content-production">
               <span className="ct-eyebrow">LEARNING ACCESS</span>
