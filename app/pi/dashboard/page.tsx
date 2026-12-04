@@ -224,7 +224,7 @@ export default function CyberTrustDashboardPage() {
               )}
             </div>
             <div className="ct-overview-panel ct-overview-security-note">
-              <span className="ct-overview-eyebrow">SECURITY PRINCIPLE</span><span className="ct-overview-note-icon"><ShieldCheck size={24} /></span>
+              <span className="ct-overview-eyebrow">SECURITY WARNING</span><span className="ct-overview-note-icon"><ShieldCheck size={24} /></span>
               <h2>Verify before you trust.</h2><p>Never share your Pi wallet passphrase or private keys. No legitimate support agent, website or CybaKong activity needs them.</p>
             </div>
           </section>
