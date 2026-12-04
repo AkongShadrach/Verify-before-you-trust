@@ -46,7 +46,7 @@ export async function GET() {
   if (!user) return json({ error: "Sign in to use the Learning Assessment." }, 401);
   try {
     const client = admin();
-    const [{ data: rows, error }, { data: attempts, error: attemptsError }, { data: usageRows, error: usageError }, isPremium] = await Promise.all([
+    const [{ data: rows, error }, { data: attempts, error: attemptsError }, isPremium] = await Promise.all([
       client.from("cybertrust_assessment_questions")
         .select("module_number,primary_domain")
         .eq("active", true).eq("publication_status", "published")
@@ -54,19 +54,18 @@ export async function GET() {
       client.from(ATTEMPTS)
         .select("id,assessment_mode,module_number,primary_domain,status,question_count,answered_count,correct_count,score_percent,free_slot_claimed,started_at,submitted_at")
         .eq("user_id", user.id).order("created_at", { ascending: false }).limit(50),
-      client.from(ATTEMPTS).select("question_count").eq("user_id", user.id),
       hasPublicCybaKongPremium(client, user.id),
     ]);
     if (error) throw error;
     if (attemptsError) throw attemptsError;
-    if (usageError) throw usageError;
     const modules = new Map<number, number>();
     const domains = new Map<string, number>();
     for (const row of rows ?? []) {
       if (row.module_number != null) modules.set(row.module_number, (modules.get(row.module_number) ?? 0) + 1);
       if (row.primary_domain) domains.set(row.primary_domain, (domains.get(row.primary_domain) ?? 0) + 1);
     }
-    const questionsUsed = (usageRows ?? []).reduce((total, row) => total + (row.question_count ?? 0), 0);
+    const freeAssessmentUsed = (attempts ?? []).some((attempt) => attempt.status === "submitted" && attempt.free_slot_claimed === true);
+    const pendingFreeAttempt = !isPremium ? (attempts ?? []).find((attempt) => attempt.status === "in_progress") ?? null : null;
     return json({
       available: (rows?.length ?? 0) > 0,
       publishedQuestionCount: rows?.length ?? 0,
@@ -74,7 +73,7 @@ export async function GET() {
       domains: [...domains].sort((a,b)=>a[0].localeCompare(b[0])).map(([domain,count])=>({domain,count})),
       attempts: attempts ?? [],
       entitlement: { isPremium },
-      usage: { questionsUsed, freeQuestionLimit: 10, freeQuestionsRemaining: isPremium ? null : Math.max(0, 10 - questionsUsed), minimumQuestions: 1 },
+      usage: { freeAssessmentUsed, freeAssessmentLimit: 1, freeAssessmentAvailable: isPremium || !freeAssessmentUsed, pendingFreeAttemptId: pendingFreeAttempt?.id ?? null, minimumQuestions: 10 },
     });
   } catch (cause) {
     console.error("[CybaKong public assessment] Availability read failed:", cause);
@@ -94,7 +93,7 @@ export async function POST(request: NextRequest) {
   const moduleNumber = input.moduleNumber;
   const primaryDomain = input.primaryDomain;
   if (mode !== "full" && mode !== "module" && mode !== "domain") return json({ error: "Choose a valid assessment mode." }, 400);
-  if (typeof questionCount !== "number" || !Number.isInteger(questionCount) || questionCount < 1 || questionCount > 100) return json({ error: "Every assessment must contain at least one question." }, 400);
+  if (typeof questionCount !== "number" || !Number.isInteger(questionCount) || questionCount < 10 || questionCount > 100) return json({ error: "Every assessment must contain at least 10 questions." }, 400);
   if (mode === "module" && (typeof moduleNumber !== "number" || !Number.isInteger(moduleNumber) || moduleNumber < 1 || moduleNumber > 40)) return json({ error: "Choose a valid module." }, 400);
   if (mode === "domain" && (typeof primaryDomain !== "string" || !primaryDomain.trim() || primaryDomain.length > 120)) return json({ error: "Choose a valid security domain." }, 400);
   if (mode !== "module" && moduleNumber != null) return json({ error: "Module selection does not match the assessment mode." }, 400);
@@ -103,18 +102,38 @@ export async function POST(request: NextRequest) {
   try {
     const client = admin();
     const isPremium = await hasPublicCybaKongPremium(client, user.id);
-    const { data: priorAttempts, error: priorAttemptsError } = await client.from(ATTEMPTS)
-      .select("question_count").eq("user_id", user.id);
-    if (priorAttemptsError) throw priorAttemptsError;
-    const questionsUsed = (priorAttempts ?? []).reduce((total, row) => total + (row.question_count ?? 0), 0);
-    const questionsRemaining = Math.max(0, 10 - questionsUsed);
-    if (!isPremium && questionCount > questionsRemaining) return json({
-      error: questionsRemaining > 0
-        ? `You have ${questionsRemaining} free assessment question(s) remaining across all assessment modes. Choose a shorter assessment or upgrade to CybaKong Premium.`
-        : "Your 10 free assessment questions have been used across full, module and domain assessments. Upgrade to CybaKong Premium for continued access.",
+    if (!isPremium && questionCount !== 10) return json({
+      error: "CybaKong Free includes one 10-question assessment. Upgrade to Premium for longer assessments.",
       code: "PREMIUM_REQUIRED",
-      usage: { questionsUsed, freeQuestionLimit: 10, freeQuestionsRemaining: questionsRemaining },
+      premiumFeature: "longer_assessments",
     }, 402);
+
+    const { data: userAttempts, error: userAttemptsError } = await client.from(ATTEMPTS)
+      .select("id,status,free_slot_claimed,question_count").eq("user_id", user.id)
+      .order("created_at", { ascending: false }).limit(100);
+    if (userAttemptsError) throw userAttemptsError;
+    if (!isPremium) {
+      const alreadySubmitted = (userAttempts ?? []).some((item) => item.status === "submitted" && item.free_slot_claimed === true);
+      if (alreadySubmitted) return json({
+        error: "Your one free assessment has been completed. Further assessments require CybaKong Premium.",
+        code: "PREMIUM_REQUIRED",
+      }, 402);
+      const pending = (userAttempts ?? []).find((item) => item.status === "in_progress");
+      if (pending) {
+        const { data: savedQuestions, error: savedQuestionsError } = await client.from(ANSWERS)
+          .select("question_id,question_order,question_snapshot").eq("attempt_id", pending.id).order("question_order");
+        if (savedQuestionsError) throw savedQuestionsError;
+        return json({
+          attempt: pending,
+          questions: (savedQuestions ?? []).map((row: any) => ({
+            questionId: row.question_id, order: row.question_order,
+            moduleNumber: row.question_snapshot?.moduleNumber, domain: row.question_snapshot?.domain,
+            prompt: row.question_snapshot?.prompt, options: row.question_snapshot?.options,
+          })),
+          resumed: true,
+        });
+      }
+    }
     let query = client.from("cybertrust_assessment_questions")
       .select("question_id,module_number,primary_domain,prompt,options,explanation,correct_option_id")
       .eq("active", true).eq("publication_status", "published")
@@ -171,7 +190,8 @@ export async function POST(request: NextRequest) {
       options: row.question_snapshot.options,
     })) }, 201);
   } catch (cause) {
-    const message = cause && typeof cause === "object" && "message" in cause ? String((cause as {message:unknown}).message) : "";\n    if (message.includes("Public Learning Assessment free question allowance exhausted")) return json({ error: "Your 10 free assessment questions have been used across all assessment modes. Upgrade to CybaKong Premium for continued access.", code: "PREMIUM_REQUIRED" }, 402);\n    console.error("[CybaKong public assessment] Start failed:", cause);
+    const message = cause && typeof cause === "object" && "message" in cause ? String((cause as {message:unknown}).message) : "";
+    console.error("[CybaKong public assessment] Start failed:", cause);
     return json({ error: "We could not start your assessment. Please try again." }, 503);
   }
 }
