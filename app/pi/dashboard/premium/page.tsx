@@ -5,7 +5,6 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import CyberTrustNavigation from "@/components/pi/CyberTrustNavigation";
 import CyberTrustLoading from "@/components/pi/CyberTrustLoading";
-import PremiumCheckout from "@/components/pi/PremiumCheckout";
 import { ArrowLeft, Crown, CreditCard, CalendarDays, ShieldCheck, Clock3, RefreshCw } from "lucide-react";
 
 type Subscription = { id: string; planKey: string; planLabel: string; status: string; startsAt: string | null; expiresAt: string | null; createdAt: string };
@@ -44,7 +43,6 @@ export default function PremiumManagementPage() {
   const [summary, setSummary] = useState<Summary | null>(null);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
-  const [showCheckout, setShowCheckout] = useState(false);
   const [error, setError] = useState("");
 
   const load = useCallback(async (quiet = false) => {
@@ -103,12 +101,8 @@ export default function PremiumManagementPage() {
                   <div><small>Time remaining</small><strong>{daysRemaining} day{daysRemaining === 1 ? "" : "s"}</strong></div>
                 </div>
               ) : (
-                <button type="button" className="ct-premium-primary" onClick={() => setShowCheckout((value) => !value)}>
-                  <Crown size={17}/> Explore Premium
-                </button>
+                <p className="ct-premium-checkout-note">The Premium upgrade experience is being updated. Your current free allowances and saved account records remain unchanged.</p>
               )}
-              {active && <button type="button" className="ct-premium-secondary" onClick={() => setShowCheckout((value) => !value)}>Renew or extend membership</button>}
-              {showCheckout && <PremiumCheckout onClose={() => setShowCheckout(false)} onSuccess={() => { setShowCheckout(false); void load(true); }} />}
             </section>
 
             <section className="ct-settings-section">
@@ -165,8 +159,7 @@ export default function PremiumManagementPage() {
         .ct-premium-dates{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:12px;margin:20px 0}
         .ct-premium-dates div{padding:12px;border-radius:12px;background:rgba(255,255,255,.06);display:grid;gap:6px}
         .ct-premium-dates small{font-size:11px;color:#aebfc8}.ct-premium-dates strong{font-size:13px;color:#fff}
-        .ct-premium-primary,.ct-premium-secondary{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;padding:12px 16px;font-weight:800;cursor:pointer}
-        .ct-premium-primary{border:0;background:#f1d18a;color:#172631}.ct-premium-secondary{margin-top:8px;border:1px solid rgba(245,213,139,.5);background:transparent;color:#f5d58b}
+        .ct-premium-checkout-note{margin:16px 0 0!important;padding:13px 15px;border:1px solid rgba(116,205,200,.25);border-radius:11px;background:rgba(83,198,189,.07);color:#bcd2d8!important;font-size:12px!important;line-height:1.6}
         .ct-premium-benefit-state{font-size:11px;font-weight:800;color:#d8c18b;white-space:nowrap}.ct-premium-benefit-state.verified{color:#75d7b2}
         .ct-premium-empty{padding:16px;color:#aebfc8;font-size:13px}
         .ct-premium-error{padding:14px;border:1px solid #b86c6c;border-radius:12px;color:#ffd4d4;background:rgba(130,40,40,.14);font-size:13px}
