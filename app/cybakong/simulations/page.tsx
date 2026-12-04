@@ -102,7 +102,7 @@ export default function PublicSimulationsPage() {
     setActive(null); setAttemptId(null); setSelected(null); setFeedback(null); setCompleted(null); setError("");
   }
 
-  if (loading) return <main className="cybakong-academy-page"><p>Loading your Simulation Lab…</p></main>;
+  if (loading) return <main className="cybakong-academy-page ct-public-workspace ct-public-simulation"><p>Loading your Simulation Lab…</p></main>;
 
   return (
     <main className="cybakong-academy-page">
@@ -110,7 +110,7 @@ export default function PublicSimulationsPage() {
       <Link href="/cybakong/dashboard" className="cybakong-academy-back"><ArrowLeft size={16}/> Back to dashboard</Link>
       <header className="cybakong-academy-heading">
         <div className="eyebrow"><ShieldCheck size={15} style={{display:"inline",verticalAlign:"middle"}}/> CYBAKONG SIMULATION LAB</div>
-        <h1>Practice before the real threat arrives.</h1>
+        <h1>CybaKong <span>Simulation Lab</span></h1>
         <p>Work through realistic security situations, choose your response and learn from the outcome. Your results are saved to your public CybaKong account.</p>
       </header>
 
@@ -134,13 +134,13 @@ export default function PublicSimulationsPage() {
           <h3>What would you do?</h3>
           <div className="cybakong-academy-lesson-list">
             {active.choices.map((choice, index) => <button key={index} type="button" disabled={Boolean(feedback) || saving} onClick={() => setSelected(index)}
-              className="cybakong-academy-lesson" style={{textAlign:"left",cursor:feedback?"default":"pointer",borderColor:selected===index?"#12618d":undefined,background:selected===index?"#edf5f8":"#fff"}}>
+              className="cybakong-academy-lesson" style={{textAlign:"left",cursor:feedback?"default":"pointer",borderColor:selected===index?"#12618d":undefined,background:selected===index?"rgba(83,198,189,.16)":"#102a3a"}}>
               <strong>{String.fromCharCode(65+index)}. {choice}</strong>
               {selected===index && <span className="status">Selected</span>}
             </button>)}
           </div>
           {!feedback ? <button type="button" disabled={selected===null || saving} className="ct-lesson-complete-button" onClick={submitAnswer}>{saving?"Checking…":"Submit answer"}</button> :
-            <section className="cybakong-academy-premium" style={{background:feedback.correct?"#edf8f1":"#fff5e9",borderColor:feedback.correct?"#b6ddc3":"#ead39a",color:"#243746"}}>
+            <section className="cybakong-academy-premium" style={{background:feedback.correct?"rgba(83,198,189,.12)":"rgba(232,184,91,.10)",borderColor:feedback.correct?"rgba(83,198,189,.4)":"rgba(232,184,91,.35)",color:"#eaf2f8"}}>
               <strong>{feedback.correct?"Correct decision":"That wasn't the safest response"}</strong>
               <p>{feedback.explanation}</p>
               <p><strong>Learning point:</strong> {feedback.learningObjective}</p>
@@ -154,7 +154,7 @@ export default function PublicSimulationsPage() {
           <button type="button" className="ct-lesson-complete-button" onClick={closeScenario}>Return to Simulation Lab</button>
         </section>}
       </section> : <>
-        <div style={{display:"flex",flexWrap:"wrap",gap:8,margin:"22px 0"}}>
+        <div className="ct-public-sim-categories">
           {categories.map((item)=><button key={item} type="button" onClick={()=>setCategory(item)} className="ct-lesson-check-answer" aria-pressed={category===item} style={{background:category===item?"#0b3d5c":"#edf3f6",color:category===item?"white":"#24465a"}}>{item}</button>)}
         </div>
         {premiumRequired && <aside className="cybakong-academy-premium"><strong><LockKeyhole size={16} style={{display:"inline",verticalAlign:"middle"}}/> Free scenario allowance used</strong><p>Your first two unique scenarios are free. The Premium checkout is ready when you are.</p><button type="button" className="cybakong-academy-back" onClick={() => setPremiumGateOpen(true)}>View Premium plans →</button></aside>}
