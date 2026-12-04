@@ -1,6 +1,7 @@
 import "../pi.css";
 import PiWorkspaceAuth from "@/components/pi/PiWorkspaceAuth";
 import PiSdkLoader from "@/components/pi/PiSdkLoader";
+import CybaKongFooter from "@/components/pi/CybaKongFooter";
 
 // Always resolve the requested dashboard URL on the server. This prevents a
 // cached dashboard route payload from being reused for a different workspace
@@ -12,7 +13,7 @@ export default function PiDashboardLayout({ children }: { children: React.ReactN
   return (
     <>
       <PiSdkLoader />
-      <PiWorkspaceAuth>{children}</PiWorkspaceAuth>
+      <PiWorkspaceAuth>{children}<CybaKongFooter /></PiWorkspaceAuth>
     </>
   );
 }
