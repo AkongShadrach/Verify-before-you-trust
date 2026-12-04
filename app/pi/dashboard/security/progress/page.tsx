@@ -7,6 +7,7 @@ import {
   Gamepad2, GraduationCap, RefreshCw, UserRound,
 } from "lucide-react";
 import CyberTrustNavigation from "@/components/pi/CyberTrustNavigation";
+import { CybaKongFooterContent } from "@/components/pi/CybaKongFooter";
 
 type DomainScore = {
   domainId: string;
@@ -340,7 +341,7 @@ export default function SecurityProgressPage() {
             </section>
           </div>
         </>}
-        <footer className="ct-dashboard-footer"><span>CybaKong</span><span>Built by Verify Before You Trust Ltd.</span><span>Stop. Verify. Stay Safe.</span></footer>
+        <CybaKongFooterContent />
       </div>
     </section>
     <style jsx global>{`
