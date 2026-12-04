@@ -4,6 +4,7 @@ import { FormEvent, Suspense, useCallback, useEffect, useMemo, useRef, useState 
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import CyberTrustNavigation from "@/components/pi/CyberTrustNavigation";
+import { CybaKongFooterContent } from "@/components/pi/CybaKongFooter";
 import CyberTrustAnnouncements from "@/components/pi/CyberTrustAnnouncements";
 import CyberTrustCompetitionAnnouncements from "@/components/pi/CyberTrustCompetitionAnnouncements";
 import { Search, MessageCircle, Plus, ShieldCheck, ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
@@ -141,7 +142,8 @@ function CommunityContent() {
         </article>)}</div>}
         {totalPages > 1 && <nav className="ct-community-pagination" aria-label="Discussion pages"><button disabled={page <= 1} onClick={() => updateFilters({ page: String(page - 1) })}><ChevronLeft size={17}/> Previous</button><span>Page {page} of {totalPages}</span><button disabled={page >= totalPages} onClick={() => updateFilters({ page: String(page + 1) })}>Next <ChevronRight size={17}/></button></nav>}
       </section>
-      <footer className="ct-community-footer"><strong>CybaKong</strong><span>Built by Verify Before You Trust Ltd.</span><span>Stop. Verify. Stay Safe.</span></footer>
+      <div className="ct-community-footer-divider" aria-hidden="true" />
+      <CybaKongFooterContent />
     </div>
     </section>
     <style jsx global>{`
@@ -164,7 +166,7 @@ function CommunityContent() {
       .ct-community-topic-list{display:grid;gap:.8rem}.ct-community-topic{padding:1.1rem 1.2rem;border:1px solid rgba(117,181,195,.2);border-radius:1rem;background:linear-gradient(145deg,rgba(16,55,69,.88),rgba(9,36,50,.95))}.ct-topic-meta{display:flex;justify-content:space-between;gap:.8rem;color:#7ddace;font-size:.72rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase}.ct-topic-meta b{color:#f3cb62}.ct-community-topic h3{margin:.7rem 0 .4rem;color:#f2fbfc;font-size:1.2rem}.ct-community-topic h3 a{color:inherit;text-decoration:none}.ct-community-topic h3 a:hover{color:#79e2d5}.ct-community-topic>p{margin:0;color:#b4cbd2;line-height:1.7;white-space:pre-wrap}.ct-topic-footer{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin-top:1rem;color:#9db8c1;font-size:.8rem}.ct-topic-footer strong{color:#d8f1ee}.ct-topic-avatar{width:1.8rem;height:1.8rem;display:grid;place-items:center;border-radius:50%;background:#15545a;color:#8ce8dc;font-weight:900}
       .ct-community-empty,.ct-community-error{display:grid;justify-items:center;gap:.65rem;padding:2.5rem 1rem;text-align:center;border:1px dashed rgba(117,181,195,.25);border-radius:1rem;color:#b8cfd4}.ct-community-empty h3{margin:0;color:#effafa}.ct-community-empty p{margin:0}.ct-community-error{color:#ffd0c8}.ct-community-error button{border:0;background:transparent;color:#75e2d4;text-decoration:underline;font-weight:850;cursor:pointer}
       .ct-community-notice{color:#8ce8dc}.ct-community-pagination{display:flex;justify-content:center;align-items:center;gap:1rem;margin-top:1.3rem;color:#b9d0d6}.ct-community-pagination button{display:flex;align-items:center;gap:.25rem;padding:.6rem .8rem;border:1px solid rgba(117,181,195,.25);border-radius:.65rem;background:rgba(255,255,255,.04);color:#d5eeee;font-weight:800}.ct-community-pagination button:disabled{opacity:.35;cursor:not-allowed}
-      .ct-community-footer{display:grid;justify-items:center;gap:.45rem;margin:2.5rem 0 0;padding:1.4rem;border-top:1px solid rgba(117,181,195,.16);color:#8eaeb7;text-align:center}.ct-community-footer strong{color:#d7f4f0;font-size:1.05rem}
+      .ct-community-footer-divider{width:100%;height:1px;margin:2.5rem 0 0;background:rgba(207,225,239,.2);box-shadow:0 1px 0 rgba(255,255,255,.025)}.ct-community-shell .cybakong-brand-footer-content{margin:14px 0 0}
       @media(max-width:600px){.ct-community-filters{grid-template-columns:1fr}.ct-community-section-heading{align-items:flex-start;flex-direction:column}.ct-topic-footer{font-size:.73rem}.ct-community-shell{padding-top:1rem}}
     `}</style>
   </main>;
