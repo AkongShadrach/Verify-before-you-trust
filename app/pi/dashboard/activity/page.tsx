@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import CyberTrustNavigation from "@/components/pi/CyberTrustNavigation";
+import { CybaKongFooterContent } from "@/components/pi/CybaKongFooter";
 import { useRouter } from "next/navigation";
 import {
   Activity, ArrowLeft, ArrowUpRight, Award, BookOpen, Building2, CheckCircle2,
@@ -167,6 +168,10 @@ export default function CyberTrustActivityPage() {
         </header>
 
         <div className="ct-dashboard-content ct-activity-content">
+          <div
+            className="ct-activity-glass-shell"
+            style={{ position: "relative", isolation: "isolate", maxWidth: "1160px", margin: "0 auto", padding: "clamp(22px,4.5vw,52px)", border: "1px solid rgba(83,198,189,.27)", borderRadius: "24px", background: "radial-gradient(ellipse at 88% 0%,rgba(66,174,180,.16),transparent 34rem),linear-gradient(155deg,#102f40 0%,#0b2534 52%,#091e2b 100%)", boxShadow: "0 22px 55px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.055)" }}
+          >
           <Link href="/pi/dashboard/profile" className="ct-activity-back"><ArrowLeft size={16}/> Back to profile</Link>
 
           <section className="ct-activity-hero">
@@ -226,7 +231,9 @@ export default function CyberTrustActivityPage() {
             {!loading && !error && activities.length > 0 && <p className="ct-activity-result-count">Showing {filtered.length} matching events from {activities.length.toLocaleString()} loaded records · {total.toLocaleString()} total</p>}
           </section>
 
-          <footer className="ct-dashboard-footer"><span>CybaKong</span><span>Built by Verify Before You Trust Ltd.</span><span>Stop. Verify. Stay Safe.</span></footer>
+          <div className="ct-activity-footer-divider" aria-hidden="true" style={{ width: "100%", height: "1px", margin: "72px 0 0", background: "rgba(207,225,239,.2)", boxShadow: "0 1px 0 rgba(255,255,255,.025)" }} />
+          <CybaKongFooterContent />
+          </div>
         </div>
       </section>
     </main>
