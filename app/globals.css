@@ -14604,3 +14604,64 @@ html body .security-command-nav .security-command-nav-utility-row .security-hub-
   .ct-account-password-row .ct-settings-row-copy { flex:1 1 calc(100% - 60px); }
   .ct-account-reset-button { margin-left:58px; }
 }
+
+
+/* Public CybaKong Simulation Lab library presentation */
+.ct-sim-centre-hero{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(170px,220px);gap:28px;align-items:center;
+  margin:24px 0 22px;padding:clamp(24px,4vw,42px);border:1px solid rgba(86,205,190,.22);
+  border-radius:24px;background:radial-gradient(circle at 88% 18%,rgba(40,174,157,.18),transparent 34%),linear-gradient(135deg,#0b2535 0%,#102f43 58%,#123b4a 100%);
+  color:#eef8fb;box-shadow:0 18px 50px rgba(4,22,34,.18);
+}
+.ct-sim-centre-hero>div:first-child{min-width:0}
+.ct-sim-centre-hero .ct-eyebrow{display:inline-flex;align-items:center;gap:8px;color:#75d9ce;font-size:.72rem;font-weight:850;letter-spacing:.13em}
+.ct-sim-centre-hero h1{margin:13px 0 12px;color:#f5fbfd;font-size:clamp(2rem,4vw,3.15rem);line-height:1.08;letter-spacing:-.045em}
+.ct-sim-centre-hero h1 span{color:#65d5c8}
+.ct-sim-centre-hero p{max-width:720px;margin:0;color:#b9cbd5;font-size:1rem;line-height:1.75}
+.ct-sim-hero-stat{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:156px;padding:18px;border:1px solid rgba(116,222,208,.25);border-radius:18px;background:rgba(5,24,36,.42);text-align:center}
+.ct-sim-hero-stat strong{color:#77e0d2;font-size:clamp(2.6rem,5vw,3.7rem);line-height:1;font-weight:900;letter-spacing:-.05em}
+.ct-sim-hero-stat span{margin-top:12px;color:#e5f5f5;font-size:.68rem;font-weight:850;letter-spacing:.12em}
+.ct-sim-hero-stat small{margin-top:8px;color:#9fb7c3;font-size:.75rem;line-height:1.5}
+.ct-sim-public-progress{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0 26px}
+.ct-sim-public-progress>span{display:flex;flex-direction:column;gap:5px;min-width:0;padding:14px 16px;border:1px solid rgba(113,153,174,.18);border-radius:14px;background:rgba(11,37,54,.72);color:#a9bdc9;font-size:.78rem}
+.ct-sim-public-progress>span strong{color:#f0f8fb;font-size:1.25rem;font-weight:850}
+.ct-sim-category-row{display:flex;gap:9px;overflow-x:auto;padding:4px 2px 14px;margin:18px 0 22px;scrollbar-width:thin;scrollbar-color:rgba(94,204,191,.45) transparent}
+.ct-sim-category-row button{flex:0 0 auto;min-height:42px;padding:10px 16px;border:1px solid rgba(123,164,183,.22);border-radius:999px;background:#102d40;color:#c0d2dc;font-size:.82rem;font-weight:750;white-space:nowrap;transition:background .18s ease,border-color .18s ease,color .18s ease}
+.ct-sim-category-row button:hover{border-color:rgba(99,218,202,.65);color:#fff}
+.ct-sim-category-row button.active{border-color:#55c9bb;background:linear-gradient(110deg,#1b9f91,#48bdb0);color:#062a31;box-shadow:0 6px 18px rgba(41,178,160,.18)}
+.ct-sim-library-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:24px 0 16px}
+.ct-sim-library-heading .ct-eyebrow{color:#63cfc3;font-size:.68rem;font-weight:850;letter-spacing:.13em}
+.ct-sim-library-heading h2{margin:7px 0 0;color:#f0f7fa;font-size:clamp(1.3rem,2.5vw,1.8rem);letter-spacing:-.025em}
+.ct-sim-library-heading>span{flex:0 0 auto;padding:7px 11px;border:1px solid rgba(111,163,184,.2);border-radius:999px;background:rgba(12,43,61,.7);color:#b5cbd5;font-size:.75rem;font-weight:750}
+.ct-sim-card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.ct-sim-library-card{display:flex;flex-direction:column;min-width:0;padding:20px;border:1px solid rgba(105,151,173,.22);border-radius:18px;background:linear-gradient(155deg,rgba(16,48,68,.96),rgba(9,32,48,.98));color:#edf7fa;box-shadow:0 12px 30px rgba(3,19,30,.12);transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.ct-sim-library-card:hover{transform:translateY(-3px);border-color:rgba(93,208,194,.48);box-shadow:0 16px 34px rgba(3,19,30,.2)}
+.ct-sim-card-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ct-sim-card-top>span:first-child{color:#83a7b7;font-size:.66rem;font-weight:850;letter-spacing:.12em}
+.ct-sim-difficulty{padding:5px 9px;border:1px solid rgba(106,202,186,.22);border-radius:999px;background:rgba(55,161,145,.12);color:#8ee0d2;font-size:.66rem;font-weight:800;text-transform:capitalize}
+.ct-sim-difficulty.advanced{border-color:rgba(237,157,125,.3);background:rgba(177,87,58,.13);color:#f2b096}
+.ct-sim-difficulty.intermediate{border-color:rgba(230,195,111,.28);background:rgba(169,131,42,.12);color:#e9ce88}
+.ct-sim-library-card h3{margin:16px 0 8px;color:#f3f9fb;font-size:1.12rem;line-height:1.35}
+.ct-sim-library-card>p{display:-webkit-box;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:4;min-height:5.7em;margin:0;color:#b2c5d0;font-size:.86rem;line-height:1.65}
+.ct-sim-card-meta{display:flex;flex-wrap:wrap;gap:12px;margin:17px 0 0;color:#9db7c4;font-size:.74rem}
+.ct-sim-card-meta span{display:inline-flex;align-items:center;gap:6px}
+.ct-sim-card-meta svg{color:#68d2c5}
+.ct-sim-library-card .ct-sim-card-completion{margin-top:16px}
+.ct-sim-library-card>button{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:44px;margin-top:4px;padding:10px 14px;border:0;border-radius:11px;background:linear-gradient(110deg,#1da98f,#5acbbd);color:#052b31;font-size:.83rem;font-weight:850;transition:filter .18s ease,transform .18s ease}
+.ct-sim-library-card>button:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.ct-sim-library-card>button:disabled{opacity:.6;cursor:wait;transform:none}
+.ct-sim-safety-note{display:flex;align-items:flex-start;gap:13px;margin:24px 0 10px;padding:17px 19px;border:1px solid rgba(90,194,181,.22);border-radius:15px;background:rgba(13,57,63,.35);color:#b9ced5}
+.ct-sim-safety-note>svg{flex:0 0 auto;margin-top:2px;color:#6bd6c8}
+.ct-sim-safety-note p{margin:0;font-size:.82rem;line-height:1.65}
+.ct-sim-safety-note strong{color:#e7f7f5}
+@media(max-width:700px){
+  .ct-sim-centre-hero{grid-template-columns:1fr;gap:20px;padding:23px 20px;border-radius:19px}
+  .ct-sim-hero-stat{min-height:auto;align-items:flex-start;padding:15px 17px;text-align:left}
+  .ct-sim-hero-stat strong{font-size:2.4rem}
+  .ct-sim-public-progress{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .ct-sim-public-progress>span{padding:12px}
+  .ct-sim-card-grid{grid-template-columns:1fr;gap:12px}
+  .ct-sim-library-card{padding:17px}
+  .ct-sim-library-card>p{min-height:0;-webkit-line-clamp:5}
+  .ct-sim-library-heading{align-items:flex-start}
+}
