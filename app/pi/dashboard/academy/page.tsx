@@ -22,26 +22,24 @@ export default function CyberTrustAcademyPage() {
   const refreshLearningData = useCallback(async () => {
     const requestId = ++learningRequestId.current;
     try {
-      const [authResponse, progressResponse, lessonResponse] = await Promise.all([
-        fetch("/api/pi/auth", { method: "GET", credentials: "same-origin", cache: "no-store" }),
-        fetch("/api/pi/learning/progress", { method: "GET", credentials: "same-origin", cache: "no-store" }),
-        fetch("/api/pi/learning/lesson-progress", { method: "GET", credentials: "same-origin", cache: "no-store" }),
-      ]);
-      const [authData, progressData, lessonData] = await Promise.all([
-        authResponse.json().catch(() => ({})),
-        progressResponse.json().catch(() => ({})),
-        lessonResponse.json().catch(() => ({})),
-      ]);
-      // Ignore older requests if a newer foreground refresh has already started.
-      if (requestId !== learningRequestId.current) return;
-      if (authResponse.ok && authData.authenticated) {
-        setProgress(authData.progress ?? { lessons_started: 0, lessons_completed: 0, total_xp: 0, current_level: 1 });
+      // One request returns the complete snapshot. Avoid waiting for three
+      // separate endpoints (including the much heavier dashboard auth route).
+      const response = await fetch("/api/pi/learning/lesson-progress", {
+        method: "GET",
+        credentials: "same-origin",
+        cache: "no-store",
+        headers: { "Cache-Control": "no-cache" },
+      });
+      const data = await response.json().catch(() => ({}));
+      if (requestId !== learningRequestId.current || !response.ok) return;
+      if (Array.isArray(data.lessons)) {
+        setIndividualLessons(data.lessons as IndividualLessonRecord[]);
       }
-      if (progressResponse.ok && Array.isArray(progressData.lessons)) {
-        setModuleRecords(progressData.lessons as ModuleProgressRecord[]);
+      if (Array.isArray(data.moduleProgress)) {
+        setModuleRecords(data.moduleProgress as ModuleProgressRecord[]);
       }
-      if (lessonResponse.ok && Array.isArray(lessonData.lessons)) {
-        setIndividualLessons(lessonData.lessons as IndividualLessonRecord[]);
+      if (data.progress && typeof data.progress === "object") {
+        setProgress(data.progress as Progress);
       }
     } catch {
       // Keep the last successfully loaded snapshot if the service is temporarily unavailable.
