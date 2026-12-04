@@ -114,7 +114,7 @@ export default function CyberTrustNavigation() {
 
   const links = (items: typeof sections) => items.map(({ label, href, Icon }) => {
     const publicHref = isPublicHost
-      ? label === "Command Centre" ? "/cybakong/dashboard"
+      ? label === "Command Centre" ? "/pi/dashboard"
         : label === "My Security Clinic" ? "/pi/dashboard/security"
         : label === "Simulation Lab" ? "/pi/dashboard/simulations"
         : href
@@ -137,7 +137,7 @@ export default function CyberTrustNavigation() {
     <button className={mobileOpen ? "ct-mobile-nav-backdrop is-visible" : "ct-mobile-nav-backdrop"} aria-label="Close navigation" aria-hidden={!mobileOpen} tabIndex={mobileOpen ? 0 : -1} onClick={() => setMobileOpen(false)}/>
     <aside id="cybertrust-primary-navigation" aria-label="CybaKong navigation" className={["ct-sidebar","ct-shared-sidebar",collapsed ? "is-collapsed" : "",mobileOpen ? "is-mobile-open" : ""].join(" ")}>
       <div className="ct-sidebar-heading">
-        <a className="ct-logo" href={isPublicHost ? "/cybakong/dashboard" : "/pi/dashboard"} aria-label="CybaKong Command Centre"><span className="ct-logo-mark"><Image src="/cybertrust-shield-v2.webp" alt="" width={40} height={40} priority /></span><span className="ct-logo-word">Cyba<span>Kong</span></span></a>
+        <a className="ct-logo" href="/pi/dashboard" aria-label="CybaKong Command Centre"><span className="ct-logo-mark"><Image src="/cybertrust-shield-v2.webp" alt="" width={40} height={40} priority /></span><span className="ct-logo-word">Cyba<span>Kong</span></span></a>
         <button className="ct-sidebar-collapse" type="button" aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"} onClick={() => setCollapsed(v => !v)}>{collapsed ? <PanelLeftOpen size={19}/> : <PanelLeftClose size={19}/>}</button>
         <button className="ct-mobile-nav-close" type="button" aria-label="Close navigation" onClick={() => setMobileOpen(false)}><X size={21}/></button>
       </div>
