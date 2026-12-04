@@ -79,8 +79,8 @@ export async function POST(request: NextRequest, context: Context) {
     const { data: priorFreeAssessment, error: priorFreeError } = await client.from(ATTEMPTS)
       .select("id").eq("user_id", user.id).eq("free_slot_claimed", true).eq("status", "submitted").neq("id", attemptId).limit(1).maybeSingle();
     if (priorFreeError) throw priorFreeError;
-    if (!isPremium && priorFreeAssessment) return json({
-      error: "Your free assessment allowance has already been used. Further assessments require CybaKong Premium.",
+    if (!isPremium && (attempt.question_count !== 10 || priorFreeAssessment)) return json({
+      error: "Your one free 10-question assessment has already been used, or this attempt exceeds the free question limit. Further assessments require CybaKong Premium.",
       code: "PREMIUM_REQUIRED",
     }, 402);
     const { data: rows, error: rowsError } = await client.from(ANSWERS)
