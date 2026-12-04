@@ -251,7 +251,8 @@ export default function CyberTrustSettingsPage() {
           <div><Link href="/pi/dashboard/profile" aria-label="Back to profile"><ArrowLeft size={20} /></Link><strong>Settings</strong></div>
         </header>
 
-        <div className="ct-dashboard-content ct-settings-content" style={{ position: "relative", isolation: "isolate", width: "100%", maxWidth: "1160px", margin: "0 auto", padding: "clamp(22px,4.5vw,52px)", border: "1px solid rgba(83,198,189,.27)", borderRadius: "24px", background: "radial-gradient(ellipse at 88% 0%,rgba(66,174,180,.16),transparent 34rem),linear-gradient(155deg,#102f40 0%,#0b2534 52%,#091e2b 100%)", boxShadow: "0 22px 55px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.055)" }}>
+        <div className="ct-dashboard-content">
+        <div className="ct-settings-content" style={{ position: "relative", isolation: "isolate", width: "100%", maxWidth: "1160px", margin: "0 auto", padding: "clamp(22px,4.5vw,52px)", border: "1px solid rgba(83,198,189,.27)", borderRadius: "24px", background: "radial-gradient(ellipse at 88% 0%,rgba(66,174,180,.16),transparent 34rem),linear-gradient(155deg,#102f40 0%,#0b2534 52%,#091e2b 100%)", boxShadow: "0 22px 55px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.055)" }}>
           <div className="ct-settings-intro">
             <span className="ct-eyebrow">PREFERENCES & ACCOUNT</span>
             <h1>Settings</h1>
@@ -353,6 +354,7 @@ export default function CyberTrustSettingsPage() {
             .ct-settings-content .cybakong-brand-footer-content{margin:14px 0 0}
             @media(max-width:680px){.ct-settings-footer-divider{margin-top:64px}}
           `}</style>
+        </div>
         </div>
       </section>
     </main>
