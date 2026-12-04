@@ -22,12 +22,12 @@ export default function PremiumAccessGate({
   title = "Unlock more with CybaKong Premium",
   description,
   onClose,
-  onSuccess,
 }: {
   cardRef: React.RefObject<HTMLElement | null>;
   title?: string;
   description: string;
   onClose: () => void;
+  onSuccess?: () => void;
 }) {
   return (
     <section ref={cardRef} className="ct-shared-premium-access" role="status" aria-live="polite">
