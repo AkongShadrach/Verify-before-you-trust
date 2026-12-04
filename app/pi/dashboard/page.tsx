@@ -51,9 +51,35 @@ export default function CyberTrustDashboardPage() {
           router.replace("/pi/onboarding");
           return;
         }
+        let learnerProgress = data.progress ?? { total_xp: 0, current_level: 1, lessons_started: 0, lessons_completed: 0, challenges_attempted: 0, challenges_completed: 0, simulations_started: 0, simulations_completed: 0, adventure_episodes_completed: 0 };
+
+        // Public email accounts complete Academy lessons in the public learner
+        // ledger, while their Simulation Lab history remains in the compatible
+        // Pi-UID ledger. Use the unified public progress API for these accounts
+        // so the Command Centre and My Profile show the same totals.
+        const hostname = window.location.hostname.toLowerCase();
+        const configuredPublicHost = process.env.NEXT_PUBLIC_CYBAKONG_PUBLIC_HOST?.trim().toLowerCase();
+        const isPiHost = hostname === "pi.verifybeforeyoutrust.com" ||
+          hostname === (process.env.NEXT_PUBLIC_PI_APP_HOST?.trim().toLowerCase() || "");
+        const isPublicHost = !isPiHost && (
+          hostname.endsWith(".vercel.app") ||
+          Boolean(configuredPublicHost && hostname === configuredPublicHost)
+        );
+        if (isPublicHost) {
+          const progressResponse = await fetch("/api/cybakong/progress", {
+            method: "GET", cache: "no-store", credentials: "same-origin",
+          });
+          const unifiedData = await progressResponse.json().catch(() => ({}));
+          if (!progressResponse.ok || !unifiedData.progress) {
+            if (active) setLoadError(unifiedData.error || "Your learning progress could not be loaded. Please try again.");
+            return;
+          }
+          learnerProgress = { ...learnerProgress, ...unifiedData.progress };
+        }
+
         if (active) {
           setUser(data.user);
-          setProgress(data.progress ?? { total_xp: 0, current_level: 1, lessons_started: 0, lessons_completed: 0, challenges_attempted: 0, challenges_completed: 0, simulations_started: 0, simulations_completed: 0, adventure_episodes_completed: 0 });
+          setProgress(learnerProgress);
           setAchievements(Array.isArray(data.achievements) ? data.achievements : []);
         }
       })
