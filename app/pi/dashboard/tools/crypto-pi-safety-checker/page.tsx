@@ -93,7 +93,7 @@ export default function CybaKongCryptoPiSafetyCheckerPage() {
         headers: { "Content-Type": "application/json" },
         credentials: "same-origin",
         cache: "no-store",
-        body: JSON.stringify({ message: context, detectedSignals: detected.map((signal) => signal.title) }),
+        body: JSON.stringify({ message: context, detectedSignals: detected.map((signal) => signal.title), featureKey: "crypto_safety_checker" }),
       });
       const data = await response.json().catch(() => ({}));
       if (!response.ok) { if (response.status === 402 && data.code === "PREMIUM_REQUIRED") { setPremiumRequired(true); setAnalyzed(false); return; } setError(typeof data.error === "string" ? data.error : "The contextual analysis request could not be completed."); }
