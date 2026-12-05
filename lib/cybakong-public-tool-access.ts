@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createSupabaseServerClient } from "@/lib/supabase-server";
-import { consumePublicCybaKongToolUsage, hasPublicCybaKongPremium, type PublicCybaKongToolKey } from "@/lib/cybakong-public-entitlements";
+import { consumePublicCybaKongToolUsage, type PublicCybaKongToolKey } from "@/lib/cybakong-public-entitlements";
 
 export async function authorizePublicCybaKongTool(request: NextRequest, featureKey: PublicCybaKongToolKey) {
   const db = await createSupabaseServerClient();
