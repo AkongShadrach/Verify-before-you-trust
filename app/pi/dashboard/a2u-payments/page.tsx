@@ -50,6 +50,8 @@ export default function A2UPaymentsAdminPage() {
   const [prepared, setPrepared] = useState<{ ledgerId: string; recipientPiUid: string; recipientWalletAddress: string; paymentId: string; memo: string } | null>(null);
   const [campaignBusy, setCampaignBusy] = useState(false);
   const [campaignResult, setCampaignResult] = useState("");
+  const [statusCheckBusy, setStatusCheckBusy] = useState("");
+  const [statusResults, setStatusResults] = useState<Record<string, string>>({});
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -109,6 +111,31 @@ export default function A2UPaymentsAdminPage() {
       await load();
       setError(message);
     } finally { setBusy(false); }
+  }
+
+  async function checkPaymentStatus(row: PaymentRow) {
+    if (!row.pi_payment_id) return;
+    setStatusCheckBusy(row.id);
+    setStatusResults(current => ({ ...current, [row.id]: "Checking the existing payment with Pi…" }));
+    try {
+      const response = await fetch("/api/pi/a2u/admin-payments", {
+        method: "POST", credentials: "same-origin", cache: "no-store",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "status", ledgerId: row.id }),
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || result.verified !== true) {
+        setStatusResults(current => ({ ...current, [row.id]: result.error || result.message || "Status is unverified. Do not retry." }));
+      } else {
+        const detail = result.txid ? ` · Transaction: ${short(result.txid)}` : "";
+        setStatusResults(current => ({ ...current, [row.id]: `Pi status: ${String(result.classification).replaceAll("_", " ")}${detail}. ${result.message}` }));
+      }
+      await load();
+    } catch (cause) {
+      setStatusResults(current => ({ ...current, [row.id]: cause instanceof Error ? cause.message : "Status is unverified. Do not retry." }));
+    } finally {
+      setStatusCheckBusy("");
+    }
   }
 
   function resumePreparedPayment(row: PaymentRow) {
@@ -288,7 +315,7 @@ export default function A2UPaymentsAdminPage() {
                 {row.pi_payment_id && <p style={{ ...muted, margin: "3px 0" }}>Payment ID: {short(row.pi_payment_id)}</p>}
                 {row.txid && <p style={{ ...muted, margin: "3px 0" }}>Transaction ID: {short(row.txid)}</p>}
                 {row.error_code && <p style={{ color: "#E6B1B1", fontSize: 12, overflowWrap: "anywhere" }}>Diagnostic: {row.error_code}</p>}
-                {row.status === "created" && row.pi_payment_id && row.recipient_wallet_address?.trim() && <button type="button" onClick={() => resumePreparedPayment(row)} disabled={busy || loading} style={{ marginTop: 10, width: "100%", border: "1px solid #65D3C7", borderRadius: 10, padding: "12px", background: "#102F3B", color: "#DFF8F3", fontWeight: 800, cursor: busy || loading ? "wait" : "pointer" }}>Restore prepared payment for review</button>}
+                {row.pi_payment_id && <button type="button" onClick={() => void checkPaymentStatus(row)} disabled={busy || loading || statusCheckBusy === row.id} style={{ marginTop: 10, width: "100%", border: "1px solid #D8B76A", borderRadius: 10, padding: "12px", background: "#2B281C", color: "#F7E7B4", fontWeight: 800, cursor: busy || loading || statusCheckBusy === row.id ? "wait" : "pointer" }}>{statusCheckBusy === row.id ? "Checking with Pi…" : "Check status with Pi (read-only)"}</button>}{statusResults[row.id] && <p role="status" style={{ color: "#D7E7E9", fontSize: 12, lineHeight: 1.6, overflowWrap: "anywhere" }}>{statusResults[row.id]}</p>}{row.status === "created" && row.pi_payment_id && row.recipient_wallet_address?.trim() && <button type="button" onClick={() => resumePreparedPayment(row)} disabled={busy || loading} style={{ marginTop: 10, width: "100%", border: "1px solid #65D3C7", borderRadius: 10, padding: "12px", background: "#102F3B", color: "#DFF8F3", fontWeight: 800, cursor: busy || loading ? "wait" : "pointer" }}>Restore prepared payment for review</button>}
               </article>)}
             </div>
           </section>
