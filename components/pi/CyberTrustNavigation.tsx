@@ -10,7 +10,7 @@ import {
   LayoutDashboard, GraduationCap, ShieldCheck, Hospital, FlaskConical, Gamepad2,
   Trophy, ChartNoAxesCombined, Users, UserRound, Settings, Headset, PanelLeftClose,
   PanelLeftOpen, Menu, X, LifeBuoy, Info, BookOpen, ChevronDown,
-  ClipboardCheck, ShieldAlert, Wrench, ScanSearch, Link2, Mail, Wallet, ShieldCheck as ToolShieldCheck,
+  ClipboardCheck, ShieldAlert, Wrench, ScanSearch, Link2, Mail, Wallet, ShieldCheck as ToolShieldCheck, Crown,
 } from "lucide-react";
 
 const sections = [
@@ -25,6 +25,7 @@ const sections = [
 
 const account = [
   { label: "My Profile", href: "/pi/dashboard/profile", Icon: UserRound },
+  { label: "Premium Management", href: "/pi/dashboard/premium", Icon: Crown },
   { label: "Settings", href: "/pi/dashboard/settings", Icon: Settings },
   { label: "Support", href: "mailto:info@verifybeforeyoutrust.com?subject=CybaKong%20Support%20Request", Icon: LifeBuoy },
   { label: "About CybaKong", href: "/pi/dashboard/about", Icon: Info },
