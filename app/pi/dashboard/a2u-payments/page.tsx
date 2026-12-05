@@ -111,6 +111,23 @@ export default function A2UPaymentsAdminPage() {
     } finally { setBusy(false); }
   }
 
+  function resumePreparedPayment(row: PaymentRow) {
+    if (row.status !== "created" || !row.pi_payment_id || !row.recipient_wallet_address) return;
+    setPrepared({
+      ledgerId: row.id,
+      recipientPiUid: row.recipient_pi_uid,
+      recipientWalletAddress: row.recipient_wallet_address,
+      paymentId: row.pi_payment_id,
+      memo: row.memo,
+    });
+    setRecipientPiUid(row.recipient_pi_uid);
+    setRecipientConsent(true);
+    setConfirmed(false);
+    setError("");
+    setNotice("Existing prepared payment restored from the audit trail. Verify the recipient and wallet again before sending. No new payment was created.");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
   async function confirmPreparedPayment() {
     if (!prepared || !confirmed) return;
     setBusy(true); setError(""); setNotice("");
@@ -271,6 +288,7 @@ export default function A2UPaymentsAdminPage() {
                 {row.pi_payment_id && <p style={{ ...muted, margin: "3px 0" }}>Payment ID: {short(row.pi_payment_id)}</p>}
                 {row.txid && <p style={{ ...muted, margin: "3px 0" }}>Transaction ID: {short(row.txid)}</p>}
                 {row.error_code && <p style={{ color: "#E6B1B1", fontSize: 12, overflowWrap: "anywhere" }}>Diagnostic: {row.error_code}</p>}
+                {row.status === "created" && row.pi_payment_id && ADDRESS_PATTERN.test(row.recipient_wallet_address) && <button type="button" onClick={() => resumePreparedPayment(row)} disabled={busy || loading} style={{ marginTop: 10, width: "100%", border: "1px solid #65D3C7", borderRadius: 10, padding: "12px", background: "#102F3B", color: "#DFF8F3", fontWeight: 800, cursor: busy || loading ? "wait" : "pointer" }}>Restore prepared payment for review</button>}
               </article>)}
             </div>
           </section>
