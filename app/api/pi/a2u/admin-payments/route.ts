@@ -198,14 +198,13 @@ export async function POST(request: NextRequest) {
       const cancelled = status.cancelled === true || status.user_cancelled === true;
       const classification = developerCompleted && transactionVerified ? "completed"
         : cancelled ? "cancelled"
-        : txid || status.submitted === true ? "submitted"
+        : txid ? "submitted"
         : "created_or_pending";
       return reply({
         verified: true, classification, paymentId: row.pi_payment_id, txid,
         status: {
           developerCompleted, transactionVerified,
           cancelled: status.cancelled === true, userCancelled: status.user_cancelled === true,
-          submitted: status.submitted === true,
         },
         message: classification === "completed"
           ? "Pi reports this payment as completed and transaction-verified."
