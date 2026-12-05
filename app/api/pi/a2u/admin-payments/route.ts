@@ -169,6 +169,57 @@ export async function POST(request: NextRequest) {
   let input: { action?: unknown; recipientPiUid?: unknown; ledgerId?: unknown; memo?: unknown; recipientConsent?: unknown };
   try { input = await request.json(); } catch { return reply({ error: "A valid request is required." }, 400); }
   const action = input.action;
+
+  // Read-only reconciliation: this branch only retrieves the existing Pi payment.
+  // It never submits, completes, cancels, or updates the local ledger.
+  if (action === "status") {
+    if (typeof input.ledgerId !== "string" || !/^[0-9a-f-]{36}$/i.test(input.ledgerId)) {
+      return reply({ error: "A valid prepared payment reference is required." }, 400);
+    }
+    try {
+      const { apiKey, walletSeed, db } = getServerConfig();
+      const { data: row, error } = await db.from("cybakong_pi_a2u_admin_payments")
+        .select("id,recipient_pi_uid,recipient_wallet_address,amount,pi_payment_id,status")
+        .eq("id", input.ledgerId).maybeSingle();
+      if (error || !row || !row.pi_payment_id) return reply({ error: "The existing Pi payment record could not be found." }, 404);
+      const pi = new PiNetwork(apiKey, walletSeed);
+      const payment = await pi.getPayment(row.pi_payment_id);
+      const matches = payment.identifier === row.pi_payment_id &&
+        payment.user_uid === row.recipient_pi_uid &&
+        payment.direction === "app_to_user" && payment.network === "Pi Testnet" &&
+        payment.amount === row.amount && payment.to_address === row.recipient_wallet_address;
+      if (!matches) {
+        return reply({ verified: false, classification: "unverified", message: "Pi returned a payment that does not match this ledger record. Do not retry or send another payment." }, 409);
+      }
+      const status = payment.status ?? {};
+      const txid = typeof payment.transaction?.txid === "string" ? payment.transaction.txid : null;
+      const developerCompleted = status.developer_completed === true;
+      const transactionVerified = status.transaction_verified === true && payment.transaction?.verified === true;
+      const cancelled = status.cancelled === true || status.user_cancelled === true;
+      const classification = developerCompleted && transactionVerified ? "completed"
+        : cancelled ? "cancelled"
+        : txid || status.submitted === true ? "submitted"
+        : "created_or_pending";
+      return reply({
+        verified: true, classification, paymentId: row.pi_payment_id, txid,
+        status: {
+          developerCompleted, transactionVerified,
+          cancelled: status.cancelled === true, userCancelled: status.user_cancelled === true,
+          submitted: status.submitted === true,
+        },
+        message: classification === "completed"
+          ? "Pi reports this payment as completed and transaction-verified."
+          : classification === "submitted"
+            ? "Pi indicates a transaction was submitted. Do not retry."
+            : classification === "cancelled"
+              ? "Pi reports this payment as cancelled. Verify the audit trail before preparing anything else."
+              : "Pi returned the existing payment, but no completed or submitted transaction is confirmed. Keep it reserved; do not create another payment yet.",
+      });
+    } catch (cause) {
+      console.error("[CybaKong A2U admin] Read-only payment status check failed:", cause instanceof Error ? cause.message : "unknown");
+      return reply({ verified: false, classification: "unverified", error: "Pi could not verify the existing payment status. Do not retry or create another payment." }, 503);
+    }
+  }
   if (action === "notify_wallet_verification") {
     try {
       const { apiKey, db } = getServerConfig();
@@ -220,7 +271,7 @@ export async function POST(request: NextRequest) {
       return reply({ error: "The wallet verification invitation campaign could not be completed." }, 503);
     }
   }
-  if (action !== "prepare" && action !== "confirm" && action !== "cancel") return reply({ error: "Choose prepare, confirm, cancel, or notify_wallet_verification." }, 400);
+  if (action !== "prepare" && action !== "confirm" && action !== "cancel") return reply({ error: "Choose prepare, confirm, cancel, status, or notify_wallet_verification." }, 400);
   if (input.recipientConsent !== true) return reply({ error: "Confirm that the recipient agreed to receive this Test-Pi payment." }, 400);
 
   let config: ReturnType<typeof getServerConfig>;
