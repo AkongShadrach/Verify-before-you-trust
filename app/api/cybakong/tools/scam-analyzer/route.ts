@@ -31,11 +31,6 @@ function redactExplicitSecrets(value: string) {
     .replace(/\b(recovery phrase|seed phrase|private key|secret key)\s*(?:is|:|=)\s*["']?([^\n"']{8,})["']?/gi, "$1: [REDACTED]");
 }
 
-function getClientKey(_request: NextRequest, uid: string) {
-  // Rate-limit by the authenticated Pi identity; do not trust client-supplied IP headers.
-  return uid;
-}
-
 function isRateLimited(key: string) {
   const now = Date.now();
   const recent = (requestLog.get(key) ?? []).filter((time) => now - time < RATE_WINDOW_MS);
@@ -71,9 +66,6 @@ function normalizeAssessment(value: unknown): AiAssessment | null {
 }
 
 export async function POST(request: NextRequest) {
-  const key = request.headers.get("x-cybakong-public-user") || "public-cybakong";
-  if (isRateLimited(key)) return json({ error: "You've reached the current analysis limit. Please wait a minute and try again." }, 429);
-
   let body: unknown;
   try {
     body = await request.json();
@@ -93,6 +85,7 @@ export async function POST(request: NextRequest) {
   const requestedFeature = record.featureKey === "crypto_safety_checker" ? "crypto_safety_checker" : record.featureKey === "message_email_analyzer" ? "message_email_analyzer" : "scam_analyzer";
   const access = await authorizePublicCybaKongTool(request, requestedFeature);
   if ("response" in access) return access.response;
+  if (isRateLimited(access.user.id)) return json({ error: "You've reached the current analysis limit. Please wait a minute and try again." }, 429);
 
   const apiKey = process.env.OPENAI_API_KEY;
   if (!apiKey) {
