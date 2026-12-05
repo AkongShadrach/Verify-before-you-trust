@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import { authorizePublicCybaKongTool } from "@/lib/cybakong-public-tool-access";
+import { PI_SESSION_COOKIE, readPiSession } from "@/lib/pi/session";
+import { beginSecurityToolCheck, finishSecurityToolCheck } from "@/lib/pi/security-tool-usage";
 
 export const runtime = "nodejs";
 
@@ -71,7 +72,10 @@ function normalizeAssessment(value: unknown): AiAssessment | null {
 }
 
 export async function POST(request: NextRequest) {
-  const key = request.headers.get("x-cybakong-public-user") || "public-cybakong";
+  const session = readPiSession(request.cookies.get(PI_SESSION_COOKIE)?.value);
+  if (!session) return json({ error: "Please sign in with Pi to use the Scam Analyzer." }, 401);
+
+  const key = getClientKey(request, session.uid);
   if (isRateLimited(key)) return json({ error: "You've reached the current analysis limit. Please wait a minute and try again." }, 429);
 
   let body: unknown;
@@ -90,12 +94,27 @@ export async function POST(request: NextRequest) {
   if (message.length < 10) return json({ error: "Please provide a longer message for analysis." }, 400);
   if (message.length > MAX_MESSAGE_LENGTH) return json({ error: "The message is too long. Please keep it under 5,000 characters." }, 413);
 
-  const requestedFeature = record.featureKey === "crypto_safety_checker" ? "crypto_safety_checker" : record.featureKey === "message_email_analyzer" ? "message_email_analyzer" : "scam_analyzer";
-  const access = await authorizePublicCybaKongTool(request, requestedFeature);
-  if ("response" in access) return access.response;
+  let usageCheck;
+  try {
+    usageCheck = await beginSecurityToolCheck(session.uid, "scam_analyzer");
+  } catch (cause) {
+    console.error("[CybaKong Security Tools] Usage reservation failed:", cause);
+    return json({ error: "Security tool access could not be checked. Please try again." }, 503);
+  }
+  if (!usageCheck.reservation.allowed) {
+    const exhausted = usageCheck.reservation.reason === "allowance_exhausted";
+    return json({
+      error: exhausted ? "You have used your three free security tool checks for this month. Upgrade to Premium to continue using the security tools." : "A security check is already being prepared. Please wait and try again.",
+      code: exhausted ? "PREMIUM_REQUIRED" : "USAGE_IN_PROGRESS",
+      used: usageCheck.reservation.used,
+      limit: usageCheck.reservation.limit,
+      feature: "security_tool_checks",
+    }, exhausted ? 402 : 409);
+  }
 
   const apiKey = process.env.OPENAI_API_KEY;
   if (!apiKey) {
+    await finishSecurityToolCheck(usageCheck, "consume");
     return json({
       ai: { status: "not_configured", message: "AI analysis is not configured yet. The built-in warning-pattern analysis can still be used." },
     });
@@ -140,6 +159,7 @@ export async function POST(request: NextRequest) {
     if (!response.ok) {
       const detail = await response.text();
       console.error("CybaKong AI analysis provider failed:", response.status, detail.slice(0, 500));
+      await finishSecurityToolCheck(usageCheck, "release");
       return json({ ai: { status: "unavailable", message: "AI analysis is temporarily unavailable. The built-in warning-pattern findings remain available." } });
     }
 
@@ -152,8 +172,10 @@ export async function POST(request: NextRequest) {
     const assessment = normalizeAssessment(parsed);
     if (!assessment) throw new Error("AI provider returned an invalid assessment");
 
+    await finishSecurityToolCheck(usageCheck, "consume");
     return json({ ai: { status: "complete", assessment } });
   } catch (error) {
+    await finishSecurityToolCheck(usageCheck, "release").catch((releaseError) => console.error("[CybaKong Security Tools] Usage release failed:", releaseError));
     console.error("CybaKong AI analysis failed:", error instanceof Error ? error.message : "Unknown error");
     return json({ ai: { status: "unavailable", message: "AI analysis could not be completed. The built-in warning-pattern findings remain available." } });
   }
