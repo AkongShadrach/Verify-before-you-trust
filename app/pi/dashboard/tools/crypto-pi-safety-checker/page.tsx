@@ -88,7 +88,7 @@ export default function CybaKongCryptoPiSafetyCheckerPage() {
     setLoading(true);
     requestAnimationFrame(() => resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
     try {
-      const response = await fetch("/api/pi/tools/scam-analyzer", {
+      const response = await fetch("/api/cybakong/tools/scam-analyzer", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         credentials: "same-origin",
