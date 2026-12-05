@@ -406,7 +406,7 @@ export async function POST(request: NextRequest) {
     const diagnostic = `confirm:${confirmStage}:${code}`.slice(0, 120);
     console.error("[CybaKong A2U admin] Confirm failed:", code);
     if (submittedTxid) await db.from("cybakong_pi_a2u_admin_payments").update({ status: "submitted", txid: submittedTxid, error_code: diagnostic, updated_at: new Date().toISOString() }).eq("id", row.id).eq("status", "initiating");
-    else await db.from("cybakong_pi_a2u_admin_payments").update({ status: "created", error_code: `confirm:${code}`.slice(0, 120), updated_at: new Date().toISOString() }).eq("id", row.id).eq("status", "initiating");
+    else await db.from("cybakong_pi_a2u_admin_payments").update({ status: "created", error_code: diagnostic, updated_at: new Date().toISOString() }).eq("id", row.id).eq("status", "initiating");
     return reply({ error: "The payment confirmation did not complete. Refresh the audit trail and do not retry if a transaction was submitted." }, 503);
   }
 }
