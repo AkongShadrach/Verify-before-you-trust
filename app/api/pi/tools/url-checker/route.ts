@@ -1,7 +1,8 @@
 import { isIP } from "node:net";
 import { NextRequest, NextResponse } from "next/server";
+import { PI_SESSION_COOKIE, readPiSession } from "@/lib/pi/session";
 import { analyzeUrlStructure } from "@/lib/verification/structural";
-import { authorizePublicCybaKongTool } from "@/lib/cybakong-public-tool-access";
+import { beginSecurityToolCheck, finishSecurityToolCheck } from "@/lib/pi/security-tool-usage";
 
 export const runtime = "nodejs";
 
@@ -64,8 +65,9 @@ function isRateLimited(uid: string): boolean {
 }
 
 export async function POST(request: NextRequest) {
-  const accessKey = request.headers.get("x-cybakong-public-user") || "public-cybakong";
-  if (isRateLimited(accessKey)) {
+  const session = readPiSession(request.cookies.get(PI_SESSION_COOKIE)?.value);
+  if (!session) return json({ error: "Please sign in with Pi to use the URL & Link Checker." }, 401);
+  if (isRateLimited(session.uid)) {
     return NextResponse.json(
       { error: "You've reached the current link-check limit. Please wait a minute and try again." },
       { status: 429, headers: { "Cache-Control": "no-store", "Retry-After": "60" } },
@@ -89,12 +91,23 @@ export async function POST(request: NextRequest) {
       return json({ error: "Private, local, loopback or reserved network addresses cannot be checked." }, 400);
     }
 
-    const access = await authorizePublicCybaKongTool(request, "url_link_checker");
-    if ("response" in access) return access.response;
+    const usageCheck = await beginSecurityToolCheck(session.uid, "url_link_checker");
+    if (!usageCheck.reservation.allowed) {
+      const exhausted = usageCheck.reservation.reason === "allowance_exhausted";
+      return json({
+        error: exhausted ? "You have used your three free security tool checks for this month. Upgrade to Premium to continue using the security tools." : "A security check is already being prepared. Please wait and try again.",
+        code: exhausted ? "PREMIUM_REQUIRED" : "USAGE_IN_PROGRESS",
+        used: usageCheck.reservation.used,
+        limit: usageCheck.reservation.limit,
+        feature: "security_tool_checks",
+      }, exhausted ? 402 : 409);
+    }
     try {
       const result = await analyzeUrlStructure(input);
+      await finishSecurityToolCheck(usageCheck, "consume");
       return json(result);
     } catch (cause) {
+      await finishSecurityToolCheck(usageCheck, "release");
       throw cause;
     }
   } catch {
