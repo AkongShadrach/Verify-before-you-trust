@@ -343,6 +343,7 @@ export async function POST(request: NextRequest) {
   }
 
   let submittedTxid: string | null = null;
+  let confirmStage = "get_payment";
   try {
     const payment = await pi.getPayment(row.pi_payment_id);
     const matches = payment.identifier === row.pi_payment_id && payment.user_uid === row.recipient_pi_uid &&
@@ -354,6 +355,7 @@ export async function POST(request: NextRequest) {
       return reply({ error: "The prepared payment no longer matches its recorded recipient. No transfer was submitted." }, 409);
     }
 
+    confirmStage = "get_incomplete_server_payments";
     const incompleteResult: unknown = await pi.getIncompleteServerPayments();
     // pi-backend versions may expose either the payment array directly or
     // the Platform API response envelope. Normalize both without weakening
@@ -370,6 +372,7 @@ export async function POST(request: NextRequest) {
         .eq("id", row.id).eq("status", "initiating");
       return reply({ error: "Pi returned an unexpected incomplete-payments response. The prepared payment remains reserved; no transfer was submitted." }, 502);
     }
+    confirmStage = "filter_incomplete_server_payments";
     const otherIncomplete = incomplete.filter((item) =>
       !item || typeof item !== "object" ||
       (item as { identifier?: unknown }).identifier !== row.pi_payment_id
@@ -379,11 +382,14 @@ export async function POST(request: NextRequest) {
       return reply({ error: "Another incomplete server payment must be reconciled first. This prepared payment remains reserved." }, 409);
     }
 
+    confirmStage = "submit_payment";
     const txid = await pi.submitPayment(row.pi_payment_id);
     submittedTxid = txid;
     await db.from("cybakong_pi_a2u_admin_payments")
       .update({ txid, status: "submitted", updated_at: new Date().toISOString() }).eq("id", row.id);
+    confirmStage = "complete_payment";
     const completed = await pi.completePayment(row.pi_payment_id, txid);
+    confirmStage = "verify_completed_payment";
     const verified = completed.identifier === row.pi_payment_id && completed.user_uid === row.recipient_pi_uid &&
       completed.direction === "app_to_user" && completed.network === "Pi Testnet" &&
       completed.amount === QUALIFICATION_AMOUNT && completed.to_address === row.recipient_wallet_address &&
@@ -397,8 +403,9 @@ export async function POST(request: NextRequest) {
     return reply({ completed: true, recipientPiUid: row.recipient_pi_uid, recipientWalletAddress: row.recipient_wallet_address, amount: QUALIFICATION_AMOUNT, paymentId: row.pi_payment_id, txid });
   } catch (cause) {
     const code = cause instanceof Error ? cause.message : "A2U_CONFIRM_ERROR";
+    const diagnostic = `confirm:${confirmStage}:${code}`.slice(0, 120);
     console.error("[CybaKong A2U admin] Confirm failed:", code);
-    if (submittedTxid) await db.from("cybakong_pi_a2u_admin_payments").update({ status: "submitted", txid: submittedTxid, error_code: `confirm:${code}`.slice(0, 120), updated_at: new Date().toISOString() }).eq("id", row.id).eq("status", "initiating");
+    if (submittedTxid) await db.from("cybakong_pi_a2u_admin_payments").update({ status: "submitted", txid: submittedTxid, error_code: diagnostic, updated_at: new Date().toISOString() }).eq("id", row.id).eq("status", "initiating");
     else await db.from("cybakong_pi_a2u_admin_payments").update({ status: "created", error_code: `confirm:${code}`.slice(0, 120), updated_at: new Date().toISOString() }).eq("id", row.id).eq("status", "initiating");
     return reply({ error: "The payment confirmation did not complete. Refresh the audit trail and do not retry if a transaction was submitted." }, 503);
   }
