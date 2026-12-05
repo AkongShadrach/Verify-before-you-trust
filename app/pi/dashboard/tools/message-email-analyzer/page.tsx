@@ -61,12 +61,12 @@ export default function CybaKongMessageEmailAnalyzerPage() {
     setLoading(true);
     requestAnimationFrame(() => resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
     try {
-      const response = await fetch("/api/pi/tools/scam-analyzer", {
+      const response = await fetch("/api/cybakong/tools/scam-analyzer", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         credentials: "same-origin",
         cache: "no-store",
-        body: JSON.stringify({ message: analysisText, detectedSignals: detected.map((signal) => signal.title) }),
+        body: JSON.stringify({ message: analysisText, detectedSignals: detected.map((signal) => signal.title), featureKey: "message_email_analyzer" }),
       });
       const data = await response.json().catch(() => ({}));
       if (!response.ok) { if (response.status === 402 && data.code === "PREMIUM_REQUIRED") { setPremiumRequired(true); setAnalyzed(false); return; } setError(typeof data.error === "string" ? data.error : "The contextual analysis request could not be completed."); }
