@@ -119,7 +119,7 @@ export default function CyberTrustNavigation() {
     const publicHref = isPublicHost
       ? label === "Command Centre" ? "/pi/dashboard"
         : label === "My Security Clinic" ? "/pi/dashboard/security"
-        : label === "Simulation Lab" ? "/pi/dashboard/simulations"
+        : label === "Simulation Lab" ? "/cybakong/simulations"
         : href
       : href;
     const active = publicHref === "/cybakong/dashboard" || publicHref === "/pi/dashboard"
