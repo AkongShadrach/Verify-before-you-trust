@@ -1,1 +1,1 @@
-export { default } from "../../../../pi/dashboard/tools/scam-analyzer/page";
+export { default } from "../../../pi/dashboard/tools/scam-analyzer/page";
