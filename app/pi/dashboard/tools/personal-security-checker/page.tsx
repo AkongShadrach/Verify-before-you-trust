@@ -61,7 +61,7 @@ export default function CybaKongPersonalSecurityCheckerPage() {
 
   async function revealResults() {
     try {
-      const response = await fetch("/api/cybakong/tools/personal-security-checker", {
+      const response = await fetch("/api/pi/tools/personal-security-checker", {
         method: "POST",
         credentials: "same-origin",
         cache: "no-store",
