@@ -31,7 +31,7 @@ export default function CybaKongUrlLinkCheckerPage() {
     setError("");
     setResult(null);
     try {
-      const response = await fetch("/api/cybakong/tools/url-checker", {
+      const response = await fetch("/api/pi/tools/url-checker", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         credentials: "same-origin",
