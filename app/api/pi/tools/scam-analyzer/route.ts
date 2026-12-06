@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { PI_SESSION_COOKIE, readPiSession } from "@/lib/pi/session";
 import { beginSecurityToolCheck, finishSecurityToolCheck } from "@/lib/pi/security-tool-usage";
+import { createSupabaseServerClient } from "@/lib/supabase-server";
+import { hasPublicCybaKongPremium } from "@/lib/cybakong-public-entitlements";
 
 export const runtime = "nodejs";
 
@@ -73,9 +75,24 @@ function normalizeAssessment(value: unknown): AiAssessment | null {
 
 export async function POST(request: NextRequest) {
   const session = readPiSession(request.cookies.get(PI_SESSION_COOKIE)?.value);
-  if (!session) return json({ error: "Please sign in with Pi to use the Scam Analyzer." }, 401);
+  const auth = await createSupabaseServerClient();
+  const { data: { user } } = await auth.auth.getUser();
+  let publicPremium = false;
+  if (user) {
+    try {
+      const url = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
+      const secret = process.env.SUPABASE_SECRET_KEY;
+      if (!url || !secret) throw new Error("Premium access storage is not configured.");
+      const admin = (await import("@supabase/supabase-js")).createClient(url, secret, { auth: { autoRefreshToken: false, persistSession: false } });
+      publicPremium = await hasPublicCybaKongPremium(admin, user.id);
+    } catch (cause) {
+      console.error("[CybaKong public Premium] Tool entitlement check failed:", cause);
+      return json({ error: "Your Premium access could not be verified. Please try again." }, 503);
+    }
+  }
+  if (!publicPremium && !session) return json({ error: "Please sign in to use the Scam Analyzer." }, 401);
 
-  const key = getClientKey(request, session.uid);
+  const key = getClientKey(request, publicPremium && user ? user.id : session!.uid);
   if (isRateLimited(key)) return json({ error: "You've reached the current analysis limit. Please wait a minute and try again." }, 429);
 
   let body: unknown;
@@ -94,14 +111,14 @@ export async function POST(request: NextRequest) {
   if (message.length < 10) return json({ error: "Please provide a longer message for analysis." }, 400);
   if (message.length > MAX_MESSAGE_LENGTH) return json({ error: "The message is too long. Please keep it under 5,000 characters." }, 413);
 
-  let usageCheck;
+  let usageCheck: Awaited<ReturnType<typeof beginSecurityToolCheck>> | null = null;
   try {
-    usageCheck = await beginSecurityToolCheck(session.uid, "scam_analyzer");
+    if (!publicPremium) usageCheck = await beginSecurityToolCheck(session!.uid, "scam_analyzer");
   } catch (cause) {
     console.error("[CybaKong Security Tools] Usage reservation failed:", cause);
     return json({ error: "Security tool access could not be checked. Please try again." }, 503);
   }
-  if (!usageCheck.reservation.allowed) {
+  if (usageCheck && !usageCheck.reservation.allowed) {
     const exhausted = usageCheck.reservation.reason === "allowance_exhausted";
     return json({
       error: exhausted ? "You have used your three free security tool checks for this month. Upgrade to Premium to continue using the security tools." : "A security check is already being prepared. Please wait and try again.",
@@ -114,7 +131,7 @@ export async function POST(request: NextRequest) {
 
   const apiKey = process.env.OPENAI_API_KEY;
   if (!apiKey) {
-    await finishSecurityToolCheck(usageCheck, "consume");
+    if (usageCheck) await finishSecurityToolCheck(usageCheck, "consume");
     return json({
       ai: { status: "not_configured", message: "AI analysis is not configured yet. The built-in warning-pattern analysis can still be used." },
     });
@@ -159,7 +176,7 @@ export async function POST(request: NextRequest) {
     if (!response.ok) {
       const detail = await response.text();
       console.error("CybaKong AI analysis provider failed:", response.status, detail.slice(0, 500));
-      await finishSecurityToolCheck(usageCheck, "release");
+      if (usageCheck) await finishSecurityToolCheck(usageCheck, "release");
       return json({ ai: { status: "unavailable", message: "AI analysis is temporarily unavailable. The built-in warning-pattern findings remain available." } });
     }
 
@@ -175,7 +192,7 @@ export async function POST(request: NextRequest) {
     await finishSecurityToolCheck(usageCheck, "consume");
     return json({ ai: { status: "complete", assessment } });
   } catch (error) {
-    await finishSecurityToolCheck(usageCheck, "release").catch((releaseError) => console.error("[CybaKong Security Tools] Usage release failed:", releaseError));
+    if (usageCheck) await finishSecurityToolCheck(usageCheck, "release").catch((releaseError) => console.error("[CybaKong Security Tools] Usage release failed:", releaseError));
     console.error("CybaKong AI analysis failed:", error instanceof Error ? error.message : "Unknown error");
     return json({ ai: { status: "unavailable", message: "AI analysis could not be completed. The built-in warning-pattern findings remain available." } });
   }
