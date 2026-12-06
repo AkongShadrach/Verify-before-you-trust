@@ -3,6 +3,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { PI_SESSION_COOKIE, readPiSession } from "@/lib/pi/session";
 import { analyzeUrlStructure } from "@/lib/verification/structural";
 import { beginSecurityToolCheck, finishSecurityToolCheck } from "@/lib/pi/security-tool-usage";
+import { createSupabaseServerClient } from "@/lib/supabase-server";
+import { hasPublicCybaKongPremium } from "@/lib/cybakong-public-entitlements";
 
 export const runtime = "nodejs";
 
@@ -66,8 +68,24 @@ function isRateLimited(uid: string): boolean {
 
 export async function POST(request: NextRequest) {
   const session = readPiSession(request.cookies.get(PI_SESSION_COOKIE)?.value);
-  if (!session) return json({ error: "Please sign in with Pi to use the URL & Link Checker." }, 401);
-  if (isRateLimited(session.uid)) {
+  const auth = await createSupabaseServerClient();
+  const { data: { user } } = await auth.auth.getUser();
+  let publicPremium = false;
+  if (user) {
+    try {
+      const url = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
+      const secret = process.env.SUPABASE_SECRET_KEY;
+      if (!url || !secret) throw new Error("Premium access storage is not configured.");
+      const admin = (await import("@supabase/supabase-js")).createClient(url, secret, { auth: { autoRefreshToken: false, persistSession: false } });
+      publicPremium = await hasPublicCybaKongPremium(admin, user.id);
+    } catch (cause) {
+      console.error("[CybaKong public Premium] URL tool entitlement check failed:", cause);
+      return json({ error: "Your Premium access could not be verified. Please try again." }, 503);
+    }
+  }
+  if (!publicPremium && !session) return json({ error: "Please sign in to use the URL & Link Checker." }, 401);
+  const identity = publicPremium && user ? user.id : session!.uid;
+  if (isRateLimited(identity)) {
     return NextResponse.json(
       { error: "You've reached the current link-check limit. Please wait a minute and try again." },
       { status: 429, headers: { "Cache-Control": "no-store", "Retry-After": "60" } },
@@ -91,8 +109,8 @@ export async function POST(request: NextRequest) {
       return json({ error: "Private, local, loopback or reserved network addresses cannot be checked." }, 400);
     }
 
-    const usageCheck = await beginSecurityToolCheck(session.uid, "url_link_checker");
-    if (!usageCheck.reservation.allowed) {
+    const usageCheck = publicPremium ? null : await beginSecurityToolCheck(session!.uid, "url_link_checker");
+    if (usageCheck && !usageCheck.reservation.allowed) {
       const exhausted = usageCheck.reservation.reason === "allowance_exhausted";
       return json({
         error: exhausted ? "You have used your three free security tool checks for this month. Upgrade to Premium to continue using the security tools." : "A security check is already being prepared. Please wait and try again.",
@@ -104,10 +122,10 @@ export async function POST(request: NextRequest) {
     }
     try {
       const result = await analyzeUrlStructure(input);
-      await finishSecurityToolCheck(usageCheck, "consume");
+      if (usageCheck) await finishSecurityToolCheck(usageCheck, "consume");
       return json(result);
     } catch (cause) {
-      await finishSecurityToolCheck(usageCheck, "release");
+      if (usageCheck) await finishSecurityToolCheck(usageCheck, "release");
       throw cause;
     }
   } catch {
