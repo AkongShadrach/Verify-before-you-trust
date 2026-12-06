@@ -2,6 +2,8 @@ import { createHmac, timingSafeEqual } from "node:crypto";
 import { createClient } from "@supabase/supabase-js";
 import { NextRequest, NextResponse } from "next/server";
 import { finalizeCybaKongFeatureUsage, reserveCybaKongFeature } from "@/lib/pi/entitlement-guard";
+import { createSupabaseServerClient } from "@/lib/supabase-server";
+import { hasPublicCybaKongPremium } from "@/lib/cybakong-public-entitlements";
 
 export const runtime = "nodejs";
 const COOKIE_NAME = "cybertrust_pi_session";
@@ -107,6 +109,9 @@ export async function POST(request: NextRequest) {
     if (profileError) throw profileError;
     if (!profile) return fail("Your Pi profile could not be verified. Please sign in again.", 403);
 
+    const publicAuth = await createSupabaseServerClient();
+    const { data: { user: publicUser } } = await publicAuth.auth.getUser();
+    const publicPremium = publicUser ? await hasPublicCybaKongPremium(client, publicUser.id) : false;
     let reservation: Awaited<ReturnType<typeof reserveCybaKongFeature>> | null = null;
 
     // An existing in-progress attempt is a resume, not a new free-tier use.
@@ -125,7 +130,7 @@ export async function POST(request: NextRequest) {
       hasResumableAttempt = Boolean(resumable);
     }
 
-    if (!hasResumableAttempt) {
+    if (!hasResumableAttempt && !publicPremium) {
       reservation = await reserveCybaKongFeature(client, {
         piUid: session.uid,
         feature: "simulation_scenarios",
@@ -152,7 +157,7 @@ export async function POST(request: NextRequest) {
       p_scenario_slug: scenarioSlug.trim(),
       p_scenario_title: scenarioTitle.trim(),
       p_scenario_category: typeof scenarioCategory === "string" ? scenarioCategory.trim() : null,
-      p_metadata: { source: "simulation_centre" },
+      p_metadata: { source: "simulation_centre", publicPremiumBypass: publicPremium },
       p_force_new: forceNew,
     });
     if (error) {
