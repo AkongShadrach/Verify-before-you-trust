@@ -69,7 +69,8 @@ export async function POST(request: NextRequest) {
     if (attemptError) throw attemptError;
     if (!attempt) return fail("Simulation attempt was not found.", 404);
     if (attempt.status === "completed") {
-      if (attempt.scenario_category !== "cybertrust_adventure") {
+      const publicPremiumBypass = attempt.metadata && typeof attempt.metadata === "object" && (attempt.metadata as Record<string, unknown>).publicPremiumBypass === true;
+      if (attempt.scenario_category !== "cybertrust_adventure" && !publicPremiumBypass) {
         // Idempotently repair a reservation if completion succeeded but the
         // previous request ended before usage finalization.
         await finalizeCybaKongFeatureUsage(client, {
@@ -172,7 +173,8 @@ export async function POST(request: NextRequest) {
       .eq("status", "completed");
     if (stageUpdateError) throw stageUpdateError;
 
-    if (attempt.scenario_category !== "cybertrust_adventure") {
+    const publicPremiumBypass = attempt.metadata && typeof attempt.metadata === "object" && (attempt.metadata as Record<string, unknown>).publicPremiumBypass === true;
+    if (attempt.scenario_category !== "cybertrust_adventure" && !publicPremiumBypass) {
       // Finalize only after the authoritative completion RPC succeeds. If this
       // write fails, the request returns retryable 503; the completed-attempt
       // branch above repairs it idempotently on the learner's next retry.
