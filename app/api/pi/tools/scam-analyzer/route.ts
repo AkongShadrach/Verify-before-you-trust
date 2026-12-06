@@ -189,7 +189,7 @@ export async function POST(request: NextRequest) {
     const assessment = normalizeAssessment(parsed);
     if (!assessment) throw new Error("AI provider returned an invalid assessment");
 
-    await finishSecurityToolCheck(usageCheck, "consume");
+    if (usageCheck) await finishSecurityToolCheck(usageCheck, "consume");
     return json({ ai: { status: "complete", assessment } });
   } catch (error) {
     if (usageCheck) await finishSecurityToolCheck(usageCheck, "release").catch((releaseError) => console.error("[CybaKong Security Tools] Usage release failed:", releaseError));
