@@ -151,9 +151,9 @@ export async function POST(request: NextRequest) {
             user_id: user.id,
             subscription_id: payment.subscription_id,
             payment_id: payment.id,
-            event_type: "subscription_activated",
+            event_type: linkedSubscription?.current_period_end ? "subscription_extended" : "subscription_activated",
             source: "system",
-            details: { current_period_end: end.toISOString() },
+            details: { current_period_end: end.toISOString(), extension: Boolean(linkedSubscription?.current_period_end) },
           },
         ]);
         if (eventError) throw eventError;
