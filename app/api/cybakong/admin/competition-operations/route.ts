@@ -15,7 +15,7 @@ export async function GET(request: Request) {
     const auth = await createSupabaseServerClient();
     const { data: { user }, error } = await auth.auth.getUser();
     if (error || !user) return fail("Sign in with your public CybaKong email and password to continue.", 401);
-    const { data: root, error: permissionError } = await auth.rpc("is_cybakong_root_admin" as never);
+    const { data: root, error: permissionError } = await auth.rpc("is_cybakong_public_root_admin" as never);
     if (permissionError) return fail("Root Admin permission could not be verified.", 503);
     if (root !== true) return fail("You are not authorised to access public Root Admin operations.", 403);
     if (new URL(request.url).searchParams.get("access") === "1") {
