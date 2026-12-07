@@ -36,12 +36,14 @@ export default function PublicPremiumGate({
   onClose,
   returnTo,
   message = "You've used your free access. Upgrade to continue with CybaKong.",
+  purchaseMode = "new",
 }: {
   open?: boolean;
   initialOpen?: boolean;
   onClose?: () => void;
   returnTo: string;
   message?: string;
+  purchaseMode?: "new" | "extend";
 }) {
   const [localOpen, setLocalOpen] = useState(initialOpen);
   const isOpen = open ?? localOpen;
@@ -56,6 +58,7 @@ export default function PublicPremiumGate({
       currency,
       returnTo: returnTo.startsWith("/") && !returnTo.startsWith("//") ? returnTo : "/cybakong/dashboard",
       backTo: returnTo.startsWith("/") && !returnTo.startsWith("//") ? returnTo : "/cybakong/assessment",
+      ...(purchaseMode === "extend" ? { extension: "1" } : {}),
     });
     window.location.assign(`/cybakong/premium/payment?${params.toString()}`);
   }
