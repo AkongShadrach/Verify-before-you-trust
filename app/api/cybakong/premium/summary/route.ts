@@ -17,7 +17,7 @@ export async function GET() {
     const isPremium = await hasPublicCybaKongPremium(db, user.id);
     const [activeSubscriptionResult, latestSubscriptionResult, paymentResult] = await Promise.all([
       db.from("cybakong_public_subscriptions")
-        .select("id,plan_key,currency,amount_minor,billing_interval,status,starts_at,current_period_start,current_period_end,next_payment_at,cancel_at_period_end,cancelled_at,created_at")
+        .select("id,plan_key,currency,amount_minor,billing_interval,status,starts_at,current_period_start,current_period_end,next_payment_at,cancel_at_period_end,cancelled_at,created_at,paystack_subscription_code")
         .eq("user_id", user.id).in("status", ["active", "past_due"])
         .lte("starts_at", now).gt("current_period_end", now)
         .order("current_period_end", { ascending: false }).limit(1).maybeSingle(),
@@ -31,8 +31,12 @@ export async function GET() {
     if (activeSubscriptionResult.error) throw activeSubscriptionResult.error;
     if (latestSubscriptionResult.error) throw latestSubscriptionResult.error;
     if (paymentResult.error) throw paymentResult.error;
+    const selectedSubscription = activeSubscriptionResult.data ?? latestSubscriptionResult.data;
+    const { paystack_subscription_code: _subscriptionCode, ...safeSubscription } = selectedSubscription || {};
     return NextResponse.json({
-      subscription: activeSubscriptionResult.data ?? latestSubscriptionResult.data,
+      subscription: selectedSubscription
+        ? { ...safeSubscription, has_recurring_subscription: Boolean(_subscriptionCode) }
+        : null,
       entitlement: { isPremium },
       payments: paymentResult.data ?? [],
     }, { headers: { "Cache-Control": "private, no-store" } });
