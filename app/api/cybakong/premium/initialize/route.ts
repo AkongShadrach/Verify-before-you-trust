@@ -110,7 +110,7 @@ export async function POST(request: NextRequest) {
     const callback = new URL("/cybakong/premium/complete", request.nextUrl.origin);
     callback.searchParams.set("returnTo", returnTo);
     const callbackUrl = callback.toString();
-    const planCode = getPaystackPlanCode(selectedCurrency, selectedPlan);
+    const planCode = extension ? null : getPaystackPlanCode(selectedCurrency, selectedPlan);
     const checkout = await paystackRequest<InitializeResponse>("/transaction/initialize", {
       method: "POST",
       body: JSON.stringify({
@@ -118,7 +118,7 @@ export async function POST(request: NextRequest) {
         amount: pricing.amountMinor,
         currency: selectedCurrency,
         reference,
-        ...(extension ? {} : { plan: planCode }),
+        ...(planCode ? { plan: planCode } : {}),
         callback_url: callbackUrl,
         metadata: {
           product: "cybakong_public_premium",
@@ -135,7 +135,7 @@ export async function POST(request: NextRequest) {
       .from("cybakong_public_entitlement_events")
       .insert({
         user_id: user.id,
-        subscription_id: subscription.id,
+        subscription_id: subscriptionId,
         event_type: "checkout_initialized",
         source: "system",
         details: { reference, plan_key: selectedPlan, currency: selectedCurrency, extension },
