@@ -17,7 +17,7 @@ export async function generateMetadata() {
   const isCyberTrustPiHost =
     hostname === "verify-before-you-trust-pi.vercel.app" ||
     hostname === "pi.verifybeforeyoutrust.com" ||
-    /^verify-before-you-trust-[a-z0-9]+-shadrachakong-5429s-projects\\.vercel\\.app$/.test(hostname) ||
+    (hostname.startsWith("verify-before-you-trust-") && hostname.endsWith("-shadrachakong-5429s-projects.vercel.app")) ||
     hostname === "verify-before-you-trust-git-93982a-shadrachakong-5429s-projects.vercel.app";
 
   const shared = {
@@ -96,7 +96,7 @@ export default async function Layout({
   const isCyberTrustPiHost =
     hostname === "verify-before-you-trust-pi.vercel.app" ||
     hostname === "pi.verifybeforeyoutrust.com" ||
-    /^verify-before-you-trust-[a-z0-9]+-shadrachakong-5429s-projects\\.vercel\\.app$/.test(hostname) ||
+    (hostname.startsWith("verify-before-you-trust-") && hostname.endsWith("-shadrachakong-5429s-projects.vercel.app")) ||
     hostname === "verify-before-you-trust-git-93982a-shadrachakong-5429s-projects.vercel.app";
 
   return (
