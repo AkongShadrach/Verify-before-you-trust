@@ -189,15 +189,9 @@ export default function PremiumManagementPage() {
               )}
               {publicMode && hasPremium ? (
                 <div className="ct-premium-management-actions">
-                  {publicActive?.has_recurring_subscription ? (
-                    <button className="ct-premium-explore" type="button" onClick={() => void openSubscriptionManagement()} disabled={managingSubscription}>
-                      <CreditCard size={17}/> {managingSubscription ? "Opening renewal settings…" : publicActive?.cancel_at_period_end ? "View renewal settings" : "Manage auto-renewal"}
-                    </button>
-                  ) : (
-                    <p className="ct-premium-management-note">
-                      This Premium purchase does not renew automatically, so there is no recurring subscription to cancel. Your access stays active until the expiry date. You can add more time using Renew / Extend Premium.
-                    </p>
-                  )}
+                  <button className="ct-premium-explore" type="button" onClick={() => void openSubscriptionManagement()} disabled={managingSubscription}>
+                    <CreditCard size={17}/> {managingSubscription ? "Checking renewal settings…" : publicActive?.cancel_at_period_end ? "View renewal settings" : "Manage auto-renewal"}
+                  </button>
                   <button className="ct-premium-extend" type="button" onClick={() => { setExtensionMode(true); setCheckoutOpen(true); }}>
                     <CalendarDays size={17}/> Renew / extend Premium
                   </button>
