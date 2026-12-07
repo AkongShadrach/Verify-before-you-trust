@@ -132,6 +132,9 @@ export default function PremiumManagementPage() {
     ? publicActive?.plan_key === "premium_annual" ? "Annual Premium" : "Monthly Premium"
     : piActive?.planKey === "premium_annual" ? "Annual Premium" : "Monthly Premium";
   const expiresAt = publicMode ? publicActive?.current_period_end : piActive?.expiresAt;
+  const billingDate = publicMode
+    ? publicActive?.cancel_at_period_end ? publicActive.current_period_end : publicActive?.next_payment_at || publicActive?.current_period_end
+    : expiresAt;
   const startsAt = publicMode ? publicActive?.starts_at : piActive?.startsAt;
   const daysRemaining = expiresAt ? Math.max(0, Math.ceil((new Date(expiresAt).getTime() - Date.now()) / 86400000)) : 0;
   const paymentCount = publicMode ? (publicSummary?.payments.length ?? 0) : (summary?.payments.length ?? 0);
@@ -175,7 +178,7 @@ export default function PremiumManagementPage() {
               {hasPremium ? (
                 <div className="ct-premium-dates">
                   <div><small>Plan</small><strong>{planLabel}</strong></div>
-                  <div><small>{publicMode && publicActive?.cancel_at_period_end ? "Access ends" : "Next renewal / expiry"}</small><strong>{dateLabel(expiresAt)}</strong></div>
+                  <div><small>{publicMode && publicActive?.cancel_at_period_end ? "Access ends" : "Next renewal / expiry"}</small><strong>{dateLabel(billingDate)}</strong></div>
                   <div><small>Time remaining</small><strong>{daysRemaining} day{daysRemaining === 1 ? "" : "s"}</strong></div>
                   {publicMode && publicActive?.cancel_at_period_end && <p className="ct-premium-cancel-note">Your subscription is set to end. Premium access remains available until the date shown above.</p>}
                 </div>
