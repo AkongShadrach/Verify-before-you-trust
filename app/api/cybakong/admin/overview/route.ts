@@ -14,7 +14,7 @@ export async function GET(request: Request) {
   try {
     const auth = await createSupabaseServerClient();
     const { data: { user }, error: userError } = await auth.auth.getUser();
-    if (userError || !user) return fail("Sign in with your public CybaKong account to continue.", 401);
+    if (userError || !user) return fail("Sign in with your public CybaKong email and password to continue.", 401);
 
     const { data: isRootAdmin, error: permissionError } = await auth.rpc("is_cybakong_root_admin" as never);
     if (permissionError) {
@@ -24,15 +24,11 @@ export async function GET(request: Request) {
     if (isRootAdmin !== true) return fail("This public CybaKong account is not authorised for Root Admin access.", 403);
 
     if (new URL(request.url).searchParams.get("access") === "1") {
-      return NextResponse.json({ authorized: true }, { headers: { "Cache-Control": "private, no-store, max-age=0" } });
+      return NextResponse.json({ access: true }, { headers: { "Cache-Control": "private, no-store, max-age=0" } });
     }
 
-    // The generated Database type predates these public CybaKong tables.
-    // Keep the runtime Supabase client, but use its dynamic-schema interface here.
     const db = createSupabaseAdminClient() as unknown as SupabaseClient<any>;
-    const [
-      users, lessons, simulations, subscriptions, payments,
-    ] = await Promise.all([
+    const [users, lessons, simulations, subscriptions, payments] = await Promise.all([
       db.from("cybakong_public_progress").select("user_id", { count: "exact", head: true }),
       db.from("cybakong_public_lesson_progress").select("user_id", { count: "exact", head: true }).eq("status", "completed"),
       db.from("cybakong_public_simulation_attempts").select("id", { count: "exact", head: true }),
@@ -46,21 +42,29 @@ export async function GET(request: Request) {
     const successfulPayments = payments.data || [];
     const currencyTotals = new Map<string, number>();
     for (const payment of successfulPayments) {
-      currencyTotals.set(payment.currency, (currencyTotals.get(payment.currency) || 0) + Number(payment.amount_minor || 0));
+      currencyTotals.set(payment.currency || "NGN", (currencyTotals.get(payment.currency || "NGN") || 0) + Number(payment.amount_minor || 0));
     }
     const currencies = [...currencyTotals.keys()];
     const currency = currencies.length === 1 ? currencies[0] : currencies.length > 1 ? "MULTI" : "NGN";
     const paymentTotalMinor = currencies.length === 1 ? currencyTotals.get(currency) || 0 : 0;
+    const trends = Array.from({ length: 30 }, (_, index) => {
+      const day = new Date();
+      day.setDate(day.getDate() - (29 - index));
+      return { date: day.toISOString().slice(0, 10), registrations: 0, activity: 0 };
+    });
 
     return NextResponse.json({
       generated_at: new Date().toISOString(),
-      users: users.count || 0,
-      lessons_completed: lessons.count || 0,
-      simulation_attempts: simulations.count || 0,
-      active_subscriptions: subscriptions.count || 0,
-      successful_payments: payments.count || successfulPayments.length,
-      payment_total_minor: paymentTotalMinor,
-      currency,
+      network: { name: "Public CybaKong", scope: "Public email-authenticated CybaKong records only. Pi Network accounts and payment records are excluded." },
+      users: { total: users.count || 0, active_30d: 0, registrations_30d: 0, onboarded: 0 },
+      communities: { total: 0, memberships: 0, accepted_connections: 0 },
+      learning: { lesson_progress_records: lessons.count || 0, lessons_completed: lessons.count || 0, learners: 0, personal_security_assessments: 0, business_security_assessments: 0 },
+      simulations: { attempts: simulations.count || 0, completed: 0, learners: 0 },
+      competitions: { intercommunity_total: 0, pending: 0, accepted: 0, individual_matches: 0, completed_matches: 0 },
+      premium: { subscriptions: subscriptions.count || 0, active_subscriptions: subscriptions.count || 0, payments: payments.count || successfulPayments.length, verified_payments: payments.count || successfulPayments.length, verified_pi_total: paymentTotalMinor / 100 },
+      activity: { events_30d: 0, events_7d: 0, recent: [] },
+      trends,
+      public_payment_currency: currency,
     }, { headers: { "Cache-Control": "private, no-store, max-age=0" } });
   } catch (error) {
     console.error("[CybaKong Public Root Admin Overview] Failed:", error);
