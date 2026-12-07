@@ -17,22 +17,23 @@ const config: NextConfig = {
   reactStrictMode: true,
 
   async rewrites() {
-    return [
-      {
-        // Serve the CybaKong landing page at the Pi subdomain root.
-        // This is an internal rewrite: the browser keeps the clean "/" URL.
-        source: "/",
-        has: [
-          {
-            type: "host",
-            // Production Pi domain and the current Mainnet preview deployment.
-            value:
-              "(?:pi\\.verifybeforeyoutrust\\.com|verify-before-you-trust-.*-shadrachakong-5429s-projects\\.vercel\\.app)",
-          },
-        ],
-        destination: "/pi",
-      },
-    ];
+    return {
+      // Run this before the filesystem so app/page.tsx cannot take precedence.
+      beforeFiles: [
+        {
+          // Serve CybaKong at the Pi production and Mainnet preview roots.
+          source: "/",
+          has: [
+            {
+              type: "host",
+              value:
+                "(?:pi\\.verifybeforeyoutrust\\.com|verify-before-you-trust-.*-shadrachakong-5429s-projects\\.vercel\\.app)",
+            },
+          ],
+          destination: "/pi",
+        },
+      ],
+    };
   },
 
   async redirects() {
