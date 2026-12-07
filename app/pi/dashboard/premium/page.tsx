@@ -20,7 +20,7 @@ type PublicSubscription = {
   id: string; plan_key: "premium_monthly" | "premium_annual"; currency: "NGN" | "USD";
   amount_minor: number; billing_interval: string; status: string; current_period_end: string | null;
   next_payment_at: string | null; cancel_at_period_end: boolean; cancelled_at: string | null;
-  starts_at: string | null; created_at: string;
+  starts_at: string | null; created_at: string; has_recurring_subscription: boolean;
 };
 type PublicPayment = { id: string; reference: string; amount_minor: number; currency: "NGN" | "USD"; status: string; paid_at: string | null; created_at: string; plan_key: "premium_monthly" | "premium_annual" };
 type PublicSummary = { subscription: PublicSubscription | null; entitlement: { isPremium: boolean }; payments: PublicPayment[] };
@@ -189,16 +189,24 @@ export default function PremiumManagementPage() {
               )}
               {publicMode && hasPremium ? (
                 <div className="ct-premium-management-actions">
-                  <button className="ct-premium-explore" type="button" onClick={() => void openSubscriptionManagement()} disabled={managingSubscription}>
-                    <CreditCard size={17}/> {managingSubscription ? "Opening subscription settings…" : "Manage subscription"}
-                  </button>
+                  {publicActive?.has_recurring_subscription ? (
+                    <button className="ct-premium-explore" type="button" onClick={() => void openSubscriptionManagement()} disabled={managingSubscription}>
+                      <CreditCard size={17}/> {managingSubscription ? "Opening subscription settings…" : "Manage subscription"}
+                    </button>
+                  ) : (
+                    <p className="ct-premium-management-note">
+                      This Premium purchase does not renew automatically, so there is no recurring subscription to cancel. Your access stays active until the expiry date. You can add more time using Renew / Extend Premium.
+                    </p>
+                  )}
                   <button className="ct-premium-extend" type="button" onClick={() => { setExtensionMode(true); setCheckoutOpen(true); }}>
                     <CalendarDays size={17}/> Renew / extend Premium
                   </button>
                   <p className="ct-premium-management-note">
                     {publicActive?.cancel_at_period_end
                       ? "Automatic renewal is turned off. You can extend your access with a one-time payment. Your current access remains available until the expiry date shown above."
-                      : "Manage automatic renewal or payment details through Paystack. You can also purchase extra time; it will be added after your current expiry date without creating a second recurring subscription."}
+                      : publicActive?.has_recurring_subscription
+                        ? "Manage automatic renewal or payment details through Paystack. You can also purchase extra time; it will be added after your current expiry date without creating a second recurring subscription."
+                        : "Your current Premium access is prepaid and will expire on the date shown. Renew / Extend Premium adds extra time after that date."}
                   </p>
                   {managementError && <p className="ct-premium-management-error" role="alert">{managementError}</p>}
                 </div>
