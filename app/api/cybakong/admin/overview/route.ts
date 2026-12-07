@@ -16,7 +16,7 @@ export async function GET(request: Request) {
     const { data: { user }, error: userError } = await auth.auth.getUser();
     if (userError || !user) return fail("Sign in with your public CybaKong email and password to continue.", 401);
 
-    const { data: isRootAdmin, error: permissionError } = await auth.rpc("is_cybakong_root_admin" as never);
+    const { data: isRootAdmin, error: permissionError } = await auth.rpc("is_cybakong_public_root_admin" as never);
     if (permissionError) {
       console.error("[CybaKong Public Root Admin] Permission check failed:", permissionError.message);
       return fail("Root Admin permission could not be verified.", 503);
