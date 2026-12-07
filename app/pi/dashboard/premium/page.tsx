@@ -214,16 +214,18 @@ export default function PremiumManagementPage() {
               )}
               {publicMode && hasPremium ? (
                 <div className="ct-premium-management-actions">
-                  {!publicActive?.cancel_at_period_end && (
-                    <button className="ct-premium-explore" type="button" onClick={() => void cancelPremium()} disabled={managingSubscription}>
-                      <CreditCard size={17}/> {managingSubscription ? "Processing…" : "Cancel Premium"}
-                    </button>
-                  )}
-                  {publicActive?.has_recurring_subscription && (
-                    <button className="ct-premium-explore" type="button" onClick={() => void openSubscriptionManagement()} disabled={managingSubscription}>
-                      <CreditCard size={17}/> {managingSubscription ? "Opening…" : "Manage auto-renewal"}
-                    </button>
-                  )}
+                  <div className="ct-premium-renewal-control">
+                    <span className="ct-premium-renewal-label">Turn off auto-renewal</span>
+                    <label className="ct-premium-switch" aria-label="Automatic renewal">
+                      <input type="checkbox" role="switch"
+                        checked={Boolean(publicActive?.has_recurring_subscription && !publicActive?.cancel_at_period_end)}
+                        disabled={managingSubscription || !publicActive?.has_recurring_subscription || Boolean(publicActive?.cancel_at_period_end)}
+                        onChange={(event) => { if (!event.target.checked) void cancelPremium(); }}
+                      />
+                      <span className="ct-premium-switch-track" />
+                    </label>
+                    <span className="ct-premium-renewal-state">{publicActive?.has_recurring_subscription && !publicActive?.cancel_at_period_end ? "ON" : "OFF"}</span>
+                  </div>
                   <button className="ct-premium-extend" type="button" onClick={() => { setExtensionMode(true); setCheckoutOpen(true); }}>
                     <CalendarDays size={17}/> Renew / extend Premium
                   </button>
@@ -316,7 +318,7 @@ export default function PremiumManagementPage() {
         .ct-premium-dates small{font-size:11px;color:#aebfc8}.ct-premium-dates strong{font-size:13px;color:#fff}
         .ct-premium-checkout-note{margin:16px 0 0;padding:13px 15px;border:1px solid rgba(116,205,200,.25);border-radius:11px;background:rgba(83,198,189,.07);color:#bcd2d8;font-size:13px;line-height:1.6}
         .ct-premium-explore{display:flex;width:fit-content;align-items:center;justify-content:center;gap:8px;margin:16px auto 0;padding:12px 17px;border:1px solid rgba(112,224,209,.65);border-radius:11px;background:linear-gradient(100deg,#1b8585,#155b70);color:#fff;font-size:13px;font-weight:900;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.18)}
-        .ct-premium-explore:disabled{opacity:.65;cursor:wait}.ct-premium-management-actions{margin-top:16px}.ct-premium-management-actions .ct-premium-explore{margin:0 auto}.ct-premium-management-note,.ct-premium-management-error{max-width:620px;margin:10px auto 0!important;text-align:center;font-size:12px!important;line-height:1.55!important;color:#b8cbd4!important}.ct-premium-management-error{color:#ffb8b8!important}
+        .ct-premium-explore:disabled{opacity:.65;cursor:wait}.ct-premium-management-actions{margin-top:16px}.ct-premium-renewal-control{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 auto 14px;color:#d9e7ed;font-size:14px}.ct-premium-renewal-label{font-weight:600}.ct-premium-renewal-state{min-width:28px;font-size:11px;font-weight:700;letter-spacing:.06em;color:#9fb6c2}.ct-premium-switch{position:relative;display:inline-flex;width:46px;height:26px;flex:0 0 46px}.ct-premium-switch input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}.ct-premium-switch-track{position:absolute;inset:0;border-radius:99px;background:#536875;transition:background .2s;pointer-events:none}.ct-premium-switch-track:before{content:"";position:absolute;width:20px;height:20px;left:3px;top:3px;border-radius:50%;background:#fff;transition:transform .2s}.ct-premium-switch input:checked+.ct-premium-switch-track{background:#1b9b72}.ct-premium-switch input:checked+.ct-premium-switch-track:before{transform:translateX(20px)}.ct-premium-switch input:focus-visible+.ct-premium-switch-track{outline:2px solid #e5bd57;outline-offset:3px}.ct-premium-switch input:disabled{cursor:not-allowed}.ct-premium-switch input:disabled+.ct-premium-switch-track{opacity:.65}.ct-premium-management-actions .ct-premium-explore{margin:0 auto}.ct-premium-management-note,.ct-premium-management-error{max-width:620px;margin:10px auto 0!important;text-align:center;font-size:12px!important;line-height:1.55!important;color:#b8cbd4!important}.ct-premium-management-error{color:#ffb8b8!important}
         .ct-premium-extend{display:flex;align-items:center;justify-content:center;gap:8px;width:fit-content;margin:10px auto 0;padding:11px 16px;border:1px solid rgba(245,213,139,.58);border-radius:11px;background:rgba(245,213,139,.1);color:#f5d58b;font-size:13px;font-weight:900;cursor:pointer}
         .ct-premium-cancel-note{grid-column:1/-1;margin:0!important;font-size:12px!important}
         .ct-premium-benefit-state{font-size:11px;font-weight:800;color:#d8c18b;white-space:nowrap}.ct-premium-benefit-state.verified{color:#75d7b2}
