@@ -211,7 +211,9 @@ export async function POST(request: NextRequest) {
                 : subscription?.paystack_subscription_code ? subscription.next_payment_at : periodEnd.toISOString(),
               paystack_subscription_code: subscriptionCode || subscription?.paystack_subscription_code || null,
               paystack_customer_code: data.customer?.customer_code || subscription?.paystack_customer_code || null,
-              authorization_code: data.authorization?.authorization_code || subscription?.authorization_code || null,
+              authorization_code: data.authorization?.reusable === true && data.authorization.authorization_code
+                ? data.authorization.authorization_code
+                : subscription?.authorization_code || null,
               updated_at: new Date().toISOString(),
             })
             .eq("id", payment.subscription_id)
