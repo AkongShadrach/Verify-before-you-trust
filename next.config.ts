@@ -25,7 +25,9 @@ const config: NextConfig = {
         has: [
           {
             type: "host",
-            value: "pi\\.verifybeforeyoutrust\\.com",
+            // Production Pi domain and the current Mainnet preview deployment.
+            value:
+              "(?:pi\\.verifybeforeyoutrust\\.com|verify-before-you-trust-oajt7l1vz-shadrachakong-5429s-projects\\.vercel\\.app)",
           },
         ],
         destination: "/pi",
