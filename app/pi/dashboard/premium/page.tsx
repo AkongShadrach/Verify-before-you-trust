@@ -60,6 +60,8 @@ export default function PremiumManagementPage() {
   const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState("");
   const [checkoutOpen, setCheckoutOpen] = useState(false);
+  const [managingSubscription, setManagingSubscription] = useState(false);
+  const [managementError, setManagementError] = useState("");
 
   const load = useCallback(async (quiet = false, usePublic = publicMode) => {
     if (quiet) setRefreshing(true); else setLoading(true);
@@ -85,6 +87,27 @@ export default function PremiumManagementPage() {
       setRefreshing(false);
     }
   }, [publicMode, router]);
+
+  async function openSubscriptionManagement() {
+    setManagingSubscription(true);
+    setManagementError("");
+    try {
+      const response = await fetch("/api/cybakong/premium/manage", {
+        method: "POST",
+        credentials: "same-origin",
+        cache: "no-store",
+        headers: { "Content-Type": "application/json" },
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok || typeof data.url !== "string" || !data.url.startsWith("https://paystack.com/manage/subscriptions/")) {
+        throw new Error(data.error || "Subscription management is temporarily unavailable. Please try again.");
+      }
+      window.location.assign(data.url);
+    } catch (cause) {
+      setManagementError(cause instanceof Error ? cause.message : "We could not open subscription management. Please try again.");
+      setManagingSubscription(false);
+    }
+  }
 
   useEffect(() => {
     const hostname = window.location.hostname.toLowerCase();
@@ -160,11 +183,19 @@ export default function PremiumManagementPage() {
                   Your account, learning progress and saved records remain available on the Free plan. Explore Premium to unlock expanded access across CybaKong.
                 </div>
               )}
-              {publicMode ? (
-                <button className="ct-premium-explore" type="button" onClick={() => setCheckoutOpen(true)}>
-                  <Sparkles size={17}/> {hasPremium ? "View Premium packages" : "Explore Premium"}
-                </button>
-              ) : !hasPremium ? (
+              {publicMode && hasPremium ? (
+                <div className="ct-premium-management-actions">
+                  <button className="ct-premium-explore" type="button" onClick={() => void openSubscriptionManagement()} disabled={managingSubscription}>
+                    <CreditCard size={17}/> {managingSubscription ? "Opening subscription settings…" : "Manage subscription"}
+                  </button>
+                  <p className="ct-premium-management-note">
+                    {publicActive?.cancel_at_period_end
+                      ? "Automatic renewal is turned off. Your Premium access remains available until the expiry date shown above."
+                      : "Your plan renews automatically on the date shown above. You can update your payment method or cancel automatic renewal securely through Paystack."}
+                  </p>
+                  {managementError && <p className="ct-premium-management-error" role="alert">{managementError}</p>}
+                </div>
+              ) : publicMode || !hasPremium ? (
                 <button className="ct-premium-explore" type="button" onClick={() => setCheckoutOpen(true)}>
                   <Sparkles size={17}/> Explore Premium
                 </button>
@@ -244,6 +275,7 @@ export default function PremiumManagementPage() {
         .ct-premium-dates small{font-size:11px;color:#aebfc8}.ct-premium-dates strong{font-size:13px;color:#fff}
         .ct-premium-checkout-note{margin:16px 0 0;padding:13px 15px;border:1px solid rgba(116,205,200,.25);border-radius:11px;background:rgba(83,198,189,.07);color:#bcd2d8;font-size:13px;line-height:1.6}
         .ct-premium-explore{display:flex;width:fit-content;align-items:center;justify-content:center;gap:8px;margin:16px auto 0;padding:12px 17px;border:1px solid rgba(112,224,209,.65);border-radius:11px;background:linear-gradient(100deg,#1b8585,#155b70);color:#fff;font-size:13px;font-weight:900;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.18)}
+        .ct-premium-explore:disabled{opacity:.65;cursor:wait}.ct-premium-management-actions{margin-top:16px}.ct-premium-management-actions .ct-premium-explore{margin:0 auto}.ct-premium-management-note,.ct-premium-management-error{max-width:620px;margin:10px auto 0!important;text-align:center;font-size:12px!important;line-height:1.55!important;color:#b8cbd4!important}.ct-premium-management-error{color:#ffb8b8!important}
         .ct-premium-cancel-note{grid-column:1/-1;margin:0!important;font-size:12px!important}
         .ct-premium-benefit-state{font-size:11px;font-weight:800;color:#d8c18b;white-space:nowrap}.ct-premium-benefit-state.verified{color:#75d7b2}
         .ct-premium-empty{padding:16px;color:#aebfc8;font-size:13px}
