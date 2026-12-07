@@ -41,7 +41,7 @@ export default function RootAdminControlPanelPage() {
     setState("checking");
     setMessage("Verifying your public CybaKong email session and Root Admin permission…");
     try {
-      const response = await fetch("/api/cybakong/admin/competition-operations?access=1", { credentials: "same-origin", cache: "no-store" });
+      const response = await fetch("/api/cybakong/admin/overview?access=1", { credentials: "same-origin", cache: "no-store" });
       const data = await response.json().catch(() => ({}));
       if (!response.ok || data.access !== true) {
         setState("denied");
