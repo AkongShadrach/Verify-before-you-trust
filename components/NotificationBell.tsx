@@ -28,6 +28,17 @@ function notificationDestination(item: NotificationRow): string | null {
   const matchId = typeof data.match_id === "string" ? data.match_id : null;
   const type = item.type.toLowerCase();
 
+  // Premium and subscription notifications must always open the single
+  // authoritative Premium Management page. Older event records may carry
+  // data.href pointing at the public pricing/payment-history page instead.
+  if (
+    type.includes("premium") ||
+    type.startsWith("subscription_") ||
+    type.startsWith("subscription.")
+  ) {
+    return "/pi/dashboard/premium";
+  }
+
   // Roster events are preparation-room actions. Older notification records
   // store the general competitions overview as data.href, so route these
   // specific event types to the matching competition room before honoring it.
