@@ -83,8 +83,31 @@ export async function POST(request: NextRequest) {
     }
 
     // A verified reference may be checked again when a customer refreshes the
-    // return page. Never append the same paid extension twice.
-    if (wasAlreadyVerified) return json({ verified: true, status: "active", reference });
+    // return page. Never append the same paid extension twice. However, use
+    // repeat verification to backfill a reusable authorization if the original
+    // verification happened before authorization persistence was introduced.
+    if (wasAlreadyVerified) {
+      if (payment.subscription_id && transaction.authorization?.reusable === true &&
+          transaction.authorization.authorization_code) {
+        const { error: authorizationUpdateError } = await admin
+          .from("cybakong_public_subscriptions")
+          .update({
+            authorization_code: transaction.authorization.authorization_code,
+            paystack_customer_code: transaction.customer?.customer_code || linkedSubscription?.paystack_customer_code || null,
+            updated_at: new Date().toISOString(),
+          })
+          .eq("id", payment.subscription_id)
+          .eq("user_id", user.id);
+        if (authorizationUpdateError) throw authorizationUpdateError;
+      }
+      return json({
+        verified: true,
+        status: "active",
+        reference,
+        reusable_authorization_saved: transaction.authorization?.reusable === true &&
+          Boolean(transaction.authorization.authorization_code),
+      });
+    }
 
     const existingEnd = linkedSubscription?.current_period_end
       ? new Date(linkedSubscription.current_period_end)
