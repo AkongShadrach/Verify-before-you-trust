@@ -22,7 +22,7 @@ export async function GET() {
         .lte("starts_at", now).gt("current_period_end", now)
         .order("current_period_end", { ascending: false }).limit(1).maybeSingle(),
       db.from("cybakong_public_subscriptions")
-        .select("id,plan_key,currency,amount_minor,billing_interval,status,starts_at,current_period_start,current_period_end,next_payment_at,cancel_at_period_end,cancelled_at,created_at")
+        .select("id,plan_key,currency,amount_minor,billing_interval,status,starts_at,current_period_start,current_period_end,next_payment_at,cancel_at_period_end,cancelled_at,created_at,paystack_subscription_code")
         .eq("user_id", user.id).order("created_at", { ascending: false }).limit(1).maybeSingle(),
       db.from("cybakong_public_payments")
         .select("id,reference,amount_minor,currency,status,paid_at,created_at,plan_key")
