@@ -9,7 +9,9 @@ function json(body: unknown, status = 200) {
   return NextResponse.json(body, { status, headers: { "Cache-Control": "no-store" } });
 }
 
-type ManageLinkResponse = { link?: string };\ntype PaystackSubscription = { subscription_code?: string; status?: string; next_payment_date?: string | null; plan?: { plan_code?: string }; customer?: { customer_code?: string } };\ntype PaystackSubscriptionList = { data?: PaystackSubscription[] };
+type ManageLinkResponse = { link?: string };
+type PaystackSubscription = { subscription_code?: string; status?: string; next_payment_date?: string | null; plan?: { plan_code?: string }; customer?: { customer_code?: string } };
+type PaystackSubscriptionList = { data?: PaystackSubscription[] };
 
 export async function POST(request: NextRequest) {
   const origin = request.headers.get("origin");
