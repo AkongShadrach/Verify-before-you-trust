@@ -60,6 +60,7 @@ export default function PremiumManagementPage() {
   const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState("");
   const [checkoutOpen, setCheckoutOpen] = useState(false);
+  const [extensionMode, setExtensionMode] = useState(false);
   const [managingSubscription, setManagingSubscription] = useState(false);
   const [managementError, setManagementError] = useState("");
 
@@ -188,15 +189,18 @@ export default function PremiumManagementPage() {
                   <button className="ct-premium-explore" type="button" onClick={() => void openSubscriptionManagement()} disabled={managingSubscription}>
                     <CreditCard size={17}/> {managingSubscription ? "Opening subscription settings…" : "Manage subscription"}
                   </button>
+                  <button className="ct-premium-extend" type="button" onClick={() => { setExtensionMode(true); setCheckoutOpen(true); }}>
+                    <CalendarDays size={17}/> Renew / extend Premium
+                  </button>
                   <p className="ct-premium-management-note">
                     {publicActive?.cancel_at_period_end
-                      ? "Automatic renewal is turned off. Your Premium access remains available until the expiry date shown above."
-                      : "Your plan renews automatically on the date shown above. You can update your payment method or cancel automatic renewal securely through Paystack."}
+                      ? "Automatic renewal is turned off. You can extend your access with a one-time payment. Your current access remains available until the expiry date shown above."
+                      : "Manage automatic renewal or payment details through Paystack. You can also purchase extra time; it will be added after your current expiry date without creating a second recurring subscription."}
                   </p>
                   {managementError && <p className="ct-premium-management-error" role="alert">{managementError}</p>}
                 </div>
               ) : publicMode || !hasPremium ? (
-                <button className="ct-premium-explore" type="button" onClick={() => setCheckoutOpen(true)}>
+                <button className="ct-premium-explore" type="button" onClick={() => { setExtensionMode(false); setCheckoutOpen(true); }}>
                   <Sparkles size={17}/> Explore Premium
                 </button>
               ) : null}
@@ -260,7 +264,7 @@ export default function PremiumManagementPage() {
           </div>
         </div>
       </section>
-      {publicMode && <PublicPremiumGate open={checkoutOpen} onClose={() => setCheckoutOpen(false)} returnTo="/pi/dashboard/premium" message="Choose a CybaKong Premium package to unlock expanded learning, simulations and security tools. Your existing progress and account records remain safe." />}
+      {publicMode && <PublicPremiumGate open={checkoutOpen} onClose={() => setCheckoutOpen(false)} returnTo="/pi/dashboard/premium" purchaseMode={extensionMode ? "extend" : "new"} message={extensionMode ? "Choose how much additional time you want to add. The selected period will begin after your current Premium expiry date, and this one-time payment will not create another recurring subscription." : "Choose a CybaKong Premium package to unlock expanded learning, simulations and security tools. Your existing progress and account records remain safe."} />}
       <style jsx>{`
         .ct-premium-footer-divider{width:100%;height:1px;margin:28px 0 0;background:rgba(207,225,239,.2);box-shadow:0 1px 0 rgba(255,255,255,.025)}.ct-settings-content .cybakong-brand-footer-content{margin:14px 0 0}
         .ct-premium-hero{margin:22px 0;padding:24px;border:1px solid rgba(245,213,139,.42);border-radius:18px;background:linear-gradient(145deg,#172f42,#10232f);color:#eff8fb;box-shadow:0 16px 40px rgba(0,0,0,.18)}
@@ -276,6 +280,7 @@ export default function PremiumManagementPage() {
         .ct-premium-checkout-note{margin:16px 0 0;padding:13px 15px;border:1px solid rgba(116,205,200,.25);border-radius:11px;background:rgba(83,198,189,.07);color:#bcd2d8;font-size:13px;line-height:1.6}
         .ct-premium-explore{display:flex;width:fit-content;align-items:center;justify-content:center;gap:8px;margin:16px auto 0;padding:12px 17px;border:1px solid rgba(112,224,209,.65);border-radius:11px;background:linear-gradient(100deg,#1b8585,#155b70);color:#fff;font-size:13px;font-weight:900;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.18)}
         .ct-premium-explore:disabled{opacity:.65;cursor:wait}.ct-premium-management-actions{margin-top:16px}.ct-premium-management-actions .ct-premium-explore{margin:0 auto}.ct-premium-management-note,.ct-premium-management-error{max-width:620px;margin:10px auto 0!important;text-align:center;font-size:12px!important;line-height:1.55!important;color:#b8cbd4!important}.ct-premium-management-error{color:#ffb8b8!important}
+        .ct-premium-extend{display:flex;align-items:center;justify-content:center;gap:8px;width:fit-content;margin:10px auto 0;padding:11px 16px;border:1px solid rgba(245,213,139,.58);border-radius:11px;background:rgba(245,213,139,.1);color:#f5d58b;font-size:13px;font-weight:900;cursor:pointer}
         .ct-premium-cancel-note{grid-column:1/-1;margin:0!important;font-size:12px!important}
         .ct-premium-benefit-state{font-size:11px;font-weight:800;color:#d8c18b;white-space:nowrap}.ct-premium-benefit-state.verified{color:#75d7b2}
         .ct-premium-empty{padding:16px;color:#aebfc8;font-size:13px}
