@@ -72,7 +72,7 @@ export async function POST(request: NextRequest) {
     const now = new Date(transaction.paid_at || Date.now());
     const { data: linkedSubscription, error: linkedSubscriptionError } = payment.subscription_id
       ? await admin.from("cybakong_public_subscriptions")
-          .select("id,starts_at,current_period_start,current_period_end,paystack_subscription_code,paystack_customer_code,authorization_code")
+          .select("id,starts_at,current_period_start,current_period_end,next_payment_at,paystack_subscription_code,paystack_customer_code,authorization_code")
           .eq("id", payment.subscription_id)
           .eq("user_id", user.id)
           .maybeSingle()
@@ -126,11 +126,8 @@ export async function POST(request: NextRequest) {
           starts_at: linkedSubscription?.starts_at || now.toISOString(),
           current_period_start: linkedSubscription?.current_period_start || now.toISOString(),
           current_period_end: end.toISOString(),
-          next_payment_at: linkedSubscription?.paystack_subscription_code
-            ? linkedSubscription.current_period_end && transaction.subscription?.next_payment_date
-              ? transaction.subscription.next_payment_date
-              : linkedSubscription.current_period_end
-            : end.toISOString(),
+          next_payment_at: transaction.subscription?.next_payment_date ||
+            (linkedSubscription?.paystack_subscription_code ? linkedSubscription.next_payment_at : end.toISOString()),
           paystack_customer_code: transaction.customer?.customer_code || linkedSubscription?.paystack_customer_code || null,
           paystack_subscription_code: transaction.subscription?.subscription_code || linkedSubscription?.paystack_subscription_code || null,
           authorization_code: transaction.authorization?.authorization_code || linkedSubscription?.authorization_code || null,
