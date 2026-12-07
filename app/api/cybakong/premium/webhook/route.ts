@@ -246,15 +246,18 @@ export async function POST(request: NextRequest) {
         updated_at: new Date().toISOString(),
       }).eq("paystack_subscription_code", data.subscription.subscription_code);
     } else if (event.event === "subscription.disable" && data.subscription_code) {
+      // Paystack may send disable after the customer has turned off renewal.
+      // Keep the already-paid entitlement active until current_period_end;
+      // entitlement checks already enforce that date.
       await admin.from("cybakong_public_subscriptions").update({
-        status: "cancelled",
-        cancel_at_period_end: false,
+        cancel_at_period_end: true,
         cancelled_at: new Date().toISOString(),
         updated_at: new Date().toISOString(),
       }).eq("paystack_subscription_code", data.subscription_code);
     } else if (event.event === "subscription.not_renew" && data.subscription_code) {
       await admin.from("cybakong_public_subscriptions").update({
         cancel_at_period_end: true,
+        cancelled_at: new Date().toISOString(),
         updated_at: new Date().toISOString(),
       }).eq("paystack_subscription_code", data.subscription_code);
     }
