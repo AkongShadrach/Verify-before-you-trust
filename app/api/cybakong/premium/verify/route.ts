@@ -20,7 +20,7 @@ type VerifiedTransaction = {
   channel?: string;
   fees?: number;
   customer?: { email?: string; customer_code?: string };
-  authorization?: { authorization_code?: string };
+  authorization?: { authorization_code?: string; reusable?: boolean; channel?: string; card_type?: string; last4?: string; exp_month?: string; exp_year?: string };
   plan_object?: { plan_code?: string };
   subscription?: { subscription_code?: string; next_payment_date?: string };
 };
@@ -130,7 +130,9 @@ export async function POST(request: NextRequest) {
             (linkedSubscription?.paystack_subscription_code ? linkedSubscription.next_payment_at : end.toISOString()),
           paystack_customer_code: transaction.customer?.customer_code || linkedSubscription?.paystack_customer_code || null,
           paystack_subscription_code: transaction.subscription?.subscription_code || linkedSubscription?.paystack_subscription_code || null,
-          authorization_code: transaction.authorization?.authorization_code || linkedSubscription?.authorization_code || null,
+          authorization_code: transaction.authorization?.reusable === true && transaction.authorization.authorization_code
+            ? transaction.authorization.authorization_code
+            : linkedSubscription?.authorization_code || null,
           updated_at: new Date().toISOString(),
         })
         .eq("id", payment.subscription_id)
