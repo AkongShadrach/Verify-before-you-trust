@@ -6,7 +6,7 @@ export const runtime="nodejs";export const dynamic="force-dynamic";
 const fail=(message:string,status:number)=>NextResponse.json({error:message},{status,headers:{"Cache-Control":"no-store"}});
 export async function GET(){try{
  const auth=await createSupabaseServerClient();const {data:{user},error}=await auth.auth.getUser();if(error||!user)return fail("Sign in with your public CybaKong account.",401);
- const {data:root,error:pe}=await auth.rpc("is_cybakong_root_admin" as never);if(pe)return fail("Root Admin permission could not be verified.",503);if(root!==true)return fail("Not authorised to access Premium administration.",403);
+ const {data:root,error:pe}=await auth.rpc("is_cybakong_public_root_admin" as never);if(pe)return fail("Root Admin permission could not be verified.",503);if(root!==true)return fail("Not authorised to access Premium administration.",403);
  const db=createSupabaseAdminClient() as unknown as SupabaseClient<any>;
  const [{data:payments,error:payError,count},{data:subscriptions,error:subError},{data:events,error:eventError},{data:userList,error:userError}]=await Promise.all([
   db.from("cybakong_public_payments").select("id,user_id,subscription_id,reference,provider_transaction_id,amount_minor,currency,plan_key,status,raw_verification,verified_at,created_at,paid_at",{count:"exact"}).order("created_at",{ascending:false}).limit(200),
