@@ -15,7 +15,7 @@ function json(body: unknown, status = 200) {
   return NextResponse.json(body, { status, headers: { "Cache-Control": "no-store" } });
 }
 
-type CreatedPaystackSubscription = {
+type PaystackSubscriptionDetails = {
   subscription_code?: string;
   status?: string;
   next_payment_date?: string;
@@ -48,6 +48,43 @@ export async function POST(request: NextRequest) {
     if (subscription.paystack_subscription_code && !subscription.cancel_at_period_end) {
       return json({ enabled: true, alreadyEnabled: true });
     }
+
+    // If the customer previously cancelled through Paystack's secure portal,
+    // re-enable that existing subscription instead of creating a duplicate.
+    if (subscription.paystack_subscription_code && subscription.cancel_at_period_end) {
+      const existing = await paystackRequest<PaystackSubscriptionDetails>(
+        `/subscription/${encodeURIComponent(subscription.paystack_subscription_code)}`,
+      );
+      if (!existing.email_token) throw new Error("PAYSTACK_SUBSCRIPTION_TOKEN_MISSING");
+      await paystackRequest<Record<string, unknown>>("/subscription/enable", {
+        method: "POST",
+        body: JSON.stringify({
+          code: subscription.paystack_subscription_code,
+          token: existing.email_token,
+        }),
+      });
+      const { error: reenableError } = await admin
+        .from("cybakong_public_subscriptions")
+        .update({
+          cancel_at_period_end: false,
+          cancelled_at: null,
+          status: "active",
+          next_payment_at: existing.next_payment_date || subscription.current_period_end,
+          updated_at: new Date().toISOString(),
+        })
+        .eq("id", subscription.id)
+        .eq("user_id", user.id);
+      if (reenableError) throw reenableError;
+      await admin.from("cybakong_public_entitlement_events").insert({
+        user_id: user.id,
+        subscription_id: subscription.id,
+        event_type: "auto_renewal_enabled",
+        source: "user",
+        details: { reenabled_existing_subscription: true, first_charge_at: existing.next_payment_date || subscription.current_period_end },
+      });
+      return json({ enabled: true, next_payment_at: existing.next_payment_date || subscription.current_period_end });
+    }
+
     if (!subscription.authorization_code || !subscription.paystack_customer_code) {
       return json({
         code: "AUTHORIZATION_REQUIRED",
@@ -63,7 +100,7 @@ export async function POST(request: NextRequest) {
     // Schedule the first recurring debit at the end of the already-paid period.
     // Creating the subscription from an existing reusable authorization avoids
     // charging the customer immediately when they switch auto-renewal on.
-    const created = await paystackRequest<CreatedPaystackSubscription>("/subscription", {
+    const created = await paystackRequest<PaystackSubscriptionDetails>("/subscription", {
       method: "POST",
       body: JSON.stringify({
         customer: subscription.paystack_customer_code,
