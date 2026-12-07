@@ -161,7 +161,7 @@ export async function POST(request: NextRequest) {
         const paidAt = data.paid_at || new Date().toISOString();
         const { data: subscription, error: subscriptionLookupError } = payment.subscription_id
           ? await admin.from("cybakong_public_subscriptions")
-              .select("id,plan_key,starts_at,current_period_start,current_period_end,paystack_subscription_code,paystack_customer_code,authorization_code")
+              .select("id,plan_key,starts_at,current_period_start,current_period_end,next_payment_at,paystack_subscription_code,paystack_customer_code,authorization_code")
               .eq("id", payment.subscription_id)
               .eq("user_id", payment.user_id)
               .maybeSingle()
@@ -206,7 +206,9 @@ export async function POST(request: NextRequest) {
               starts_at: subscription?.starts_at || paidAt,
               current_period_start: subscription?.current_period_start || paidAt,
               current_period_end: periodEnd.toISOString(),
-              next_payment_at: periodEnd.toISOString(),
+              next_payment_at: parsedNextPayment && Number.isFinite(parsedNextPayment.getTime())
+                ? parsedNextPayment.toISOString()
+                : subscription?.paystack_subscription_code ? subscription.next_payment_at : periodEnd.toISOString(),
               paystack_subscription_code: subscriptionCode || subscription?.paystack_subscription_code || null,
               paystack_customer_code: data.customer?.customer_code || subscription?.paystack_customer_code || null,
               authorization_code: data.authorization?.authorization_code || subscription?.authorization_code || null,
