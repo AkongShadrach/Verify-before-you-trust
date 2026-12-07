@@ -49,34 +49,56 @@ export async function POST(request: NextRequest) {
 
   const selectedPlan = plan as PublicPremiumPlan;
   const selectedCurrency = currency as PublicPremiumCurrency;
+  const extension = input.extension === true;
   const pricing = PUBLIC_PREMIUM_PLANS[selectedCurrency][selectedPlan];
   const reference = createPaymentReference();
   const admin = getBillingAdminClient();
 
   try {
-    if (await hasPublicCybaKongPremium(admin, user.id)) {
-      return json({ error: "Your CybaKong Premium subscription is already active." }, 409);
-    }
+    let subscriptionId: string;
 
-    const { data: subscription, error: subscriptionError } = await admin
-      .from("cybakong_public_subscriptions")
-      .insert({
-        user_id: user.id,
-        plan_key: selectedPlan,
-        currency: selectedCurrency,
-        amount_minor: pricing.amountMinor,
-        billing_interval: pricing.interval,
-        status: "pending",
-      })
-      .select("id")
-      .single();
-    if (subscriptionError || !subscription) throw subscriptionError || new Error("SUBSCRIPTION_CREATE_FAILED");
+    if (extension) {
+      const now = new Date().toISOString();
+      const { data: currentSubscription, error: currentSubscriptionError } = await admin
+        .from("cybakong_public_subscriptions")
+        .select("id,current_period_end")
+        .eq("user_id", user.id)
+        .in("status", ["active", "past_due"])
+        .gt("current_period_end", now)
+        .order("current_period_end", { ascending: false })
+        .limit(1)
+        .maybeSingle();
+      if (currentSubscriptionError) throw currentSubscriptionError;
+      if (!currentSubscription) {
+        return json({ error: "There is no active Premium period to extend. Please choose a new subscription instead." }, 409);
+      }
+      subscriptionId = currentSubscription.id;
+    } else {
+      if (await hasPublicCybaKongPremium(admin, user.id)) {
+        return json({ error: "Your CybaKong Premium subscription is already active." }, 409);
+      }
+
+      const { data: subscription, error: subscriptionError } = await admin
+        .from("cybakong_public_subscriptions")
+        .insert({
+          user_id: user.id,
+          plan_key: selectedPlan,
+          currency: selectedCurrency,
+          amount_minor: pricing.amountMinor,
+          billing_interval: pricing.interval,
+          status: "pending",
+        })
+        .select("id")
+        .single();
+      if (subscriptionError || !subscription) throw subscriptionError || new Error("SUBSCRIPTION_CREATE_FAILED");
+      subscriptionId = subscription.id;
+    }
 
     const { error: paymentError } = await admin
       .from("cybakong_public_payments")
       .insert({
         user_id: user.id,
-        subscription_id: subscription.id,
+        subscription_id: subscriptionId,
         reference,
         amount_minor: pricing.amountMinor,
         currency: selectedCurrency,
@@ -96,14 +118,15 @@ export async function POST(request: NextRequest) {
         amount: pricing.amountMinor,
         currency: selectedCurrency,
         reference,
-        plan: planCode,
+        ...(extension ? {} : { plan: planCode }),
         callback_url: callbackUrl,
         metadata: {
           product: "cybakong_public_premium",
           user_id: user.id,
-          subscription_id: subscription.id,
+          subscription_id: subscriptionId,
           plan_key: selectedPlan,
           currency: selectedCurrency,
+          extension,
         },
       }),
     });
@@ -115,7 +138,7 @@ export async function POST(request: NextRequest) {
         subscription_id: subscription.id,
         event_type: "checkout_initialized",
         source: "system",
-        details: { reference, plan_key: selectedPlan, currency: selectedCurrency },
+        details: { reference, plan_key: selectedPlan, currency: selectedCurrency, extension },
       });
 
     return json({ authorizationUrl: checkout.authorization_url, reference });
