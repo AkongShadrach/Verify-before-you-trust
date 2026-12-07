@@ -5,8 +5,8 @@ import Link from "next/link";
 import CyberTrustNavigation from "@/components/pi/CyberTrustNavigation";
 import { ArrowLeft, RefreshCw, ShieldCheck, Users, Clock3, Trophy } from "lucide-react";
 
-type Participant = { pi_uid: string; username: string; baseline_xp: number; joined_at: string; availability: string; confirmation: string };
-type Team = { participants: Participant[]; eligible_replacements: { pi_uid: string; username: string | null; role: string }[] };
+type Participant = { user_id: string; username: string; baseline_xp: number; joined_at: string; availability: string; confirmation: string };
+type Team = { participants: Participant[]; eligible_replacements: { user_id: string; username: string | null; role: string }[] };
 type Competition = {
   id: string; title: string; description: string; starts_at: string; ends_at: string;
   status: string; lifecycle: string; community_a: { id: string; name: string } | null;
@@ -82,12 +82,12 @@ export default function RootAdminCompetitionOperationsPage() {
                     <h3>{name}</h3>
                     <p>{team.participants.length} selected participants</p>
                     {team.participants.length ? <div className="ct-root-ops-members">{team.participants.map((person) =>
-                      <div key={person.pi_uid}><strong>{person.username}</strong><small>Account ID: {person.pi_uid}</small><small>Availability: Not recorded · Confirmation: Not recorded</small></div>
+                      <div key={person.user_id}><strong>{person.username}</strong><small>Account ID: {person.user_id}</small><small>Availability: Not recorded · Confirmation: Not recorded</small></div>
                     )}</div> : <div className="ct-root-ops-no-members">No participants currently recorded for this team.</div>}
                     <h4>Potential replacement pool</h4>
                     <p className="ct-root-ops-candidate-note">Community members not currently selected in this competition. This is an eligibility preview, not an approval.</p>
                     {team.eligible_replacements.length ? <div className="ct-root-ops-members">{team.eligible_replacements.map((person) =>
-                      <div key={person.pi_uid}><strong>{person.username || "Pioneer"}</strong><small>Account ID: {person.pi_uid}</small><small>Community role: {person.role}</small></div>
+                      <div key={person.user_id}><strong>{person.username || "Pioneer"}</strong><small>Account ID: {person.user_id}</small><small>Community role: {person.role}</small></div>
                     )}</div> : <div className="ct-root-ops-no-members">No additional community members found.</div>}
                   </section>
                 )}
