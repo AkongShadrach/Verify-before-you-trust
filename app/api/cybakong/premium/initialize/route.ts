@@ -56,6 +56,14 @@ export async function POST(request: NextRequest) {
   }
   const billingMode = extension ? "one_time" : requestedBillingMode === "recurring" ? "recurring" : "one_time";
   const pricing = PUBLIC_PREMIUM_PLANS[selectedCurrency][selectedPlan];
+  let planCode: string | null = null;
+  if (billingMode === "recurring") {
+    try {
+      planCode = getPaystackPlanCode(selectedCurrency, selectedPlan);
+    } catch {
+      return json({ error: "Automatic renewal is not configured for this currency yet. Choose NGN or select one-time payment." }, 400);
+    }
+  }
   const reference = createPaymentReference();
   const admin = getBillingAdminClient();
 
@@ -115,7 +123,6 @@ export async function POST(request: NextRequest) {
     const callback = new URL("/cybakong/premium/complete", request.nextUrl.origin);
     callback.searchParams.set("returnTo", returnTo);
     const callbackUrl = callback.toString();
-    const planCode = billingMode === "recurring" ? getPaystackPlanCode(selectedCurrency, selectedPlan) : null;
     const checkout = await paystackRequest<InitializeResponse>("/transaction/initialize", {
       method: "POST",
       body: JSON.stringify({
