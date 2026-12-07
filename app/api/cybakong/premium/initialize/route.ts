@@ -50,6 +50,11 @@ export async function POST(request: NextRequest) {
   const selectedPlan = plan as PublicPremiumPlan;
   const selectedCurrency = currency as PublicPremiumCurrency;
   const extension = input.extension === true;
+  const requestedBillingMode = input.billingMode;
+  if (requestedBillingMode !== undefined && requestedBillingMode !== "one_time" && requestedBillingMode !== "recurring") {
+    return json({ error: "Choose one-time payment or automatic renewal." }, 400);
+  }
+  const billingMode = extension ? "one_time" : requestedBillingMode === "recurring" ? "recurring" : "one_time";
   const pricing = PUBLIC_PREMIUM_PLANS[selectedCurrency][selectedPlan];
   const reference = createPaymentReference();
   const admin = getBillingAdminClient();
@@ -110,7 +115,7 @@ export async function POST(request: NextRequest) {
     const callback = new URL("/cybakong/premium/complete", request.nextUrl.origin);
     callback.searchParams.set("returnTo", returnTo);
     const callbackUrl = callback.toString();
-    const planCode = extension ? null : getPaystackPlanCode(selectedCurrency, selectedPlan);
+    const planCode = billingMode === "recurring" ? getPaystackPlanCode(selectedCurrency, selectedPlan) : null;
     const checkout = await paystackRequest<InitializeResponse>("/transaction/initialize", {
       method: "POST",
       body: JSON.stringify({
@@ -127,6 +132,7 @@ export async function POST(request: NextRequest) {
           plan_key: selectedPlan,
           currency: selectedCurrency,
           extension,
+          billing_mode: billingMode,
         },
       }),
     });
@@ -138,7 +144,7 @@ export async function POST(request: NextRequest) {
         subscription_id: subscriptionId,
         event_type: "checkout_initialized",
         source: "system",
-        details: { reference, plan_key: selectedPlan, currency: selectedCurrency, extension },
+        details: { reference, plan_key: selectedPlan, currency: selectedCurrency, extension, billing_mode: billingMode },
       });
 
     return json({ authorizationUrl: checkout.authorization_url, reference });
