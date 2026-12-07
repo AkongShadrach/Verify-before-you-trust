@@ -100,6 +100,7 @@ export async function POST(request: NextRequest) {
       if (paymentError) throw paymentError;
 
       let payment = existingPayment;
+      const paymentAlreadyProcessed = existingPayment?.status === "success";
       // Paystack creates a new transaction reference for each recurring
       // charge. Those references do not exist in our checkout ledger yet,
       // so associate subsequent charges through the verified subscription code.
@@ -154,13 +155,13 @@ export async function POST(request: NextRequest) {
         }
       }
 
-      if (payment && data.status === "success" &&
+      if (payment && !paymentAlreadyProcessed && data.status === "success" &&
           Number(data.amount) === Number(payment.amount_minor) &&
           data.currency === payment.currency) {
         const paidAt = data.paid_at || new Date().toISOString();
         const { data: subscription, error: subscriptionLookupError } = payment.subscription_id
           ? await admin.from("cybakong_public_subscriptions")
-              .select("id,plan_key,current_period_start,paystack_subscription_code,paystack_customer_code")
+              .select("id,plan_key,starts_at,current_period_start,current_period_end,paystack_subscription_code,paystack_customer_code,authorization_code")
               .eq("id", payment.subscription_id)
               .eq("user_id", payment.user_id)
               .maybeSingle()
@@ -172,9 +173,16 @@ export async function POST(request: NextRequest) {
         const parsedNextPayment = typeof nextPaymentDate === "string"
           ? new Date(nextPaymentDate)
           : null;
-        const calculatedPeriodEnd = getPublicPremiumPeriodEnd(new Date(paidAt), planKey);
+        const paidAtDate = new Date(paidAt);
+        const existingPeriodEnd = subscription?.current_period_end
+          ? new Date(subscription.current_period_end)
+          : null;
+        const periodAnchor = existingPeriodEnd && Number.isFinite(existingPeriodEnd.getTime()) && existingPeriodEnd > paidAtDate
+          ? existingPeriodEnd
+          : paidAtDate;
+        const calculatedPeriodEnd = getPublicPremiumPeriodEnd(periodAnchor, planKey);
         const periodEnd = parsedNextPayment && Number.isFinite(parsedNextPayment.getTime()) &&
-          parsedNextPayment.getTime() > new Date(paidAt).getTime()
+          parsedNextPayment.getTime() > paidAtDate.getTime() && parsedNextPayment > calculatedPeriodEnd
           ? parsedNextPayment
           : calculatedPeriodEnd;
 
@@ -195,22 +203,24 @@ export async function POST(request: NextRequest) {
             .from("cybakong_public_subscriptions")
             .update({
               status: "active",
-              starts_at: paidAt,
-              current_period_start: paidAt,
+              starts_at: subscription?.starts_at || paidAt,
+              current_period_start: subscription?.current_period_start || paidAt,
               current_period_end: periodEnd.toISOString(),
               next_payment_at: periodEnd.toISOString(),
               paystack_subscription_code: subscriptionCode || subscription?.paystack_subscription_code || null,
               paystack_customer_code: data.customer?.customer_code || subscription?.paystack_customer_code || null,
-              authorization_code: data.authorization?.authorization_code || null,
+              authorization_code: data.authorization?.authorization_code || subscription?.authorization_code || null,
               updated_at: new Date().toISOString(),
             })
             .eq("id", payment.subscription_id)
             .eq("user_id", payment.user_id);
           if (updateSubscriptionError) throw updateSubscriptionError;
 
-          const eventType = subscription?.current_period_start
-            ? "subscription_renewed"
-            : "subscription_activated";
+          const eventType = !subscription?.current_period_start
+            ? "subscription_activated"
+            : !subscriptionCode && !data.subscription?.subscription_code
+              ? "subscription_extended"
+              : "subscription_renewed";
           const { error: entitlementEventError } = await admin
             .from("cybakong_public_entitlement_events")
             .insert({
