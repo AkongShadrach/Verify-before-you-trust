@@ -15,6 +15,7 @@ export default function CybaKongPaymentMethodPage() {
   const [currency, setCurrency] = useState<Currency>("NGN");
   const [returnTo, setReturnTo] = useState("/cybakong/dashboard");
   const [backTo, setBackTo] = useState("/cybakong/premium");
+  const [extension, setExtension] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
@@ -24,6 +25,7 @@ export default function CybaKongPaymentMethodPage() {
     const selectedCurrency = params.get("currency");
     const requestedReturn = params.get("returnTo");
     const requestedBack = params.get("backTo");
+    setExtension(params.get("extension") === "1");
     if (selectedPlan === "premium_monthly" || selectedPlan === "premium_annual") setPlan(selectedPlan);
     if (selectedCurrency === "NGN" || selectedCurrency === "USD") setCurrency(selectedCurrency);
     if (requestedReturn?.startsWith("/") && !requestedReturn.startsWith("//") && !requestedReturn.includes("\\\\")) setReturnTo(requestedReturn);
@@ -38,7 +40,7 @@ export default function CybaKongPaymentMethodPage() {
         method: "POST",
         credentials: "same-origin",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ plan, currency, returnTo }),
+        body: JSON.stringify({ plan, currency, returnTo, extension }),
       });
       const data = await response.json().catch(() => ({}));
       if (!response.ok || typeof data.authorizationUrl !== "string") throw new Error(data.error || "Could not start secure payment.");
@@ -55,10 +57,10 @@ export default function CybaKongPaymentMethodPage() {
         <Link href={backTo} className="cbk-payment-back"><ArrowLeft size={17}/> {backTo === "/cybakong/assessment" ? "Back to assessment" : "Back to Premium plans"}</Link>
         <section className="cbk-payment-panel">
           <div className="cbk-payment-kicker"><ShieldCheck size={17}/> SECURE CHECKOUT</div>
-          <h1>Choose your payment method</h1>
-          <p className="cbk-payment-intro">Select how you would like to pay for CybaKong Premium. Your subscription will be activated after the payment provider confirms your payment.</p>
+          <h1>{extension ? "Extend your Premium access" : "Choose your payment method"}</h1>
+          <p className="cbk-payment-intro">{extension ? "Your payment will add the selected month or year after your current Premium expiry date. This is a one-time extension and will not create a second recurring subscription." : "Select how you would like to pay for CybaKong Premium. Your subscription will be activated after the payment provider confirms your payment."}</p>
           <div className="cbk-payment-summary">
-            <div><span>Selected plan</span><strong>{plan === "premium_annual" ? "Annual Premium" : "Monthly Premium"}</strong></div>
+            <div><span>{extension ? "Extension period" : "Selected plan"}</span><strong>{plan === "premium_annual" ? "12 additional months" : "1 additional month"}</strong></div>
             <div><span>Amount</span><strong>{money(prices[currency][plan], currency)} / {plan === "premium_annual" ? "year" : "month"}</strong></div>
           </div>
 
