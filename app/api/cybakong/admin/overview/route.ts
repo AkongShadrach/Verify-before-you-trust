@@ -9,7 +9,7 @@ function fail(message: string, status: number) {
   return NextResponse.json({ error: message }, { status, headers: { "Cache-Control": "no-store" } });
 }
 
-export async function GET() {
+export async function GET(request: Request) {
   try {
     const auth = await createSupabaseServerClient();
     const { data: { user }, error: userError } = await auth.auth.getUser();
@@ -21,6 +21,10 @@ export async function GET() {
       return fail("Root Admin permission could not be verified.", 503);
     }
     if (isRootAdmin !== true) return fail("This public CybaKong account is not authorised for Root Admin access.", 403);
+
+    if (new URL(request.url).searchParams.get("access") === "1") {
+      return NextResponse.json({ authorized: true }, { headers: { "Cache-Control": "private, no-store, max-age=0" } });
+    }
 
     const db = createSupabaseAdminClient();
     const [
