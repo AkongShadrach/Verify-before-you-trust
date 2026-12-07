@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import type { SupabaseClient } from "@supabase/supabase-js";
 import { createSupabaseServerClient } from "@/lib/supabase-server";
 import { createSupabaseAdminClient } from "@/lib/supabase-admin";
 
@@ -26,14 +27,16 @@ export async function GET(request: Request) {
       return NextResponse.json({ authorized: true }, { headers: { "Cache-Control": "private, no-store, max-age=0" } });
     }
 
-    const db = createSupabaseAdminClient();
+    // The generated Database type predates these public CybaKong tables.
+    // Keep the runtime Supabase client, but use its dynamic-schema interface here.
+    const db = createSupabaseAdminClient() as unknown as SupabaseClient<any>;
     const [
       users, lessons, simulations, subscriptions, payments,
     ] = await Promise.all([
       db.from("cybakong_public_progress").select("user_id", { count: "exact", head: true }),
-      db.from("cybakong_public_lesson_progress").select("user_id,status", { count: "exact" }).eq("status", "completed").limit(10000),
+      db.from("cybakong_public_lesson_progress").select("user_id", { count: "exact", head: true }).eq("status", "completed"),
       db.from("cybakong_public_simulation_attempts").select("id", { count: "exact", head: true }),
-      db.from("cybakong_public_subscriptions").select("id,status", { count: "exact" }).eq("status", "active").gt("current_period_end", new Date().toISOString()).limit(10000),
+      db.from("cybakong_public_subscriptions").select("id", { count: "exact", head: true }).eq("status", "active").gt("current_period_end", new Date().toISOString()),
       db.from("cybakong_public_payments").select("amount_minor,currency,status", { count: "exact" }).eq("status", "success").limit(10000),
     ]);
     for (const result of [users, lessons, simulations, subscriptions, payments]) {
@@ -52,10 +55,10 @@ export async function GET(request: Request) {
     return NextResponse.json({
       generated_at: new Date().toISOString(),
       users: users.count || 0,
-      lessons_completed: lessons.data?.length || 0,
+      lessons_completed: lessons.count || 0,
       simulation_attempts: simulations.count || 0,
-      active_subscriptions: subscriptions.data?.length || 0,
-      successful_payments: successfulPayments.length,
+      active_subscriptions: subscriptions.count || 0,
+      successful_payments: payments.count || successfulPayments.length,
       payment_total_minor: paymentTotalMinor,
       currency,
     }, { headers: { "Cache-Control": "private, no-store, max-age=0" } });
