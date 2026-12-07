@@ -126,7 +126,11 @@ export async function POST(request: NextRequest) {
           starts_at: linkedSubscription?.starts_at || now.toISOString(),
           current_period_start: linkedSubscription?.current_period_start || now.toISOString(),
           current_period_end: end.toISOString(),
-          next_payment_at: end.toISOString(),
+          next_payment_at: linkedSubscription?.paystack_subscription_code
+            ? linkedSubscription.current_period_end && transaction.subscription?.next_payment_date
+              ? transaction.subscription.next_payment_date
+              : linkedSubscription.current_period_end
+            : end.toISOString(),
           paystack_customer_code: transaction.customer?.customer_code || linkedSubscription?.paystack_customer_code || null,
           paystack_subscription_code: transaction.subscription?.subscription_code || linkedSubscription?.paystack_subscription_code || null,
           authorization_code: transaction.authorization?.authorization_code || linkedSubscription?.authorization_code || null,
