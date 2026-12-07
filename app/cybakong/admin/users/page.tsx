@@ -20,7 +20,7 @@ type DirectoryResponse = {
 
 const number = (value: number) => new Intl.NumberFormat("en-NG").format(value || 0);
 const date = (value: string | null) => value ? new Date(value).toLocaleDateString("en-NG", { dateStyle: "medium" }) : "Not recorded";
-const dateTime = (value: string | null) => value ? new Date(value).toLocaleString("en-NG", { dateStyle: "medium", timeStyle: "short" }) : "No Pi login recorded";
+const dateTime = (value: string | null) => value ? new Date(value).toLocaleString("en-NG", { dateStyle: "medium", timeStyle: "short" }) : "No login recorded";
 
 export default function RootAdminUserManagementPage() {
   const [data, setData] = useState<DirectoryResponse | null>(null);
@@ -63,7 +63,7 @@ export default function RootAdminUserManagementPage() {
         <header className="ct-users-hero">
           <span className="ct-users-eyebrow"><ShieldCheck size={16}/> ROOT ADMIN · MODULE 02</span>
           <h1>User <b>Management</b></h1>
-          <p>Search and inspect registered Pi accounts, onboarding progress and recorded login activity.</p>
+          <p>Search and inspect registered public CybaKong accounts, onboarding progress and recorded login activity.</p>
           <div className="ct-users-hero-bottom"><span><Users size={15}/> Restricted global user directory</span><button onClick={() => void load(activeSearch, page)} disabled={loading}><RefreshCw size={15} className={loading ? "spin" : ""}/> Refresh</button></div>
         </header>
 
@@ -85,9 +85,9 @@ export default function RootAdminUserManagementPage() {
           {!loading && !error && data && <>
             <div className="ct-users-results"><span>{number(data.pagination.total)} matching account{data.pagination.total === 1 ? "" : "s"}</span><span>Sorted by newest registration</span></div>
             {data.users.length === 0 ? <div className="ct-users-empty">No users match this search.</div> : <div className="ct-users-table-wrap"><table>
-              <thead><tr><th>PI USER</th><th>PI UID</th><th>REGISTERED</th><th>LAST LOGIN</th><th>ONBOARDING</th></tr></thead>
+              <thead><tr><th>PUBLIC USER</th><th>EMAIL ADDRESS</th><th>REGISTERED</th><th>LAST LOGIN</th><th>ONBOARDING</th></tr></thead>
               <tbody>{data.users.map((user) => <tr key={user.email}>
-                <td><strong>{user.pi_username}</strong><small>Pi Network account</small></td>
+                <td><strong>{user.pi_username}</strong><small>Public CybaKong account</small></td>
                 <td><code>{user.email}</code></td>
                 <td>{date(user.created_at)}</td>
                 <td>{dateTime(user.last_login_at)}</td>
