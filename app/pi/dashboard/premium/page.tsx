@@ -89,6 +89,31 @@ export default function PremiumManagementPage() {
     }
   }, [publicMode, router]);
 
+  async function cancelPremium() {
+    if (!window.confirm("Cancel your Premium plan? Your paid Premium access will remain available until its expiry date.")) return;
+    setManagingSubscription(true);
+    setManagementError("");
+    try {
+      const response = await fetch("/api/cybakong/premium/cancel", {
+        method: "POST",
+        credentials: "same-origin",
+        cache: "no-store",
+        headers: { "Content-Type": "application/json" },
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.error || "Could not cancel Premium.");
+      if (typeof data.url === "string" && data.url.startsWith("https://paystack.com/manage/subscriptions/")) {
+        window.location.assign(data.url);
+        return;
+      }
+      await load(true, true);
+    } catch (cause) {
+      setManagementError(cause instanceof Error ? cause.message : "Could not cancel Premium. Please try again.");
+    } finally {
+      setManagingSubscription(false);
+    }
+  }
+
   async function openSubscriptionManagement() {
     setManagingSubscription(true);
     setManagementError("");
@@ -189,9 +214,16 @@ export default function PremiumManagementPage() {
               )}
               {publicMode && hasPremium ? (
                 <div className="ct-premium-management-actions">
-                  <button className="ct-premium-explore" type="button" onClick={() => void openSubscriptionManagement()} disabled={managingSubscription}>
-                    <CreditCard size={17}/> {managingSubscription ? "Checking renewal settings…" : publicActive?.cancel_at_period_end ? "View renewal settings" : "Manage auto-renewal"}
-                  </button>
+                  {!publicActive?.cancel_at_period_end && (
+                    <button className="ct-premium-explore" type="button" onClick={() => void cancelPremium()} disabled={managingSubscription}>
+                      <CreditCard size={17}/> {managingSubscription ? "Processing…" : "Cancel Premium"}
+                    </button>
+                  )}
+                  {publicActive?.has_recurring_subscription && (
+                    <button className="ct-premium-explore" type="button" onClick={() => void openSubscriptionManagement()} disabled={managingSubscription}>
+                      <CreditCard size={17}/> {managingSubscription ? "Opening…" : "Manage auto-renewal"}
+                    </button>
+                  )}
                   <button className="ct-premium-extend" type="button" onClick={() => { setExtensionMode(true); setCheckoutOpen(true); }}>
                     <CalendarDays size={17}/> Renew / extend Premium
                   </button>
