@@ -31,7 +31,12 @@ export function getPaystackSecret() {
 
 export function getPaystackPlanCode(currency: PublicPremiumCurrency, plan: PublicPremiumPlan) {
   const envName = PUBLIC_PREMIUM_PLANS[currency][plan].env;
-  const code = process.env[envName];
+  // Keep compatibility with the existing NGN test-plan variables already
+  // configured on the CybaKong preview project.
+  const legacyEnvName = currency === "NGN"
+    ? plan === "premium_monthly" ? "PAYSTACK_MONTHLY_PLAN_CODE" : "PAYSTACK_ANNUAL_PLAN_CODE"
+    : null;
+  const code = process.env[envName] || (legacyEnvName ? process.env[legacyEnvName] : undefined);
   if (!code) throw new Error(`PAYSTACK_PLAN_NOT_CONFIGURED:${envName}`);
   return code;
 }
