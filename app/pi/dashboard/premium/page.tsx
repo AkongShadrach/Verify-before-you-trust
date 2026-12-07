@@ -114,6 +114,27 @@ export default function PremiumManagementPage() {
     }
   }
 
+  async function activateAutoRenewal() {
+    if (!window.confirm("Turn on automatic renewal? Your saved eligible payment authorization will be charged when your current Premium period expires. No payment will be taken now.")) return;
+    setManagingSubscription(true);
+    setManagementError("");
+    try {
+      const response = await fetch("/api/cybakong/premium/auto-renewal/activate", {
+        method: "POST",
+        credentials: "same-origin",
+        cache: "no-store",
+        headers: { "Content-Type": "application/json" },
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.error || "Could not turn on automatic renewal.");
+      await load(true, true);
+    } catch (cause) {
+      setManagementError(cause instanceof Error ? cause.message : "Could not turn on automatic renewal. Please try again.");
+    } finally {
+      setManagingSubscription(false);
+    }
+  }
+
   async function openSubscriptionManagement() {
     setManagingSubscription(true);
     setManagementError("");
@@ -215,12 +236,12 @@ export default function PremiumManagementPage() {
               {publicMode && hasPremium ? (
                 <div className="ct-premium-management-actions">
                   <div className="ct-premium-renewal-control">
-                    <span className="ct-premium-renewal-label">Turn off auto-renewal</span>
+                    <span className="ct-premium-renewal-label">{publicActive?.has_recurring_subscription && !publicActive?.cancel_at_period_end ? "Turn off auto-renewal" : "Turn on auto-renewal"}</span>
                     <label className="ct-premium-switch" aria-label="Automatic renewal">
                       <input type="checkbox" role="switch"
                         checked={Boolean(publicActive?.has_recurring_subscription && !publicActive?.cancel_at_period_end)}
-                        disabled={managingSubscription || !publicActive?.has_recurring_subscription || Boolean(publicActive?.cancel_at_period_end)}
-                        onChange={(event) => { if (!event.target.checked) void cancelPremium(); }}
+                        disabled={managingSubscription}
+                        onChange={(event) => { if (event.target.checked) void activateAutoRenewal(); else void cancelPremium(); }}
                       />
                       <span className="ct-premium-switch-track" />
                     </label>
@@ -234,7 +255,7 @@ export default function PremiumManagementPage() {
                       ? "Auto-renewal: OFF. Subscription status: Cancelled. Your Premium access remains active until the expiry date shown above. You can extend access with a one-time payment."
                       : publicActive?.has_recurring_subscription
                         ? "Auto-renewal: ON. Use the renewal settings to turn off future charges through Paystack. Your current paid access remains active if you cancel renewal. You can also purchase extra time as a one-time payment."
-                        : "Your current Premium access is prepaid and will expire on the date shown. Renew / Extend Premium adds extra time after that date."}
+                        : "Turn on auto-renewal to schedule the next charge for your current Premium expiry date. This requires a reusable card or Nigerian direct-debit authorization; bank transfer cannot be auto-renewed. Renew / Extend Premium remains a separate one-time payment."}
                   </p>
                   {managementError && <p className="ct-premium-management-error" role="alert">{managementError}</p>}
                 </div>
