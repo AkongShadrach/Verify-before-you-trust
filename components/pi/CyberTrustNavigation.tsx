@@ -96,12 +96,11 @@ export default function CyberTrustNavigation() {
   }, [isPublicHost]);
 
   useEffect(() => {
-    if (isPublicHost) {
-      setCanAccessRootAdmin(false);
-      return;
-    }
     let active = true;
-    fetch("/api/pi/admin/competition-operations?access=1", { credentials: "same-origin", cache: "no-store" })
+    const accessUrl = isPublicHost
+      ? "/api/cybakong/admin/overview?access=1"
+      : "/api/pi/admin/competition-operations?access=1";
+    fetch(accessUrl, { credentials: "same-origin", cache: "no-store" })
       .then((response) => { if (active) setCanAccessRootAdmin(response.ok); })
       .catch(() => { if (active) setCanAccessRootAdmin(false); });
     return () => { active = false; };
@@ -198,9 +197,9 @@ export default function CyberTrustNavigation() {
           </div>}
         </div>
         {links(sections.slice(1).map((item) => isPublicHost && item.label === "Pioneer Community" ? { ...item, label: "Community" } : item))}
-        {!isPublicHost && canAccessRootAdmin && <a href="/pi/dashboard/admin"
-          aria-current={pathname.startsWith("/pi/dashboard/admin") ? "page" : undefined}
-          className={pathname.startsWith("/pi/dashboard/admin") ? "ct-nav-link active" : "ct-nav-link"}
+        {canAccessRootAdmin && <a href={isPublicHost ? "/cybakong/admin" : "/pi/dashboard/admin"}
+          aria-current={(isPublicHost ? pathname.startsWith("/cybakong/admin") : pathname.startsWith("/pi/dashboard/admin")) ? "page" : undefined}
+          className={(isPublicHost ? pathname.startsWith("/cybakong/admin") : pathname.startsWith("/pi/dashboard/admin")) ? "ct-nav-link active" : "ct-nav-link"}
           onClick={() => setMobileOpen(false)}>
           <span className="ct-nav-icon"><ShieldCheck size={20} strokeWidth={1.9}/></span>
           <span className="ct-nav-label">Root Admin Control Panel</span>
