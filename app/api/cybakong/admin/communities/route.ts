@@ -6,7 +6,7 @@ export const runtime="nodejs";export const dynamic="force-dynamic";
 const fail=(message:string,status:number)=>NextResponse.json({error:message},{status,headers:{"Cache-Control":"no-store"}});
 export async function GET(request:Request){try{
  const auth=await createSupabaseServerClient();const {data:{user},error}=await auth.auth.getUser();if(error||!user)return fail("Sign in with your public CybaKong account.",401);
- const {data:root,error:pe}=await auth.rpc("is_cybakong_root_admin" as never);if(pe)return fail("Root Admin permission could not be verified.",503);if(root!==true)return fail("Not authorised to administer communities.",403);
+ const {data:root,error:pe}=await auth.rpc("is_cybakong_public_root_admin" as never);if(pe)return fail("Root Admin permission could not be verified.",503);if(root!==true)return fail("Not authorised to administer communities.",403);
  const params=new URL(request.url).searchParams,search=(params.get("q")||"").trim().slice(0,80),page=Math.max(1,Number(params.get("page"))||1),size=20;
  const db=createSupabaseAdminClient() as unknown as SupabaseClient<any>;
  let q=db.from("competition_communities").select("id,name,description,community_type,created_by,created_at",{count:"exact"}).order("created_at",{ascending:false});
