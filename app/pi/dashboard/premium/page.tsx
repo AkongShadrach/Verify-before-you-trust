@@ -167,12 +167,12 @@ export default function PremiumManagementPage() {
             <section className="ct-premium-hero">
               <div className="ct-premium-hero-top">
                 <span className="ct-premium-crown"><Crown size={25}/></span>
-                <span className={hasPremium ? "ct-premium-status active" : "ct-premium-status"}>{hasPremium ? "Premium active" : "Free membership"}</span>
+                <span className={hasPremium ? "ct-premium-status active" : "ct-premium-status"}>{hasPremium ? (publicMode && publicActive?.cancel_at_period_end ? "Cancelled · access active" : "Premium active") : "Free membership"}</span>
               </div>
               <span className="ct-eyebrow">YOUR CURRENT MEMBERSHIP</span>
               <h2>{hasPremium ? "CybaKong Premium" : "CybaKong Free"}</h2>
               <p>{hasPremium
-                ? "Your Premium membership is active. You have access to the Premium features included in your plan for the current billing period."
+                ? (publicMode && publicActive?.cancel_at_period_end ? "Your recurring subscription has been cancelled. Your paid Premium access remains active until the expiry date below." : "Your Premium membership is active. You have access to the Premium features included in your plan for the current billing period.")
                 : "You are currently using the Free plan. Your free allowances remain available, and you can explore Premium whenever you are ready."}</p>
 
               {hasPremium ? (
@@ -191,7 +191,7 @@ export default function PremiumManagementPage() {
                 <div className="ct-premium-management-actions">
                   {publicActive?.has_recurring_subscription ? (
                     <button className="ct-premium-explore" type="button" onClick={() => void openSubscriptionManagement()} disabled={managingSubscription}>
-                      <CreditCard size={17}/> {managingSubscription ? "Opening subscription settings…" : "Manage subscription"}
+                      <CreditCard size={17}/> {managingSubscription ? "Opening renewal settings…" : publicActive?.cancel_at_period_end ? "View renewal settings" : "Manage auto-renewal"}
                     </button>
                   ) : (
                     <p className="ct-premium-management-note">
@@ -203,9 +203,9 @@ export default function PremiumManagementPage() {
                   </button>
                   <p className="ct-premium-management-note">
                     {publicActive?.cancel_at_period_end
-                      ? "Automatic renewal is turned off. You can extend your access with a one-time payment. Your current access remains available until the expiry date shown above."
+                      ? "Auto-renewal: OFF. Subscription status: Cancelled. Your Premium access remains active until the expiry date shown above. You can extend access with a one-time payment."
                       : publicActive?.has_recurring_subscription
-                        ? "Manage automatic renewal or payment details through Paystack. You can also purchase extra time; it will be added after your current expiry date without creating a second recurring subscription."
+                        ? "Auto-renewal: ON. Use the renewal settings to turn off future charges through Paystack. Your current paid access remains active if you cancel renewal. You can also purchase extra time as a one-time payment."
                         : "Your current Premium access is prepaid and will expire on the date shown. Renew / Extend Premium adds extra time after that date."}
                   </p>
                   {managementError && <p className="ct-premium-management-error" role="alert">{managementError}</p>}
@@ -265,7 +265,7 @@ export default function PremiumManagementPage() {
             {hasPremium && <section className="ct-settings-section">
               <div className="ct-settings-section-heading"><span className="ct-eyebrow">MEMBERSHIP DETAILS</span><p>Your current Premium access period.</p></div>
               <div className="ct-settings-group">
-                <div className="ct-settings-row"><span className="ct-settings-icon tone-violet"><CalendarDays size={20}/></span><span className="ct-settings-row-copy"><strong>{planLabel}</strong><small>{dateLabel(startsAt)} – {dateLabel(expiresAt)}</small></span><span className="ct-premium-benefit-state verified">Active</span></div>
+                <div className="ct-settings-row"><span className="ct-settings-icon tone-violet"><CalendarDays size={20}/></span><span className="ct-settings-row-copy"><strong>{planLabel}</strong><small>{dateLabel(startsAt)} – {dateLabel(expiresAt)}</small></span><span className="ct-premium-benefit-state verified">{publicMode && publicActive?.cancel_at_period_end ? "Cancelled" : "Active"}</span></div>
               </div>
             </section>}
 
