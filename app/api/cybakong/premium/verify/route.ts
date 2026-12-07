@@ -70,14 +70,36 @@ export async function POST(request: NextRequest) {
     }
 
     const now = new Date(transaction.paid_at || Date.now());
+    const { data: linkedSubscription, error: linkedSubscriptionError } = payment.subscription_id
+      ? await admin.from("cybakong_public_subscriptions")
+          .select("id,starts_at,current_period_start,current_period_end,paystack_subscription_code,paystack_customer_code,authorization_code")
+          .eq("id", payment.subscription_id)
+          .eq("user_id", user.id)
+          .maybeSingle()
+      : { data: null, error: null };
+    if (linkedSubscriptionError) throw linkedSubscriptionError;
+    if (payment.subscription_id && !linkedSubscription) {
+      throw new Error("PREMIUM_SUBSCRIPTION_NOT_FOUND");
+    }
+
+    // A verified reference may be checked again when a customer refreshes the
+    // return page. Never append the same paid extension twice.
+    if (wasAlreadyVerified) return json({ verified: true, status: "active", reference });
+
+    const existingEnd = linkedSubscription?.current_period_end
+      ? new Date(linkedSubscription.current_period_end)
+      : null;
+    const periodAnchor = existingEnd && Number.isFinite(existingEnd.getTime()) && existingEnd > now
+      ? existingEnd
+      : now;
     const calculatedEnd = getPublicPremiumPeriodEnd(
-      now,
+      periodAnchor,
       payment.plan_key as "premium_monthly" | "premium_annual",
     );
     const nextPaymentDate = transaction.subscription?.next_payment_date;
     const parsedNextPayment = typeof nextPaymentDate === "string" ? new Date(nextPaymentDate) : null;
     const end = parsedNextPayment && Number.isFinite(parsedNextPayment.getTime()) &&
-      parsedNextPayment.getTime() > now.getTime()
+      parsedNextPayment.getTime() > now.getTime() && parsedNextPayment > calculatedEnd
       ? parsedNextPayment
       : calculatedEnd;
 
@@ -101,20 +123,20 @@ export async function POST(request: NextRequest) {
         .from("cybakong_public_subscriptions")
         .update({
           status: "active",
-          starts_at: now.toISOString(),
-          current_period_start: now.toISOString(),
+          starts_at: linkedSubscription?.starts_at || now.toISOString(),
+          current_period_start: linkedSubscription?.current_period_start || now.toISOString(),
           current_period_end: end.toISOString(),
           next_payment_at: end.toISOString(),
-          paystack_customer_code: transaction.customer?.customer_code || null,
-          paystack_subscription_code: transaction.subscription?.subscription_code || null,
-          authorization_code: transaction.authorization?.authorization_code || null,
+          paystack_customer_code: transaction.customer?.customer_code || linkedSubscription?.paystack_customer_code || null,
+          paystack_subscription_code: transaction.subscription?.subscription_code || linkedSubscription?.paystack_subscription_code || null,
+          authorization_code: transaction.authorization?.authorization_code || linkedSubscription?.authorization_code || null,
           updated_at: new Date().toISOString(),
         })
         .eq("id", payment.subscription_id)
         .eq("user_id", user.id);
       if (subscriptionError) throw subscriptionError;
 
-      if (!wasAlreadyVerified) {
+      {
         const { error: eventError } = await admin.from("cybakong_public_entitlement_events").insert([
           {
             user_id: user.id,
