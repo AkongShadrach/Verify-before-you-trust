@@ -81,7 +81,7 @@ export async function GET() {
 
     const db = createSupabaseAdminClient() as unknown as SupabaseClient<any>;
     const [lessons, completedLessons, startedLessons, questionBank, publishedQuestions, assessmentAttempts,
-      completedAssessments, inProgressAssessments, simulations] =
+      completedAssessments, inProgressAssessments] =
       await Promise.all([
         db.from("cybakong_public_lesson_progress").select("lesson_id", { count: "exact", head: true }),
         db.from("cybakong_public_lesson_progress").select("lesson_id", { count: "exact", head: true }).eq("status", "completed"),
@@ -91,12 +91,11 @@ export async function GET() {
         db.from("cybakong_public_assessment_attempts").select("id", { count: "exact", head: true }),
         db.from("cybakong_public_assessment_attempts").select("id", { count: "exact", head: true }).eq("status", "submitted"),
         db.from("cybakong_public_assessment_attempts").select("id", { count: "exact", head: true }).eq("status", "in_progress"),
-        Promise.resolve(null),
       ]);
 
     const simulationTotals = await getPublicSimulationTotals(db);
     const results = [lessons, completedLessons, startedLessons, questionBank, publishedQuestions, assessmentAttempts,
-      completedAssessments, inProgressAssessments, simulations];
+      completedAssessments, inProgressAssessments];
     const failed = results.find((result) => result.error);
     if (failed?.error) throw failed.error;
 
