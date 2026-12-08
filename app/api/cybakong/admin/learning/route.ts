@@ -20,13 +20,14 @@ export async function GET() {
     if (root !== true) return fail("Not authorised to oversee public learning content.", 403);
 
     const db = createSupabaseAdminClient() as unknown as SupabaseClient<any>;
-    const [lessons, completedLessons, startedLessons, questionBank, assessmentAttempts,
+    const [lessons, completedLessons, startedLessons, questionBank, publishedQuestions, assessmentAttempts,
       completedAssessments, inProgressAssessments, simulations, completedSimulations, inProgressSimulations] =
       await Promise.all([
         db.from("cybakong_public_lesson_progress").select("lesson_id", { count: "exact", head: true }),
         db.from("cybakong_public_lesson_progress").select("lesson_id", { count: "exact", head: true }).eq("status", "completed"),
         db.from("cybakong_public_lesson_progress").select("lesson_id", { count: "exact", head: true }).eq("status", "in_progress"),
         db.from("cybertrust_assessment_questions").select("question_id", { count: "exact", head: true }),
+        db.from("cybertrust_assessment_questions").select("question_id", { count: "exact", head: true }).eq("active", true).eq("publication_status", "published"),
         db.from("cybakong_public_assessment_attempts").select("id", { count: "exact", head: true }),
         db.from("cybakong_public_assessment_attempts").select("id", { count: "exact", head: true }).eq("status", "submitted"),
         db.from("cybakong_public_assessment_attempts").select("id", { count: "exact", head: true }).eq("status", "in_progress"),
@@ -35,7 +36,7 @@ export async function GET() {
         db.from("cybakong_public_simulation_attempts").select("id", { count: "exact", head: true }).eq("status", "in_progress"),
       ]);
 
-    const results = [lessons, completedLessons, startedLessons, questionBank, assessmentAttempts,
+    const results = [lessons, completedLessons, startedLessons, questionBank, publishedQuestions, assessmentAttempts,
       completedAssessments, inProgressAssessments, simulations, completedSimulations, inProgressSimulations];
     const failed = results.find((result) => result.error);
     if (failed?.error) throw failed.error;
@@ -59,7 +60,7 @@ export async function GET() {
         in_progress_attempts: inProgressSimulations.count || 0,
       },
       generated_at: new Date().toISOString(),
-      scope: "Public CybaKong assessment attempts; Simulation Lab metrics use the same simulation_attempts source and completed_at rules as the existing Command Center. Question bank counts include active, published, approved or academy-accepted questions.",
+      scope: "Public CybaKong learner progress, public assessment attempts and public Simulation Lab attempts. Question bank and published-question counts use the shared assessment content bank.",
     }, { headers: { "Cache-Control": "private, no-store" } });
   } catch (error) {
     console.error("[Public CybaKong Admin Learning]", error);
