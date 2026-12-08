@@ -25,7 +25,7 @@ async function fetchAllRows(db: SupabaseClient<any>, table: string, select: stri
     if (publicOnly) query = query.like("pi_uid", "public:%");
     const { data, error } = await query;
     if (error) throw error;
-    const page = (data ?? []) as SimulationRow[];
+    const page = (data ?? []) as unknown as SimulationRow[];
     rows.push(...page);
     if (page.length < pageSize) break;
   }
