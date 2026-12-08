@@ -56,6 +56,8 @@ type ActivityData = {
   profile: { total_xp: number; current_level: number };
   achievements: number;
   modulesCompleted: number;
+  totalLessons: number;
+  totalModules: number;
 };
 type PerformanceDomain = { id: string; title: string; score: number; date: string };
 
@@ -63,6 +65,7 @@ const emptyData: ActivityData = {
   personal: [], business: [], lessons: [], simulations: [],
   adventure: { campaigns: 0, episodes: 0, completedEpisodes: 0 },
   profile: { total_xp: 0, current_level: 1 }, achievements: 0, modulesCompleted: 0,
+  totalLessons: 0, totalModules: 0,
 };
 const scoreColor = (score: number | null) =>
   score === null ? "#91a7b2" : score >= 80 ? "#66d6ae" : score >= 60 ? "#e9c477" : "#f18b8b";
@@ -190,6 +193,8 @@ export default function SecurityProgressPage() {
         profile: publicProgress.progress ?? auth.progress ?? emptyData.profile,
         achievements: Array.isArray(auth.achievements) ? auth.achievements.length : 0,
         modulesCompleted: Number(learning?.summary?.modulesCompleted ?? learning?.moduleProgress?.length ?? 0),
+        totalLessons: Number(learning?.summary?.totalLessons ?? 0),
+        totalModules: Number(learning?.summary?.totalModules ?? 0),
       });
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "Your progress could not be loaded.");
@@ -206,6 +211,9 @@ export default function SecurityProgressPage() {
   const academyTotal = academyChecks.reduce((sum, item) => sum + Number(item.knowledge_check_total), 0);
   const academyEarned = academyChecks.reduce((sum, item) => sum + Number(item.knowledge_check_score), 0);
   const academyScore = academyTotal ? Math.round((academyEarned / academyTotal) * 100) : null;
+  const academyLessonsCompleted = data.lessons.filter((item) => item.status === "completed").length;
+  const academyLessonRate = data.totalLessons ? Math.round((academyLessonsCompleted / data.totalLessons) * 100) : null;
+  const academyModuleRate = data.totalModules ? Math.round((data.modulesCompleted / data.totalModules) * 100) : null;
   const simulationLab = data.simulations.filter((item) => item.scenario_category !== "cybertrust_adventure");
   const completedSimulationAttempts = simulationLab.filter((item) => item.status === "completed");
   const uniqueScenarios = new Set(completedSimulationAttempts.map((item) => item.scenario_id)).size;
@@ -268,10 +276,10 @@ export default function SecurityProgressPage() {
               <div className="ct-card-heading"><span className="ct-card-icon"><GraduationCap size={21}/></span>
                 <div><span className="ct-kicker">KNOWLEDGE CHECKS</span><h3>Academy assessment</h3></div>
                 <span className="ct-record-count">{academyChecks.length} scored lessons</span></div>
-              {academyScore === null ? <p className="ct-empty">No saved lesson knowledge-check scores are available yet. Your lesson and module completion activity is shown below.</p> : <>
+              {academyScore === null ? <p className="ct-empty">No saved lesson knowledge-check scores are available yet. Learning completion is shown separately below.</p> : <>
                 <div className="ct-overall-row"><div><span>Knowledge-check accuracy</span><strong style={{ color: scoreColor(academyScore) }}>{academyScore}<small>%</small></strong></div>
                   <div className="ct-average"><span>Correct answers</span><b>{academyEarned}/{academyTotal}</b></div></div>
-                <div className="ct-track ct-overall-track"><i style={{ width: academyScore + "%", background: scoreColor(academyScore) }}/></div>
+                <div className="ct-track ct-overall-track" role="progressbar" aria-label="Knowledge-check accuracy" aria-valuemin={0} aria-valuemax={100} aria-valuenow={academyScore}><i style={{ width: academyScore + "%", background: scoreColor(academyScore) }}/></div>
                 <div className="ct-insight-grid">
                   <div className="ct-insight-box"><span className="ct-insight-label">LESSONS TO REVIEW</span>
                     {academyChecks.filter((item) => Number(item.knowledge_check_score) / Number(item.knowledge_check_total) < .6).slice(0, 5).map((item) =>
@@ -286,15 +294,25 @@ export default function SecurityProgressPage() {
                   </div>
                 </div>
               </>}
-              <div className="ct-insight-grid">
-                <div className="ct-insight-box"><span className="ct-insight-label">LEARNING ACTIVITY</span>
-                  <p><strong>Modules completed</strong><span>{data.modulesCompleted}</span></p>
-                  <p><strong>Lessons completed</strong><span>{data.lessons.filter((item) => item.status === "completed").length}</span></p>
-                  <p><strong>Lessons started</strong><span>{data.lessons.length}</span></p>
+              <div className="ct-domain-list">
+                <div className="ct-domain-row">
+                  <div className="ct-domain-top"><div><strong>Module completion</strong><small>{data.modulesCompleted} of {data.totalModules} modules completed</small></div><b style={{ color: academyModuleRate === null ? "#91a7b2" : scoreColor(academyModuleRate) }}>{academyModuleRate === null ? "—" : academyModuleRate + "%"}</b></div>
+                  <div className="ct-track" role="progressbar" aria-label="Module completion" aria-valuemin={0} aria-valuemax={100} aria-valuenow={academyModuleRate ?? 0}><i style={{ width: (academyModuleRate ?? 0) + "%", background: scoreColor(academyModuleRate) }}/></div>
                 </div>
-                <div className="ct-insight-box"><span className="ct-insight-label">KNOWLEDGE CHECKS</span>
-                  <p><strong>Scored lessons</strong><span>{academyChecks.length}</span></p>
-                  <p><strong>Completed, not scored</strong><span>{data.lessons.filter((item) => item.status === "completed" && item.knowledge_check_score == null).length}</span></p>
+                <div className="ct-domain-row">
+                  <div className="ct-domain-top"><div><strong>Lesson completion</strong><small>{academyLessonsCompleted} of {data.totalLessons} lessons completed</small></div><b style={{ color: academyLessonRate === null ? "#91a7b2" : scoreColor(academyLessonRate) }}>{academyLessonRate === null ? "—" : academyLessonRate + "%"}</b></div>
+                  <div className="ct-track" role="progressbar" aria-label="Lesson completion" aria-valuemin={0} aria-valuemax={100} aria-valuenow={academyLessonRate ?? 0}><i style={{ width: (academyLessonRate ?? 0) + "%", background: scoreColor(academyLessonRate) }}/></div>
+                </div>
+                <div className="ct-insight-grid">
+                  <div className="ct-insight-box"><span className="ct-insight-label">LEARNING ACTIVITY</span>
+                    <p><strong>Lessons started</strong><span>{data.lessons.length}</span></p>
+                    <p><strong>Scored lessons</strong><span>{academyChecks.length}</span></p>
+                    <p><strong>Completed, not scored</strong><span>{data.lessons.filter((item) => item.status === "completed" && item.knowledge_check_score == null).length}</span></p>
+                  </div>
+                  <div className="ct-insight-box"><span className="ct-insight-label">KNOWLEDGE CHECKS</span>
+                    <p><strong>Correct answers</strong><span>{academyEarned}/{academyTotal}</span></p>
+                    <p><strong>Knowledge-check accuracy</strong><span>{academyScore === null ? "No score yet" : academyScore + "%"}</span></p>
+                  </div>
                 </div>
               </div>
               <Link href="/pi/dashboard/academy" className="ct-section-link">Continue in Learning Academy <ArrowRight size={15}/></Link>
