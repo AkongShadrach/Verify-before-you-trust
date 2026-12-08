@@ -268,7 +268,7 @@ export default function SecurityProgressPage() {
               <div className="ct-card-heading"><span className="ct-card-icon"><GraduationCap size={21}/></span>
                 <div><span className="ct-kicker">KNOWLEDGE CHECKS</span><h3>Academy assessment</h3></div>
                 <span className="ct-record-count">{academyChecks.length} scored lessons</span></div>
-              {academyScore === null ? <p className="ct-empty">No completed lesson knowledge-check scores are available yet.</p> : <>
+              {academyScore === null ? <p className="ct-empty">No saved lesson knowledge-check scores are available yet. Your lesson and module completion activity is shown below.</p> : <>
                 <div className="ct-overall-row"><div><span>Knowledge-check accuracy</span><strong style={{ color: scoreColor(academyScore) }}>{academyScore}<small>%</small></strong></div>
                   <div className="ct-average"><span>Correct answers</span><b>{academyEarned}/{academyTotal}</b></div></div>
                 <div className="ct-track ct-overall-track"><i style={{ width: academyScore + "%", background: scoreColor(academyScore) }}/></div>
@@ -286,6 +286,17 @@ export default function SecurityProgressPage() {
                   </div>
                 </div>
               </>}
+              <div className="ct-insight-grid">
+                <div className="ct-insight-box"><span className="ct-insight-label">LEARNING ACTIVITY</span>
+                  <p><strong>Modules completed</strong><span>{data.modulesCompleted}</span></p>
+                  <p><strong>Lessons completed</strong><span>{data.lessons.filter((item) => item.status === "completed").length}</span></p>
+                  <p><strong>Lessons started</strong><span>{data.lessons.length}</span></p>
+                </div>
+                <div className="ct-insight-box"><span className="ct-insight-label">KNOWLEDGE CHECKS</span>
+                  <p><strong>Scored lessons</strong><span>{academyChecks.length}</span></p>
+                  <p><strong>Completed, not scored</strong><span>{data.lessons.filter((item) => item.status === "completed" && item.knowledge_check_score == null).length}</span></p>
+                </div>
+              </div>
               <Link href="/pi/dashboard/academy" className="ct-section-link">Continue in Learning Academy <ArrowRight size={15}/></Link>
             </section>
 
