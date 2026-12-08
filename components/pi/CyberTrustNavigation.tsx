@@ -114,13 +114,8 @@ export default function CyberTrustNavigation() {
     return () => { document.removeEventListener("keydown", closeOnEscape); document.body.style.overflow = ""; };
   }, [mobileOpen]);
 
-  const links = (items: typeof sections) => items.map(({ label, href, Icon }) => {
-    const publicHref = isPublicHost
-      ? label === "Command Centre" ? "/pi/dashboard"
-        : label === "My Security Clinic" ? "/pi/dashboard/security"
-        : label === "Simulation Lab" ? "/pi/dashboard/simulations"
-        : href
-      : href;
+  const publicDashboardHref = (href: string) => isPublicHost\n    ? href.replace(/^\\/pi\\/dashboard(?=\\/|$)/, "/cybakong/dashboard")\n    : href;\n\n  const links = (items: typeof sections) => items.map(({ label, href, Icon }) => {
+    const publicHref = publicDashboardHref(href);
     const active = publicHref === "/cybakong/dashboard" || publicHref === "/pi/dashboard"
       ? pathname === publicHref
       : pathname === publicHref || pathname.startsWith(publicHref + "/");
@@ -140,7 +135,7 @@ export default function CyberTrustNavigation() {
     <button className={mobileOpen ? "ct-mobile-nav-backdrop is-visible" : "ct-mobile-nav-backdrop"} aria-label="Close navigation" aria-hidden={!mobileOpen} tabIndex={mobileOpen ? 0 : -1} onClick={() => setMobileOpen(false)}/>
     <aside id="cybertrust-primary-navigation" aria-label="CybaKong navigation" className={["ct-sidebar","ct-shared-sidebar",collapsed ? "is-collapsed" : "",mobileOpen ? "is-mobile-open" : ""].join(" ")}>
       <div className="ct-sidebar-heading">
-        <a className="ct-logo" href="/pi/dashboard" aria-label="CybaKong Command Centre"><span className="ct-logo-mark"><Image src="/cybertrust-shield-v2.webp" alt="" width={40} height={40} priority /></span><span className="ct-logo-word">Cyba<span>Kong</span></span></a>
+        <a className="ct-logo" href={publicDashboardHref("/pi/dashboard")} aria-label="CybaKong Command Centre"><span className="ct-logo-mark"><Image src="/cybertrust-shield-v2.webp" alt="" width={40} height={40} priority /></span><span className="ct-logo-word">Cyba<span>Kong</span></span></a>
         <button className="ct-sidebar-collapse" type="button" aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"} onClick={() => setCollapsed(v => !v)}>{collapsed ? <PanelLeftOpen size={19}/> : <PanelLeftClose size={19}/>}</button>
         <button className="ct-mobile-nav-close" type="button" aria-label="Close navigation" onClick={() => setMobileOpen(false)}><X size={21}/></button>
       </div>
@@ -189,11 +184,11 @@ export default function CyberTrustNavigation() {
             <ChevronDown className={toolsExpanded ? "ct-tools-chevron is-open" : "ct-tools-chevron"} size={17} aria-hidden="true"/>
           </button>
           {toolsExpanded && <div id="ct-tools-submenu" className="ct-tools-submenu">
-            <a href="/pi/dashboard/tools/scam-analyzer" className={pathname.startsWith("/pi/dashboard/tools/scam-analyzer") ? "ct-tools-subnav-link active" : "ct-tools-subnav-link"} aria-current={pathname.startsWith("/pi/dashboard/tools/scam-analyzer") ? "page" : undefined} onClick={() => setMobileOpen(false)}><ScanSearch size={17}/><span>Scam Analyzer</span></a>
-            <a href="/pi/dashboard/tools/url-link-checker" className={pathname.startsWith("/pi/dashboard/tools/url-link-checker") ? "ct-tools-subnav-link active" : "ct-tools-subnav-link"} aria-current={pathname.startsWith("/pi/dashboard/tools/url-link-checker") ? "page" : undefined} onClick={() => setMobileOpen(false)}><Link2 size={17}/><span>URL &amp; Link Checker</span></a>
-            <a href="/pi/dashboard/tools/message-email-analyzer" className={pathname.startsWith("/pi/dashboard/tools/message-email-analyzer") ? "ct-tools-subnav-link active" : "ct-tools-subnav-link"} aria-current={pathname.startsWith("/pi/dashboard/tools/message-email-analyzer") ? "page" : undefined} onClick={() => setMobileOpen(false)}><Mail size={17}/><span>Message &amp; Email Analyzer</span></a>
-            <a href="/pi/dashboard/tools/crypto-pi-safety-checker" className={pathname.startsWith("/pi/dashboard/tools/crypto-pi-safety-checker") ? "ct-tools-subnav-link active" : "ct-tools-subnav-link"} aria-current={pathname.startsWith("/pi/dashboard/tools/crypto-pi-safety-checker") ? "page" : undefined} onClick={() => setMobileOpen(false)}><Wallet size={17}/><span>{isPublicHost ? "Crypto Safety Checker" : "Crypto & Pi Safety Checker"}</span></a>
-            <a href="/pi/dashboard/tools/personal-security-checker" className={pathname.startsWith("/pi/dashboard/tools/personal-security-checker") ? "ct-tools-subnav-link active" : "ct-tools-subnav-link"} aria-current={pathname.startsWith("/pi/dashboard/tools/personal-security-checker") ? "page" : undefined} onClick={() => setMobileOpen(false)}><ToolShieldCheck size={17}/><span>Personal Security Checker</span></a>
+            <a href={publicDashboardHref("/pi/dashboard/tools/scam-analyzer")} className={pathname.startsWith(publicDashboardHref("/pi/dashboard/tools/scam-analyzer")) ? "ct-tools-subnav-link active" : "ct-tools-subnav-link"} aria-current={pathname.startsWith(publicDashboardHref("/pi/dashboard/tools/scam-analyzer")) ? "page" : undefined} onClick={() => setMobileOpen(false)}><ScanSearch size={17}/><span>Scam Analyzer</span></a>
+            <a href={publicDashboardHref("/pi/dashboard/tools/url-link-checker")} className={pathname.startsWith(publicDashboardHref("/pi/dashboard/tools/url-link-checker")) ? "ct-tools-subnav-link active" : "ct-tools-subnav-link"} aria-current={pathname.startsWith(publicDashboardHref("/pi/dashboard/tools/url-link-checker")) ? "page" : undefined} onClick={() => setMobileOpen(false)}><Link2 size={17}/><span>URL &amp; Link Checker</span></a>
+            <a href={publicDashboardHref("/pi/dashboard/tools/message-email-analyzer")} className={pathname.startsWith(publicDashboardHref("/pi/dashboard/tools/message-email-analyzer")) ? "ct-tools-subnav-link active" : "ct-tools-subnav-link"} aria-current={pathname.startsWith(publicDashboardHref("/pi/dashboard/tools/message-email-analyzer")) ? "page" : undefined} onClick={() => setMobileOpen(false)}><Mail size={17}/><span>Message &amp; Email Analyzer</span></a>
+            <a href={publicDashboardHref("/pi/dashboard/tools/crypto-pi-safety-checker")} className={pathname.startsWith(publicDashboardHref("/pi/dashboard/tools/crypto-pi-safety-checker")) ? "ct-tools-subnav-link active" : "ct-tools-subnav-link"} aria-current={pathname.startsWith(publicDashboardHref("/pi/dashboard/tools/crypto-pi-safety-checker")) ? "page" : undefined} onClick={() => setMobileOpen(false)}><Wallet size={17}/><span>{isPublicHost ? "Crypto Safety Checker" : "Crypto & Pi Safety Checker"}</span></a>
+            <a href={publicDashboardHref("/pi/dashboard/tools/personal-security-checker")} className={pathname.startsWith(publicDashboardHref("/pi/dashboard/tools/personal-security-checker")) ? "ct-tools-subnav-link active" : "ct-tools-subnav-link"} aria-current={pathname.startsWith(publicDashboardHref("/pi/dashboard/tools/personal-security-checker")) ? "page" : undefined} onClick={() => setMobileOpen(false)}><ToolShieldCheck size={17}/><span>Personal Security Checker</span></a>
           </div>}
         </div>
         {links(sections.slice(1).map((item) => isPublicHost && item.label === "Pioneer Community" ? { ...item, label: "Community" } : item))}
@@ -211,9 +206,9 @@ export default function CyberTrustNavigation() {
           <span className="ct-nav-icon"><ShieldAlert size={20} strokeWidth={1.9}/></span>
           <span className="ct-nav-label">Moderation Centre</span>
         </a>}
-        <a href="/pi/dashboard/consultancy"
-          aria-current={pathname.startsWith("/pi/dashboard/consultancy") ? "page" : undefined}
-          className={pathname.startsWith("/pi/dashboard/consultancy") ? "ct-nav-link active" : "ct-nav-link"}
+        <a href={publicDashboardHref("/pi/dashboard/consultancy")}
+          aria-current={pathname.startsWith(publicDashboardHref("/pi/dashboard/consultancy")) ? "page" : undefined}
+          className={pathname.startsWith(publicDashboardHref("/pi/dashboard/consultancy")) ? "ct-nav-link active" : "ct-nav-link"}
           onClick={() => setMobileOpen(false)}>
           <span className="ct-nav-icon"><Headset size={20} strokeWidth={1.9}/></span>
           <span className="ct-nav-label">Consultancy</span>
@@ -222,7 +217,7 @@ export default function CyberTrustNavigation() {
       <div className="ct-nav-divider"/>
       <div className="ct-workspace-label ct-account-label">ACCOUNT</div>
       <nav className="ct-side-nav" aria-label="Account navigation">{links(account)}</nav>
-      <div className="ct-sidebar-bottom">{isPublicHost && <a href="/pi/dashboard/settings" className="ct-public-account-chip" title="Manage account">{publicAvatarUrl ? <img src={publicAvatarUrl} alt="" referrerPolicy="no-referrer"/> : <UserRound size={18}/>}<span>{publicUsername || "My account"}</span></a>}{isPublicHost ? <div className="ct-network-pill"><i/> PUBLIC PLATFORM</div> : <div className="ct-network-pill"><i/> PI NETWORK · TESTNET</div>}<p>Stop. Verify. Stay Safe.</p></div>
+      <div className="ct-sidebar-bottom">{isPublicHost && <a href={publicDashboardHref("/pi/dashboard/settings")} className="ct-public-account-chip" title="Manage account">{publicAvatarUrl ? <img src={publicAvatarUrl} alt="" referrerPolicy="no-referrer"/> : <UserRound size={18}/>}<span>{publicUsername || "My account"}</span></a>}{isPublicHost ? <div className="ct-network-pill"><i/> PUBLIC PLATFORM</div> : <div className="ct-network-pill"><i/> PI NETWORK · TESTNET</div>}<p>Stop. Verify. Stay Safe.</p></div>
     </aside>
     <style jsx>{`
       .ct-topbar-notifications{position:fixed;top:9px;right:11px;z-index:190;display:flex;align-items:center}
