@@ -156,13 +156,12 @@ export async function POST(request: NextRequest) {
 
     const score = questions.reduce((total, question) => total + (answers[question.id] === question.correctOption ? 1 : 0), 0);
     const alreadyCompleted = existing.status === "completed";
-    if (!alreadyCompleted) {
-      const { error: updateError } = await client.from(TABLE).update({
-        status: "completed", completed_at: now, knowledge_check_score: score,
-        knowledge_check_total: questions.length, updated_at: now,
-      }).eq("user_id", user.id).eq("lesson_id", lessonId);
-      if (updateError) throw updateError;
-    }
+    const { error: updateError } = await client.from(TABLE).update({
+      status: "completed", completed_at: existing.completed_at ?? now,
+      knowledge_check_score: score, knowledge_check_total: questions.length,
+      updated_at: now,
+    }).eq("user_id", user.id).eq("lesson_id", lessonId);
+    if (updateError) throw updateError;
 
     const { data: allRows, error: allError } = await client.from(TABLE)
       .select("lesson_id,status,module_slug").eq("user_id", user.id);
