@@ -82,7 +82,7 @@ export default function RootAdminLearningManagementPage() {
             {metric("IN-PROGRESS SIMULATIONS",data.simulations.in_progress_attempts,<Clock3 size={18}/>,"Attempts learners can continue")}
           </div>
         </section>
-        <p className="ct-learning-note" style={{color:"#c5dbe0",fontSize:12,lineHeight:1.75,opacity:1}}>{data.scope} Counts reflect the current Pi database and are not unique content catalogue totals. Snapshot generated {new Date(data.generated_at).toLocaleString("en-NG",{dateStyle:"medium",timeStyle:"short"})}.</p>
+        <p className="ct-learning-note" style={{color:"#c5dbe0",fontSize:12,lineHeight:1.75,opacity:1}}>{data.scope} Simulation totals follow the same combined public-account progress calculation used by the Command Center and profile. Snapshot generated {new Date(data.generated_at).toLocaleString("en-NG",{dateStyle:"medium",timeStyle:"short"})}.</p>
       </>}
       <div className="ct-learning-boundary" style={{display:"flex",alignItems:"flex-start",gap:10,marginTop:15,padding:14,border:"1px solid #315965",borderRadius:11,background:"#0b2632",color:"#d5e6e8",fontSize:13,lineHeight:1.7,opacity:1}}><ShieldCheck size={18} style={{flex:"0 0 auto",color:"#8ce9df"}}/><span style={{display:"block",color:"#d5e6e8",opacity:1}}><strong style={{color:"#f2fbf9",fontWeight:900}}>Administrative boundary:</strong> This module is currently read-only. Content editing, publishing, disabling questions or changing learner records will require dedicated approval workflows and audit logging.</span></div>
     </div></main>
