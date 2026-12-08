@@ -71,6 +71,8 @@ export async function GET() {
         lessonsStarted: lessons.length,
         lessonsCompleted: lessons.filter((row) => row.status === "completed").length,
         modulesCompleted: moduleProgress.length,
+        totalLessons: ACADEMY_MODULES.reduce((total, module) => total + module.lessons.length, 0),
+        totalModules: ACADEMY_MODULES.length,
       },
       progress: {
         lessons_started: lessons.length,
