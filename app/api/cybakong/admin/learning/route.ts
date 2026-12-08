@@ -32,9 +32,9 @@ export async function GET() {
         db.from("cybakong_public_assessment_attempts").select("id", { count: "exact", head: true }),
         db.from("cybakong_public_assessment_attempts").select("id", { count: "exact", head: true }).eq("status", "submitted"),
         db.from("cybakong_public_assessment_attempts").select("id", { count: "exact", head: true }).eq("status", "in_progress"),
-        db.from("cybakong_public_simulation_attempts").select("id", { count: "exact", head: true }),
-        db.from("cybakong_public_simulation_attempts").select("id", { count: "exact", head: true }).eq("status", "completed"),
-        db.from("cybakong_public_simulation_attempts").select("id", { count: "exact", head: true }).eq("status", "in_progress"),
+        db.from("simulation_attempts").select("id", { count: "exact", head: true }),
+        db.from("simulation_attempts").select("id", { count: "exact", head: true }).not("completed_at", "is", null),
+        db.from("simulation_attempts").select("id", { count: "exact", head: true }).is("completed_at", null),
       ]);
 
     const results = [lessons, completedLessons, startedLessons, questionBank, assessmentAttempts,
@@ -61,7 +61,7 @@ export async function GET() {
         in_progress_attempts: inProgressSimulations.count || 0,
       },
       generated_at: new Date().toISOString(),
-      scope: "Public CybaKong assessment attempts and Simulation Lab records. Question bank counts include active, published, approved or academy-accepted questions.",
+      scope: "Public CybaKong assessment attempts; Simulation Lab metrics use the same simulation_attempts source and completed_at rules as the existing Command Center. Question bank counts include active, published, approved or academy-accepted questions.",
     }, { headers: { "Cache-Control": "private, no-store" } });
   } catch (error) {
     console.error("[Public CybaKong Admin Learning]", error);
