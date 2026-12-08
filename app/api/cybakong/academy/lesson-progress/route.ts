@@ -31,7 +31,7 @@ export async function GET() {
     const client = admin();
     const [lessonsResult, progressResult, legacyProgressResult] = await Promise.all([
       client.from(TABLE)
-        .select("lesson_id,module_slug,status,started_at,completed_at,updated_at")
+        .select("lesson_id,module_slug,status,knowledge_check_score,knowledge_check_total,started_at,completed_at,updated_at")
         .eq("user_id", user.id)
         .order("updated_at", { ascending: false }),
       client.from("cybakong_public_progress")
@@ -67,6 +67,11 @@ export async function GET() {
     return json({
       lessons,
       moduleProgress,
+      summary: {
+        lessonsStarted: lessons.length,
+        lessonsCompleted: lessons.filter((row) => row.status === "completed").length,
+        modulesCompleted: moduleProgress.length,
+      },
       progress: {
         lessons_started: lessons.length,
         lessons_completed: lessons.filter((row) => row.status === "completed").length,
@@ -153,7 +158,8 @@ export async function POST(request: NextRequest) {
     const alreadyCompleted = existing.status === "completed";
     if (!alreadyCompleted) {
       const { error: updateError } = await client.from(TABLE).update({
-        status: "completed", completed_at: now, updated_at: now,
+        status: "completed", completed_at: now, knowledge_check_score: score,
+        knowledge_check_total: questions.length, updated_at: now,
       }).eq("user_id", user.id).eq("lesson_id", lessonId);
       if (updateError) throw updateError;
     }
