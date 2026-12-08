@@ -76,7 +76,7 @@ function LoginForm() {
 
     const isPublicHost = window.location.hostname.endsWith(".vercel.app") ||
       window.location.hostname === process.env.NEXT_PUBLIC_CYBAKONG_PUBLIC_HOST?.trim().toLowerCase();
-    return isPublicHost ? "/pi/dashboard" : "/security-hub";
+    return isPublicHost ? "/cybakong/dashboard" : "/security-hub";
   }
 
   function switchMode(nextMode: "signin" | "signup") {
