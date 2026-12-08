@@ -26,15 +26,13 @@ export async function GET() {
         db.from("cybakong_public_lesson_progress").select("lesson_id", { count: "exact", head: true }),
         db.from("cybakong_public_lesson_progress").select("lesson_id", { count: "exact", head: true }).eq("status", "completed"),
         db.from("cybakong_public_lesson_progress").select("lesson_id", { count: "exact", head: true }).eq("status", "in_progress"),
-        db.from("cybertrust_assessment_questions").select("question_id", { count: "exact", head: true })
-          .eq("active", true).eq("publication_status", "published")
-          .or("editorial_review_status.eq.approved,source_acceptance_status.eq.accepted_from_academy"),
+        db.from("cybertrust_assessment_questions").select("question_id", { count: "exact", head: true }),
         db.from("cybakong_public_assessment_attempts").select("id", { count: "exact", head: true }),
         db.from("cybakong_public_assessment_attempts").select("id", { count: "exact", head: true }).eq("status", "submitted"),
         db.from("cybakong_public_assessment_attempts").select("id", { count: "exact", head: true }).eq("status", "in_progress"),
-        db.from("simulation_attempts").select("id", { count: "exact", head: true }),
-        db.from("simulation_attempts").select("id", { count: "exact", head: true }).not("completed_at", "is", null),
-        db.from("simulation_attempts").select("id", { count: "exact", head: true }).is("completed_at", null),
+        db.from("cybakong_public_simulation_attempts").select("id", { count: "exact", head: true }),
+        db.from("cybakong_public_simulation_attempts").select("id", { count: "exact", head: true }).eq("status", "completed"),
+        db.from("cybakong_public_simulation_attempts").select("id", { count: "exact", head: true }).eq("status", "in_progress"),
       ]);
 
     const results = [lessons, completedLessons, startedLessons, questionBank, assessmentAttempts,
@@ -50,7 +48,7 @@ export async function GET() {
       },
       assessments: {
         question_bank: questionBank.count || 0,
-        published_questions: questionBank.count || 0,
+        published_questions: publishedQuestions.count || 0,
         attempts: assessmentAttempts.count || 0,
         completed_attempts: completedAssessments.count || 0,
         in_progress_attempts: inProgressAssessments.count || 0,
