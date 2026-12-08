@@ -55,13 +55,14 @@ type ActivityData = {
   };
   profile: { total_xp: number; current_level: number };
   achievements: number;
+  modulesCompleted: number;
 };
 type PerformanceDomain = { id: string; title: string; score: number; date: string };
 
 const emptyData: ActivityData = {
   personal: [], business: [], lessons: [], simulations: [],
   adventure: { campaigns: 0, episodes: 0, completedEpisodes: 0 },
-  profile: { total_xp: 0, current_level: 1 }, achievements: 0,
+  profile: { total_xp: 0, current_level: 1 }, achievements: 0, modulesCompleted: 0,
 };
 const scoreColor = (score: number | null) =>
   score === null ? "#91a7b2" : score >= 80 ? "#66d6ae" : score >= 60 ? "#e9c477" : "#f18b8b";
@@ -162,17 +163,19 @@ export default function SecurityProgressPage() {
   const load = useCallback(async () => {
     setLoading(true); setError("");
     try {
-      const [personal, business, learning, simulations, adventure, auth, publicProgress] = await Promise.all([
+      const [personal, business, piLearning, publicLearning, simulations, adventure, auth, publicProgress] = await Promise.all([
         readJson("/api/pi/security/personal-assessment"),
         readJson("/api/pi/security/business-assessment"),
-        readJson("/api/pi/learning/lesson-progress"),
+        readJson("/api/pi/learning/lesson-progress").catch(() => null),
+        readJson("/api/cybakong/academy/lesson-progress").catch(() => null),
         readJson("/api/pi/simulations/attempts?limit=500"),
         readJson("/api/pi/adventure/campaigns"),
         readJson("/api/pi/auth"),
         readJson("/api/cybakong/progress"),
       ]);
       if (!auth.authenticated || !auth.user) throw new Error("Your CybaKong session has expired. Sign in with Pi again.");
-      const lessonRows = Array.isArray(learning.lessons) ? learning.lessons as LessonRow[] : [];
+      const learning = publicLearning?.lessons ? publicLearning : piLearning;
+      const lessonRows = Array.isArray(learning?.lessons) ? learning.lessons as LessonRow[] : [];
       const simulationRows = Array.isArray(simulations.attempts) ? simulations.attempts as SimulationAttempt[] : [];
       const totals = adventure.totals ?? {};
       setData({
@@ -186,6 +189,7 @@ export default function SecurityProgressPage() {
         },
         profile: publicProgress.progress ?? auth.progress ?? emptyData.profile,
         achievements: Array.isArray(auth.achievements) ? auth.achievements.length : 0,
+        modulesCompleted: Number(learning?.summary?.modulesCompleted ?? learning?.moduleProgress?.length ?? 0),
       });
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "Your progress could not be loaded.");
@@ -275,9 +279,10 @@ export default function SecurityProgressPage() {
                     {!academyChecks.some((item) => Number(item.knowledge_check_score) / Number(item.knowledge_check_total) < .6) && <p>No low-scoring completed knowledge checks.</p>}
                   </div>
                   <div className="ct-insight-box"><span className="ct-insight-label">LEARNING COVERAGE</span>
-                    <p><strong>Lessons completed</strong><span>{academyChecks.length}</span></p>
+                    <p><strong>Modules completed</strong><span>{data.modulesCompleted}</span></p>
+                    <p><strong>Lessons completed</strong><span>{data.lessons.filter((item) => item.status === "completed").length}</span></p>
                     <p><strong>Lessons started</strong><span>{data.lessons.length}</span></p>
-                    <p><strong>Not yet scored</strong><span>{data.lessons.filter((item) => item.status === "completed" && item.knowledge_check_score == null).length}</span></p>
+                    <p><strong>Completed, not scored</strong><span>{data.lessons.filter((item) => item.status === "completed" && item.knowledge_check_score == null).length}</span></p>
                   </div>
                 </div>
               </>}
