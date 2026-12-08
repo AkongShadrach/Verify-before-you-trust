@@ -57,6 +57,21 @@ export async function proxy(request: NextRequest) {
     return NextResponse.rewrite(destination);
   }
 
+  // Public CybaKong keeps the existing Pi workspace implementation but exposes
+  // its dashboard under the public /cybakong/dashboard URL namespace. These
+  // host-scoped rules do not affect Pi Mainnet or any /api/* endpoint.
+  if (isCybaKongPublicHost && (pathname === "/pi/dashboard" || pathname.startsWith("/pi/dashboard/"))) {
+    const destination = request.nextUrl.clone();
+    destination.pathname = pathname.replace(/^\/pi\/dashboard(?=\/|$)/, "/cybakong/dashboard");
+    return NextResponse.redirect(destination);
+  }
+
+  if (isCybaKongPublicHost && (pathname === "/cybakong/dashboard" || pathname.startsWith("/cybakong/dashboard/"))) {
+    const destination = request.nextUrl.clone();
+    destination.pathname = pathname.replace(/^\/cybakong\/dashboard(?=\/|$)/, "/pi/dashboard");
+    return NextResponse.rewrite(destination);
+  }
+
   // The public CybaKong workspace uses its own email-auth session bootstrap
   // and dashboard gate. Do not run the main-site protected-route middleware
   // on this host: it would initialize a second Supabase client for every
