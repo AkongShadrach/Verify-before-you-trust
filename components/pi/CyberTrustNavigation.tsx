@@ -114,7 +114,11 @@ export default function CyberTrustNavigation() {
     return () => { document.removeEventListener("keydown", closeOnEscape); document.body.style.overflow = ""; };
   }, [mobileOpen]);
 
-  const publicDashboardHref = (href: string) => isPublicHost\n    ? href.replace(/^\\/pi\\/dashboard(?=\\/|$)/, "/cybakong/dashboard")\n    : href;\n\n  const links = (items: typeof sections) => items.map(({ label, href, Icon }) => {
+  const publicDashboardHref = (href: string) => isPublicHost
+    ? href.replace(/^\/pi\/dashboard(?=\/|$)/, "/cybakong/dashboard")
+    : href;
+
+  const links = (items: typeof sections) => items.map(({ label, href, Icon }) => {
     const publicHref = publicDashboardHref(href);
     const active = publicHref === "/cybakong/dashboard" || publicHref === "/pi/dashboard"
       ? pathname === publicHref
