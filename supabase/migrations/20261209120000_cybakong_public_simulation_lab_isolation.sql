@@ -171,7 +171,7 @@ declare
 begin
   if p_user_id is null or p_attempt_id is null
     or p_event_key is null or length(p_event_key) not between 1 and 160
-    or p_event_type not in ('decision', 'evidence_step', 'evidence_answer',
+    or p_event_type is null or p_event_type not in ('decision', 'evidence_step', 'evidence_answer',
       'stage_reached', 'risk_updated', 'resume_marker', 'challenge_started')
     or (p_risk_score is not null and p_risk_score not between 0 and 100)
     or p_payload is null or jsonb_typeof(p_payload) <> 'object' then
@@ -281,8 +281,9 @@ begin
          updated_at = v_now
    where id = p_attempt_id and user_id = p_user_id;
 
-  insert into public.cybakong_public_progress(user_id, simulations_completed, total_xp, last_activity_at)
-  values (p_user_id, case when v_first_completion then 1 else 0 end, v_award, v_now)
+  insert into public.cybakong_public_progress(user_id, simulations_completed, total_xp, current_level, last_activity_at)
+  values (p_user_id, case when v_first_completion then 1 else 0 end, v_award,
+    least(20, floor(v_award::numeric / 1000)::integer + 1), v_now)
   on conflict (user_id) do update
     set simulations_completed = public.cybakong_public_progress.simulations_completed
           + case when v_first_completion then 1 else 0 end,
