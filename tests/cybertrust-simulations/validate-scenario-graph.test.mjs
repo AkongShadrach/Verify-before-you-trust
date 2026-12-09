@@ -81,10 +81,10 @@ test("enforces a decision-depth limit only when explicitly configured", () => {
       { id: "d", type: "outcome", stageKey: "alternate", prompt: "Alternative outcome" },
     ],
     options: [
-      { id: "a-d", stageId: "a", nextStageId: "d" },
-      { id: "a-b", stageId: "a", nextStageId: "b" },
-      { id: "b-c", stageId: "b", nextStageId: "c" },
-      { id: "b-d", stageId: "b", nextStageId: "d" },
+      { id: "a-d", stageId: "a", nextStageId: "d", text: "Take the direct route", feedback: "This is the direct outcome." },
+      { id: "a-b", stageId: "a", nextStageId: "b", text: "Investigate further", feedback: "Continue to the next decision." },
+      { id: "b-c", stageId: "b", nextStageId: "c", text: "Choose the safe action", feedback: "This reaches a safe outcome." },
+      { id: "b-d", stageId: "b", nextStageId: "d", text: "Choose the alternative", feedback: "This reaches another outcome." },
     ],
   };
   assert.equal(validateScenarioGraph(graph).valid, true);
