@@ -24,7 +24,7 @@ export async function GET() {
 
   try {
     const db = admin();
-    const [progressResult, legacyProgressResult, lessonsResult, simulationsResult, legacySimulationsResult, labSimulationsResult, clinicResult, xpResult, earnedResult] = await Promise.all([
+    const [progressResult, legacyProgressResult, lessonsResult, simulationsResult, legacySimulationsResult, labSimulationsResult, clinicResult, assessmentAttemptsResult, xpResult, earnedResult] = await Promise.all([
       db.from("cybakong_public_progress").select("total_xp,current_level,lessons_started,lessons_completed,simulations_started,simulations_completed,assessments_completed,current_streak,longest_streak,last_activity_at,created_at,updated_at").eq("user_id", user.id).maybeSingle(),
       db.from("cybertrust_pi_progress").select("total_xp,current_level,current_streak,longest_streak,last_activity_at").eq("pi_uid", "public:" + user.id).maybeSingle(),
       db.from("cybakong_public_lesson_progress").select("lesson_id,module_slug,status,started_at,completed_at,updated_at").eq("user_id", user.id).order("updated_at", { ascending: false }),
@@ -36,8 +36,7 @@ export async function GET() {
       db.from("cybakong_public_xp_events").select("id,source_type,source_id,xp_delta,metadata,created_at").eq("user_id", user.id).order("created_at", { ascending: false }).limit(12),
       db.from("cybakong_public_achievements").select("achievement_key,earned_at,achievement:cybakong_public_achievement_catalog(achievement_key,title,description,category,icon_key,xp_reward)").eq("user_id", user.id).order("earned_at", { ascending: false }),
     ]);
-    const assessmentResult = await db.from("cybakong_public_assessment_attempts").select("id,assessment_mode,module_number,primary_domain,status,score_percent,submitted_at,created_at").eq("user_id", user.id).eq("status", "submitted").order("submitted_at", { ascending: false }).limit(100);
-    for (const result of [progressResult, legacyProgressResult, lessonsResult, simulationsResult, legacySimulationsResult, labSimulationsResult, clinicResult, assessmentResult, xpResult, earnedResult]) {
+    for (const result of [progressResult, legacyProgressResult, lessonsResult, simulationsResult, legacySimulationsResult, labSimulationsResult, clinicResult, assessmentAttemptsResult, xpResult, earnedResult]) {
       if (result.error) throw result.error;
     }
 
@@ -58,7 +57,7 @@ export async function GET() {
     );
     const clinics = clinicResult.data ?? [];
     const xpEvents = xpResult.data ?? [];
-    const assessmentAttempts = assessmentResult.data ?? [];
+    const assessmentAttempts = assessmentAttemptsResult.data ?? [];
     const completedModules = ACADEMY_MODULES.filter((module) => {
       const aliases = [module.slug, ...module.legacySlugs];
       const moduleLessons = lessons.filter((row) => aliases.includes(row.module_slug));
