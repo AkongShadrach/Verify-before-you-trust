@@ -50,6 +50,16 @@ function simulationApiBase() {
   return isPiHost ? "/api/pi" : "/api/cybakong";
 }
 
+function simulationRouteBase() {
+  if (typeof window === "undefined") return "/pi/dashboard/simulations";
+  const host = window.location.hostname.toLowerCase();
+  const configuredPiHost = process.env.NEXT_PUBLIC_PI_APP_HOST?.trim().toLowerCase();
+  const isPiHost = host === "pi.verifybeforeyoutrust.com" ||
+    host === "verify-before-you-trust-pi.vercel.app" ||
+    Boolean(configuredPiHost && host === configuredPiHost);
+  return isPiHost ? "/pi/dashboard/simulations" : "/cybakong/simulations";
+}
+
 export default function ScenarioDraftPreview({ draft, categoryLabel, nextScenarioTitle, onNextScenario, onReturnToLab }: Props) {
   const previewStages = useMemo(() => toScenarioPreviewStages(draft.stages), [draft.stages]);
   const entry = previewStages.find((stage) => draft.stages.find((source) => source.id === stage.id)?.isEntry);
@@ -429,7 +439,7 @@ export default function ScenarioDraftPreview({ draft, categoryLabel, nextScenari
         <PublicPremiumGate
           open
           onClose={() => setPremiumRequired(false)}
-          returnTo={"/pi/dashboard/simulations/" + encodeURIComponent(draft.slug)}
+          returnTo={simulationRouteBase() + "/" + encodeURIComponent(draft.slug)}
           message="You have used your two free Simulation Lab scenarios. Choose a CybaKong Premium plan to continue practising with additional scenarios. Your saved attempts and progress remain available."
         />
       )}
