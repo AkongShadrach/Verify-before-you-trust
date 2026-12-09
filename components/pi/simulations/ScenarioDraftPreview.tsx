@@ -102,9 +102,8 @@ export default function ScenarioDraftPreview({ draft, categoryLabel, nextScenari
         if (typeof questionId === "string" && event.payload?.cleared === true) delete answers[questionId];
         else if (typeof questionId === "string" && typeof selectedOptionId === "string") answers[questionId] = selectedOptionId;
       }
-      // Older decision events may contain the previous forced outcome score.
-      // Recalculate decision risk from the scenario path instead of trusting it.
-      if (event.event_type !== "decision" && typeof event.risk_score === "number") score = event.risk_score;
+      // Risk is reconstructed only from the learner's validated decision path.
+      // Evidence and legacy marker events must not overwrite that score.
     }
     setCurrentStageId(savedAttempt.status === "completed" ? (savedAttempt.current_stage_id ?? stageId) : stageId);
     setRiskScore(score);
