@@ -1336,7 +1336,7 @@ export default function InteractiveExperiencePage() {
     setStage("decision");
   };
 
-  async function startPiReplay() {
+  async function startPublicReplay() {
     if (!missionSlug || !allAnswered || submitting || starting) return;
     setStarting(true);
     setError("");
@@ -1360,7 +1360,7 @@ export default function InteractiveExperiencePage() {
   async function startChallengeFor(challenge: Challenge) {
     if (starting || submitting) return false;
     if (!signedIn || !attemptId) {
-      setError("Your Pi session could not be verified. Please sign in again.");
+      setError("Your CybaKong session could not be verified. Please sign in again.");
       setStage("signin");
       return false;
     }
@@ -1412,7 +1412,7 @@ export default function InteractiveExperiencePage() {
         correct: answer.isCorrect === true,
         timed_out: answer.timedOut === true,
         // Show the challenge reward from the saved episode snapshot. Actual
-        // Pi XP credit remains controlled by the existing completion RPC.
+        // CybaKong XP credit remains controlled by the existing completion RPC.
         xp_earned: Number.isInteger(answer.xpEarned) ? Math.max(0, answer.xpEarned) : 0,
         mission_completion_xp: 0,
         explanation: typeof answer.explanation === "string" ? answer.explanation : null,
@@ -1432,7 +1432,7 @@ export default function InteractiveExperiencePage() {
     }
   }
 
-  async function completePiEpisode() {
+  async function completePublicEpisode() {
     if (!attemptId) throw new Error("The CybaKong attempt is missing.");
     const response = await fetch(`/api/cybakong/adventure/attempts/${attemptId}/complete`, {
       method: "POST", credentials: "same-origin",
@@ -1465,7 +1465,7 @@ export default function InteractiveExperiencePage() {
       setSubmitting(true);
       setError("");
       try {
-        await completePiEpisode();
+        await completePublicEpisode();
         setStage("complete");
       } catch (completionError) {
         setError(completionError instanceof Error ? completionError.message : "Unable to complete this episode.");
@@ -1654,7 +1654,7 @@ export default function InteractiveExperiencePage() {
             <div className={styles.completeBadge}><LockKeyhole size={32}/></div><p className={styles.kicker}>SAVE YOUR JOURNEY</p>
             <h1>Sign in to enter Episode {missionNumberLabel}.</h1>
             <p className={styles.completeLead}>Sign in to CybaKong to save your investigation, decisions, and CybaKong progression.</p>
-            <div className={styles.outcomeActions}><Link href={`/pi?next=${encodeURIComponent(`/cybakong/adventure/${missionSlug}`)}`} className={styles.primaryButton}>Sign in to continue <ArrowRight size={18}/></Link><button className={styles.secondaryButton} onClick={() => setStage("intro")}>Back to story</button></div>
+            <div className={styles.outcomeActions}><Link href={`/login?next=${encodeURIComponent(`/cybakong/adventure/${missionSlug}`)}`} className={styles.primaryButton}>Sign in to continue <ArrowRight size={18}/></Link><button className={styles.secondaryButton} onClick={() => setStage("intro")}>Back to story</button></div>
           </div>
         )}
 
@@ -1780,7 +1780,7 @@ export default function InteractiveExperiencePage() {
             </section>
             <div className={styles.outcomeActions}>
               {allAnswered && !allCorrect && <button type="button" className={styles.secondaryButton} onClick={retryMission} disabled={submitting || starting}><RotateCcw size={16}/> Retry missed challenges</button>}
-              {allAnswered && <button type="button" className={styles.primaryButton} onClick={() => void startPiReplay()} disabled={starting}>{starting ? "Starting fresh replay..." : "Replay episode"} <ArrowRight size={18}/></button>}
+              {allAnswered && <button type="button" className={styles.primaryButton} onClick={() => void startPublicReplay()} disabled={starting}>{starting ? "Starting fresh replay..." : "Replay episode"} <ArrowRight size={18}/></button>}
             </div>
             <p className={styles.prototypeNote}>Your decisions and episode reward are recorded against your Pi identity. Your selected game identity is stored on this device.</p>
           </div>
