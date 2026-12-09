@@ -1,6 +1,7 @@
 import { createClient } from "@supabase/supabase-js";
 import { NextResponse } from "next/server";
 import { createSupabaseServerClient } from "@/lib/supabase-server";
+import { ACADEMY_MODULES } from "@/lib/academy";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -31,10 +32,12 @@ export async function GET() {
       db.from("cybertrust_pi_simulation_attempts").select("id,scenario_id,scenario_category,status,xp_awarded,started_at,completed_at").eq("pi_uid", "public:" + user.id).order("started_at", { ascending: false }).limit(100),
       db.from("cybakong_public_simulation_lab_attempts").select("id,scenario_id,scenario_title,scenario_category,status,xp_awarded,started_at,completed_at").eq("user_id", user.id).order("started_at", { ascending: false }).limit(500),
       db.from("cybakong_public_clinic_assessments").select("id,assessment_type,domain_title,overall_score,risk_level,completed_at").eq("user_id", user.id).order("completed_at", { ascending: false }).limit(30),
+      db.from("cybakong_public_assessment_attempts").select("id,assessment_mode,module_number,primary_domain,status,score_percent,submitted_at,created_at").eq("user_id", user.id).eq("status", "submitted").order("submitted_at", { ascending: false }).limit(100),
       db.from("cybakong_public_xp_events").select("id,source_type,source_id,xp_delta,metadata,created_at").eq("user_id", user.id).order("created_at", { ascending: false }).limit(12),
       db.from("cybakong_public_achievements").select("achievement_key,earned_at,achievement:cybakong_public_achievement_catalog(achievement_key,title,description,category,icon_key,xp_reward)").eq("user_id", user.id).order("earned_at", { ascending: false }),
     ]);
-    for (const result of [progressResult, legacyProgressResult, lessonsResult, simulationsResult, legacySimulationsResult, labSimulationsResult, clinicResult, xpResult, earnedResult]) {
+    const assessmentResult = await db.from("cybakong_public_assessment_attempts").select("id,assessment_mode,module_number,primary_domain,status,score_percent,submitted_at,created_at").eq("user_id", user.id).eq("status", "submitted").order("submitted_at", { ascending: false }).limit(100);
+    for (const result of [progressResult, legacyProgressResult, lessonsResult, simulationsResult, legacySimulationsResult, labSimulationsResult, clinicResult, assessmentResult, xpResult, earnedResult]) {
       if (result.error) throw result.error;
     }
 
@@ -55,6 +58,14 @@ export async function GET() {
     );
     const clinics = clinicResult.data ?? [];
     const xpEvents = xpResult.data ?? [];
+    const assessmentAttempts = assessmentResult.data ?? [];
+    const completedModules = ACADEMY_MODULES.filter((module) => {
+      const aliases = [module.slug, ...module.legacySlugs];
+      const moduleLessons = lessons.filter((row) => aliases.includes(row.module_slug));
+      return module.lessons.length === 6 && module.lessons.every((lesson) =>
+        moduleLessons.some((row) => row.lesson_id === lesson.id && row.status === "completed")
+      );
+    });
     const activity = [
       ...xpEvents.map((event) => ({
         id: event.id,
@@ -72,6 +83,12 @@ export async function GET() {
         description: item.domain_title + " · " + item.risk_level + " risk",
         xp_earned: 0, created_at: item.completed_at,
       })),
+      ...assessmentAttempts.map((item) => ({
+        id: item.id, activity_type: "assessment", title: "Learning Assessment completed",
+        description: item.assessment_mode === "module" ? "Module " + item.module_number :
+          item.assessment_mode === "domain" ? String(item.primary_domain ?? "Security domain") : "Full assessment",
+        xp_earned: 0, created_at: item.submitted_at ?? item.created_at,
+      })),
     ].sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime()).slice(0, 12);
 
     return json({
@@ -88,8 +105,8 @@ export async function GET() {
         current_streak: Math.max(progress?.current_streak ?? 0, legacyProgress?.current_streak ?? 0),
         longest_streak: Math.max(progress?.longest_streak ?? 0, legacyProgress?.longest_streak ?? 0),
         last_activity_at: progress?.last_activity_at ?? null,
-        modules_completed: 0,
-        assessments_completed: progress?.assessments_completed ?? clinics.length,
+        modules_completed: completedModules.length,
+        assessments_completed: clinics.length + assessmentAttempts.length,
       },
       achievements: earnedResult.data ?? [],
       activity,
