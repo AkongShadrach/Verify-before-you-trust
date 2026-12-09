@@ -131,7 +131,7 @@ begin
   end if;
   update public.cybakong_public_adventure_attempts
    set status='completed',xp_awarded=v_award,completed_at=v_now,last_activity_at=v_now,
-       metadata=metadata||p_metadata, last_activity_at=v_now
+       metadata=metadata||p_metadata
    where id=p_attempt_id and user_id=p_user_id;
   update public.cybakong_public_progress
    set total_xp=total_xp+v_award,
