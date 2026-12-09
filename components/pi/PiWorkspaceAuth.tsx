@@ -14,7 +14,18 @@ export default function PiWorkspaceAuth({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const [state, setState] = useState<GateState>("checking");
   const [retry, setRetry] = useState(0);
-  const isPublicHost = typeof window !== "undefined" && (window.location.hostname.endsWith(".vercel.app") || window.location.hostname === process.env.NEXT_PUBLIC_CYBAKONG_PUBLIC_HOST?.trim().toLowerCase());
+  const isPublicHost = typeof window !== "undefined" && (() => {
+  const hostname = window.location.hostname.toLowerCase();
+  const configuredPublicHost = process.env.NEXT_PUBLIC_CYBAKONG_PUBLIC_HOST?.trim().toLowerCase();
+  const configuredPiHost = process.env.NEXT_PUBLIC_PI_APP_HOST?.trim().toLowerCase();
+  const isPiHost = hostname === "pi.verifybeforeyoutrust.com" ||
+    hostname === "verify-before-you-trust-pi.vercel.app" ||
+    Boolean(configuredPiHost && hostname === configuredPiHost);
+  return !isPiHost && (
+    hostname.endsWith(".vercel.app") ||
+    Boolean(configuredPublicHost && hostname === configuredPublicHost)
+  );
+})();
 
   useEffect(() => {
     let active = true;
