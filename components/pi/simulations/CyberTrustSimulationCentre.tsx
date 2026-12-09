@@ -7,6 +7,12 @@ import CyberTrustNavigation from "@/components/pi/CyberTrustNavigation";
 import ScenarioDraftPreview from "@/components/pi/simulations/ScenarioDraftPreview";
 import { CYBERTRUST_STARTER_SCENARIOS } from "@/lib/cybertrust-simulations/starter-scenarios";
 
+function simulationApiBase() {
+  if (typeof window === "undefined") return "/api/pi";
+  const host = window.location.hostname.toLowerCase();
+  return host === "pi.verifybeforeyoutrust.com" ? "/api/pi" : "/api/cybakong";
+}
+
 const categories = [
   { id: "all", label: "All simulations" },
   { id: "account-security-and-hijacking", label: "Account security" },
@@ -67,7 +73,7 @@ export default function CyberTrustSimulationCentrePage() {
   // Attempts are not treated as completions; only server-confirmed completed rows count.
   useEffect(() => {
     let cancelled = false;
-    void fetch("/api/pi/simulations/attempts?limit=500", {
+    void fetch(`${simulationApiBase()}/simulations/attempts?limit=500`, {
       credentials: "same-origin",
       cache: "no-store",
     }).then(async (response) => {
