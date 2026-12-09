@@ -1,0 +1,61 @@
+name: VBYT Platform Unification Validation
+
+on:
+  push:
+    branches:
+      - feature/vbyt-platform-unification
+    paths:
+      - "app/**"
+      - "components/**"
+      - "lib/**"
+      - "supabase/migrations/**"
+      - "tests/**"
+      - "package.json"
+      - "package-lock.json"
+      - "tsconfig.json"
+      - "next.config.ts"
+      - ".github/workflows/vbyt-platform-validation.yml"
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "app/**"
+      - "components/**"
+      - "lib/**"
+      - "supabase/migrations/**"
+      - "tests/**"
+      - "package.json"
+      - "package-lock.json"
+      - "tsconfig.json"
+      - "next.config.ts"
+      - ".github/workflows/vbyt-platform-validation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vbyt-platform-validation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Tests, TypeScript and production build
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Check out integration branch
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Run regression tests
+        run: npm test
+      - name: Check TypeScript
+        run: npx tsc --noEmit
+      - name: Build production application
+        run: npm run build
