@@ -5,14 +5,16 @@ const protectedRoutes = ["/security-hub", "/assessment", "/admin"];
 
 export async function proxy(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
-  const configuredPiHost = process.env.PI_APP_HOST?.trim().toLowerCase();
-  // Keep the production Pi hostname explicit as a safe fallback. This avoids
-  // serving the general homepage if PI_APP_HOST is missing in a Vercel
-  // environment, while still allowing the configured host to be overridden.
+  const configuredPiHosts = [process.env.PI_APP_HOST, process.env.NEXT_PUBLIC_PI_APP_HOST]
+    .map((host) => host?.trim().toLowerCase())
+    .filter((host): host is string => Boolean(host));
+  // Keep both Pi production and testnet preview hosts explicit. Public Vercel
+  // previews must never claim the Pi workspace when environment values drift.
   const requestHost = request.nextUrl.hostname.toLowerCase();
   const isPiHost =
     requestHost === "pi.verifybeforeyoutrust.com" ||
-    (Boolean(configuredPiHost) && requestHost === configuredPiHost);
+    requestHost === "verify-before-you-trust-pi.vercel.app" ||
+    configuredPiHosts.includes(requestHost);
   const isPiLegalPath = pathname === "/terms" || pathname === "/privacy";
   const isPiAppPath = pathname === "/" || pathname === "/pi" || pathname.startsWith("/pi/");
   const isPiAuthApi = pathname.startsWith("/api/pi/auth");
