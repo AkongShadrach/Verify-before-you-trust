@@ -11,7 +11,7 @@ export async function forwardPublicSimulationRequest(
 ) {
   const host = request.nextUrl.hostname.toLowerCase();
   const configuredHost = (process.env.CYBAKONG_PUBLIC_HOST || process.env.NEXT_PUBLIC_CYBAKONG_PUBLIC_HOST || "").trim().toLowerCase();
-  const isPiHost = host === "pi.verifybeforeyoutrust.com" || host === (process.env.PI_APP_HOST || "").trim().toLowerCase();
+  const isPiHost = host === "pi.verifybeforeyoutrust.com" || host === "verify-before-you-trust-pi.vercel.app" || host === (process.env.PI_APP_HOST || "").trim().toLowerCase() || host === (process.env.NEXT_PUBLIC_PI_APP_HOST || "").trim().toLowerCase();
   if (isPiHost || !(host.endsWith(".vercel.app") || (configuredHost && host === configuredHost))) {
     return NextResponse.json({ error: "This public simulation endpoint is not available on this host." }, { status: 404 });
   }
