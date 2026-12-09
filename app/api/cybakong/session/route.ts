@@ -3,7 +3,7 @@ import { createClient } from "@supabase/supabase-js";
 import { NextRequest, NextResponse } from "next/server";
 import { createSupabaseServerClient } from "@/lib/supabase-server";
 import { PI_SESSION_COOKIE, PI_SIGNED_OUT_COOKIE } from "@/lib/pi/session";
-import { CYBAKONG_PUBLIC_SESSION_COOKIE, CYBAKONG_PUBLIC_SIGNED_OUT_COOKIE, CYBAKONG_PUBLIC_SESSION_SECONDS, createCybaKongPublicSession } from "@/lib/cybakong-public/session";
+import { CYBAKONG_PUBLIC_SESSION_COOKIE, CYBAKONG_PUBLIC_SIGNED_OUT_COOKIE, CYBAKONG_PUBLIC_SESSION_SECONDS, createCybaKongPublicSession, readCybaKongPublicSession } from "@/lib/cybakong-public/session";
 
 export const runtime = "nodejs";
 
@@ -13,12 +13,6 @@ function isPublicCybaKongHost(request: NextRequest) {
   const isPiHost = host === "pi.verifybeforeyoutrust.com" ||
     host === process.env.PI_APP_HOST?.trim().toLowerCase();
   return !isPiHost && (host.endsWith(".vercel.app") || Boolean(configured && host === configured));
-}
-
-function sessionSecret() {
-  const secret = process.env.PI_SESSION_SECRET;
-  if (!secret || secret.length < 32) throw new Error("SESSION_SECRET_NOT_CONFIGURED");
-  return secret;
 }
 
 function createCompatibleSession(uid: string, username: string) {
@@ -80,7 +74,8 @@ export async function GET(request: NextRequest) {
     }
 
     const username = profile.username || profile.display_name || user.email.split("@")[0] || "CybaKong member";
-    return noStore({
+    const uid = "public:" + user.id;
+    const response = noStore({
       authenticated: true,
       user: {
         uid: "public:" + user.id,
@@ -95,6 +90,15 @@ export async function GET(request: NextRequest) {
         avatarUrl: profile.avatar_url || null,
       },
     });
+    // Existing authenticated users receive the independent public cookie on
+    // their next session check, without requiring a fresh login.
+    const currentPublicSession = readCybaKongPublicSession(request.cookies.get(CYBAKONG_PUBLIC_SESSION_COOKIE)?.value);
+    if (!currentPublicSession || currentPublicSession.uid !== uid) {
+      response.cookies.set(CYBAKONG_PUBLIC_SESSION_COOKIE, createCybaKongPublicSession(uid, username), {
+        ...cookieOptions(), maxAge: CYBAKONG_PUBLIC_SESSION_SECONDS,
+      });
+    }
+    return response;
   } catch (error) {
     console.error("[CybaKong public session] Profile read failed:", error);
     return noStore({ error: "Your account profile could not be loaded." }, 503);
