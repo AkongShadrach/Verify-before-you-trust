@@ -182,8 +182,13 @@ export default function CyberTrustDashboardPage() {
   async function signOut() {
     setSigningOut(true);
     try {
-      const isPublicHost = window.location.hostname.endsWith(".vercel.app") ||
-        window.location.hostname === process.env.NEXT_PUBLIC_CYBAKONG_PUBLIC_HOST?.trim().toLowerCase();
+      const currentHost = window.location.hostname.toLowerCase();
+      const configuredPiHost = process.env.NEXT_PUBLIC_PI_APP_HOST?.trim().toLowerCase();
+      const isPiHost = currentHost === "pi.verifybeforeyoutrust.com" ||
+        currentHost === "verify-before-you-trust-pi.vercel.app" ||
+        Boolean(configuredPiHost && currentHost === configuredPiHost);
+      const isPublicHost = !isPiHost && (currentHost.endsWith(".vercel.app") ||
+        currentHost === process.env.NEXT_PUBLIC_CYBAKONG_PUBLIC_HOST?.trim().toLowerCase());
       if (isPublicHost) window.localStorage.setItem("cybakong_public_explicitly_signed_out", "1");
       else window.localStorage.setItem("cybertrust_pi_explicitly_signed_out", "1");
       const response = await fetch(isPublicHost ? "/api/cybakong/session" : "/api/pi/auth", {
@@ -222,7 +227,15 @@ export default function CyberTrustDashboardPage() {
     );
   }
 
-  const isPublicHost = typeof window !== "undefined" && (window.location.hostname.endsWith(".vercel.app") || window.location.hostname === process.env.NEXT_PUBLIC_CYBAKONG_PUBLIC_HOST?.trim().toLowerCase());
+  const currentHost = typeof window !== "undefined" ? window.location.hostname.toLowerCase() : "";
+  const configuredPiHost = process.env.NEXT_PUBLIC_PI_APP_HOST?.trim().toLowerCase();
+  const isPiHost = currentHost === "pi.verifybeforeyoutrust.com" ||
+    currentHost === "verify-before-you-trust-pi.vercel.app" ||
+    Boolean(configuredPiHost && currentHost === configuredPiHost);
+  const isPublicHost = Boolean(currentHost && !isPiHost && (
+    currentHost.endsWith(".vercel.app") ||
+    currentHost === process.env.NEXT_PUBLIC_CYBAKONG_PUBLIC_HOST?.trim().toLowerCase()
+  ));
 
   const completedAchievements = achievements.filter((item) => item.achievement).slice(0, 3);
   const metricCards = [
