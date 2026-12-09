@@ -15,6 +15,16 @@ function simulationApiBase() {
   return isPiHost ? "/api/pi" : "/api/cybakong";
 }
 
+function simulationRouteBase() {
+  if (typeof window === "undefined") return "/pi/dashboard/simulations";
+  const host = window.location.hostname.toLowerCase();
+  const configuredPiHost = process.env.NEXT_PUBLIC_PI_APP_HOST?.trim().toLowerCase();
+  const isPiHost = host === "pi.verifybeforeyoutrust.com" ||
+    host === "verify-before-you-trust-pi.vercel.app" ||
+    Boolean(configuredPiHost && host === configuredPiHost);
+  return isPiHost ? "/pi/dashboard/simulations" : "/cybakong/simulations";
+}
+
 const categories = [
   { id: "all", label: "All simulations" },
   { id: "account-security-and-hijacking", label: "Account security" },
@@ -119,7 +129,7 @@ export default function CyberTrustSimulationCentrePage() {
       (item) => (item.id || item.slug) === scenarioId || item.slug === scenarioId,
     );
     if (!scenario) return;
-    router.push("/pi/dashboard/simulations/" + encodeURIComponent(scenario.slug) + "?category=" + encodeURIComponent(category));
+    router.push(simulationRouteBase() + "/" + encodeURIComponent(scenario.slug) + "?category=" + encodeURIComponent(category));
   }
 
   function closeScenario() {
@@ -127,7 +137,7 @@ export default function CyberTrustSimulationCentrePage() {
     // This is the source of truth on return; route query state can update later.
     returnCategoryRef.current = category;
     returningToLibraryRef.current = true;
-    router.push("/pi/dashboard/simulations?category=" + encodeURIComponent(category));
+    router.push(simulationRouteBase() + "?category=" + encodeURIComponent(category));
   }
 
   // Restore the selected domain from the URL, not component refs: Next.js may
