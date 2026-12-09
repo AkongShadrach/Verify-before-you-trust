@@ -35,6 +35,72 @@ export default function CyberTrustDashboardPage() {
     let active = true;
     setLoading(true);
     setLoadError(null);
+
+    // Public CybaKong starts from its own email-authenticated session and
+    // public progress API. It must not bootstrap through Pi auth/statistics.
+    const hostname = window.location.hostname.toLowerCase();
+    const configuredPublicHost = process.env.NEXT_PUBLIC_CYBAKONG_PUBLIC_HOST?.trim().toLowerCase();
+    const isPiHost = hostname === "pi.verifybeforeyoutrust.com" ||
+      hostname === (process.env.NEXT_PUBLIC_PI_APP_HOST?.trim().toLowerCase() || "");
+    const isPublicHost = !isPiHost && (
+      hostname.endsWith(".vercel.app") ||
+      Boolean(configuredPublicHost && hostname === configuredPublicHost)
+    );
+    if (isPublicHost) {
+      Promise.all([
+        fetch("/api/cybakong/session", { method: "GET", cache: "no-store", credentials: "same-origin" }),
+        fetch("/api/cybakong/progress", { method: "GET", cache: "no-store", credentials: "same-origin" }),
+      ]).then(async ([sessionResponse, progressResponse]) => {
+        const [sessionData, progressData] = await Promise.all([
+          sessionResponse.json().catch(() => ({})),
+          progressResponse.json().catch(() => ({})),
+        ]);
+        if (!sessionResponse.ok || !sessionData.authenticated || !sessionData.user) {
+          if (active) router.replace("/cybakong");
+          return;
+        }
+        if (!progressResponse.ok || !progressData.progress) {
+          if (active) setLoadError(progressData.error || "Your learning progress could not be loaded. Please try again.");
+          return;
+        }
+        if (active) {
+          setUser({
+            uid: sessionData.user.uid,
+            username: sessionData.user.username,
+            displayName: sessionData.user.displayName || sessionData.profile?.displayName || sessionData.user.username,
+          });
+          setProgress({
+            total_xp: progressData.progress.total_xp ?? 0,
+            current_level: progressData.progress.current_level ?? 1,
+            lessons_started: progressData.progress.lessons_started ?? 0,
+            lessons_completed: progressData.progress.lessons_completed ?? 0,
+            challenges_attempted: 0,
+            challenges_completed: 0,
+            simulations_started: progressData.progress.simulations_started ?? 0,
+            simulations_completed: progressData.progress.simulations_completed ?? 0,
+            adventure_episodes_completed: progressData.progress.adventure_episodes_completed ?? 0,
+          });
+          setAchievements((progressData.achievements ?? []).map((item: any) => ({
+            earned_at: item.earned_at,
+            achievement: item.achievement ? {
+              id: item.achievement.achievement_key,
+              title: item.achievement.title,
+              description: item.achievement.description,
+              category: item.achievement.category || "learning",
+              rarity: "common" as const,
+              icon: item.achievement.icon_key || "award",
+              xp_reward: item.achievement.xp_reward || 0,
+            } : null,
+          })));
+        }
+      }).catch(() => {
+        if (active) setLoadError("We could not reach CybaKong. Please try again.");
+      }).finally(() => {
+        if (active) setLoading(false);
+      });
+      return () => { active = false; };
+    }
+
     fetch("/api/pi/competition/statistics", { method: "GET", cache: "no-store", credentials: "same-origin" })
       .catch(() => null)
       .then(() => fetch("/api/pi/auth", { method: "GET", cache: "no-store", credentials: "same-origin" }))
@@ -131,7 +197,7 @@ export default function CyberTrustDashboardPage() {
         // The server-side signed-out marker remains authoritative.
       }
       document.cookie = "cybertrust_pi_return_path=; Path=/; Max-Age=0; SameSite=Lax";
-      router.replace("/pi");
+      router.replace(isPublicHost ? "/cybakong" : "/pi");
     } catch (error) {
       window.localStorage.removeItem("cybertrust_pi_explicitly_signed_out");
       window.localStorage.removeItem("cybakong_public_explicitly_signed_out");
