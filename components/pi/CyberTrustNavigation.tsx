@@ -118,9 +118,13 @@ export default function CyberTrustNavigation() {
     return () => { document.removeEventListener("keydown", closeOnEscape); document.body.style.overflow = ""; };
   }, [mobileOpen]);
 
-  const publicDashboardHref = (href: string) => isPublicHost
-    ? href.replace(/^\/pi\/dashboard(?=\/|$)/, "/cybakong/dashboard")
-    : href;
+  const publicDashboardHref = (href: string) => {
+    if (!isPublicHost) return href;
+    // Public CybaKong has its own Security Clinic and storage. Do not route
+    // public learners through the Pi-only personal/business assessment pages.
+    if (href === "/pi/dashboard/security") return "/cybakong/security-clinic";
+    return href.replace(/^\/pi\/dashboard(?=\/|$)/, "/cybakong/dashboard");
+  };
 
   const links = (items: typeof sections) => items.map(({ label, href, Icon }) => {
     const publicHref = publicDashboardHref(href);
