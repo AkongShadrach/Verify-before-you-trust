@@ -1,5 +1,8 @@
+import { createHmac } from "node:crypto";
+import { createClient } from "@supabase/supabase-js";
 import { NextRequest, NextResponse } from "next/server";
 import { createSupabaseServerClient } from "@/lib/supabase-server";
+import { PI_SESSION_COOKIE, PI_SIGNED_OUT_COOKIE } from "@/lib/pi/session";
 import { CYBAKONG_PUBLIC_SESSION_COOKIE, CYBAKONG_PUBLIC_SIGNED_OUT_COOKIE, CYBAKONG_PUBLIC_SESSION_SECONDS, createCybaKongPublicSession } from "@/lib/cybakong-public/session";
 
 export const runtime = "nodejs";
@@ -16,6 +19,24 @@ function sessionSecret() {
   const secret = process.env.PI_SESSION_SECRET;
   if (!secret || secret.length < 32) throw new Error("SESSION_SECRET_NOT_CONFIGURED");
   return secret;
+}
+
+function createCompatibleSession(uid: string, username: string) {
+  const secret = process.env.PI_SESSION_SECRET;
+  if (!secret || secret.length < 32) throw new Error("PI_SESSION_SECRET_NOT_CONFIGURED");
+  const payload = { uid, username, exp: Math.floor(Date.now() / 1000) + CYBAKONG_PUBLIC_SESSION_SECONDS };
+  const encoded = Buffer.from(JSON.stringify(payload)).toString("base64url");
+  const signature = createHmac("sha256", secret).update(encoded).digest("base64url");
+  return encoded + "." + signature;
+}
+
+function getSupabaseAdmin() {
+  const url = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key = process.env.SUPABASE_SECRET_KEY;
+  if (!url || !key) throw new Error("PROFILE_STORAGE_NOT_CONFIGURED");
+  return createClient(url, key, {
+    auth: { autoRefreshToken: false, persistSession: false, detectSessionInUrl: false },
+  });
 }
 
 function cookieOptions() {
@@ -108,13 +129,29 @@ export async function POST(request: NextRequest) {
     const username = canonicalProfile.username || canonicalProfile.display_name ||
       user.email.split("@")[0] || "CybaKong member";
 
-    // Public CybaKong owns this session cookie. Sign-in no longer creates or
-    // updates Pi profile/progress rows and never issues a Pi session cookie.
+    // Keep the legacy Pi-compatible identity bridge temporarily because the
+    // advanced public Simulation Lab still calls Pi-namespaced APIs. The
+    // independent public cookie and dashboard no longer depend on that bridge.
+    const admin = getSupabaseAdmin();
+    const now = new Date().toISOString();
+    const { error: profileError } = await admin.from("cybertrust_pi_profiles").upsert({
+      pi_uid: uid, pi_username: username, last_login_at: now, updated_at: now,
+    }, { onConflict: "pi_uid" });
+    if (profileError) throw profileError;
+    const { error: progressError } = await admin.from("cybertrust_pi_progress")
+      .upsert({ pi_uid: uid }, { onConflict: "pi_uid", ignoreDuplicates: true });
+    if (progressError) throw progressError;
+
     const response = noStore({ authenticated: true, user: { uid, username } });
+    // Independent public session for public dashboard and future public APIs.
     response.cookies.set(CYBAKONG_PUBLIC_SESSION_COOKIE, createCybaKongPublicSession(uid, username), {
-      ...cookieOptions(),
-      maxAge: CYBAKONG_PUBLIC_SESSION_SECONDS,
+      ...cookieOptions(), maxAge: CYBAKONG_PUBLIC_SESSION_SECONDS,
     });
+    // Transitional cookie retained solely for the still-shared Simulation Lab.
+    response.cookies.set(PI_SESSION_COOKIE, createCompatibleSession(uid, username), {
+      ...cookieOptions(), maxAge: CYBAKONG_PUBLIC_SESSION_SECONDS,
+    });
+    response.cookies.set(PI_SIGNED_OUT_COOKIE, "", { ...cookieOptions(), maxAge: 0, expires: new Date(0) });
     response.cookies.set(CYBAKONG_PUBLIC_SIGNED_OUT_COOKIE, "", {
       ...cookieOptions(),
       maxAge: 0,
@@ -142,5 +179,7 @@ export async function DELETE(request: NextRequest) {
   const response = noStore({ authenticated: false, signedOut: true });
   response.cookies.set(CYBAKONG_PUBLIC_SESSION_COOKIE, "", { ...cookieOptions(), maxAge: 0, expires: new Date(0) });
   response.cookies.set(CYBAKONG_PUBLIC_SIGNED_OUT_COOKIE, "1", { ...cookieOptions(), maxAge: 60 * 60 * 24 * 365 });
+  response.cookies.set(PI_SESSION_COOKIE, "", { ...cookieOptions(), maxAge: 0, expires: new Date(0) });
+  response.cookies.set(PI_SIGNED_OUT_COOKIE, "1", { ...cookieOptions(), maxAge: 60 * 60 * 24 * 365 });
   return response;
 }
