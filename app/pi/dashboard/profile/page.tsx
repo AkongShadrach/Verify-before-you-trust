@@ -67,6 +67,7 @@ export default function CyberTrustProfilePage() {
       const hostname = window.location.hostname.toLowerCase();
       const configuredPublicHost = process.env.NEXT_PUBLIC_CYBAKONG_PUBLIC_HOST?.trim().toLowerCase();
       const isPiHost = hostname === "pi.verifybeforeyoutrust.com" ||
+        hostname === "verify-before-you-trust-pi.vercel.app" ||
         hostname === (process.env.NEXT_PUBLIC_PI_APP_HOST?.trim().toLowerCase() || "");
       const isPublicHost = !isPiHost && (
         hostname.endsWith(".vercel.app") ||
