@@ -1,0 +1,155 @@
+-- Public CybaKong Adventure storage. This is additive and never mutates Pi-owned progress.
+create table if not exists public.cybakong_public_adventure_attempts (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references auth.users(id) on delete cascade,
+  mission_id uuid not null references public.challenge_missions(id) on delete restrict,
+  campaign_id uuid not null references public.challenge_campaigns(id) on delete restrict,
+  attempt_number integer not null check (attempt_number > 0),
+  status text not null default 'in_progress' check (status in ('in_progress','completed','abandoned')),
+  xp_awarded integer not null default 0 check (xp_awarded >= 0),
+  started_at timestamptz not null default now(),
+  last_activity_at timestamptz not null default now(),
+  completed_at timestamptz,
+  metadata jsonb not null default '{}'::jsonb check (jsonb_typeof(metadata) = 'object'),
+  unique (user_id, mission_id, attempt_number),
+  check ((status = 'completed' and completed_at is not null) or (status <> 'completed' and completed_at is null))
+);
+create index if not exists cybakong_public_adventure_attempts_user_idx
+  on public.cybakong_public_adventure_attempts(user_id, started_at desc);
+create index if not exists cybakong_public_adventure_attempts_mission_idx
+  on public.cybakong_public_adventure_attempts(user_id, mission_id, status);
+
+create table if not exists public.cybakong_public_adventure_events (
+  id uuid primary key default gen_random_uuid(),
+  attempt_id uuid not null references public.cybakong_public_adventure_attempts(id) on delete cascade,
+  user_id uuid not null references auth.users(id) on delete cascade,
+  event_key text not null check (length(event_key) between 1 and 160),
+  event_type text not null check (event_type in ('decision','evidence_step','evidence_answer','stage_reached','risk_updated','resume_marker','challenge_started')),
+  stage_id text,
+  option_id text,
+  payload jsonb not null default '{}'::jsonb check (jsonb_typeof(payload) = 'object'),
+  sequence_number integer not null check (sequence_number > 0),
+  created_at timestamptz not null default now(),
+  unique (attempt_id, event_key),
+  unique (attempt_id, sequence_number)
+);
+create index if not exists cybakong_public_adventure_events_attempt_idx
+  on public.cybakong_public_adventure_events(attempt_id, sequence_number);
+
+alter table public.cybakong_public_adventure_attempts enable row level security;
+alter table public.cybakong_public_adventure_events enable row level security;
+revoke all on public.cybakong_public_adventure_attempts from anon, authenticated;
+revoke all on public.cybakong_public_adventure_events from anon, authenticated;
+grant all on public.cybakong_public_adventure_attempts to service_role;
+grant all on public.cybakong_public_adventure_events to service_role;
+
+create or replace function public.start_cybakong_public_adventure_attempt(
+  p_user_id uuid, p_mission_id uuid, p_campaign_id uuid, p_metadata jsonb default '{}'::jsonb
+) returns jsonb language plpgsql security definer set search_path = '' as $function$
+declare v_attempt public.cybakong_public_adventure_attempts%rowtype; v_number integer;
+begin
+  if p_user_id is null or p_mission_id is null or p_campaign_id is null
+     or p_metadata is null or jsonb_typeof(p_metadata) <> 'object' then
+    raise exception 'Invalid public Adventure start input';
+  end if;
+  if not exists (
+    select 1 from public.challenge_missions m
+    join public.challenge_campaigns c on c.id = m.campaign_id
+    where m.id = p_mission_id and m.campaign_id = p_campaign_id
+      and m.active = true and c.active = true
+  ) then raise exception 'Adventure episode is not available'; end if;
+  perform pg_advisory_xact_lock(hashtextextended(p_user_id::text || ':adventure:' || p_mission_id::text, 0));
+  select * into v_attempt from public.cybakong_public_adventure_attempts
+   where user_id = p_user_id and mission_id = p_mission_id and status = 'in_progress'
+   order by attempt_number desc limit 1 for update;
+  if found then return jsonb_build_object('attempt', to_jsonb(v_attempt), 'resumed', true); end if;
+  select coalesce(max(attempt_number),0)+1 into v_number
+   from public.cybakong_public_adventure_attempts where user_id=p_user_id and mission_id=p_mission_id;
+  insert into public.cybakong_public_adventure_attempts(user_id,mission_id,campaign_id,attempt_number,metadata)
+  values(p_user_id,p_mission_id,p_campaign_id,v_number,p_metadata) returning * into v_attempt;
+  return jsonb_build_object('attempt',to_jsonb(v_attempt),'resumed',false);
+end; $function$;
+
+create or replace function public.record_cybakong_public_adventure_event(
+  p_user_id uuid, p_attempt_id uuid, p_event_key text, p_event_type text,
+  p_stage_id text default null, p_option_id text default null, p_payload jsonb default '{}'::jsonb
+) returns jsonb language plpgsql security definer set search_path = '' as $function$
+declare v_attempt public.cybakong_public_adventure_attempts%rowtype; v_event public.cybakong_public_adventure_events%rowtype; v_sequence integer;
+begin
+  if p_user_id is null or p_attempt_id is null or p_event_key is null
+    or length(p_event_key) not between 1 and 160
+    or p_event_type not in ('decision','evidence_step','evidence_answer','stage_reached','risk_updated','resume_marker','challenge_started')
+    or p_payload is null or jsonb_typeof(p_payload) <> 'object' then
+    raise exception 'Invalid public Adventure event input';
+  end if;
+  select * into v_attempt from public.cybakong_public_adventure_attempts
+   where id=p_attempt_id and user_id=p_user_id for update;
+  if not found then raise exception 'Public Adventure attempt not found'; end if;
+  if v_attempt.status <> 'in_progress' then raise exception 'Public Adventure attempt is not in progress'; end if;
+  select * into v_event from public.cybakong_public_adventure_events
+   where attempt_id=p_attempt_id and event_key=p_event_key;
+  if found then return jsonb_build_object('saved',true,'duplicate',true,'event',to_jsonb(v_event)); end if;
+  select coalesce(max(sequence_number),0)+1 into v_sequence
+   from public.cybakong_public_adventure_events where attempt_id=p_attempt_id;
+  insert into public.cybakong_public_adventure_events
+   (attempt_id,user_id,event_key,event_type,stage_id,option_id,payload,sequence_number)
+  values(p_attempt_id,p_user_id,p_event_key,p_event_type,p_stage_id,p_option_id,p_payload,v_sequence)
+  returning * into v_event;
+  update public.cybakong_public_adventure_attempts set last_activity_at=now()
+   where id=p_attempt_id and user_id=p_user_id;
+  return jsonb_build_object('saved',true,'duplicate',false,'event',to_jsonb(v_event));
+end; $function$;
+
+create or replace function public.complete_cybakong_public_adventure_attempt(
+  p_user_id uuid, p_attempt_id uuid, p_completion_xp integer, p_metadata jsonb default '{}'::jsonb
+) returns jsonb language plpgsql security definer set search_path = '' as $function$
+declare v_attempt public.cybakong_public_adventure_attempts%rowtype; v_first boolean; v_award integer := 0; v_total integer; v_level integer; v_now timestamptz := now();
+begin
+  if p_user_id is null or p_attempt_id is null or p_completion_xp is null
+    or p_completion_xp < 0 or p_completion_xp > 500
+    or p_metadata is null or jsonb_typeof(p_metadata) <> 'object' then
+    raise exception 'Invalid public Adventure completion input';
+  end if;
+  select * into v_attempt from public.cybakong_public_adventure_attempts
+   where id=p_attempt_id and user_id=p_user_id for update;
+  if not found then raise exception 'Public Adventure attempt not found'; end if;
+  if v_attempt.status='completed' then
+    return jsonb_build_object('completed',true,'alreadyCompleted',true,'xpAwarded',v_attempt.xp_awarded,'attemptId',v_attempt.id);
+  end if;
+  if v_attempt.status <> 'in_progress' then raise exception 'Public Adventure attempt cannot be completed'; end if;
+  perform pg_advisory_xact_lock(hashtextextended(p_user_id::text || ':adventure:' || v_attempt.mission_id::text, 0));
+  select not exists(select 1 from public.cybakong_public_adventure_attempts
+    where user_id=p_user_id and mission_id=v_attempt.mission_id and status='completed' and id<>v_attempt.id)
+    into v_first;
+  if v_first and p_completion_xp > 0 then
+    insert into public.cybakong_public_xp_events(user_id,source_type,source_id,xp_delta,idempotency_key,metadata)
+    values(p_user_id,'challenge',v_attempt.mission_id::text,p_completion_xp,
+      'adventure-episode-complete:'||p_user_id::text||':'||v_attempt.mission_id::text,
+      jsonb_build_object('attemptId',p_attempt_id)||p_metadata)
+    on conflict(idempotency_key) do nothing;
+    if found then v_award:=p_completion_xp; end if;
+  end if;
+  update public.cybakong_public_adventure_attempts
+   set status='completed',xp_awarded=v_award,completed_at=v_now,last_activity_at=v_now,
+       metadata=metadata||p_metadata, last_activity_at=v_now
+   where id=p_attempt_id and user_id=p_user_id;
+  update public.cybakong_public_progress
+   set total_xp=total_xp+v_award,
+       current_level=least(20,floor((total_xp+v_award)::numeric/1000)::integer+1),
+       last_activity_at=v_now,updated_at=v_now
+   where user_id=p_user_id returning total_xp,current_level into v_total,v_level;
+  return jsonb_build_object('completed',true,'alreadyCompleted',false,'firstCompletion',v_first,
+    'xpAwarded',v_award,'totalXp',coalesce(v_total,0),'currentLevel',coalesce(v_level,1),'attemptId',p_attempt_id);
+end; $function$;
+
+revoke all on function public.start_cybakong_public_adventure_attempt(uuid,uuid,uuid,jsonb) from public,anon,authenticated;
+revoke all on function public.record_cybakong_public_adventure_event(uuid,uuid,text,text,text,text,jsonb) from public,anon,authenticated;
+revoke all on function public.complete_cybakong_public_adventure_attempt(uuid,uuid,integer,jsonb) from public,anon,authenticated;
+grant execute on function public.start_cybakong_public_adventure_attempt(uuid,uuid,uuid,jsonb) to service_role;
+grant execute on function public.record_cybakong_public_adventure_event(uuid,uuid,text,text,text,text,jsonb) to service_role;
+grant execute on function public.complete_cybakong_public_adventure_attempt(uuid,uuid,integer,jsonb) to service_role;
+
+comment on table public.cybakong_public_adventure_attempts is
+ 'Public CybaKong Adventure attempts keyed by Supabase Auth user UUID; independent of Pi UID progress.';
+comment on table public.cybakong_public_adventure_events is
+ 'Server-authoritative event history for public CybaKong Adventure attempts.';
