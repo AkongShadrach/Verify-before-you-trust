@@ -8,7 +8,14 @@ export default function BusinessSecurityPage(){
  useEffect(() => {
   const hostname = window.location.hostname.toLowerCase();
   const configuredPublicHost = process.env.NEXT_PUBLIC_CYBAKONG_PUBLIC_HOST?.trim().toLowerCase();
-  setIsPublicHost(hostname.endsWith(".vercel.app") || Boolean(configuredPublicHost && hostname === configuredPublicHost));
+  const configuredPiHost = process.env.NEXT_PUBLIC_PI_APP_HOST?.trim().toLowerCase();
+  const isPiHost = hostname === "pi.verifybeforeyoutrust.com" ||
+    hostname === "verify-before-you-trust-pi.vercel.app" ||
+    Boolean(configuredPiHost && hostname === configuredPiHost);
+  setIsPublicHost(!isPiHost && (
+    hostname.endsWith(".vercel.app") ||
+    Boolean(configuredPublicHost && hostname === configuredPublicHost)
+  ));
  }, []);
  return <main className="ct-dashboard-app"><CyberTrustNavigation/><section className="ct-main-area">
   <header className="ct-dashboard-topbar"><div><span className="ct-breadcrumb-muted">My Security Clinic</span><span className="ct-breadcrumb-divider">/</span><strong>Business Security</strong></div>{!isPublicHost && <span className="ct-network-pill"><i/> PI NETWORK · TESTNET</span>}</header>
