@@ -45,7 +45,9 @@ async function requestJson(url: string, init?: RequestInit) {
 function simulationApiBase() {
   if (typeof window === "undefined") return "/api/pi";
   const host = window.location.hostname.toLowerCase();
-  return host === "pi.verifybeforeyoutrust.com" ? "/api/pi" : "/api/cybakong";
+  const configuredPiHost = process.env.NEXT_PUBLIC_PI_APP_HOST?.trim().toLowerCase();
+  const isPiHost = host === "pi.verifybeforeyoutrust.com" || host === "verify-before-you-trust-pi.vercel.app" || Boolean(configuredPiHost && host === configuredPiHost);
+  return isPiHost ? "/api/pi" : "/api/cybakong";
 }
 
 export default function ScenarioDraftPreview({ draft, categoryLabel, nextScenarioTitle, onNextScenario, onReturnToLab }: Props) {
