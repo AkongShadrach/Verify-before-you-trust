@@ -99,6 +99,20 @@ export default function RootAdminLearningManagementPage() {
       .ct-learning-state{display:flex;flex-direction:column;align-items:center;gap:10px;padding:30px;color:#a9c7cd;font-size:11px}.ct-learning-state.error{color:#ffc4cd}.ct-learning-state p{color:#b8a2a7}.spin{animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
 
 
+      /* Keep admin metrics readable against the dark dashboard surfaces. */
+      .ct-learning-metric small{color:#c0d7dc!important;font-size:10px;font-weight:900;letter-spacing:.055em;line-height:1.5;opacity:1!important}
+      .ct-learning-metric strong{color:#8ce9df!important;font-size:27px;font-weight:850;line-height:1.2;opacity:1!important}
+      .ct-learning-metric p{color:#b2cbd1!important;font-size:11px;line-height:1.55;opacity:1!important}
+      .ct-learning-progress>div:first-child{color:#d0e2e5!important;font-size:11px;line-height:1.5;opacity:1!important}
+      .ct-learning-progress strong{color:#8ce9df!important;font-weight:900}
+      .ct-learning-note{color:#a9c4cb!important;font-size:10px;line-height:1.75;opacity:1!important}
+      .ct-learning-boundary{color:#c0d6da!important;font-size:12px;line-height:1.65;opacity:1!important}
+      .ct-learning-boundary strong{color:#effaf8!important;font-weight:900}
+      .ct-learning-section-title p{color:#b2cbd1!important;opacity:1!important}
+      .ct-learning-state{color:#d1e4e6!important;opacity:1!important}
+      .ct-learning-state p{color:#c0d6da!important}
+      .ct-learning-hero p{color:#c0d6da!important}
+      .ct-learning-hero-bottom span{color:#c0d6da!important}
       /* The shared sidebar is off-canvas on mobile; remove desktop content offset. */
       @media(max-width:900px){
         .ct-learning-main{width:100%;max-width:100%;min-width:0;margin-left:0!important;padding:78px 16px 44px!important;overflow-x:clip}
