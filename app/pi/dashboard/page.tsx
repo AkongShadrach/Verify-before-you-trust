@@ -80,7 +80,7 @@ export default function CyberTrustDashboardPage() {
             simulations_completed: progressData.progress.simulations_completed ?? 0,
             adventure_episodes_completed: progressData.progress.adventure_episodes_completed ?? 0,
           });
-          setAchievements((progressData.achievements ?? []).map((item: any) => ({
+          setAchievements((progressData.achievements ?? []).map((item: { earned_at: string; achievement: { achievement_key: string; title: string; description: string; category?: string | null; icon_key?: string | null; xp_reward?: number | null } | null }) => ({
             earned_at: item.earned_at,
             achievement: item.achievement ? {
               id: item.achievement.achievement_key,
