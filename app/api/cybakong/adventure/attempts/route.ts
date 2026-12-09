@@ -138,6 +138,9 @@ export async function POST(request: NextRequest) {
         const safe = { ...(item as Record<string, unknown>) };
         delete safe.correct_choice_index;
         delete safe.branching_content;
+        // Keep answer explanations and warning signs server-side until the player submits.
+        delete safe.explanation;
+        delete safe.warning_signs;
         return safe;
       }),
     }, { status: 201, headers: { "Cache-Control": "private, no-store" } });
