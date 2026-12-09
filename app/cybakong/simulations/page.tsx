@@ -1,5 +1,5 @@
-import { redirect } from "next/navigation";
+import CyberTrustSimulationCentrePage from "@/components/pi/simulations/CyberTrustSimulationCentre";
 
 export default function PublicSimulationsPage() {
-  redirect("/pi/dashboard/simulations");
+  return <CyberTrustSimulationCentrePage />;
 }
