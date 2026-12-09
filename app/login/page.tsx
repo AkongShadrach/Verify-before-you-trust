@@ -52,10 +52,18 @@ function LoginForm() {
   const [email, setEmail] = useState("");
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
-  const isPublicCybaKong = typeof window !== "undefined" && (
-    window.location.hostname.endsWith(".vercel.app") ||
-    window.location.hostname === process.env.NEXT_PUBLIC_CYBAKONG_PUBLIC_HOST?.trim().toLowerCase()
-  );
+  const isPublicCybaKong = typeof window !== "undefined" && (() => {
+    const hostname = window.location.hostname.toLowerCase();
+    const configuredPublicHost = process.env.NEXT_PUBLIC_CYBAKONG_PUBLIC_HOST?.trim().toLowerCase();
+    const configuredPiHost = process.env.NEXT_PUBLIC_PI_APP_HOST?.trim().toLowerCase();
+    const isPiHost = hostname === "pi.verifybeforeyoutrust.com" ||
+      hostname === "verify-before-you-trust-pi.vercel.app" ||
+      Boolean(configuredPiHost && hostname === configuredPiHost);
+    return !isPiHost && (
+      hostname.endsWith(".vercel.app") ||
+      Boolean(configuredPublicHost && hostname === configuredPublicHost)
+    );
+  })();
   const [confirmPassword, setConfirmPassword] = useState("");
 
   const [showPassword, setShowPassword] = useState(false);
@@ -74,8 +82,16 @@ function LoginForm() {
       return next;
     }
 
-    const isPublicHost = window.location.hostname.endsWith(".vercel.app") ||
-      window.location.hostname === process.env.NEXT_PUBLIC_CYBAKONG_PUBLIC_HOST?.trim().toLowerCase();
+    const hostname = window.location.hostname.toLowerCase();
+    const configuredPublicHost = process.env.NEXT_PUBLIC_CYBAKONG_PUBLIC_HOST?.trim().toLowerCase();
+    const configuredPiHost = process.env.NEXT_PUBLIC_PI_APP_HOST?.trim().toLowerCase();
+    const isPiHost = hostname === "pi.verifybeforeyoutrust.com" ||
+      hostname === "verify-before-you-trust-pi.vercel.app" ||
+      Boolean(configuredPiHost && hostname === configuredPiHost);
+    const isPublicHost = !isPiHost && (
+      hostname.endsWith(".vercel.app") ||
+      Boolean(configuredPublicHost && hostname === configuredPublicHost)
+    );
     return isPublicHost ? "/cybakong/dashboard" : "/security-hub";
   }
 
