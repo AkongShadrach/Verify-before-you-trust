@@ -42,6 +42,12 @@ async function requestJson(url: string, init?: RequestInit) {
   return body;
 }
 
+function simulationApiBase() {
+  if (typeof window === "undefined") return "/api/pi";
+  const host = window.location.hostname.toLowerCase();
+  return host === "pi.verifybeforeyoutrust.com" ? "/api/pi" : "/api/cybakong";
+}
+
 export default function ScenarioDraftPreview({ draft, categoryLabel, nextScenarioTitle, onNextScenario, onReturnToLab }: Props) {
   const previewStages = useMemo(() => toScenarioPreviewStages(draft.stages), [draft.stages]);
   const entry = previewStages.find((stage) => draft.stages.find((source) => source.id === stage.id)?.isEntry);
@@ -111,7 +117,7 @@ export default function ScenarioDraftPreview({ draft, categoryLabel, nextScenari
     setLoading(true);
     setError(null);
     const createFreshAttempt = async () => {
-      const started = await requestJson("/api/pi/simulations/attempts", {
+      const started = await requestJson(simulationApiBase() + "/simulations/attempts", {
         method: "POST",
         body: JSON.stringify({
           scenarioId: draft.id ?? draft.slug,
@@ -141,7 +147,7 @@ export default function ScenarioDraftPreview({ draft, categoryLabel, nextScenari
       let history: { attempts?: (Attempt & { scenario_id: string })[] } | null = null;
       try {
         history = await requestJson(
-          "/api/pi/simulations/attempts?limit=100&scenarioId=" + encodeURIComponent(draft.id ?? draft.slug),
+          simulationApiBase() + "/simulations/attempts?limit=100&scenarioId=" + encodeURIComponent(draft.id ?? draft.slug),
         );
       } catch {
         // The start RPC is now idempotent: if history lookup is unavailable,
@@ -154,7 +160,7 @@ export default function ScenarioDraftPreview({ draft, categoryLabel, nextScenari
         (item.status === "in_progress" || item.status === "completed"));
       if (matching) {
         try {
-          const saved = await requestJson("/api/pi/simulations/attempts/" + matching.id);
+          const saved = await requestJson(simulationApiBase() + "/simulations/attempts/" + matching.id);
           if (saved.attempt?.id && ["in_progress", "completed"].includes(saved.attempt.status)) {
             await restore(saved.attempt, saved.events ?? []);
             return;
@@ -201,7 +207,7 @@ export default function ScenarioDraftPreview({ draft, categoryLabel, nextScenari
     if (!id) return Promise.reject(new Error("Your simulation attempt is not ready yet."));
     // Keep event order deterministic without making the learner wait for the network
     // before the interface responds.
-    const write = () => requestJson("/api/pi/simulations/events", {
+    const write = () => requestJson(simulationApiBase() + "/simulations/events", {
       method: "POST",
       body: JSON.stringify({
         attemptId: id,
@@ -295,7 +301,7 @@ export default function ScenarioDraftPreview({ draft, categoryLabel, nextScenari
       // Wait until every decision/evidence write already triggered by the
       // learner has settled before the server validates and completes the path.
       await eventQueueRef.current;
-      const result = await requestJson("/api/pi/simulations/complete", { method: "POST", body: JSON.stringify({ attemptId: id }) });
+      const result = await requestJson(simulationApiBase() + "/simulations/complete", { method: "POST", body: JSON.stringify({ attemptId: id }) });
 
       // Keep the result-processing animation visible for at least 3 seconds.
       // If the server takes longer, show the result as soon as it responds.
