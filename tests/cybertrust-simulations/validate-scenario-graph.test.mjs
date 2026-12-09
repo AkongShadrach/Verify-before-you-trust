@@ -75,14 +75,14 @@ test("rejects unreachable stages", () => {
 test("enforces a decision-depth limit only when explicitly configured", () => {
   const graph = {
     stages: [
-      { id: "a", type: "decision", isEntry: true },
-      { id: "b", type: "decision" },
-      { id: "c", type: "outcome" },
-      { id: "d", type: "outcome" },
+      { id: "a", type: "decision", isEntry: true, stageKey: "start", prompt: "Choose an action" },
+      { id: "b", type: "decision", stageKey: "continue", prompt: "Choose the next action" },
+      { id: "c", type: "outcome", stageKey: "safe", prompt: "Safe outcome" },
+      { id: "d", type: "outcome", stageKey: "alternate", prompt: "Alternative outcome" },
     ],
     options: [
-      { id: "a-b", stageId: "a", nextStageId: "b" },
       { id: "a-d", stageId: "a", nextStageId: "d" },
+      { id: "a-b", stageId: "a", nextStageId: "b" },
       { id: "b-c", stageId: "b", nextStageId: "c" },
       { id: "b-d", stageId: "b", nextStageId: "d" },
     ],
