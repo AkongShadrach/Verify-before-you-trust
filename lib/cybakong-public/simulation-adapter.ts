@@ -37,7 +37,11 @@ export async function forwardPublicSimulationRequest(
   const signature = createHmac("sha256", secret).update(encoded).digest("base64url");
 
   const headers = new Headers(request.headers);
-  const existingCookie = headers.get("cookie") || "";
+  const existingCookie = (headers.get("cookie") || "")
+    .split(";")
+    .map((part) => part.trim())
+    .filter((part) => part && !part.startsWith("cybertrust_pi_session="))
+    .join("; ");
   headers.set("cookie", [existingCookie, "cybertrust_pi_session=" + encoded + "." + signature].filter(Boolean).join("; "));
   const method = request.method.toUpperCase();
   const body = method === "GET" || method === "HEAD" ? undefined : await request.text();
