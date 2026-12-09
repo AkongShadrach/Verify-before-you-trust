@@ -105,7 +105,9 @@ export default function ScenarioDraftPreview({ draft, categoryLabel, nextScenari
       // Risk is reconstructed only from the learner's validated decision path.
       // Evidence and legacy marker events must not overwrite that score.
     }
-    setCurrentStageId(savedAttempt.status === "completed" ? (savedAttempt.current_stage_id ?? stageId) : stageId);
+    // The event path resolves the actual terminal stage; current_stage_id stores
+    // the source stage of the last decision for audit purposes.
+    setCurrentStageId(stageId);
     setRiskScore(score);
     setEvidenceAnswers(answers);
     setEvidenceSteps(steps);
