@@ -26,6 +26,16 @@ type AssessmentAttempt = {
   completed_at: string;
   organisation_name?: string;
 };
+type PublicClinicAttempt = {
+  id: string;
+  assessment_type: "personal" | "business";
+  domain_id: string;
+  organisation_name?: string | null;
+  question_count: number;
+  overall_score: number;
+  domain_scores: DomainScore[];
+  completed_at: string;
+};
 type LessonRow = {
   lesson_id: string;
   module_slug: string;
@@ -162,28 +172,62 @@ export default function SecurityProgressPage() {
   const [data, setData] = useState<ActivityData>(emptyData);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [isPublicHost, setIsPublicHost] = useState(false);
 
   const load = useCallback(async () => {
     setLoading(true); setError("");
     try {
-      const [personal, business, piLearning, publicLearning, simulations, adventure, auth, publicProgress] = await Promise.all([
-        readJson("/api/pi/security/personal-assessment"),
-        readJson("/api/pi/security/business-assessment"),
-        readJson("/api/pi/learning/lesson-progress").catch(() => null),
+      const hostname = window.location.hostname.toLowerCase();
+      const configuredPublicHost = process.env.NEXT_PUBLIC_CYBAKONG_PUBLIC_HOST?.trim().toLowerCase();
+      const configuredPiHost = process.env.NEXT_PUBLIC_PI_APP_HOST?.trim().toLowerCase();
+      const isPiHost = hostname === "pi.verifybeforeyoutrust.com" ||
+        hostname === "verify-before-you-trust-pi.vercel.app" ||
+        Boolean(configuredPiHost && hostname === configuredPiHost);
+      const publicHost = !isPiHost && (
+        hostname.endsWith(".vercel.app") ||
+        Boolean(configuredPublicHost && hostname === configuredPublicHost)
+      );
+      setIsPublicHost(publicHost);
+
+      const [personal, business, piLearning, publicLearning, simulations, adventure, auth, publicProgress, publicClinic] = await Promise.all([
+        publicHost ? Promise.resolve(null) : readJson("/api/pi/security/personal-assessment"),
+        publicHost ? Promise.resolve(null) : readJson("/api/pi/security/business-assessment"),
+        publicHost ? Promise.resolve(null) : readJson("/api/pi/learning/lesson-progress").catch(() => null),
         readJson("/api/cybakong/academy/lesson-progress").catch(() => null),
-        readJson("/api/pi/simulations/attempts?limit=500"),
+        readJson(publicHost ? "/api/cybakong/simulations/attempts?limit=500" : "/api/pi/simulations/attempts?limit=500"),
         readJson("/api/pi/adventure/campaigns"),
-        readJson("/api/pi/auth"),
+        readJson(publicHost ? "/api/cybakong/session" : "/api/pi/auth"),
         readJson("/api/cybakong/progress"),
+        publicHost ? readJson("/api/cybakong/security-clinic") : Promise.resolve(null),
       ]);
-      if (!auth.authenticated || !auth.user) throw new Error("Your CybaKong session has expired. Sign in with Pi again.");
-      const learning = publicLearning?.lessons ? publicLearning : piLearning;
+      if (!auth.authenticated || !auth.user) {
+        throw new Error(publicHost ? "Your CybaKong session has expired. Sign in again." : "Your Pi session has expired. Sign in again.");
+      }
+      const learning = publicHost ? publicLearning : (piLearning ?? publicLearning);
       const lessonRows = Array.isArray(learning?.lessons) ? learning.lessons as LessonRow[] : [];
       const simulationRows = Array.isArray(simulations.attempts) ? simulations.attempts as SimulationAttempt[] : [];
       const totals = adventure.totals ?? {};
+      const clinicHistory = Array.isArray(publicClinic?.history) ? publicClinic.history as PublicClinicAttempt[] : [];
+      const mapClinicAttempt = (item: PublicClinicAttempt): AssessmentAttempt => ({
+        id: item.id,
+        assessment_scope: "domain",
+        domain_id: item.domain_id,
+        question_count: Number(item.question_count ?? 0),
+        overall_score: Number(item.overall_score ?? 0),
+        domain_scores: Array.isArray(item.domain_scores) ? item.domain_scores : [],
+        completed_at: item.completed_at,
+        organisation_name: item.organisation_name ?? undefined,
+      });
+      const personalAttempts = publicHost
+        ? clinicHistory.filter((item) => item.assessment_type === "personal").map(mapClinicAttempt)
+        : (Array.isArray(personal?.attempts) ? personal.attempts : []);
+      const businessAttempts = publicHost
+        ? clinicHistory.filter((item) => item.assessment_type === "business").map(mapClinicAttempt)
+        : (Array.isArray(business?.attempts) ? business.attempts : []);
+
       setData({
-        personal: Array.isArray(personal.attempts) ? personal.attempts : [],
-        business: Array.isArray(business.attempts) ? business.attempts : [],
+        personal: personalAttempts,
+        business: businessAttempts,
         lessons: lessonRows,
         simulations: simulationRows,
         adventure: {
@@ -191,7 +235,9 @@ export default function SecurityProgressPage() {
           completedEpisodes: Number(totals.completedEpisodes ?? 0),
         },
         profile: publicProgress.progress ?? auth.progress ?? emptyData.profile,
-        achievements: Array.isArray(auth.achievements) ? auth.achievements.length : 0,
+        achievements: publicHost
+          ? (Array.isArray(publicProgress.achievements) ? publicProgress.achievements.length : 0)
+          : (Array.isArray(auth.achievements) ? auth.achievements.length : 0),
         modulesCompleted: Number(learning?.summary?.modulesCompleted ?? learning?.moduleProgress?.length ?? 0),
         totalLessons: Number(learning?.summary?.totalLessons ?? 0),
         totalModules: Number(learning?.summary?.totalModules ?? 0),
@@ -261,13 +307,13 @@ export default function SecurityProgressPage() {
             <SectionHeading eyebrow="01 · PERSONAL SECURITY CLINIC" title="Personal security performance"
               description="Your latest recorded personal security controls, domain strengths and areas that need improvement."/>
             <AssessmentSection title="Personal Security Clinic" subtitle="INDIVIDUAL SECURITY HEALTH" icon="personal"
-              attempts={data.personal} href="/pi/dashboard/security/personal"
+              attempts={data.personal} href={isPublicHost ? "/cybakong/security-clinic" : "/pi/dashboard/security/personal"}
               emptyText="No completed personal security assessment is recorded yet. Complete an assessment to establish your baseline."/>
 
             <SectionHeading eyebrow="02 · BUSINESS SECURITY CLINIC" title="Business security performance"
               description="Assess organisational security maturity and identify the controls that require attention."/>
             <AssessmentSection title="Business Security Clinic" subtitle="ORGANISATIONAL SECURITY HEALTH" icon="business"
-              attempts={data.business} href="/pi/dashboard/security/business/assessment"
+              attempts={data.business} href={isPublicHost ? "/cybakong/security-clinic" : "/pi/dashboard/security/business/assessment"}
               emptyText="No completed business security assessment is recorded yet."/>
 
             <SectionHeading eyebrow="03 · LEARNING ACADEMY" title="Knowledge and learning performance"
@@ -315,7 +361,7 @@ export default function SecurityProgressPage() {
                   </div>
                 </div>
               </div>
-              <Link href="/pi/dashboard/academy" className="ct-section-link">Continue in Learning Academy <ArrowRight size={15}/></Link>
+              <Link href={isPublicHost ? "/cybakong/academy" : "/pi/dashboard/academy"} className="ct-section-link">Continue in Learning Academy <ArrowRight size={15}/></Link>
             </section>
 
             <SectionHeading eyebrow="04 · SIMULATION LAB" title="Practical simulation performance"
