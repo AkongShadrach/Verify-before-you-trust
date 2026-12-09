@@ -54,6 +54,11 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
       const safe = { ...challenge, options: Array.isArray(challenge.options) ? challenge.options : [] } as Record<string, unknown>;
       delete safe.correct_choice_index;
       delete safe.branching_content;
+      // Completed episodes may show their debrief; active episodes must not reveal it early.
+      if (!completedAttempt) {
+        delete safe.explanation;
+        delete safe.warning_signs;
+      }
       return safe;
     });
     return NextResponse.json({
