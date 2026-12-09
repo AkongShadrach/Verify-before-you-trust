@@ -370,7 +370,7 @@ export default function ScenarioDraftPreview({ draft, categoryLabel, nextScenari
     completionStartedRef.current = false;
     setCompletionFailed(false);
     try {
-      const started = await requestJson("/api/pi/simulations/attempts", {
+      const started = await requestJson(simulationApiBase() + "/simulations/attempts", {
         method: "POST",
         body: JSON.stringify({
           scenarioId: draft.id ?? draft.slug,
