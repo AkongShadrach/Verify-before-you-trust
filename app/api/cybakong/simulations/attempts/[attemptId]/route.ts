@@ -1,11 +1,5 @@
-import { GET as piGet } from "@/app/api/pi/simulations/attempts/[attemptId]/route";
-import { forwardPublicSimulationRequest } from "@/lib/cybakong-public/simulation-adapter";
-import { NextRequest } from "next/server";
-
-export const runtime = "nodejs";
-export async function GET(
-  request: NextRequest,
-  context: { params: Promise<{ attemptId: string }> },
-) {
-  return forwardPublicSimulationRequest(request, piGet, context);
-}
+import {NextRequest,NextResponse} from "next/server";
+import {publicSimulationAdmin,publicSimulationUser,simulationFail,validSimulationUuid} from "@/lib/cybakong-public/simulation-api";
+export const runtime="nodejs";type Context={params:Promise<{attemptId:string}>};
+export async function GET(request:NextRequest,context:Context){const userId=publicSimulationUser(request);if(!userId)return simulationFail("Your CybaKong session has expired. Please sign in again.",401);const {attemptId}=await context.params;if(!validSimulationUuid(attemptId))return simulationFail("Simulation attempt was not found.",404);
+try{const db=publicSimulationAdmin();const {data:attempt,error}=await db.from("cybakong_public_simulation_lab_attempts").select("id,scenario_id,scenario_slug,scenario_title,scenario_category,attempt_number,status,risk_score,current_stage_id,xp_awarded,started_at,last_activity_at,completed_at").eq("id",attemptId).eq("user_id",userId).maybeSingle();if(error)throw error;if(!attempt)return simulationFail("Simulation attempt was not found.",404);const {data:events,error:ee}=await db.from("cybakong_public_simulation_lab_events").select("id,event_key,event_type,stage_id,option_id,risk_score,payload,sequence_number,created_at").eq("attempt_id",attemptId).eq("user_id",userId).order("sequence_number",{ascending:true});if(ee)throw ee;return NextResponse.json({attempt,events:events??[]},{headers:{"Cache-Control":"no-store"}});}catch(e){console.error("[CybaKong] Restore failed:",e);return simulationFail("We could not restore this simulation. Please try again.",503);}}
