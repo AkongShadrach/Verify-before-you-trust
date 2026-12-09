@@ -123,6 +123,9 @@ export default function CyberTrustNavigation() {
     // Public CybaKong has its own Security Clinic and storage. Do not route
     // public learners through the Pi-only personal/business assessment pages.
     if (href === "/pi/dashboard/security") return "/cybakong/security-clinic";
+    if (href === "/pi/dashboard/simulations") return "/cybakong/simulations";
+    // Progress is intentionally a shared page with host-aware data sources.
+    if (href === "/pi/dashboard/security/progress") return href;
     return href.replace(/^\/pi\/dashboard(?=\/|$)/, "/cybakong/dashboard");
   };
 
