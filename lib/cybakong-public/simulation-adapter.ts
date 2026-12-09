@@ -2,7 +2,7 @@ import { createHmac } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { CYBAKONG_PUBLIC_SESSION_COOKIE, readCybaKongPublicSession } from "@/lib/cybakong-public/session";
 
-export type SimulationHandler = (request: NextRequest, context?: unknown) => Promise<Response>;
+export type SimulationHandler = (request: NextRequest, context?: any) => Promise<Response>;
 
 export async function forwardPublicSimulationRequest(
   request: NextRequest,
