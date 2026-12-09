@@ -263,7 +263,7 @@ begin
        and a.status = 'completed' and a.id <> v_attempt.id
   ) into v_first_completion;
 
-  if v_first_completion then
+  if v_first_completion and p_xp_reward > 0 then
     insert into public.cybakong_public_xp_events(user_id, source_type, source_id, xp_delta, metadata)
     values (p_user_id, 'simulation', v_attempt.scenario_id, p_xp_reward,
       jsonb_build_object('attemptId', p_attempt_id, 'riskScore', coalesce(p_final_risk_score, v_attempt.risk_score)))
