@@ -80,9 +80,10 @@ export async function POST(request: NextRequest, { params }: Ctx) {
         if (decisionError) throw decisionError;
         const decisionPayload = decision?.payload && typeof decision.payload === "object" ? decision.payload as Record<string, unknown> : {};
         branchPath = decisionPayload.is_correct === true ? "controlled" : decisionPayload.is_correct === false ? "exposed" : null;
-        const branch = challenge.branching_content && typeof challenge.branching_content === "object" ? (challenge.branching_content as Record<string, unknown>)[branchPath || ""] as Record<string, unknown> | undefined : undefined;
+        if (!branchPath) return simulationFail("Make a decision before opening follow-up evidence.", 409);
+        const branch = challenge.branching_content && typeof challenge.branching_content === "object" ? (challenge.branching_content as Record<string, unknown>)[branchPath] as Record<string, unknown> | undefined : undefined;
         const allowed = Array.isArray(branch?.followUpEvidence) ? (branch!.followUpEvidence as Record<string, unknown>[]).some((item) => item.key === stepKey) : getAdventureEvidence(slug, branchPath, stepKey);
-        if (!branchPath || !allowed) return simulationFail("That evidence is not available on this decision path.", 409);
+        if (!allowed) return simulationFail("That evidence is not available on this decision path.", 409);
       }
       const branch = branchPath && challenge.branching_content && typeof challenge.branching_content === "object" ? (challenge.branching_content as Record<string, unknown>)[branchPath] as Record<string, unknown> | undefined : undefined;
       const evidence = stepKey === "scene-reviewed" ? { title, detail: scene } : isPre ? pre.find((item) => item.key === stepKey) : Array.isArray(branch?.followUpEvidence) ? (branch!.followUpEvidence as Record<string, unknown>[]).find((item) => item.key === stepKey) : null;
