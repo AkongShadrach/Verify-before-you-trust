@@ -32,7 +32,7 @@ export default function CyberTrustAcademyPage({ initialProgress }: { initialProg
         if (lessonResponse.ok && Array.isArray(lessonData.lessons)) {
           const rows = lessonData.lessons as IndividualLessonRecord[];
           setIndividualLessons(rows);
-          setModuleRecords([]);
+          setModuleRecords(Array.isArray(lessonData.moduleProgress) ? lessonData.moduleProgress as ModuleProgressRecord[] : []);
         }
       } catch {
         // Keep the learning snapshot in its loading state if the service is unavailable.
