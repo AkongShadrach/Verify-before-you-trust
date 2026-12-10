@@ -14,7 +14,7 @@ function isPublicCybaKongHost(request: NextRequest) {
     host === "verify-before-you-trust-pi.vercel.app" ||
     host === process.env.PI_APP_HOST?.trim().toLowerCase() ||
     host === process.env.NEXT_PUBLIC_PI_APP_HOST?.trim().toLowerCase();
-  return !isPiHost && (host.endsWith(".vercel.app") || Boolean(configured && host === configured));
+  return !isPiHost && ((host === "verifybeforeyoutrust.com" || host === "www.verifybeforeyoutrust.com" || host.endsWith(".vercel.app")) || Boolean(configured && host === configured));
 }
 
 function createCompatibleSession(uid: string, username: string) {
