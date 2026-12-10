@@ -22,7 +22,7 @@ export default function PiWorkspaceAuth({ children }: { children: ReactNode }) {
     hostname === "verify-before-you-trust-pi.vercel.app" ||
     Boolean(configuredPiHost && hostname === configuredPiHost);
   return !isPiHost && (
-    hostname.endsWith(".vercel.app") ||
+    (hostname === "verifybeforeyoutrust.com" || hostname === "www.verifybeforeyoutrust.com" || hostname.endsWith(".vercel.app")) ||
     Boolean(configuredPublicHost && hostname === configuredPublicHost)
   );
 })();
