@@ -44,7 +44,7 @@ export default function CyberTrustDashboardPage() {
       hostname === "verify-before-you-trust-pi.vercel.app" ||
       hostname === (process.env.NEXT_PUBLIC_PI_APP_HOST?.trim().toLowerCase() || "");
     const isPublicHost = !isPiHost && (
-      hostname.endsWith(".vercel.app") ||
+      (hostname === "verifybeforeyoutrust.com" || hostname === "www.verifybeforeyoutrust.com" || hostname.endsWith(".vercel.app")) ||
       Boolean(configuredPublicHost && hostname === configuredPublicHost)
     );
     if (isPublicHost) {
@@ -131,7 +131,7 @@ export default function CyberTrustDashboardPage() {
           hostname === "verify-before-you-trust-pi.vercel.app" ||
           hostname === (process.env.NEXT_PUBLIC_PI_APP_HOST?.trim().toLowerCase() || "");
         const isPublicHost = !isPiHost && (
-          hostname.endsWith(".vercel.app") ||
+          (hostname === "verifybeforeyoutrust.com" || hostname === "www.verifybeforeyoutrust.com" || hostname.endsWith(".vercel.app")) ||
           Boolean(configuredPublicHost && hostname === configuredPublicHost)
         );
         let dashboardUser: PiUser = data.user;
@@ -188,7 +188,7 @@ export default function CyberTrustDashboardPage() {
       const isPiHost = currentHost === "pi.verifybeforeyoutrust.com" ||
         currentHost === "verify-before-you-trust-pi.vercel.app" ||
         Boolean(configuredPiHost && currentHost === configuredPiHost);
-      const isPublicHost = !isPiHost && (currentHost.endsWith(".vercel.app") ||
+      const isPublicHost = !isPiHost && ((currentHost === "verifybeforeyoutrust.com" || currentHost === "www.verifybeforeyoutrust.com" || currentHost.endsWith(".vercel.app")) ||
         currentHost === process.env.NEXT_PUBLIC_CYBAKONG_PUBLIC_HOST?.trim().toLowerCase());
       if (isPublicHost) window.localStorage.setItem("cybakong_public_explicitly_signed_out", "1");
       else window.localStorage.setItem("cybertrust_pi_explicitly_signed_out", "1");
@@ -234,7 +234,7 @@ export default function CyberTrustDashboardPage() {
     currentHost === "verify-before-you-trust-pi.vercel.app" ||
     Boolean(configuredPiHost && currentHost === configuredPiHost);
   const isPublicHost = Boolean(currentHost && !isPiHost && (
-    currentHost.endsWith(".vercel.app") ||
+    (currentHost === "verifybeforeyoutrust.com" || currentHost === "www.verifybeforeyoutrust.com" || currentHost.endsWith(".vercel.app")) ||
     currentHost === process.env.NEXT_PUBLIC_CYBAKONG_PUBLIC_HOST?.trim().toLowerCase()
   ));
 
