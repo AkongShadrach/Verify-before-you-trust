@@ -17,7 +17,7 @@ export default async function manifest(): Promise<MetadataRoute.Manifest> {
 
   const isCybaKongHost =
     !isPiHost &&
-    (hostname.endsWith(".vercel.app") ||
+    (hostname === "verify-before-you-trust-cybakong.vercel.app" ||
       (Boolean(configuredPublicHost) && hostname === configuredPublicHost));
 
   if (isCybaKongHost || isPiHost) {
