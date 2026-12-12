@@ -13,10 +13,10 @@
 - [x] Add a host-aware Next.js Web App Manifest.
 - [x] Keep CybaKong metadata scoped to CybaKong/Pi hosts; the VBYT host receives its own VBYT manifest.
 - [x] Use standalone display mode and the existing CybaKong shield asset.
-- [ ] Confirm the deployed preview serves `/manifest.webmanifest` with the expected CybaKong values.
+- [ ] Confirm the deployed preview serves `/manifest.webmanifest` with the expected CybaKong values and both icons.
 - [x] Inspect the existing CybaKong shield asset; it is a square 192x192 WebP.
 - [x] Prepare a 512x512 PNG from the supplied 1024x1024 CybaKong artwork.
-- [ ] Add the prepared 512x512 PNG to `public/cybakong-icon-512.png` on this branch and reference it from the manifest. The binary upload is still pending.
+- [x] Add `public/cybakong-icon-512.png` to this branch and reference it from the CybaKong manifest.
 - [ ] Test installation on Android Chrome and check the installed app's launch and navigation behavior.
 - [ ] Run Lighthouse/PWA checks on the deployed preview.
 - [ ] Test login, password reset, lessons, simulations, assessments, Adventure, progress and payment return flows in standalone mode.
