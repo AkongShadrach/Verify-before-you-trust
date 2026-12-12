@@ -41,6 +41,12 @@ export default async function manifest(): Promise<MetadataRoute.Manifest> {
           type: "image/webp",
           purpose: "any",
         },
+        {
+          src: "/cybakong-icon-512.png",
+          sizes: "512x512",
+          type: "image/png",
+          purpose: "any",
+        },
       ],
     };
   }
