@@ -14,7 +14,8 @@
 - [x] Keep CybaKong metadata scoped to CybaKong/Pi hosts; the VBYT host receives its own VBYT manifest.
 - [x] Use standalone display mode and the existing CybaKong shield asset.
 - [ ] Confirm the deployed preview serves `/manifest.webmanifest` with the expected CybaKong values.
-- [ ] Verify the shield artwork is suitable for launcher and Play Store icon exports at required sizes.
+- [x] Inspect the existing CybaKong shield asset; it is a square 192x192 WebP.
+- [ ] Produce an approved 512x512 launcher icon (the existing 192px asset alone does not satisfy Chromium's two-size installability requirement).
 - [ ] Test installation on Android Chrome and check the installed app's launch and navigation behavior.
 - [ ] Run Lighthouse/PWA checks on the deployed preview.
 - [ ] Test login, password reset, lessons, simulations, assessments, Adventure, progress and payment return flows in standalone mode.
