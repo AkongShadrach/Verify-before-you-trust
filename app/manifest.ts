@@ -37,7 +37,7 @@ export default async function manifest(): Promise<MetadataRoute.Manifest> {
       icons: [
         {
           src: "/cybertrust-shield-v2.webp",
-          sizes: "any",
+          sizes: "192x192 512x512",
           type: "image/webp",
           purpose: "any",
         },
