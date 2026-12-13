@@ -44,16 +44,22 @@ export async function proxy(request: NextRequest) {
     return response;
   }
   const configuredPublicHost = process.env.CYBAKONG_PUBLIC_HOST?.trim().toLowerCase();
+  // Match only the configured public hostname, the canonical CybaKong
+  // project hostname, or this exact Vercel deployment hostname. Do not treat
+  // every *.vercel.app preview as CybaKong: the same repository also serves
+  // the general VBYT site and the Pi application.
+  const vercelDeploymentHost = process.env.VERCEL_URL?.trim().toLowerCase();
   const isCybaKongPublicHost =
     !isPiHost &&
-    (requestHost.endsWith(".vercel.app") ||
-      (Boolean(configuredPublicHost) && requestHost === configuredPublicHost));
+    (requestHost === "verify-before-you-trust-cybakong.vercel.app" ||
+      (Boolean(configuredPublicHost) && requestHost === configuredPublicHost) ||
+      (Boolean(vercelDeploymentHost) && requestHost === vercelDeploymentHost));
 
   if (isCybaKongPublicHost && pathname === "/") {
-    // Reuse the existing CybaKong landing page on the public deployment host.
+    // Serve the dedicated public CybaKong landing page on this deployment.
     // The main verifybeforeyoutrust.com homepage remains untouched.
     const destination = request.nextUrl.clone();
-    destination.pathname = "/pi";
+    destination.pathname = "/cybakong";
     return NextResponse.rewrite(destination);
   }
 
