@@ -15,10 +15,12 @@ export default async function manifest(): Promise<MetadataRoute.Manifest> {
     ?.trim()
     .toLowerCase();
 
+  const vercelDeploymentHost = process.env.VERCEL_URL?.trim().toLowerCase();
   const isCybaKongHost =
     !isPiHost &&
     (hostname === "verify-before-you-trust-cybakong.vercel.app" ||
-      (Boolean(configuredPublicHost) && hostname === configuredPublicHost));
+      (Boolean(configuredPublicHost) && hostname === configuredPublicHost) ||
+      (Boolean(vercelDeploymentHost) && hostname === vercelDeploymentHost));
 
   if (isCybaKongHost || isPiHost) {
     return {
