@@ -1,19 +1,213 @@
-body.cybakong-public-host:has(.auth-form){--auth-ink:#f5f8fc;--auth-muted:#a9bbcb;--auth-border:rgba(167,190,209,.2);--auth-gold:#f2bd45;background:#071827;color:var(--auth-ink)}
-body.cybakong-public-host main:has(.auth-form){min-height:100svh;background:radial-gradient(ellipse at 15% 8%,rgba(25,91,128,.34),transparent 42%),radial-gradient(ellipse at 90% 88%,rgba(185,133,35,.12),transparent 35%),#071827;display:flex;align-items:center;justify-content:center;padding:clamp(22px,5vw,56px) 16px}
-body.cybakong-public-host main:has(.auth-form) .section.narrow{width:100%;max-width:510px;padding:0;margin:0 auto}
-body.cybakong-public-host .auth-form{width:100%;padding:clamp(25px,5vw,42px);border:1px solid var(--auth-border);border-radius:24px;background:linear-gradient(155deg,rgba(17,48,72,.98),rgba(9,29,46,.98));color:var(--auth-ink);box-shadow:0 28px 90px rgba(0,0,0,.34)}
-body.cybakong-public-host .auth-form:before{content:"";display:block;width:66px;height:66px;margin:0 0 22px;background:url("/cybakong-icon.png") center/contain no-repeat;filter:drop-shadow(0 7px 18px rgba(0,0,0,.25))}
-body.cybakong-public-host .auth-form .eyebrow{color:var(--auth-gold);font-weight:900;letter-spacing:.19em}
-body.cybakong-public-host .auth-form h1{color:#fff;letter-spacing:-.045em}
-body.cybakong-public-host .auth-form>p,body.cybakong-public-host .auth-form label,body.cybakong-public-host .auth-form .auth-switch,body.cybakong-public-host .auth-form .auth-safety p,body.cybakong-public-host .auth-form small{color:var(--auth-muted)}
-body.cybakong-public-host .auth-form input{color:#f8fbff;background:rgba(3,17,29,.72);border:1px solid rgba(169,194,214,.28);border-radius:12px}
-body.cybakong-public-host .auth-form input::placeholder{color:#8196a8}
-body.cybakong-public-host .auth-form input:focus{border-color:var(--auth-gold);outline:2px solid rgba(242,189,69,.16)}
-body.cybakong-public-host .auth-form .button.primary,body.cybakong-public-host .auth-form button.auth-submit{border:0;border-radius:12px;background:linear-gradient(135deg,#f4ca65,#e7a92e);color:#142536;font-weight:900;box-shadow:0 8px 24px rgba(210,151,38,.16)}
-body.cybakong-public-host .auth-form .password-eye{color:#d6e3ed}
-body.cybakong-public-host .auth-form .password-guidance,body.cybakong-public-host .auth-form .password-requirements,body.cybakong-public-host .auth-form .password-strength,body.cybakong-public-host .auth-form .auth-safety,body.cybakong-public-host .auth-form .notice,body.cybakong-public-host .auth-form .reset-success,body.cybakong-public-host .auth-form .auth-success-note{color:var(--auth-ink);background:rgba(3,17,29,.48);border-color:var(--auth-border)}
-body.cybakong-public-host .auth-form .auth-safety{border-top:1px solid var(--auth-border)}
-body.cybakong-public-host .auth-form .auth-safety strong,body.cybakong-public-host .auth-form .auth-success-email{color:var(--auth-gold)}
-body.cybakong-public-host .auth-form .auth-success-message,body.cybakong-public-host .auth-form .auth-success-description{color:var(--auth-muted)}
-body.cybakong-public-host .auth-form .auth-success-icon{background:rgba(242,189,69,.15);color:var(--auth-gold)}
-@media(max-width:520px){body.cybakong-public-host main:has(.auth-form){align-items:flex-start;padding:22px 13px}body.cybakong-public-host .auth-form{border-radius:19px;padding:25px 21px}}
+/* CybaKong public-host authentication theme.
+   Match the authenticated workspace palette and remove the generic white/glass form treatment.
+   All layout and color overrides are scoped to pages that actually render .auth-form. */
+body.cybakong-public-host:has(.auth-form) {
+  --auth-bg: #071521;
+  --auth-panel: #102a3a;
+  --auth-panel-deep: #0b202e;
+  --auth-ink: #eaf2f8;
+  --auth-muted: #a9bdcb;
+  --auth-line: rgba(120,166,190,.22);
+  --auth-teal: #53c6bd;
+  --auth-teal-bright: #8fe0d7;
+  background: var(--auth-bg);
+  color: var(--auth-ink);
+}
+body.cybakong-public-host main:has(.auth-form) {
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(22px,5vw,56px) 16px;
+  background:
+    radial-gradient(ellipse at 85% 5%,rgba(83,198,189,.12),transparent 34rem),
+    radial-gradient(ellipse at 8% 90%,rgba(37,125,162,.12),transparent 32rem),
+    linear-gradient(180deg,#0b2030 0%,#071521 100%);
+}
+body.cybakong-public-host main:has(.auth-form) .section.narrow {
+  width: 100%;
+  max-width: 510px;
+  margin: 0 auto;
+  padding: 0;
+}
+/* .form in globals.css is intentionally white and blurred; fully replace it here. */
+body.cybakong-public-host .form.auth-form {
+  box-sizing: border-box;
+  width: 100%;
+  display: grid;
+  gap: 16px;
+  padding: clamp(25px,5vw,42px);
+  border: 1px solid rgba(83,198,189,.24);
+  border-radius: 22px;
+  background: linear-gradient(145deg,rgba(16,42,58,.99),rgba(11,32,46,.99));
+  color: var(--auth-ink);
+  box-shadow: 0 24px 70px rgba(0,0,0,.34);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+body.cybakong-public-host .auth-form::before {
+  content: "";
+  display: block;
+  width: 58px;
+  height: 58px;
+  margin: 0 0 2px;
+  background: url("/cybakong-icon.png") center/contain no-repeat;
+  filter: drop-shadow(0 5px 16px rgba(0,0,0,.28));
+}
+body.cybakong-public-host .auth-form .eyebrow {
+  color: var(--auth-teal-bright);
+  font-size: .68rem;
+  font-weight: 900;
+  letter-spacing: .17em;
+}
+body.cybakong-public-host .auth-form h1 {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(1.8rem,4vw,2.35rem);
+  line-height: 1.12;
+  letter-spacing: -.04em;
+}
+body.cybakong-public-host .auth-form > p,
+body.cybakong-public-host .auth-form .auth-success-description,
+body.cybakong-public-host .auth-form .auth-success-message {
+  color: #b4c7d1;
+  line-height: 1.7;
+}
+body.cybakong-public-host .auth-form label {
+  display: grid;
+  gap: 8px;
+  color: #d9e7ed;
+  font-size: .82rem;
+  font-weight: 750;
+}
+body.cybakong-public-host .auth-form input,
+body.cybakong-public-host .auth-form textarea,
+body.cybakong-public-host .auth-form select {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 49px;
+  padding: 12px 14px;
+  border: 1px solid rgba(130,166,190,.28);
+  border-radius: 11px;
+  outline: none;
+  background: #081b29;
+  color: #f3f8fa;
+  box-shadow: none;
+}
+body.cybakong-public-host .auth-form input::placeholder { color: #6f8998; }
+body.cybakong-public-host .auth-form input:focus,
+body.cybakong-public-host .auth-form textarea:focus,
+body.cybakong-public-host .auth-form select:focus {
+  border-color: var(--auth-teal);
+  outline: 0;
+  box-shadow: 0 0 0 3px rgba(83,198,189,.12);
+}
+body.cybakong-public-host .auth-form .password-input-wrap { position: relative; }
+body.cybakong-public-host .auth-form .password-input-wrap input { padding-right: 52px; }
+body.cybakong-public-host .auth-form .password-eye {
+  color: #a9dcd5;
+  background: transparent;
+}
+body.cybakong-public-host .auth-form button.button.primary,
+body.cybakong-public-host .auth-form button.auth-submit {
+  min-height: 49px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 18px;
+  border: 1px solid #53c6bd;
+  border-radius: 11px;
+  background: linear-gradient(100deg,#55c7bc,#72d4c8);
+  color: #06212b;
+  font-size: .88rem;
+  font-weight: 900;
+  box-shadow: 0 8px 22px rgba(83,198,189,.13);
+  text-decoration: none;
+  transition: transform .18s ease,filter .18s ease,box-shadow .18s ease;
+}
+body.cybakong-public-host .auth-form button.button.primary:hover,
+body.cybakong-public-host .auth-form button.auth-submit:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+  box-shadow: 0 11px 26px rgba(83,198,189,.2);
+}
+body.cybakong-public-host .auth-form button:disabled { opacity: .58; cursor: wait; }
+body.cybakong-public-host .auth-form .auth-forgot-row { display:flex; justify-content:flex-end; }
+body.cybakong-public-host .auth-form .auth-forgot-button {
+  min-height: auto;
+  padding: 5px 0;
+  border: 0;
+  background: transparent;
+  color: var(--auth-teal-bright);
+  box-shadow: none;
+  font-size: .78rem;
+}
+body.cybakong-public-host .auth-form .auth-switch {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap: 8px;
+  padding-top: 5px;
+  color: var(--auth-muted);
+  font-size: .82rem;
+}
+body.cybakong-public-host .auth-form .auth-switch .auth-switch-button,
+body.cybakong-public-host .auth-form .auth-notice-button {
+  min-height: 36px;
+  padding: 7px 12px;
+  border: 1px solid rgba(83,198,189,.38);
+  border-radius: 9px;
+  background: rgba(83,198,189,.09);
+  color: var(--auth-teal-bright);
+  box-shadow: none;
+  font-size: .78rem;
+}
+body.cybakong-public-host .auth-form .password-guidance,
+body.cybakong-public-host .auth-form .password-requirements,
+body.cybakong-public-host .auth-form .password-strength,
+body.cybakong-public-host .auth-form .auth-safety,
+body.cybakong-public-host .auth-form .notice,
+body.cybakong-public-host .auth-form .reset-success,
+body.cybakong-public-host .auth-form .auth-success-note {
+  border: 1px solid rgba(120,166,190,.19);
+  border-radius: 12px;
+  background: rgba(5,20,31,.58);
+  color: #dbe8ed;
+  box-shadow: none;
+}
+body.cybakong-public-host .auth-form .password-guidance { padding: 14px; }
+body.cybakong-public-host .auth-form .password-requirements { padding: 13px; }
+body.cybakong-public-host .auth-form .password-requirements li { color: #a9bdcb; }
+body.cybakong-public-host .auth-form .password-requirements li.valid,
+body.cybakong-public-host .auth-form .requirement-icon { color: var(--auth-teal-bright); }
+body.cybakong-public-host .auth-form .password-strength-track { background: #203a49; }
+body.cybakong-public-host .auth-form .password-strength-fill.strong,
+body.cybakong-public-host .auth-form .password-strength-fill.very-strong { background: #53c6bd; }
+body.cybakong-public-host .auth-form .auth-safety {
+  padding: 14px 15px;
+  border-color: rgba(83,198,189,.18);
+  background: rgba(17,55,62,.25);
+}
+body.cybakong-public-host .auth-form .auth-safety strong,
+body.cybakong-public-host .auth-form .auth-success-email { color: var(--auth-teal-bright); }
+body.cybakong-public-host .auth-form .auth-safety p,
+body.cybakong-public-host .auth-form small { color: #91a9b8; line-height: 1.6; }
+body.cybakong-public-host .auth-form .notice { padding: 13px 15px; border-color: rgba(229,103,112,.28); background: rgba(120,39,52,.15); }
+body.cybakong-public-host .auth-form .reset-success { padding: 14px; border-color: rgba(83,198,189,.25); }
+body.cybakong-public-host .auth-form .auth-success-icon {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(83,198,189,.35);
+  border-radius: 15px;
+  background: rgba(83,198,189,.12);
+  color: var(--auth-teal-bright);
+  font-size: 1.5rem;
+}
+@media(max-width:520px) {
+  body.cybakong-public-host main:has(.auth-form) { align-items:flex-start; padding:22px 13px; }
+  body.cybakong-public-host .form.auth-form { padding:24px 20px; border-radius:18px; }
+}
