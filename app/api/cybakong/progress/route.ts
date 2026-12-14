@@ -23,17 +23,18 @@ export async function GET() {
 
   try {
     const db = admin();
-    const [progressResult, legacyProgressResult, lessonsResult, simulationsResult, legacySimulationsResult, clinicResult, xpResult, earnedResult] = await Promise.all([
+    const [progressResult, legacyProgressResult, lessonsResult, simulationsResult, legacySimulationsResult, adventureAttemptsResult, clinicResult, xpResult, earnedResult] = await Promise.all([
       db.from("cybakong_public_progress").select("total_xp,current_level,lessons_started,lessons_completed,simulations_started,simulations_completed,assessments_completed,current_streak,longest_streak,last_activity_at,created_at,updated_at").eq("user_id", user.id).maybeSingle(),
       db.from("cybertrust_pi_progress").select("total_xp,current_level,current_streak,longest_streak,last_activity_at").eq("pi_uid", "public:" + user.id).maybeSingle(),
       db.from("cybakong_public_lesson_progress").select("lesson_id,module_slug,status,started_at,completed_at,updated_at").eq("user_id", user.id).order("updated_at", { ascending: false }),
       db.from("cybakong_public_simulation_attempts").select("id,scenario_id,scenario_category,status,score,xp_awarded,started_at,completed_at,created_at").eq("user_id", user.id).order("created_at", { ascending: false }).limit(100),
       db.from("cybertrust_pi_simulation_attempts").select("id,scenario_id,scenario_category,status,xp_awarded,started_at,completed_at").eq("pi_uid", "public:" + user.id).order("started_at", { ascending: false }).limit(100),
+      db.from("cybertrust_pi_simulation_attempts").select("scenario_id,metadata").eq("pi_uid", "public:" + user.id).eq("scenario_category", "cybertrust_adventure").eq("status", "completed"),
       db.from("cybakong_public_clinic_assessments").select("id,assessment_type,domain_title,overall_score,risk_level,completed_at").eq("user_id", user.id).order("completed_at", { ascending: false }).limit(30),
       db.from("cybakong_public_xp_events").select("id,source_type,source_id,xp_delta,metadata,created_at").eq("user_id", user.id).order("created_at", { ascending: false }).limit(12),
       db.from("cybakong_public_achievements").select("achievement_key,earned_at,achievement:cybakong_public_achievement_catalog(achievement_key,title,description,category,icon_key,xp_reward)").eq("user_id", user.id).order("earned_at", { ascending: false }),
     ]);
-    for (const result of [progressResult, legacyProgressResult, lessonsResult, simulationsResult, legacySimulationsResult, clinicResult, xpResult, earnedResult]) {
+    for (const result of [progressResult, legacyProgressResult, lessonsResult, simulationsResult, legacySimulationsResult, adventureAttemptsResult, clinicResult, xpResult, earnedResult]) {
       if (result.error) throw result.error;
     }
 
@@ -42,6 +43,17 @@ export async function GET() {
     const lessons = lessonsResult.data ?? [];
     const publicSimulations = simulationsResult.data ?? [];
     const legacySimulations = legacySimulationsResult.data ?? [];
+    const completedAdventureEpisodes = new Set(
+      (adventureAttemptsResult.data ?? [])
+        .filter((attempt) => {
+          const metadata = attempt.metadata && typeof attempt.metadata === "object"
+            ? attempt.metadata as Record<string, unknown>
+            : {};
+          return metadata.source === "cybertrust_adventure" &&
+            typeof metadata.mission_id === "string";
+        })
+        .map((attempt) => attempt.scenario_id)
+    );
     // Public Academy writes to the public learner ledger; Simulation Lab still
     // uses the compatible Pi-UID ledger for public accounts. Merge by scenario
     // ID so retries and duplicate storage never inflate learner totals.
@@ -83,7 +95,7 @@ export async function GET() {
         simulations_started: simulations.length,
         simulations_completed: completedScenarioIds.size,
         simulations_total: 0,
-        adventure_episodes_completed: 0,
+        adventure_episodes_completed: completedAdventureEpisodes.size,
         flags_found: 0,
         current_streak: Math.max(progress?.current_streak ?? 0, legacyProgress?.current_streak ?? 0),
         longest_streak: Math.max(progress?.longest_streak ?? 0, legacyProgress?.longest_streak ?? 0),
