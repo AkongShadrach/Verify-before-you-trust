@@ -6,6 +6,7 @@ import { createClient } from "@/lib/browser-client";
 
 export default function ResetPassword() {
   const router = useRouter();
+  const isPublicCybaKong = typeof window !== "undefined" && (window.location.hostname.endsWith(".vercel.app") || window.location.hostname === process.env.NEXT_PUBLIC_CYBAKONG_PUBLIC_HOST?.trim().toLowerCase());
 
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -126,7 +127,7 @@ export default function ResetPassword() {
       <main>
         <section className="section narrow">
           <div className="form auth-form">
-            <div className="eyebrow">SECURITY HUB</div>
+            <div className="eyebrow">{isPublicCybaKong ? "CYBAKONG" : "SECURITY HUB"}</div>
 
             <h1>Preparing secure password reset.</h1>
 
@@ -266,8 +267,7 @@ export default function ResetPassword() {
             <strong>Security reminder</strong>
 
             <p>
-              VERIFY BEFORE YOU TRUST. Never share your password, OTP, recovery
-              phrase or private key with anyone.
+              {isPublicCybaKong ? "Keep your CybaKong account secure. Never share your password or recovery codes with anyone." : "VERIFY BEFORE YOU TRUST. Never share your password, OTP, recovery phrase or private key with anyone."}
             </p>
           </div>
         </form>
