@@ -23,7 +23,7 @@ export default function ForgotPassword() {
       const { error } = await supabase.auth.resetPasswordForEmail(
         email.trim(),
         {
-          redirectTo: `${window.location.origin}/reset-password${isPublicCybaKong ? "?app=cybakong" : ""}`,
+          redirectTo: isPublicCybaKong ? `${window.location.origin}/reset-password` : `${window.location.origin}/reset-password`,
         },
       );
 
