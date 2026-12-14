@@ -12,13 +12,7 @@ export default function manifest(): MetadataRoute.Manifest {
     display: "standalone",
     icons: [
       {
-        src: "/icon.png",
-        sizes: "192x192",
-        type: "image/png",
-        purpose: "any",
-      },
-      {
-        src: "/icon.png",
+        src: "/cybakong-icon.png",
         sizes: "512x512",
         type: "image/png",
         purpose: "any",
