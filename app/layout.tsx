@@ -1,4 +1,5 @@
 import "./globals.css";
+import "./cybakong-auth.css";
 import { headers } from "next/headers";
 import "./security-area-cards.css";
 import "./admin-polish.css";
@@ -132,7 +133,7 @@ export default async function Layout({
 
   return (
     <html lang="en">
-      <body>
+      <body className={isCybaKongPublicHost ? "cybakong-public-host" : undefined}>
         {isCybaKongPublicHost && <PwaServiceWorker />}
         {!isCyberTrustPiHost && !isCybaKongPublicHost && (
           <>
