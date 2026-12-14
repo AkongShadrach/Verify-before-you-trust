@@ -339,7 +339,7 @@ function LoginForm() {
   return (
     <section className="section narrow">
       <form className="form auth-form" onSubmit={go}>
-        <div className="eyebrow">SECURITY HUB</div>
+        <div className="eyebrow">{isPublicCybaKong ? "CYBAKONG" : "SECURITY HUB"}</div>
 
         <h1>
           {mode === "signin"
@@ -608,9 +608,7 @@ function LoginForm() {
           <strong>Security reminder</strong>
 
           <p>
-            VERIFY BEFORE YOU TRUST. We will never ask you to provide a
-            password, PIN, OTP, recovery phrase or private key belonging to
-            another account.
+            {isPublicCybaKong ? "Your security journey starts with safer decisions. CybaKong will never ask for another account's password, PIN, OTP or recovery phrase." : "VERIFY BEFORE YOU TRUST. We will never ask you to provide a password, PIN, OTP, recovery phrase or private key belonging to another account."}
           </p>
         </div>
       </form>
