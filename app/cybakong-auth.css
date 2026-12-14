@@ -297,3 +297,6 @@ body.cybakong-public-host .auth-form small,
 body.cybakong-public-host .auth-form .password-requirements li {
   color: #a9bdcb !important;
 }
+
+
+body.cybakong-public-host .auth-form .username-taken-error { color: #ff777f !important; font-size: .78rem; font-weight: 750; line-height: 1.45; margin-top: -3px; }
