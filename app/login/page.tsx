@@ -364,7 +364,7 @@ function LoginForm() {
               minLength={3}
               maxLength={20}
               pattern="[A-Za-z0-9_]{3,20}"
-              placeholder="e.g. shadrach_dev"
+              placeholder="e.g. akong"
               required
             />
             <small>3–20 characters. Letters, numbers and underscores only.</small>
