@@ -4,6 +4,7 @@ import { useState } from "react";
 import { createClient } from "@/lib/browser-client";
 
 export default function ForgotPassword() {
+  const isPublicCybaKong = typeof window !== "undefined" && (window.location.hostname.endsWith(".vercel.app") || window.location.hostname === process.env.NEXT_PUBLIC_CYBAKONG_PUBLIC_HOST?.trim().toLowerCase());
   const [email, setEmail] = useState("");
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState("");
@@ -51,13 +52,12 @@ export default function ForgotPassword() {
     <main>
       <section className="section narrow">
         <form className="form auth-form" onSubmit={handleSubmit}>
-          <div className="eyebrow">SECURITY HUB</div>
+          <div className="eyebrow">{isPublicCybaKong ? "CYBAKONG" : "SECURITY HUB"}</div>
 
           <h1>Reset your password.</h1>
 
           <p>
-            Enter the email address associated with your Security Hub account.
-            We will send you a secure link to create a new password.
+            {isPublicCybaKong ? "Enter the email address linked to your CybaKong account. We will send you a secure link to choose a new password." : "Enter the email address associated with your Security Hub account. We will send you a secure link to create a new password."}
           </p>
 
           <label>
@@ -117,9 +117,7 @@ export default function ForgotPassword() {
             <strong>Security reminder</strong>
 
             <p>
-              VERIFY BEFORE YOU TRUST. We will never ask you to provide a
-              password, PIN, OTP, recovery phrase or private key belonging to
-              another account.
+              {isPublicCybaKong ? "CybaKong will never ask you to share your password, PIN, OTP or recovery phrase with anyone." : "VERIFY BEFORE YOU TRUST. We will never ask you to provide a password, PIN, OTP, recovery phrase or private key belonging to another account."}
             </p>
           </div>
         </form>
