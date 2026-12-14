@@ -442,7 +442,7 @@ function LoginForm() {
             <button
               type="button"
               className="button primary auth-forgot-button"
-              onClick={() => router.push("/forgot-password")}
+              onClick={() => router.push(isPublicCybaKong ? "/forgot-password?app=cybakong" : "/forgot-password")}
             >
               Forgot password?
             </button>
