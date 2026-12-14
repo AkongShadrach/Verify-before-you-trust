@@ -1,12 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { createClient } from "@/lib/browser-client";
 
 export default function ResetPassword() {
   const router = useRouter();
-  const isPublicCybaKong = typeof window !== "undefined" && (window.location.hostname.endsWith(".vercel.app") || window.location.hostname === process.env.NEXT_PUBLIC_CYBAKONG_PUBLIC_HOST?.trim().toLowerCase());
+  const searchParams = useSearchParams();
+  const isPublicCybaKong = searchParams.get("app") === "cybakong" || (typeof window !== "undefined" && (window.location.hostname.endsWith(".vercel.app") || window.location.hostname === process.env.NEXT_PUBLIC_CYBAKONG_PUBLIC_HOST?.trim().toLowerCase()));
 
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -97,7 +98,7 @@ export default function ResetPassword() {
       setConfirmPassword("");
 
       setTimeout(() => {
-        router.push("/login");
+        router.push(isPublicCybaKong ? "/login?app=cybakong" : "/login");
         router.refresh();
       }, 1800);
     } catch (err) {
@@ -153,7 +154,7 @@ export default function ResetPassword() {
     <main>
       <section className="section narrow">
         <form className="form auth-form" onSubmit={handleSubmit}>
-          <div className="eyebrow">SECURITY HUB</div>
+          <div className="eyebrow">{isPublicCybaKong ? "CYBAKONG" : "SECURITY HUB"}</div>
 
           <h1>Create a new password.</h1>
 
