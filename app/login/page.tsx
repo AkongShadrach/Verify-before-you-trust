@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { createClient } from "@/lib/browser-client";
 
@@ -51,6 +51,7 @@ function LoginForm() {
   const [mode, setMode] = useState<"signin" | "signup">("signin");
   const [email, setEmail] = useState("");
   const [username, setUsername] = useState("");
+  const [usernameTaken, setUsernameTaken] = useState(false);
   const [password, setPassword] = useState("");
   const isPublicCybaKong = typeof window !== "undefined" && (
     window.location.hostname.endsWith(".vercel.app") ||
@@ -66,6 +67,21 @@ function LoginForm() {
   const [busy, setBusy] = useState(false);
 
   const [verificationSent, setVerificationSent] = useState(false);
+
+  useEffect(() => {
+    if (mode !== "signup" || !isPublicCybaKong) { setUsernameTaken(false); return; }
+    const cleanUsername = username.trim();
+    if (!/^[A-Za-z0-9_]{3,20}$/.test(cleanUsername)) { setUsernameTaken(false); return; }
+    let active = true;
+    const timer = window.setTimeout(async () => {
+      try {
+        const response = await fetch("/api/cybakong/username-availability", { method: "POST", headers: { "Content-Type": "application/json" }, credentials: "same-origin", cache: "no-store", body: JSON.stringify({ username: cleanUsername }) });
+        const result = await response.json();
+        if (active && response.ok) setUsernameTaken(result.available === false);
+      } catch { /* Keep the field quiet if availability cannot be checked. */ }
+    }, 350);
+    return () => { active = false; window.clearTimeout(timer); };
+  }, [username, mode, isPublicCybaKong]);
 
   function getSafeNextPath() {
     const next = searchParams.get("next");
@@ -161,6 +177,13 @@ function LoginForm() {
         setError("Choose a username between 3 and 20 characters using only letters, numbers or underscores.");
         setBusy(false);
         return;
+      }
+      if (isPublicCybaKong) {
+        const response = await fetch("/api/cybakong/username-availability", { method: "POST", headers: { "Content-Type": "application/json" }, credentials: "same-origin", cache: "no-store", body: JSON.stringify({ username: username.trim() }) });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || "We couldn't check that username. Please try again.");
+        if (!result.available) { setUsernameTaken(true); setBusy(false); return; }
+        setUsernameTaken(false);
       }
 
       if (!passwordIsStrong) {
@@ -367,6 +390,7 @@ function LoginForm() {
               placeholder="e.g. akong"
               required
             />
+            {usernameTaken && <small className="username-taken-error" role="alert">This username has already been taken. Please choose another one.</small>}
             <small>3–20 characters. Letters, numbers and underscores only.</small>
           </label>
         )}
