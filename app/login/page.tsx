@@ -102,6 +102,7 @@ function LoginForm() {
     setPassword("");
     setConfirmPassword("");
     setUsername("");
+    setUsernameTaken(false);
     setShowPassword(false);
     setShowConfirmPassword(false);
     setVerificationSent(false);
@@ -382,7 +383,10 @@ function LoginForm() {
             <input
               type="text"
               value={username}
-              onChange={(e) => setUsername(e.target.value.replace(/[^a-zA-Z0-9_]/g, "").slice(0, 20))}
+              onChange={(e) => {
+                setUsername(e.target.value.replace(/[^a-zA-Z0-9_]/g, "").slice(0, 20));
+                setUsernameTaken(false);
+              }}
               autoComplete="username"
               minLength={3}
               maxLength={20}
