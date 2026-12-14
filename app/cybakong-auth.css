@@ -211,3 +211,89 @@ body.cybakong-public-host .auth-form .auth-success-icon {
   body.cybakong-public-host main:has(.auth-form) { align-items:flex-start; padding:22px 13px; }
   body.cybakong-public-host .form.auth-form { padding:24px 20px; border-radius:18px; }
 }
+
+
+/* FINAL AUTH OVERRIDES
+   The global appearance system later in globals.css uses !important.
+   Keep these equally explicit overrides limited to CybaKong auth routes. */
+html:has(body.cybakong-public-host:has(.auth-form)) {
+  background: #071521 !important;
+}
+body.cybakong-public-host:has(.auth-form) {
+  --theme-background: #071521;
+  --theme-surface: #102a3a;
+  --theme-surface-alt: #0b202e;
+  --theme-text: #eaf2f8;
+  --theme-muted: #a9bdcb;
+  --theme-border: rgba(120,166,190,.24);
+  --theme-input: #081b29;
+  --theme-hover: #163747;
+  --theme-shadow: 0 24px 70px rgba(0,0,0,.34);
+  background: #071521 !important;
+  color: #eaf2f8 !important;
+}
+body.cybakong-public-host:has(.auth-form) main:has(.auth-form) {
+  background:
+    radial-gradient(ellipse at 85% 5%,rgba(83,198,189,.12),transparent 34rem),
+    radial-gradient(ellipse at 8% 90%,rgba(37,125,162,.12),transparent 32rem),
+    linear-gradient(180deg,#0b2030 0%,#071521 100%) !important;
+}
+body.cybakong-public-host .form.auth-form,
+body.cybakong-public-host .auth-form.notice,
+body.cybakong-public-host .auth-form .notice,
+body.cybakong-public-host .auth-form .reset-success,
+body.cybakong-public-host .auth-form .password-requirements,
+body.cybakong-public-host .auth-form .password-strength,
+body.cybakong-public-host .auth-form .password-guidance,
+body.cybakong-public-host .auth-form .auth-safety {
+  background: #102a3a !important;
+  background-image: none !important;
+  color: #eaf2f8 !important;
+  border-color: rgba(83,198,189,.25) !important;
+  box-shadow: 0 24px 70px rgba(0,0,0,.34) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+body.cybakong-public-host .auth-form input,
+body.cybakong-public-host .auth-form textarea,
+body.cybakong-public-host .auth-form select {
+  background: #081b29 !important;
+  background-image: none !important;
+  color: #f3f8fa !important;
+  border-color: rgba(130,166,190,.32) !important;
+  box-shadow: none !important;
+}
+body.cybakong-public-host .auth-form input::placeholder { color: #7893a2 !important; }
+body.cybakong-public-host .auth-form button.button.primary,
+body.cybakong-public-host .auth-form button.auth-submit {
+  background: linear-gradient(100deg,#55c7bc,#72d4c8) !important;
+  background-color: #55c7bc !important;
+  color: #06212b !important;
+  border: 1px solid #53c6bd !important;
+  box-shadow: 0 8px 22px rgba(83,198,189,.16) !important;
+}
+body.cybakong-public-host .auth-form .auth-switch-button,
+body.cybakong-public-host .auth-form .auth-notice-button {
+  background: rgba(83,198,189,.10) !important;
+  color: #8fe0d7 !important;
+  border: 1px solid rgba(83,198,189,.38) !important;
+  box-shadow: none !important;
+}
+body.cybakong-public-host .auth-form .auth-forgot-button {
+  background: transparent !important;
+  color: #8fe0d7 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+body.cybakong-public-host .auth-form h1,
+body.cybakong-public-host .auth-form strong,
+body.cybakong-public-host .auth-form label,
+body.cybakong-public-host .auth-form li {
+  color: #eaf2f8 !important;
+}
+body.cybakong-public-host .auth-form > p,
+body.cybakong-public-host .auth-form .auth-switch,
+body.cybakong-public-host .auth-form small,
+body.cybakong-public-host .auth-form .password-requirements li {
+  color: #a9bdcb !important;
+}
