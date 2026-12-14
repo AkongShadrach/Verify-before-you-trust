@@ -1,6 +1,6 @@
-body.cybakong-public-host{--auth-ink:#f5f8fc;--auth-muted:#a9bbcb;--auth-border:rgba(167,190,209,.2);--auth-gold:#f2bd45;background:#071827;color:var(--auth-ink)}
-body.cybakong-public-host main{min-height:100svh;background:radial-gradient(ellipse at 15% 8%,rgba(25,91,128,.34),transparent 42%),radial-gradient(ellipse at 90% 88%,rgba(185,133,35,.12),transparent 35%),#071827;display:flex;align-items:center;justify-content:center;padding:clamp(22px,5vw,56px) 16px}
-body.cybakong-public-host .section.narrow{width:100%;max-width:510px;padding:0;margin:0 auto}
+body.cybakong-public-host:has(.auth-form){--auth-ink:#f5f8fc;--auth-muted:#a9bbcb;--auth-border:rgba(167,190,209,.2);--auth-gold:#f2bd45;background:#071827;color:var(--auth-ink)}
+body.cybakong-public-host main:has(.auth-form){min-height:100svh;background:radial-gradient(ellipse at 15% 8%,rgba(25,91,128,.34),transparent 42%),radial-gradient(ellipse at 90% 88%,rgba(185,133,35,.12),transparent 35%),#071827;display:flex;align-items:center;justify-content:center;padding:clamp(22px,5vw,56px) 16px}
+body.cybakong-public-host main:has(.auth-form) .section.narrow{width:100%;max-width:510px;padding:0;margin:0 auto}
 body.cybakong-public-host .auth-form{width:100%;padding:clamp(25px,5vw,42px);border:1px solid var(--auth-border);border-radius:24px;background:linear-gradient(155deg,rgba(17,48,72,.98),rgba(9,29,46,.98));color:var(--auth-ink);box-shadow:0 28px 90px rgba(0,0,0,.34)}
 body.cybakong-public-host .auth-form:before{content:"";display:block;width:66px;height:66px;margin:0 0 22px;background:url("/cybakong-icon.png") center/contain no-repeat;filter:drop-shadow(0 7px 18px rgba(0,0,0,.25))}
 body.cybakong-public-host .auth-form .eyebrow{color:var(--auth-gold);font-weight:900;letter-spacing:.19em}
@@ -16,4 +16,4 @@ body.cybakong-public-host .auth-form .auth-safety{border-top:1px solid var(--aut
 body.cybakong-public-host .auth-form .auth-safety strong,body.cybakong-public-host .auth-form .auth-success-email{color:var(--auth-gold)}
 body.cybakong-public-host .auth-form .auth-success-message,body.cybakong-public-host .auth-form .auth-success-description{color:var(--auth-muted)}
 body.cybakong-public-host .auth-form .auth-success-icon{background:rgba(242,189,69,.15);color:var(--auth-gold)}
-@media(max-width:520px){body.cybakong-public-host main{align-items:flex-start;padding:22px 13px}body.cybakong-public-host .auth-form{border-radius:19px;padding:25px 21px}}
+@media(max-width:520px){body.cybakong-public-host main:has(.auth-form){align-items:flex-start;padding:22px 13px}body.cybakong-public-host .auth-form{border-radius:19px;padding:25px 21px}}
