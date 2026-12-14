@@ -4,7 +4,7 @@ import { useState } from "react";
 import { createClient } from "@/lib/browser-client";
 
 export default function ForgotPassword() {
-  const isPublicCybaKong = typeof window !== "undefined" && (window.location.hostname.endsWith(".vercel.app") || window.location.hostname === process.env.NEXT_PUBLIC_CYBAKONG_PUBLIC_HOST?.trim().toLowerCase());
+  const isPublicCybaKong = typeof window !== "undefined" && (new URLSearchParams(window.location.search).get("app") === "cybakong" || window.location.hostname.endsWith(".vercel.app") || window.location.hostname === process.env.NEXT_PUBLIC_CYBAKONG_PUBLIC_HOST?.trim().toLowerCase());
   const [email, setEmail] = useState("");
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState("");
@@ -106,7 +106,7 @@ export default function ForgotPassword() {
               type="button"
               className="button primary auth-switch-button"
               onClick={() => {
-                window.location.href = "/login";
+                window.location.href = isPublicCybaKong ? "/login?app=cybakong" : "/login";
               }}
             >
               Back to sign in
