@@ -1,13 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/browser-client";
 
 export default function ResetPassword() {
   const router = useRouter();
-  const searchParams = useSearchParams();
-  const isPublicCybaKong = searchParams.get("app") === "cybakong" || (typeof window !== "undefined" && (window.location.hostname.endsWith(".vercel.app") || window.location.hostname === process.env.NEXT_PUBLIC_CYBAKONG_PUBLIC_HOST?.trim().toLowerCase()));
+  const isPublicCybaKong = typeof window !== "undefined" && (new URLSearchParams(window.location.search).get("app") === "cybakong" || window.location.hostname.endsWith(".vercel.app") || window.location.hostname === process.env.NEXT_PUBLIC_CYBAKONG_PUBLIC_HOST?.trim().toLowerCase());
 
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
