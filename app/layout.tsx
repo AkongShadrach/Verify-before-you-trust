@@ -10,6 +10,7 @@ import SecurityHubPreferencesSync from "@/components/SecurityHubPreferencesSync"
 import SecurityAuthActivityTracker from "@/components/SecurityAuthActivityTracker";
 import SecurityHubProfileAvatarSync from "@/components/SecurityHubProfileAvatarSync";
 import IncidentNavStyles from "@/components/IncidentNavStyles";
+import PwaServiceWorker from "@/components/PwaServiceWorker";
 
 export async function generateMetadata() {
   const requestHeaders = await headers();
@@ -40,6 +41,15 @@ export async function generateMetadata() {
       metadataBase: new URL(`https://${hostname}`),
       title: "CybaKong | Practical Cybersecurity Learning",
       description: "Learn cybersecurity through practical lessons, realistic simulations and guided challenges.",
+      icons: {
+        icon: [{ url: "/cybakong-icon.png", type: "image/png" }],
+        apple: [{ url: "/cybakong-icon.png", type: "image/png" }],
+      },
+      appleWebApp: {
+        capable: true,
+        statusBarStyle: "black-translucent",
+        title: "CybaKong",
+      },
       openGraph: {
         title: "CybaKong | Practical Cybersecurity Learning",
         description: "Learn cybersecurity through practical lessons, realistic simulations and guided challenges.",
@@ -123,6 +133,7 @@ export default async function Layout({
   return (
     <html lang="en">
       <body>
+        {isCybaKongPublicHost && <PwaServiceWorker />}
         {!isCyberTrustPiHost && !isCybaKongPublicHost && (
           <>
             <SecurityHubPreferencesSync />
