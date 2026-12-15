@@ -55,6 +55,9 @@ async function getPublicCybaKongActivity(request: NextRequest) {
   const params = request.nextUrl.searchParams;
   const rawLimit = Number(params.get("limit") ?? 25);
   const rawOffset = Number(params.get("offset") ?? 0);
+  const requestedCategory = (params.get("category") ?? "all").toLowerCase();
+  const allowedCategories = new Set(["all", "learning", "simulations", "adventure", "personal_clinic", "business_clinic", "competitions", "achievements", "other"]);
+  const category = allowedCategories.has(requestedCategory) ? requestedCategory : "all";
   const limit = Number.isFinite(rawLimit) ? Math.max(1, Math.min(50, Math.floor(rawLimit))) : 25;
   const offset = Number.isFinite(rawOffset) ? Math.max(0, Math.min(5000, Math.floor(rawOffset))) : 0;
   try {
@@ -125,7 +128,21 @@ async function getPublicCybaKongActivity(request: NextRequest) {
       unique.set(item.id, item);
     }
     const ordered = [...unique.values()].sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime());
-    const activities = ordered.slice(offset, offset + limit);
+    const categoryForActivity = (type: string) => {
+      const value = type.toLowerCase();
+      if (value.includes("personal_clinic") || value.includes("personal_security") || value.includes("personal-assessment")) return "personal_clinic";
+      if (value.includes("business_clinic") || value.includes("business_security") || value.includes("business-assessment")) return "business_clinic";
+      if (value.includes("adventure") || value.includes("episode")) return "adventure";
+      if (value.includes("competition") || value.includes("match")) return "competitions";
+      if (value.includes("lesson") || value.includes("module") || value.includes("academy") || value.includes("learning")) return "learning";
+      if (value.includes("challenge") || value.includes("simulation") || value.includes("flag")) return "simulations";
+      if (value.includes("achievement") || value.includes("badge") || value.includes("award")) return "achievements";
+      return "other";
+    };
+    // Filter the complete timeline before slicing so older entries in a selected
+    // category are not hidden behind newer activity from other categories.
+    const matching = category === "all" ? ordered : ordered.filter(item => categoryForActivity(item.activity_type) === category);
+    const activities = matching.slice(offset, offset + limit);
     return NextResponse.json({
       activities,
       summary: {
@@ -133,7 +150,7 @@ async function getPublicCybaKongActivity(request: NextRequest) {
         lessons_started: startedLessons.size,
         lessons_completed: completedLessons.size,
       },
-      pagination: { limit, offset, total: ordered.length, hasMore: offset + activities.length < ordered.length },
+      pagination: { limit, offset, total: matching.length, hasMore: offset + activities.length < matching.length },
     }, { headers: { "Cache-Control": "private, no-store" } });
   } catch (cause) {
     console.error("[CybaKong public activity] History read failed:", cause);
