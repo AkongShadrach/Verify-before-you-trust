@@ -60,14 +60,19 @@ async function getPublicCybaKongActivity(request: NextRequest) {
   try {
     const client = admin();
     const publicUid = "public:" + user.id;
-    const [progressResult, legacyProgressResult, lessonsResult, xpEventsResult, legacyActivityResult] = await Promise.all([
+    const [progressResult, legacyProgressResult, lessonsResult, xpEventsResult, legacyActivityResult, adventureAttemptsResult] = await Promise.all([
       client.from("cybakong_public_progress").select("total_xp").eq("user_id", user.id).maybeSingle(),
       client.from("cybertrust_pi_progress").select("total_xp").eq("pi_uid", publicUid).maybeSingle(),
       client.from("cybakong_public_lesson_progress").select("lesson_id,module_slug,status,started_at,completed_at,updated_at").eq("user_id", user.id).order("updated_at", { ascending: false }),
       client.from("cybakong_public_xp_events").select("id,source_type,source_id,xp_delta,metadata,created_at").eq("user_id", user.id).order("created_at", { ascending: false }).limit(5000),
       client.from("cybertrust_pi_activity").select("id,activity_type,title,description,xp_earned,metadata,created_at").eq("pi_uid", publicUid).order("created_at", { ascending: false }).limit(5000),
+      client.from("cybakong_public_simulation_lab_attempts")
+        .select("id,scenario_title,scenario_category,attempt_number,status,xp_awarded,started_at,completed_at,metadata")
+        .eq("user_id", user.id)
+        .eq("scenario_category", "cybertrust_adventure")
+        .order("started_at", { ascending: false }).limit(5000),
     ]);
-    for (const result of [progressResult, legacyProgressResult, lessonsResult, xpEventsResult, legacyActivityResult]) {
+    for (const result of [progressResult, legacyProgressResult, lessonsResult, xpEventsResult, legacyActivityResult, adventureAttemptsResult]) {
       if (result.error) throw result.error;
     }
 
@@ -88,6 +93,26 @@ async function getPublicCybaKongActivity(request: NextRequest) {
         xp_earned: Math.max(0, Number(event.xp_delta) || 0),
         metadata: { ...(event.metadata || {}), source_id: event.source_id },
         created_at: event.created_at,
+      });
+    }
+
+
+    // Adventure attempts are stored in the public Simulation Lab ledger rather
+    // than the generic activity or XP-event tables. Include them explicitly.
+    const alreadyLoggedAttemptIds = new Set(
+      rows.map((item) => typeof item.metadata?.attempt_id === "string" ? item.metadata.attempt_id : "").filter(Boolean)
+    );
+    for (const attempt of adventureAttemptsResult.data ?? []) {
+      if (alreadyLoggedAttemptIds.has(attempt.id)) continue;
+      const completed = attempt.status === "completed";
+      rows.push({
+        id: "public-adventure:" + attempt.id,
+        activity_type: completed ? "adventure_episode_completed" : "adventure_episode_started",
+        title: completed ? "Adventure episode completed" : "Adventure episode started",
+        description: attempt.scenario_title || "CybaKong Adventure episode",
+        xp_earned: completed ? Math.max(0, Number(attempt.xp_awarded) || 0) : 0,
+        metadata: { ...(attempt.metadata || {}), attempt_id: attempt.id, attempt_number: attempt.attempt_number, status: attempt.status },
+        created_at: completed ? attempt.completed_at || attempt.started_at : attempt.started_at,
       });
     }
 
