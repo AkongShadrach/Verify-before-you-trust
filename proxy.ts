@@ -46,7 +46,8 @@ export async function proxy(request: NextRequest) {
   const configuredPublicHost = process.env.CYBAKONG_PUBLIC_HOST?.trim().toLowerCase();
   const isCybaKongPublicHost =
     !isPiHost &&
-    (requestHost.endsWith(".vercel.app") ||
+    (requestHost === "cybakong.verifybeforeyoutrust.com" ||
+      requestHost.endsWith(".vercel.app") ||
       (Boolean(configuredPublicHost) && requestHost === configuredPublicHost));
 
   if (isCybaKongPublicHost && pathname === "/") {
