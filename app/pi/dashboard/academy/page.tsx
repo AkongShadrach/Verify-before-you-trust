@@ -30,6 +30,7 @@ export default function CyberTrustAcademyPage() {
       const isPiHost = hostname === "pi.verifybeforeyoutrust.com" ||
         hostname === (process.env.NEXT_PUBLIC_PI_APP_HOST?.trim().toLowerCase() || "");
       const isPublicHost = !isPiHost && (
+        hostname === "cybakong.verifybeforeyoutrust.com" ||
         hostname.endsWith(".vercel.app") ||
         Boolean(configuredPublicHost && hostname === configuredPublicHost)
       );
