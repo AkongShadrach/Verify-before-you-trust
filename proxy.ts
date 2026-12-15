@@ -49,10 +49,11 @@ export async function proxy(request: NextRequest) {
       (Boolean(configuredPublicHost) && requestHost === configuredPublicHost));
 
   if (isCybaKongPublicHost && pathname === "/") {
-    // Render the standalone public CybaKong landing page at the custom-domain
-    // root. Do not route this public hostname through the Pi landing page.
+    // Preserve the established CybaKong public entry page and its existing
+    // email sign-in experience. Do not send the public hostname to the
+    // separate /cybakong landing-page design.
     const destination = request.nextUrl.clone();
-    destination.pathname = "/cybakong";
+    destination.pathname = "/pi";
     return NextResponse.rewrite(destination);
   }
 
