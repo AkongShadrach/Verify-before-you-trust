@@ -19,7 +19,7 @@ function isPublicCybaKongHost(request: NextRequest) {
     .trim().toLowerCase().split(":")[0];
   const piHost = host === "pi.verifybeforeyoutrust.com" ||
     host === (process.env.PI_APP_HOST || "").trim().toLowerCase();
-  return !piHost && (host.endsWith(".vercel.app") || Boolean(configured && host === configured));
+  return !piHost && (host === "cybakong.verifybeforeyoutrust.com" || host.endsWith(".vercel.app") || Boolean(configured && host === configured));
 }
 
 function noStore(body: unknown, status = 200) {
