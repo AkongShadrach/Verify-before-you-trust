@@ -55,7 +55,7 @@ export async function proxy(request: NextRequest) {
     // custom-domain root. Keep the browser URL at cybakong.verifybeforeyoutrust.com.
     // Do not route this public hostname through the Pi Network application.
     const destination = request.nextUrl.clone();
-    destination.pathname = "/cybakong";
+    destination.pathname = "/pi";
     return NextResponse.rewrite(destination);
   }
 
