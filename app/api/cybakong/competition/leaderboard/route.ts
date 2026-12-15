@@ -65,20 +65,40 @@ export async function GET(request: NextRequest) {
     const { data, error } = await db.from("cybertrust_pi_progress")
       .select("pi_uid,total_xp,current_level,current_streak,profile:cybertrust_pi_profiles!inner(pi_username)")
       .like("pi_uid", "public:%")
-      .gt("total_xp", 0)
-      .order("total_xp", { ascending: false })
       .order("updated_at", { ascending: true })
       .limit(500);
     if (error) throw error;
 
-    const rows = (data || []) as unknown as PublicCompatProgress[];
+    const compatRows = (data || []) as unknown as PublicCompatProgress[];
+    const publicUserIds = compatRows.map((row) => row.pi_uid.slice("public:".length));
+    const { data: dedicatedRows, error: dedicatedError } = publicUserIds.length
+      ? await db.from("cybakong_public_progress")
+          .select("user_id,total_xp,current_level,current_streak")
+          .in("user_id", publicUserIds)
+      : { data: [], error: null };
+    if (dedicatedError) throw dedicatedError;
+
+    const dedicatedByUserId = new Map((dedicatedRows || []).map((row) => [row.user_id, row]));
+    const mergedRows = compatRows.map((row) => {
+      const userId = row.pi_uid.slice("public:".length);
+      const dedicated = dedicatedByUserId.get(userId);
+      return {
+        ...row,
+        total_xp: Number(row.total_xp || 0) + Number(dedicated?.total_xp || 0),
+        current_level: Math.max(Number(row.current_level || 1), Number(dedicated?.current_level || 1)),
+        current_streak: Math.max(Number(row.current_streak || 0), Number(dedicated?.current_streak || 0)),
+      };
+    });
+    const rows = mergedRows
+      .filter((row) => row.total_xp > 0)
+      .sort((a, b) => b.total_xp - a.total_xp);
     const usernames = [...new Set(rows.map((row) => profileName(row.profile)).filter((name) => name !== "CybaKong Member"))];
     const { data: publicProfiles } = usernames.length
       ? await db.from("community_public_profiles").select("username,avatar_url").in("username", usernames)
       : { data: [] };
     const avatarByUsername = new Map((publicProfiles || []).map((profile) => [profile.username.toLowerCase(), profile.avatar_url]));
 
-    const toPlayer = (row: PublicCompatProgress, rank: number | null) => {
+    const toPlayer = (row: (typeof mergedRows)[number], rank: number | null) => {
       const username = profileName(row.profile);
       return {
         user_id: row.pi_uid.slice("public:".length),
@@ -95,11 +115,8 @@ export async function GET(request: NextRequest) {
     const leaders = rows.map((row, index) => toPlayer(row, index + 1));
     let currentPlayer = leaders.find((player) => player.is_current_user) || null;
     if (!currentPlayer) {
-      const { data: ownProgress, error: ownProgressError } = await db.from("cybertrust_pi_progress")
-        .select("pi_uid,total_xp,current_level,current_streak,profile:cybertrust_pi_profiles!inner(pi_username)")
-        .eq("pi_uid", publicUid).maybeSingle();
-      if (ownProgressError) throw ownProgressError;
-      if (ownProgress) currentPlayer = toPlayer(ownProgress as unknown as PublicCompatProgress, null);
+      const ownProgress = mergedRows.find((row) => row.pi_uid === publicUid);
+      if (ownProgress) currentPlayer = toPlayer(ownProgress, null);
     }
 
     return noStore({
