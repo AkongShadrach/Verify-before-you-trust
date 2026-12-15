@@ -14,7 +14,7 @@ export default function PiWorkspaceAuth({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const [state, setState] = useState<GateState>("checking");
   const [retry, setRetry] = useState(0);
-  const isPublicHost = typeof window !== "undefined" && (window.location.hostname.endsWith(".vercel.app") || window.location.hostname === process.env.NEXT_PUBLIC_CYBAKONG_PUBLIC_HOST?.trim().toLowerCase());
+  const isPublicHost = typeof window !== "undefined" && (window.location.hostname === "cybakong.verifybeforeyoutrust.com" || window.location.hostname.endsWith(".vercel.app") || window.location.hostname === process.env.NEXT_PUBLIC_CYBAKONG_PUBLIC_HOST?.trim().toLowerCase());
 
   useEffect(() => {
     let active = true;
@@ -32,7 +32,7 @@ export default function PiWorkspaceAuth({ children }: { children: ReactNode }) {
       }
 
       try {
-        const response = await fetch("/api/pi/auth", {
+        const response = await fetch(isPublicHost ? "/api/cybakong/session" : "/api/pi/auth", {
           method: "GET",
           cache: "no-store",
           credentials: "same-origin",
@@ -55,7 +55,7 @@ export default function PiWorkspaceAuth({ children }: { children: ReactNode }) {
           return;
         }
 
-        if (!data.profile?.onboardingComplete) {
+        if (!isPublicHost && !data.profile?.onboardingComplete) {
           if (!active) return;
           setState("redirecting");
           router.replace("/pi/onboarding");
