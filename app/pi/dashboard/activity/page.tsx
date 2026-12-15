@@ -92,7 +92,7 @@ export default function CyberTrustActivityPage() {
     setError("");
 
     try {
-      const response = await fetch(`/api/pi/activity?limit=${PAGE_SIZE}&offset=${start}`, {
+      const response = await fetch(`/api/pi/activity?limit=${PAGE_SIZE}&offset=${start}&category=${encodeURIComponent(category)}`, {
         method: "GET",
         cache: "no-store",
         credentials: "same-origin",
@@ -117,7 +117,7 @@ export default function CyberTrustActivityPage() {
       setLoadingMore(false);
       setRefreshing(false);
     }
-  }, [router]);
+  }, [router, category]);
 
   useEffect(() => { void loadPage(0, "initial"); }, [loadPage]);
 
