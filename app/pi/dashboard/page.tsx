@@ -6,10 +6,10 @@ import Image from "next/image";
 import CyberTrustNavigation from "@/components/pi/CyberTrustNavigation";
 import { CybaKongFooterContent } from "@/components/pi/CybaKongFooter";
 import { useRouter } from "next/navigation";
-import { Activity, Award, FlaskConical, Gamepad2, GraduationCap, ShieldCheck, Trophy, UserRound, LayoutDashboard, Settings, Zap } from "lucide-react";
+import { Activity, Award, Flame, FlaskConical, Gamepad2, GraduationCap, ShieldCheck, Trophy, UserRound, LayoutDashboard, Settings, Zap } from "lucide-react";
 
 type PiUser = { uid: string; username: string; displayName?: string };
-type PiProgress = { total_xp: number; current_level: number; lessons_started: number; lessons_completed: number; challenges_attempted: number; challenges_completed: number; simulations_started: number; simulations_completed: number; adventure_episodes_completed: number };
+type PiProgress = { total_xp: number; current_level: number; lessons_started: number; lessons_completed: number; challenges_attempted: number; challenges_completed: number; simulations_started: number; simulations_completed: number; adventure_episodes_completed: number; current_streak: number; longest_streak: number };
 type Achievement = { earned_at: string; achievement: { id: string; title: string; description: string; category: string; rarity: "common" | "rare" | "epic" | "legendary"; icon: string; xp_reward: number } | null };
 
 const navItems = [
@@ -140,6 +140,7 @@ export default function CyberTrustDashboardPage() {
     { label: "Lessons completed", value: progress?.lessons_completed ?? 0, detail: (progress?.lessons_started ?? 0) + " started", icon: GraduationCap, tone: "teal", href: "/pi/dashboard/academy" },
     { label: "Simulations completed", value: progress?.simulations_completed ?? 0, detail: (progress?.simulations_started ?? 0) + " started", icon: FlaskConical, tone: "blue", href: "/pi/dashboard/simulations" },
     { label: "Adventure episodes", value: progress?.adventure_episodes_completed ?? 0, detail: "successfully completed", icon: Gamepad2, tone: "gold", href: "/pi/dashboard/adventure" },
+    { label: "Current streak", value: progress?.current_streak ?? 0, detail: "Best: " + (progress?.longest_streak ?? 0) + " days", icon: Flame, tone: "gold", href: "/pi/dashboard/profile" },
   ];
   return (
     <main className="ct-dashboard-app ct-overview-v2">
