@@ -92,22 +92,54 @@ export default function CyberTrustSettingsPage() {
 
   useEffect(() => {
     let active = true;
-    fetch("/api/pi/auth", { method: "GET", credentials: "same-origin", cache: "no-store" })
+    const hostname = window.location.hostname.toLowerCase();
+    const configuredPublicHost = process.env.NEXT_PUBLIC_CYBAKONG_PUBLIC_HOST?.trim().toLowerCase();
+    const isPublicHost = hostname === "cybakong.verifybeforeyoutrust.com" ||
+      hostname.endsWith(".vercel.app") ||
+      Boolean(configuredPublicHost && hostname === configuredPublicHost);
+    const sessionUrl = isPublicHost ? "/api/cybakong/session" : "/api/pi/auth";
+
+    fetch(sessionUrl, { method: "GET", credentials: "same-origin", cache: "no-store" })
       .then(async (response) => {
         const data = await response.json().catch(() => ({}));
         if (!response.ok) {
-          if (active) { setLocationMessage("A temporary connection problem prevented your preferences from loading. Your session has been preserved."); setAuthAllowed(true); }
+          if (isPublicHost && response.status === 401) {
+            const next = window.location.pathname + window.location.search;
+            router.replace("/login?next=" + encodeURIComponent(next));
+            return;
+          }
+          if (active) {
+            setLocationMessage("A temporary connection problem prevented your preferences from loading. Your session has been preserved.");
+            setAuthAllowed(true);
+          }
           return;
         }
-        if (!data.authenticated) { router.replace("/pi"); return; }
+        if (!data.authenticated) {
+          const next = window.location.pathname + window.location.search;
+          router.replace(isPublicHost ? "/login?next=" + encodeURIComponent(next) : "/pi");
+          return;
+        }
         if (!active) return;
         setAuthAllowed(true);
         setCountryCode(data.profile?.countryCode ?? "");
         setCountryName(data.profile?.countryName ?? "");
         setRegion(data.profile?.region ?? "");
+        if (isPublicHost) {
+          setLocationMessage("Your public CybaKong account is connected. Regional preferences are not yet available on this account.");
+        }
       })
-      .catch(() => { if (active) { setLocationMessage("We could not load your regional preferences."); setAuthAllowed(true); } })
-      .finally(() => { if (active) { setLocationLoading(false); setAuthLoading(false); } });
+      .catch(() => {
+        if (active) {
+          setLocationMessage("We could not load your regional preferences.");
+          setAuthAllowed(true);
+        }
+      })
+      .finally(() => {
+        if (active) {
+          setLocationLoading(false);
+          setAuthLoading(false);
+        }
+      });
     return () => { active = false; };
   }, [router]);
 
@@ -218,22 +250,28 @@ export default function CyberTrustSettingsPage() {
   async function signOut() {
     setSigningOut(true);
     setError("");
+    const hostname = window.location.hostname.toLowerCase();
+    const configuredPublicHost = process.env.NEXT_PUBLIC_CYBAKONG_PUBLIC_HOST?.trim().toLowerCase();
+    const isPublicHost = hostname === "cybakong.verifybeforeyoutrust.com" ||
+      hostname.endsWith(".vercel.app") ||
+      Boolean(configuredPublicHost && hostname === configuredPublicHost);
     try {
-      window.localStorage.setItem("cybertrust_pi_explicitly_signed_out", "1");
-      const response = await fetch("/api/pi/auth", {
+      window.localStorage.setItem(
+        isPublicHost ? "cybakong_public_explicitly_signed_out" : "cybertrust_pi_explicitly_signed_out",
+        "1",
+      );
+      const response = await fetch(isPublicHost ? "/api/cybakong/session" : "/api/pi/auth", {
         method: "DELETE",
         credentials: "same-origin",
         cache: "no-store",
       });
       if (!response.ok) throw new Error("CybaKong could not end this session. Please try again.");
-      // Clear the remembered workspace route. The server also sets an explicit
-      // signed-out cookie so the landing page cannot restore a stale session.
       try {
         window.sessionStorage.removeItem("cybertrust_pi_return_path");
       } catch {
         // The server-side signed-out marker remains authoritative.
       }
-      window.location.replace("/pi");
+      window.location.replace(isPublicHost ? "/login" : "/pi");
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "Sign-out failed. Please try again.");
       setSigningOut(false);
