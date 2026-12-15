@@ -1,6 +1,7 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { createClient } from "@supabase/supabase-js";
 import { NextRequest, NextResponse } from "next/server";
+import { createSupabaseServerClient } from "@/lib/supabase-server";
 
 export const runtime = "nodejs";
 
@@ -39,7 +40,84 @@ function jsonError(message: string, status: number) {
   return NextResponse.json({ error: message }, { status, headers: { "Cache-Control": "no-store" } });
 }
 
+function isPublicCybaKongHost(request: NextRequest) {
+  const host = request.nextUrl.hostname.toLowerCase();
+  const configured = (process.env.CYBAKONG_PUBLIC_HOST || process.env.NEXT_PUBLIC_CYBAKONG_PUBLIC_HOST || "").trim().toLowerCase().split(":")[0];
+  const piHost = host === "pi.verifybeforeyoutrust.com" || host === (process.env.PI_APP_HOST || "").trim().toLowerCase();
+  return !piHost && (host === "cybakong.verifybeforeyoutrust.com" || host.endsWith(".vercel.app") || Boolean(configured && host === configured));
+}
+
+async function getPublicCybaKongActivity(request: NextRequest) {
+  const auth = await createSupabaseServerClient();
+  const { data: { user }, error: authError } = await auth.auth.getUser();
+  if (authError || !user) return jsonError("Sign in to view your CybaKong activity.", 401);
+
+  const params = request.nextUrl.searchParams;
+  const rawLimit = Number(params.get("limit") ?? 25);
+  const rawOffset = Number(params.get("offset") ?? 0);
+  const limit = Number.isFinite(rawLimit) ? Math.max(1, Math.min(50, Math.floor(rawLimit))) : 25;
+  const offset = Number.isFinite(rawOffset) ? Math.max(0, Math.min(5000, Math.floor(rawOffset))) : 0;
+  try {
+    const client = admin();
+    const publicUid = "public:" + user.id;
+    const [progressResult, legacyProgressResult, lessonsResult, xpEventsResult, legacyActivityResult] = await Promise.all([
+      client.from("cybakong_public_progress").select("total_xp").eq("user_id", user.id).maybeSingle(),
+      client.from("cybertrust_pi_progress").select("total_xp").eq("pi_uid", publicUid).maybeSingle(),
+      client.from("cybakong_public_lesson_progress").select("lesson_id,module_slug,status,started_at,completed_at,updated_at").eq("user_id", user.id).order("updated_at", { ascending: false }),
+      client.from("cybakong_public_xp_events").select("id,source_type,source_id,xp_delta,metadata,created_at").eq("user_id", user.id).order("created_at", { ascending: false }).limit(5000),
+      client.from("cybertrust_pi_activity").select("id,activity_type,title,description,xp_earned,metadata,created_at").eq("pi_uid", publicUid).order("created_at", { ascending: false }).limit(5000),
+    ]);
+    for (const result of [progressResult, legacyProgressResult, lessonsResult, xpEventsResult, legacyActivityResult]) {
+      if (result.error) throw result.error;
+    }
+
+    type Row = { id: string; activity_type: string; title: string; description: string | null; xp_earned: number; metadata?: Record<string, unknown> | null; created_at: string };
+    const rows: Row[] = [];
+    for (const item of legacyActivityResult.data ?? []) {
+      rows.push({ ...item, xp_earned: Math.max(0, Number(item.xp_earned) || 0) });
+    }
+    for (const event of xpEventsResult.data ?? []) {
+      rows.push({
+        id: "public-xp:" + event.id,
+        activity_type: event.source_type,
+        title: event.source_type === "lesson" ? "Learning milestone" :
+          event.source_type === "simulation" ? "Simulation completed" :
+          event.source_type === "assessment" ? "Security assessment completed" : "CybaKong achievement",
+        description: typeof event.metadata?.moduleTitle === "string" ? event.metadata.moduleTitle :
+          typeof event.metadata?.scenarioTitle === "string" ? event.metadata.scenarioTitle : event.source_id,
+        xp_earned: Math.max(0, Number(event.xp_delta) || 0),
+        metadata: { ...(event.metadata || {}), source_id: event.source_id },
+        created_at: event.created_at,
+      });
+    }
+
+    const lessons = lessonsResult.data ?? [];
+    const completedLessons = new Set(lessons.filter(item => item.status === "completed").map(item => item.lesson_id));
+    const startedLessons = new Set(lessons.map(item => item.lesson_id));
+    const unique = new Map<string, Row>();
+    for (const item of rows) {
+      if (!item.created_at || Number.isNaN(new Date(item.created_at).getTime())) continue;
+      unique.set(item.id, item);
+    }
+    const ordered = [...unique.values()].sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime());
+    const activities = ordered.slice(offset, offset + limit);
+    return NextResponse.json({
+      activities,
+      summary: {
+        total_xp: Number(progressResult.data?.total_xp || 0) + Number(legacyProgressResult.data?.total_xp || 0),
+        lessons_started: startedLessons.size,
+        lessons_completed: completedLessons.size,
+      },
+      pagination: { limit, offset, total: ordered.length, hasMore: offset + activities.length < ordered.length },
+    }, { headers: { "Cache-Control": "private, no-store" } });
+  } catch (cause) {
+    console.error("[CybaKong public activity] History read failed:", cause);
+    return jsonError("Your activity history is temporarily unavailable. Please try again.", 503);
+  }
+}
+
 export async function GET(request: NextRequest) {
+  if (isPublicCybaKongHost(request)) return getPublicCybaKongActivity(request);
   const session = readSession(request.cookies.get(COOKIE_NAME)?.value);
   if (!session) return jsonError("Your CyberTrust session has expired. Sign in with Pi again.", 401);
 
