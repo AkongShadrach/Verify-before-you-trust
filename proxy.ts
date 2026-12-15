@@ -51,10 +51,11 @@ export async function proxy(request: NextRequest) {
       (Boolean(configuredPublicHost) && requestHost === configuredPublicHost));
 
   if (isCybaKongPublicHost && pathname === "/") {
-    // Reuse the existing CybaKong landing page on the public deployment host.
-    // The main verifybeforeyoutrust.com homepage remains untouched.
+    // Serve the existing public CybaKong application flow at the clean
+    // custom-domain root. Keep the browser URL at cybakong.verifybeforeyoutrust.com.
+    // Do not route this public hostname through the Pi Network application.
     const destination = request.nextUrl.clone();
-    destination.pathname = "/pi";
+    destination.pathname = "/CybaKong";
     return NextResponse.rewrite(destination);
   }
 
