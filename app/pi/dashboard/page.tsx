@@ -35,76 +35,54 @@ export default function CyberTrustDashboardPage() {
     let active = true;
     setLoading(true);
     setLoadError(null);
-    fetch("/api/pi/competition/statistics", { method: "GET", cache: "no-store", credentials: "same-origin" })
-      .catch(() => null)
-      .then(() => fetch("/api/pi/auth", { method: "GET", cache: "no-store", credentials: "same-origin" }))
-      .then(async (response) => {
-        const data = await response.json().catch(() => ({}));
-        if (!response.ok) {
-          if (active) setLoadError(data.error || "A temporary connection problem prevented your dashboard from loading. Your session is still being protected.");
-          return;
-        }
-        if (!data.authenticated || !data.user?.username) {
-          router.replace("/pi");
-          return;
-        }
-        if (!data.profile?.onboardingComplete) {
-          router.replace("/pi/onboarding");
-          return;
-        }
-        let learnerProgress = data.progress ?? { total_xp: 0, current_level: 1, lessons_started: 0, lessons_completed: 0, challenges_attempted: 0, challenges_completed: 0, simulations_started: 0, simulations_completed: 0, adventure_episodes_completed: 0 };
-
-        // Public email accounts complete Academy lessons in the public learner
-        // ledger, while their Simulation Lab history remains in the compatible
-        // Pi-UID ledger. Use the unified public progress API for these accounts
-        // so the Command Centre and My Profile show the same totals.
-        const hostname = window.location.hostname.toLowerCase();
-        const configuredPublicHost = process.env.NEXT_PUBLIC_CYBAKONG_PUBLIC_HOST?.trim().toLowerCase();
-        const isPiHost = hostname === "pi.verifybeforeyoutrust.com" ||
-          hostname === (process.env.NEXT_PUBLIC_PI_APP_HOST?.trim().toLowerCase() || "");
-        const isPublicHost = !isPiHost && (
-          hostname.endsWith(".vercel.app") ||
-          Boolean(configuredPublicHost && hostname === configuredPublicHost)
-        );
-        let dashboardUser: PiUser = data.user;
-        if (isPublicHost) {
-          // The public account's canonical profile owns the editable display
-          // name. The compatibility Pi session only carries the username,
-          // which must not be shown as the member's greeting/identity label.
-          const [progressResponse, profileResponse] = await Promise.all([
-            fetch("/api/cybakong/progress", {
-              method: "GET", cache: "no-store", credentials: "same-origin",
-            }),
-            fetch("/api/cybakong/session", {
-              method: "GET", cache: "no-store", credentials: "same-origin",
-            }),
-          ]);
-          const [unifiedData, profileData] = await Promise.all([
-            progressResponse.json().catch(() => ({})),
-            profileResponse.json().catch(() => ({})),
-          ]);
-          if (!progressResponse.ok || !unifiedData.progress) {
-            if (active) setLoadError(unifiedData.error || "Your learning progress could not be loaded. Please try again.");
-            return;
-          }
-          if (!profileResponse.ok || !profileData.authenticated || !profileData.user) {
-            if (active) setLoadError(profileData.error || "Your account identity could not be loaded. Please try again.");
-            return;
-          }
-          learnerProgress = { ...learnerProgress, ...unifiedData.progress };
-          dashboardUser = {
-            ...data.user,
-            ...profileData.user,
-            displayName: profileData.user.displayName || profileData.profile?.displayName || profileData.user.username,
-          };
-        }
-
-        if (active) {
-          setUser(dashboardUser);
-          setProgress(learnerProgress);
-          setAchievements(Array.isArray(data.achievements) ? data.achievements : []);
-        }
+    const hostname = window.location.hostname.toLowerCase();
+    const isPublicHost = hostname === "cybakong.verifybeforeyoutrust.com" ||
+      hostname.endsWith(".vercel.app") ||
+      hostname === process.env.NEXT_PUBLIC_CYBAKONG_PUBLIC_HOST?.trim().toLowerCase();
+    const loadPublicWorkspace = async () => {
+      const [sessionResponse, progressResponse] = await Promise.all([
+        fetch("/api/cybakong/session", { method: "GET", cache: "no-store", credentials: "same-origin" }),
+        fetch("/api/cybakong/progress", { method: "GET", cache: "no-store", credentials: "same-origin" }),
+      ]);
+      const [sessionData, progressData] = await Promise.all([
+        sessionResponse.json().catch(() => ({})),
+        progressResponse.json().catch(() => ({})),
+      ]);
+      if (!sessionResponse.ok || !sessionData.authenticated || !sessionData.user?.uid) {
+        router.replace("/login?next=%2Fcybakong%2Fdashboard");
+        return;
+      }
+      if (!progressResponse.ok || !progressData.progress) {
+        if (active) setLoadError(progressData.error || "Your public CybaKong progress could not be loaded.");
+        return;
+      }
+      if (active) {
+        setUser(sessionData.user);
+        setProgress(progressData.progress);
+        setAchievements(Array.isArray(progressData.achievements) ? progressData.achievements : []);
+      }
+    };
+    const loadPiWorkspace = async () => {
+      await fetch("/api/pi/competition/statistics", { method: "GET", cache: "no-store", credentials: "same-origin" }).catch(() => null);
+      const response = await fetch("/api/pi/auth", { method: "GET", cache: "no-store", credentials: "same-origin" });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        if (active) setLoadError(data.error || "A temporary connection problem prevented your dashboard from loading.");
+        return;
+      }
+      if (!data.authenticated || !data.user?.username) { router.replace("/pi"); return; }
+      if (!data.profile?.onboardingComplete) { router.replace("/pi/onboarding"); return; }
+      if (active) {
+        setUser(data.user);
+        setProgress(data.progress ?? { total_xp: 0, current_level: 1, lessons_started: 0, lessons_completed: 0, challenges_attempted: 0, challenges_completed: 0, simulations_started: 0, simulations_completed: 0, adventure_episodes_completed: 0 });
+        setAchievements(Array.isArray(data.achievements) ? data.achievements : []);
+      }
+    };
+    (isPublicHost ? loadPublicWorkspace() : loadPiWorkspace())
+      .catch(() => {
+        if (active) setLoadError("We could not reach CybaKong. Your current page has been preserved; please try again.");
       })
+      .finally(() => { if (active) setLoading(false); });
       .catch(() => {
         if (active) setLoadError("We could not reach CybaKong. Your current page has been preserved; please try again.");
       })
