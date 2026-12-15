@@ -69,7 +69,7 @@ export default function CyberTrustCompetitionPage() {
     const configuredPublicHost = (process.env.NEXT_PUBLIC_CYBAKONG_PUBLIC_HOST || "").trim().toLowerCase().split(":")[0];
     const publicMode = hostname !== "pi.verifybeforeyoutrust.com" &&
       hostname !== (process.env.NEXT_PUBLIC_PI_APP_HOST || "").trim().toLowerCase() &&
-      (hostname.endsWith(".vercel.app") || Boolean(configuredPublicHost && hostname === configuredPublicHost));
+      (hostname === "cybakong.verifybeforeyoutrust.com" || hostname.endsWith(".vercel.app") || Boolean(configuredPublicHost && hostname === configuredPublicHost));
     setIsPublicHost(publicMode);
     if (publicMode) setLoading(false); else void load();
     void loadLeaderboard(publicMode);
