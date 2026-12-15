@@ -60,6 +60,7 @@ export default function CyberTrustNavigation() {
     const hostname = window.location.hostname.toLowerCase();
     const configuredPublicHost = process.env.NEXT_PUBLIC_CYBAKONG_PUBLIC_HOST?.trim().toLowerCase();
     setIsPublicHost(
+      hostname === "cybakong.verifybeforeyoutrust.com" ||
       hostname.endsWith(".vercel.app") ||
       Boolean(configuredPublicHost && hostname === configuredPublicHost)
     );
