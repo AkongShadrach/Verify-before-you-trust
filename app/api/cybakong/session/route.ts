@@ -13,7 +13,8 @@ function isPublicCybaKongHost(request: NextRequest) {
   const configured = (process.env.CYBAKONG_PUBLIC_HOST || process.env.NEXT_PUBLIC_CYBAKONG_PUBLIC_HOST)?.trim().toLowerCase();
   const isPiHost = host === "pi.verifybeforeyoutrust.com" ||
     host === process.env.PI_APP_HOST?.trim().toLowerCase();
-  return !isPiHost && (host.endsWith(".vercel.app") || Boolean(configured && host === configured));
+  const isCanonicalPublicHost = host === "cybakong.verifybeforeyoutrust.com";
+  return !isPiHost && (isCanonicalPublicHost || host.endsWith(".vercel.app") || Boolean(configured && host === configured));
 }
 
 function sessionSecret() {
