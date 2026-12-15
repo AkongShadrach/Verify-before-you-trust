@@ -129,7 +129,11 @@ export default function CyberTrustDashboardPage() {
     );
   }
 
-  const isPublicHost = typeof window !== "undefined" && (window.location.hostname.endsWith(".vercel.app") || window.location.hostname === process.env.NEXT_PUBLIC_CYBAKONG_PUBLIC_HOST?.trim().toLowerCase());
+  const isPublicHost = typeof window !== "undefined" && (
+    window.location.hostname === "cybakong.verifybeforeyoutrust.com" ||
+    window.location.hostname.endsWith(".vercel.app") ||
+    window.location.hostname === process.env.NEXT_PUBLIC_CYBAKONG_PUBLIC_HOST?.trim().toLowerCase()
+  );
 
   const completedAchievements = achievements.filter((item) => item.achievement).slice(0, 3);
   const metricCards = [
