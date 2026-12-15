@@ -83,7 +83,7 @@ export default async function PiHomePage() {
           <a href="#journey">How it works</a>
           <a href="#why-cybertrust">Why CybaKong</a>
         </nav>
-        <a className="ct-landing-nav-cta" href="#join">Get started <ArrowUpRight size={15} /></a>
+        <a className="ct-landing-nav-cta" href="#join">Get started</a>
         <span className="cybertrust-network-label"><i /> {isPublicHost ? "PUBLIC PLATFORM" : "PI NETWORK · TESTNET"}</span>
       </header>
 
