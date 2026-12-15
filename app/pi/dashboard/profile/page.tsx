@@ -69,6 +69,7 @@ export default function CyberTrustProfilePage() {
       const isPiHost = hostname === "pi.verifybeforeyoutrust.com" ||
         hostname === (process.env.NEXT_PUBLIC_PI_APP_HOST?.trim().toLowerCase() || "");
       const isPublicHost = !isPiHost && (
+        hostname === "cybakong.verifybeforeyoutrust.com" ||
         hostname.endsWith(".vercel.app") ||
         Boolean(configuredPublicHost && hostname === configuredPublicHost)
       );
@@ -82,40 +83,24 @@ export default function CyberTrustProfilePage() {
           router.replace("/login?next=%2Fdashboard%2Fprofile");
           return;
         }
-        // Keep the compatible Pi-UID endpoint for public account metadata and
-        // historical activity, but use the unified public progress endpoint for
-        // learner totals. It combines public Academy records with compatible
-        // Simulation Lab records without counting retries twice.
-        const [compatibilityResponse, progressResponse] = await Promise.all([
-          fetch("/api/pi/auth", {
-            method: "GET", cache: "no-store", credentials: "same-origin",
-          }),
-          fetch("/api/cybakong/progress", {
-            method: "GET", cache: "no-store", credentials: "same-origin",
-          }),
-        ]);
-        const [compatibilityData, progressData] = await Promise.all([
-          compatibilityResponse.json().catch(() => ({})),
-          progressResponse.json().catch(() => ({})),
-        ]);
-        if (!compatibilityResponse.ok || !compatibilityData.authenticated) {
-          throw new Error(compatibilityData.error || "Your CybaKong account details could not be loaded.");
-        }
+        const progressResponse = await fetch("/api/cybakong/progress", {
+          method: "GET", cache: "no-store", credentials: "same-origin",
+        });
+        const progressData = await progressResponse.json().catch(() => ({}));
         if (!progressResponse.ok || !progressData.progress) {
           throw new Error(progressData.error || "Your CybaKong progress could not be loaded.");
         }
         setData({
-          user: { ...compatibilityData.user, ...result.user },
+          user: result.user,
           profile: {
-            ...(compatibilityData.profile || {}),
-            username: result.profile?.username || compatibilityData.profile?.username,
-            createdAt: compatibilityData.profile?.createdAt || "",
-            lastLoginAt: compatibilityData.profile?.lastLoginAt || "",
-            updatedAt: compatibilityData.profile?.updatedAt || "",
+            username: result.profile?.username || result.user.username,
+            createdAt: progressData.profile?.createdAt || "",
+            lastLoginAt: "",
+            updatedAt: progressData.profile?.updatedAt || "",
           },
           progress: progressData.progress,
-          achievements: compatibilityData.achievements || [],
-          activity: compatibilityData.activity || [],
+          achievements: progressData.achievements || [],
+          activity: progressData.activity || [],
         });
         return;
       }
