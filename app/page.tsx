@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { headers } from "next/headers";
+import CybaKongPublicLanding from "./cybakong/page";
 import { PublicStats } from "@/components/PublicStats";
 import EpisodeCarousel from "@/components/EpisodeCarousel";
 import RoadmapScroll from "@/components/RoadmapScroll";
@@ -54,7 +56,14 @@ const organizationSchema = {
   ]
 };
 
-export default function Home() {
+export default async function Home() {
+  const requestHeaders = await headers();
+  const hostname = (requestHeaders.get("host") ?? "").split(":")[0].toLowerCase();
+
+  if (hostname === "cybakong.verifybeforeyoutrust.com") {
+    return <CybaKongPublicLanding />;
+  }
+
   return (
     <main className="homepage-main">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }} />
