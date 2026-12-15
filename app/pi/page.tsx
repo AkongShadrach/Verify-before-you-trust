@@ -63,7 +63,7 @@ export default async function PiHomePage() {
   const requestHeaders = await headers();
   const hostname = (requestHeaders.get("host") || "").split(":")[0].toLowerCase();
   const configuredPublicHost = (process.env.CYBAKONG_PUBLIC_HOST || process.env.NEXT_PUBLIC_CYBAKONG_PUBLIC_HOST || "").trim().toLowerCase();
-  const isPublicHost = hostname.endsWith(".vercel.app") || Boolean(configuredPublicHost && hostname === configuredPublicHost);
+  const isPublicHost = hostname === "cybakong.verifybeforeyoutrust.com" || hostname.endsWith(".vercel.app") || Boolean(configuredPublicHost && hostname === configuredPublicHost);
   const displayJourney = isPublicHost
     ? [
         { number: "01", icon: LockKeyhole, title: "Create your account", description: "Sign up securely with your email address and a strong password." },
