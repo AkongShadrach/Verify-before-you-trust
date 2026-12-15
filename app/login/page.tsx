@@ -93,7 +93,8 @@ function LoginForm() {
       return next;
     }
 
-    const isPublicHost = window.location.hostname.endsWith(".vercel.app") ||
+    const isPublicHost = window.location.hostname === "cybakong.verifybeforeyoutrust.com" ||
+      window.location.hostname.endsWith(".vercel.app") ||
       window.location.hostname === process.env.NEXT_PUBLIC_CYBAKONG_PUBLIC_HOST?.trim().toLowerCase();
     return isPublicHost ? "/cybakong/dashboard" : "/security-hub";
   }
