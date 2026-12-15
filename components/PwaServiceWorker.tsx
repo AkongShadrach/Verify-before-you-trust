@@ -90,7 +90,7 @@ export default function PwaServiceWorker() {
         style={{ flex: "0 0 42px", borderRadius: "10px", objectFit: "cover" }}
       />
       <div style={{ minWidth: 0, flex: 1 }}>
-        <strong style={{ display: "block", fontSize: "14px", lineHeight: 1.3 }}>
+        <strong style={{ display: "block", fontSize: "14px", lineHeight: 1.3, color: "#58c8bd", fontWeight: 800 }}>
           Install CybaKong
         </strong>
         <span style={{ display: "block", marginTop: "3px", color: "#a9bdcb", fontSize: "11px", lineHeight: 1.4 }}>
