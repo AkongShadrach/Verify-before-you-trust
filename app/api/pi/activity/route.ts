@@ -70,7 +70,7 @@ async function getPublicCybaKongActivity(request: NextRequest) {
       client.from("cybakong_public_xp_events").select("id,source_type,source_id,xp_delta,metadata,created_at").eq("user_id", user.id).order("created_at", { ascending: false }).limit(5000),
       client.from("cybertrust_pi_activity").select("id,activity_type,title,description,xp_earned,metadata,created_at").eq("pi_uid", publicUid).order("created_at", { ascending: false }).limit(5000),
       client.from("cybakong_public_simulation_lab_attempts")
-        .select("id,scenario_title,scenario_category,attempt_number,status,xp_awarded,started_at,completed_at,metadata")
+        .select("id,scenario_id,scenario_title,scenario_category,attempt_number,status,xp_awarded,started_at,completed_at,metadata")
         .eq("user_id", user.id)
         .eq("scenario_category", "cybertrust_adventure")
         .order("started_at", { ascending: false }).limit(5000),
