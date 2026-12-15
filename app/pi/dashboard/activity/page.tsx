@@ -83,6 +83,7 @@ export default function CyberTrustActivityPage() {
   const [total, setTotal] = useState(0);
   const [offset, setOffset] = useState(0);
   const [hasMore, setHasMore] = useState(false);
+  const [summary, setSummary] = useState<{ total_xp: number; lessons_completed: number } | null>(null);
 
   const loadPage = useCallback(async (start: number, mode: "initial" | "more" | "refresh") => {
     if (mode === "more") setLoadingMore(true);
@@ -106,6 +107,7 @@ export default function CyberTrustActivityPage() {
       const rows = Array.isArray(result.activities) ? result.activities as ActivityRecord[] : [];
       setActivities((current) => start === 0 ? rows : [...current, ...rows]);
       setTotal(Number(result.pagination?.total ?? rows.length));
+      if (result.summary) setSummary({ total_xp: Number(result.summary.total_xp) || 0, lessons_completed: Number(result.summary.lessons_completed) || 0 });
       setOffset(start + rows.length);
       setHasMore(Boolean(result.pagination?.hasMore));
     } catch (cause) {
@@ -145,7 +147,7 @@ export default function CyberTrustActivityPage() {
     return groups;
   }, [filtered]);
 
-  const earnedXp = activities.reduce((sum, item) => sum + Math.max(0, Number(item.xp_earned) || 0), 0);
+  const earnedXp = summary?.total_xp ?? activities.reduce((sum, item) => sum + Math.max(0, Number(item.xp_earned) || 0), 0);
   const categories: { value: ActivityCategory; label: string }[] = [
     { value: "all", label: "All activity" },
     { value: "learning", label: "Learning" },
@@ -185,8 +187,8 @@ export default function CyberTrustActivityPage() {
 
           <section className="ct-activity-summary" aria-label="Activity summary">
             <article><span className="ct-activity-summary-icon"><Activity size={18}/></span><div><strong>{total.toLocaleString()}</strong><small>RECORDED ACTIVITIES</small></div></article>
-            <article><span className="ct-activity-summary-icon xp"><Zap size={18}/></span><div><strong>{earnedXp.toLocaleString()}</strong><small>XP IN THIS VIEW</small></div></article>
-            <article><span className="ct-activity-summary-icon done"><CheckCircle2 size={18}/></span><div><strong>{activities.filter((item) => categoryFor(item.activity_type) === "learning").length}</strong><small>LEARNING EVENTS LOADED</small></div></article>
+            <article><span className="ct-activity-summary-icon xp"><Zap size={18}/></span><div><strong>{earnedXp.toLocaleString()}</strong><small>TOTAL XP EARNED</small></div></article>
+            <article><span className="ct-activity-summary-icon done"><CheckCircle2 size={18}/></span><div><strong>{summary?.lessons_completed ?? activities.filter((item) => categoryFor(item.activity_type) === "learning").length}</strong><small>LESSONS COMPLETED</small></div></article>
           </section>
 
           <section className="ct-activity-panel">
