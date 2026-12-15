@@ -271,7 +271,7 @@ export default function CyberTrustSettingsPage() {
       } catch {
         // The server-side signed-out marker remains authoritative.
       }
-      window.location.replace(isPublicHost ? "/login" : "/pi");
+      window.location.replace(isPublicHost ? "/" : "/pi");
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "Sign-out failed. Please try again.");
       setSigningOut(false);
@@ -350,7 +350,7 @@ export default function CyberTrustSettingsPage() {
             <div className="ct-settings-group">
               <Link href="/pi/dashboard/premium" className="ct-settings-row ct-settings-anchor">
                 <span className="ct-settings-icon tone-violet"><CreditCard size={22}/></span>
-                <span className="ct-settings-row-copy"><strong>CybaKong Premium</strong><small>View your subscription status, Pi payment history, Premium benefits and renewal options.</small></span>
+                <span className="ct-settings-row-copy"><strong>CybaKong Premium</strong><small>View your subscription status, payment history, Premium benefits and renewal options.</small></span>
                 <ChevronRight size={22} className="ct-settings-trailing-icon"/>
               </Link>
               <div className="ct-settings-row">
@@ -374,7 +374,7 @@ export default function CyberTrustSettingsPage() {
           </section>
 
           <section className="ct-settings-signout-section">
-            <div><span className="ct-eyebrow">YOUR SESSION</span><h2>Ready to leave CybaKong?</h2><p>Signing out ends this CybaKong session on this device. You can return and sign in again with Pi.</p></div>
+            <div><span className="ct-eyebrow">YOUR SESSION</span><h2>Ready to leave CybaKong?</h2><p>Signing out ends your CybaKong session on this device. You can still explore the public site and sign in again whenever you need your account.</p></div>
             {!confirmSignOut ? (
               <button type="button" className="ct-settings-signout" onClick={() => setConfirmSignOut(true)}><LogOut size={18}/> Sign out</button>
             ) : (
