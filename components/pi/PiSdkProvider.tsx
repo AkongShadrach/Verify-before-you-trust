@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import Script from "next/script";
 
 type PiUser = { uid: string; username: string };
-type AuthSession = { uid: string; username: string; expiresAt: number };
+type AuthSession = { uid: string; username: string; expiresAt?: number; displayName?: string; email?: string };
 
 declare global {
   interface Window {
@@ -62,7 +62,7 @@ export default function PiSdkProvider({ isPublicHost }: { isPublicHost: boolean 
     }
 
     try {
-      const response = await fetch("/api/pi/auth", { method: "GET", cache: "no-store", credentials: "same-origin" });
+      const response = await fetch(isPublicHost ? "/api/cybakong/session" : "/api/pi/auth", { method: "GET", cache: "no-store", credentials: "same-origin" });
       if (!response.ok) {
         setSessionCheckPending(false);
         return;
@@ -70,10 +70,10 @@ export default function PiSdkProvider({ isPublicHost }: { isPublicHost: boolean 
       const data = await response.json();
       if (data.authenticated && data.user) {
         setSession(data.user);
-        let destination = "/pi/dashboard";
+        let destination = isPublicHost ? "/cybakong/dashboard" : "/pi/dashboard";
         try {
           const savedPath = window.sessionStorage.getItem(RETURN_PATH_KEY);
-          if (savedPath && savedPath.startsWith("/pi/dashboard") && !savedPath.startsWith("//")) {
+          if (!isPublicHost && savedPath && savedPath.startsWith("/pi/dashboard") && !savedPath.startsWith("//")) {
             destination = savedPath;
           }
         } catch {
