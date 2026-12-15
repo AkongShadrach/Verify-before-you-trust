@@ -93,7 +93,6 @@ export default function CyberTrustProfilePage() {
         setData({
           user: result.user,
           profile: {
-            username: result.profile?.username || result.user.username,
             createdAt: progressData.profile?.createdAt || "",
             lastLoginAt: "",
             updatedAt: progressData.profile?.updatedAt || "",
