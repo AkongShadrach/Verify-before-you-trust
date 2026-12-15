@@ -19,6 +19,18 @@ const config: NextConfig = {
   async rewrites() {
     return [
       {
+        // Serve the independent public CybaKong experience at its own domain root.
+        // Keep the Pi app's root routing separate and unchanged.
+        source: "/",
+        has: [
+          {
+            type: "host",
+            value: "cybakong\\.verifybeforeyoutrust\\.com",
+          },
+        ],
+        destination: "/cybakong",
+      },
+      {
         // Serve the CybaKong landing page at the Pi subdomain root.
         // This is an internal rewrite: the browser keeps the clean "/" URL.
         source: "/",
