@@ -27,10 +27,8 @@ export async function proxy(request: NextRequest) {
   }
 
   if (isPiHost && pathname === "/") {
-    // Serve the CybaKong landing page at the clean Pi subdomain root.
-    // This is an internal rewrite: visitors stay on pi.verifybeforeyoutrust.com
-    // while Next.js renders the existing /pi page. The general domain's root
-    // remains mapped to app/page.tsx.
+    // Serve the Pi-specific CybaKong landing page at the clean Pi subdomain root.
+    // Keep the Pi Browser experience and its routing unchanged.
     const destination = request.nextUrl.clone();
     destination.pathname = "/pi";
     const response = NextResponse.rewrite(destination);
@@ -51,17 +49,15 @@ export async function proxy(request: NextRequest) {
       (Boolean(configuredPublicHost) && requestHost === configuredPublicHost));
 
   if (isCybaKongPublicHost && pathname === "/") {
-    // Serve the existing public CybaKong application flow at the clean
-    // custom-domain root. Keep the browser URL at cybakong.verifybeforeyoutrust.com.
-    // Do not route this public hostname through the Pi Network application.
+    // Render the standalone public CybaKong landing page at the custom-domain
+    // root. Do not route this public hostname through the Pi landing page.
     const destination = request.nextUrl.clone();
-    destination.pathname = "/pi";
+    destination.pathname = "/cybakong";
     return NextResponse.rewrite(destination);
   }
 
-  // Public CybaKong keeps the existing Pi workspace implementation but exposes
-  // its dashboard under the public /cybakong/dashboard URL namespace. These
-  // host-scoped rules do not affect Pi Mainnet or any /api/* endpoint.
+  // Public CybaKong exposes its dashboard under the /cybakong/dashboard URL
+  // namespace while reusing the established workspace implementation.
   if (isCybaKongPublicHost && (pathname === "/pi/dashboard" || pathname.startsWith("/pi/dashboard/"))) {
     const destination = request.nextUrl.clone();
     destination.pathname = pathname.replace(/^\/pi\/dashboard(?=\/|$)/, "/cybakong/dashboard");
