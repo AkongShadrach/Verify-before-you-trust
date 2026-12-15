@@ -63,7 +63,7 @@ async function getPublicCybaKongActivity(request: NextRequest) {
   try {
     const client = admin();
     const publicUid = "public:" + user.id;
-    const [progressResult, legacyProgressResult, lessonsResult, xpEventsResult, legacyActivityResult, adventureAttemptsResult] = await Promise.all([
+    const [progressResult, legacyProgressResult, lessonsResult, xpEventsResult, legacyActivityResult, adventureAttemptsResult, personalClinicResult] = await Promise.all([
       client.from("cybakong_public_progress").select("total_xp").eq("user_id", user.id).maybeSingle(),
       client.from("cybertrust_pi_progress").select("total_xp").eq("pi_uid", publicUid).maybeSingle(),
       client.from("cybakong_public_lesson_progress").select("lesson_id,module_slug,status,started_at,completed_at,updated_at").eq("user_id", user.id).order("updated_at", { ascending: false }),
@@ -74,8 +74,12 @@ async function getPublicCybaKongActivity(request: NextRequest) {
         .eq("user_id", user.id)
         .eq("scenario_category", "cybertrust_adventure")
         .order("started_at", { ascending: false }).limit(5000),
+      client.from("cybertrust_pi_personal_security_attempts")
+        .select("id,assessment_scope,domain_id,question_count,overall_score,status,completed_at,created_at")
+        .eq("pi_uid", publicUid)
+        .order("completed_at", { ascending: false }).limit(5000),
     ]);
-    for (const result of [progressResult, legacyProgressResult, lessonsResult, xpEventsResult, legacyActivityResult, adventureAttemptsResult]) {
+    for (const result of [progressResult, legacyProgressResult, lessonsResult, xpEventsResult, legacyActivityResult, adventureAttemptsResult, personalClinicResult]) {
       if (result.error) throw result.error;
     }
 
@@ -100,8 +104,25 @@ async function getPublicCybaKongActivity(request: NextRequest) {
     }
 
 
-    // Adventure attempts are stored in the public Simulation Lab ledger rather
-    // than the generic activity or XP-event tables. Include them explicitly.
+    // Reconcile existing generic simulation events with the authoritative
+    // attempt ledger. Adventure events may already exist in the activity table
+    // as simulation_completed, so reclassify them instead of skipping them.
+    const adventureAttemptById = new Map((adventureAttemptsResult.data ?? []).map(attempt => [attempt.id, attempt]));
+    for (const item of rows) {
+      const attemptId = typeof item.metadata?.attempt_id === "string" ? item.metadata.attempt_id : "";
+      const attempt = attemptId ? adventureAttemptById.get(attemptId) : null;
+      const isAdventure = attempt?.scenario_category === "cybertrust_adventure" ||
+        (typeof attempt?.metadata?.source === "string" && attempt.metadata.source === "cybertrust_adventure") ||
+        (typeof attempt?.scenario_id === "string" && attempt.scenario_id.startsWith("adventure:"));
+      if (attempt && isAdventure) {
+        item.activity_type = item.activity_type.includes("completed")
+          ? "adventure_episode_completed" : "adventure_episode_activity";
+        if (item.activity_type === "adventure_episode_completed") item.title = "Adventure episode completed";
+        item.description = attempt.scenario_title || item.description;
+        item.xp_earned = Math.max(0, Number(attempt.xp_awarded) || Number(item.xp_earned) || 0);
+      }
+    }
+
     const alreadyLoggedAttemptIds = new Set(
       rows.map((item) => typeof item.metadata?.attempt_id === "string" ? item.metadata.attempt_id : "").filter(Boolean)
     );
@@ -116,6 +137,19 @@ async function getPublicCybaKongActivity(request: NextRequest) {
         xp_earned: completed ? Math.max(0, Number(attempt.xp_awarded) || 0) : 0,
         metadata: { ...(attempt.metadata || {}), attempt_id: attempt.id, attempt_number: attempt.attempt_number, status: attempt.status },
         created_at: completed ? attempt.completed_at || attempt.started_at : attempt.started_at,
+      });
+    }
+
+    for (const attempt of personalClinicResult.data ?? []) {
+      if (attempt.status !== "completed" || !attempt.completed_at) continue;
+      rows.push({
+        id: "public-personal-clinic:" + attempt.id,
+        activity_type: "personal_clinic_assessment",
+        title: "Personal Security Clinic assessment completed",
+        description: `${attempt.overall_score ?? "Unscored"}/100 · ${attempt.question_count ?? 0} questions · ${attempt.assessment_scope === "domain" ? "domain assessment" : "full assessment"}`,
+        xp_earned: 0,
+        metadata: { assessment_id: attempt.id, domain_id: attempt.domain_id, score: attempt.overall_score },
+        created_at: attempt.completed_at,
       });
     }
 
