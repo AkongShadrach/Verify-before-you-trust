@@ -89,7 +89,7 @@ export default function CyberTrustDashboardPage() {
   async function signOut() {
     setSigningOut(true);
     try {
-      const isPublicHost = window.location.hostname.endsWith(".vercel.app") ||
+      const isPublicHost = window.location.hostname === "cybakong.verifybeforeyoutrust.com" || window.location.hostname.endsWith(".vercel.app") ||
         window.location.hostname === process.env.NEXT_PUBLIC_CYBAKONG_PUBLIC_HOST?.trim().toLowerCase();
       if (isPublicHost) window.localStorage.setItem("cybakong_public_explicitly_signed_out", "1");
       else window.localStorage.setItem("cybertrust_pi_explicitly_signed_out", "1");
