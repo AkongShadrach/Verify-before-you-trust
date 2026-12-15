@@ -83,10 +83,6 @@ export default function CyberTrustDashboardPage() {
         if (active) setLoadError("We could not reach CybaKong. Your current page has been preserved; please try again.");
       })
       .finally(() => { if (active) setLoading(false); });
-      .catch(() => {
-        if (active) setLoadError("We could not reach CybaKong. Your current page has been preserved; please try again.");
-      })
-      .finally(() => { if (active) setLoading(false); });
     return () => { active = false; };
   }, [router, retryCount]);
 
