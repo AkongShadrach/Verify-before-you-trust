@@ -92,19 +92,22 @@ export async function GET(request: NextRequest) {
     const rows = mergedRows
       .filter((row) => row.total_xp > 0)
       .sort((a, b) => b.total_xp - a.total_xp);
-    const usernames = [...new Set(rows.map((row) => profileName(row.profile)).filter((name) => name !== "CybaKong Member"))];
-    const { data: publicProfiles } = usernames.length
-      ? await db.from("community_public_profiles").select("username,avatar_url").in("username", usernames)
-      : { data: [] };
-    const avatarByUsername = new Map((publicProfiles || []).map((profile) => [profile.username.toLowerCase(), profile.avatar_url]));
+    const leaderboardUserIds = rows.map((row) => row.pi_uid.slice("public:".length));
+    const { data: publicProfiles, error: publicProfilesError } = leaderboardUserIds.length
+      ? await db.from("profiles").select("id,username,avatar_url").in("id", leaderboardUserIds)
+      : { data: [], error: null };
+    if (publicProfilesError) throw publicProfilesError;
+    const profileByUserId = new Map((publicProfiles || []).map((profile) => [profile.id, profile]));
 
     const toPlayer = (row: (typeof mergedRows)[number], rank: number | null) => {
-      const username = profileName(row.profile);
+      const userId = row.pi_uid.slice("public:".length);
+      const profile = profileByUserId.get(userId);
+      const username = profile?.username?.trim() || profileName(row.profile);
       return {
-        user_id: row.pi_uid.slice("public:".length),
+        user_id: userId,
         rank,
         username,
-        avatar_url: avatarByUsername.get(username.toLowerCase()) || null,
+        avatar_url: profile?.avatar_url || null,
         total_xp: Number(row.total_xp || 0),
         current_level: Number(row.current_level || 1),
         current_streak: Number(row.current_streak || 0),
