@@ -162,6 +162,7 @@ export default function PremiumManagementPage() {
     const configuredPiHost = process.env.NEXT_PUBLIC_PI_APP_HOST?.trim().toLowerCase();
     const isPiHost = hostname === "pi.verifybeforeyoutrust.com" || Boolean(configuredPiHost && hostname === configuredPiHost);
     const isPublicHost = !isPiHost && (
+      hostname === "cybakong.verifybeforeyoutrust.com" ||
       hostname.endsWith(".vercel.app") ||
       Boolean(configuredPublicHost && hostname === configuredPublicHost) ||
       hostname === "verifybeforeyoutrust.com" ||
