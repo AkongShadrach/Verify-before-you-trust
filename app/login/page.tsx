@@ -56,6 +56,7 @@ function LoginForm() {
   const isPublicCybaKong = typeof window !== "undefined" && (
     searchParams.get("app") === "cybakong" ||
     searchParams.get("next")?.startsWith("/cybakong") === true ||
+    window.location.hostname === "cybakong.verifybeforeyoutrust.com" ||
     window.location.hostname.endsWith(".vercel.app") ||
     window.location.hostname === process.env.NEXT_PUBLIC_CYBAKONG_PUBLIC_HOST?.trim().toLowerCase()
   );
