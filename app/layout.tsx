@@ -34,7 +34,8 @@ export async function generateMetadata() {
   const configuredPublicHost = process.env.CYBAKONG_PUBLIC_HOST?.trim().toLowerCase();
   const isCybaKongPublicHost =
     !isCyberTrustPiHost &&
-    (hostname.endsWith(".vercel.app") ||
+    (hostname === "cybakong.verifybeforeyoutrust.com" ||
+      hostname.endsWith(".vercel.app") ||
       (Boolean(configuredPublicHost) && hostname === configuredPublicHost));
 
   if (isCybaKongPublicHost) {
@@ -128,7 +129,8 @@ export default async function Layout({
   const configuredPublicHost = process.env.CYBAKONG_PUBLIC_HOST?.trim().toLowerCase();
   const isCybaKongPublicHost =
     !isCyberTrustPiHost &&
-    (hostname.endsWith(".vercel.app") ||
+    (hostname === "cybakong.verifybeforeyoutrust.com" ||
+      hostname.endsWith(".vercel.app") ||
       (Boolean(configuredPublicHost) && hostname === configuredPublicHost));
 
   return (
