@@ -7,16 +7,16 @@ const sections = [
     title: "1. About these Terms",
     paragraphs: [
       "These Terms of Service govern your access to and use of CybaKong, including its website experience, learning materials, security guidance, assessments, simulations and other features made available through the application (the “Services”).",
-      "CybaKong is operated by Verify Before You Trust Limited (“we”, “us” or “our”), a company registered in Nigeria. CybaKong is an independent application for the Pi ecosystem and the wider cryptocurrency community. It is not an official Pi Network product and is not endorsed by Pi Network.",
+      "CybaKong is operated by Verify Before You Trust Limited (“we”, “us” or “our”), a company registered in Nigeria.",
       "By accessing or using the Services, you agree to these Terms. If you do not agree, do not use CybaKong."
     ]
   },
   {
-    title: "2. Eligibility and Pi account access",
+    title: "2. Eligibility and account access",
     paragraphs: [
       "You must be at least 18 years old to create or use a CybaKong account. By using the Services, you confirm that you meet this minimum age requirement and that you are legally able to accept these Terms.",
-      "CybaKong sign-in is designed to use Pi Network authentication. Your Pi identity and use of Pi Browser or other Pi services remain subject to Pi Network’s own terms, policies and technical requirements. We do not control Pi Network and cannot guarantee that its authentication services will always be available.",
-      "You are responsible for protecting access to your Pi account and device. CybaKong will never ask you to provide your Pi wallet passphrase, recovery phrase, private key, PIN or one-time password (OTP). Do not send these secrets to us or enter them into a CybaKong form."
+      "CybaKong accounts use the registration and sign-in options presented on the platform, including email-and-password authentication. Authentication services are provided through our configured service infrastructure, and availability may be affected by maintenance or events outside our control.",
+      "You are responsible for protecting access to your CybaKong account and device. We will never ask you to provide your password, recovery code, private key, PIN or one-time password (OTP). Do not send these secrets to us or enter them into a CybaKong form."
     ]
   },
   {
@@ -36,18 +36,18 @@ const sections = [
     ]
   },
   {
-    title: "5. Pi Network and third-party services",
+    title: "5. Third-party services",
     paragraphs: [
-      "CybaKong may rely on Pi Network authentication, Pi Browser and other third-party products or infrastructure. Those services are operated independently and are governed by their own terms and privacy notices. We are not responsible for third-party services, their availability, security, decisions, outages or changes.",
-      "References to Pi Network, Pi, Pioneers or related services are descriptive only and do not imply sponsorship, partnership, certification or endorsement unless we expressly state otherwise in a written agreement."
+      "CybaKong may rely on third-party products and infrastructure to provide hosting, authentication, database, email delivery, payment processing and other platform functions. Those services are operated independently and are governed by their own terms and privacy notices. We are not responsible for third-party services, their availability, security, decisions, outages or changes.",
+      "A reference to a third-party product or service does not imply sponsorship, partnership, certification or endorsement unless we expressly state otherwise in a written agreement."
     ]
   },
   {
-    title: "6. Pi payments and future premium features",
+    title: "6. Subscriptions and payments",
     paragraphs: [
-      "Optional premium features and Pi payments may be introduced in a future release. A feature described as planned, coming soon or under development is not a current offer to sell or provide that feature.",
-      "If a paid feature becomes available, we will present the applicable price, scope and material conditions before you are asked to authorize a payment. Any transaction will also be subject to the applicable Pi Network and payment-flow requirements and the terms shown at the point of purchase.",
-      "Never disclose your wallet passphrase or private key to us or to anyone claiming to provide payment support. Any refund, cancellation or remedy will be handled according to the transaction terms and applicable law."
+      "CybaKong may offer optional paid subscriptions or premium features. The available plan, price, billing period and applicable conditions will be presented before you authorize a payment.",
+      "Payments are processed through the payment provider presented at checkout and are subject to that provider’s terms and requirements. We may process transaction references, payment status and subscription details to administer your subscription.",
+      "Never disclose your password, one-time password, payment PIN or other authentication secret to us or to anyone claiming to provide payment support. Subscription renewal, extension, auto-renewal settings, refunds and other remedies are governed by the conditions presented at purchase and applicable law."
     ]
   },
   {
@@ -76,7 +76,7 @@ const sections = [
     title: "10. Privacy and personal information",
     paragraphs: [
       "Our CybaKong Privacy Policy explains how we collect, use, store and disclose personal information in connection with the Services. It forms part of the information governing your use of CybaKong and should be read alongside these Terms.",
-      "The Privacy Policy is available at /pi/privacy. Questions about privacy or these Terms may be sent to info@verifybeforeyoutrust.com. Do not include passwords, OTPs, wallet recovery phrases or private keys in support messages."
+      "The Privacy Policy is available at /privacy. Questions about privacy or these Terms may be sent to info@verifybeforeyoutrust.com. Do not include passwords, OTPs, recovery codes or private keys in support messages."
     ]
   },
   {
@@ -120,7 +120,7 @@ export default function CyberTrustTermsPage() {
   return (
     <main className="ct-legal-shell">
       <header className="ct-legal-header">
-        <Link href="/pi/dashboard/about" className="ct-legal-brand"><span className="ct-legal-mark"><Image src="/cybertrust-shield-v2.webp" alt="" width={40} height={40} priority /></span><span className="ct-legal-wordmark">Cyba<span>Kong</span></span></Link>
+        <Link href="/cybakong/dashboard" className="ct-legal-brand"><span className="ct-legal-mark"><Image src="/cybertrust-shield-v2.webp" alt="" width={40} height={40} priority /></span><span className="ct-legal-wordmark">Cyba<span>Kong</span></span></Link>
       </header>
       <section className="ct-legal-hero">
         <span className="ct-legal-eyebrow">CYBAKONG · LEGAL</span>
@@ -128,12 +128,8 @@ export default function CyberTrustTermsPage() {
         <p>The rules for using CybaKong responsibly and understanding what the service does—and does not—promise.</p>
         <div className="ct-legal-meta"><span>Effective date: 9 November 2026</span><span>Minimum age: 18+</span></div>
       </section>
-      <section className="ct-legal-notice" role="note">
-        <strong>Draft for legal review</strong>
-        <p>This is a working draft prepared for product review. It should be reviewed by qualified Nigerian counsel and checked against the final production features before publication.</p>
-      </section>
-      <section className="ct-legal-content">
-        <div className="ct-legal-intro"><strong>Developed and operated by Verify Before You Trust Limited</strong><p>CybaKong is developed and operated by Verify Before You Trust Limited. It is an independent application and is not an official Pi Network product.</p></div>
+       <section className="ct-legal-content">
+        <div className="ct-legal-intro"><strong>Developed and operated by Verify Before You Trust Limited</strong><p>CybaKong is developed and operated by Verify Before You Trust Limited.<br />Registered in Nigeria · RC No. 9925172</p></div>
         {sections.map((section) => <article className="ct-legal-section" key={section.title}><h2>{section.title}</h2>{section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</article>)}
       </section>
       <footer className="ct-legal-footer"><span>CybaKong is developed and operated by Verify Before You Trust Limited.</span><span>Stop. Verify. Stay Safe.</span><span>Questions? <a href="mailto:info@verifybeforeyoutrust.com">info@verifybeforeyoutrust.com</a></span><span>© {new Date().getFullYear()} Verify Before You Trust Limited</span></footer>
