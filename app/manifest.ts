@@ -10,6 +10,8 @@ export default function manifest(): MetadataRoute.Manifest {
     start_url: "/",
     scope: "/",
     display: "standalone",
+    background_color: "#071426",
+    theme_color: "#0B1F3A",
     icons: [
       {
         src: "/cybakong-icon.png",
