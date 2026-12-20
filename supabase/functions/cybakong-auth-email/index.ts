@@ -39,7 +39,7 @@ function escapeHtml(value: string): string {
 
 function isCybaKong(payload: HookPayload): boolean {
   if (payload.user?.app_metadata?.app_origin === "cybakong") return true;
-  const redirect = (payload.email || payload.email_data)?.redirect_to;
+  const redirect = (payload.email_data || payload.email)?.redirect_to;
   if (!redirect) return false;
   try {
     return CYBAKONG_HOSTS.has(new URL(redirect).hostname.toLowerCase());
@@ -67,6 +67,8 @@ function actionCopy(action: string) {
       return { subject: "Reset Your CybaKong Password", heading: "Reset Your Password", message: "Click the button below to securely reset your CybaKong password.", button: "Reset My Password" };
     case "email_change":
       return { subject: "Confirm your CybaKong email change", heading: "Confirm Your New Email Address", message: "Confirm this email address to complete the change to your CybaKong account.", button: "Confirm Email Address" };
+    case "email":
+      return { subject: "Your CybaKong email sign-in link", heading: "Continue to CybaKong", message: "Use the secure link below to continue with your CybaKong account.", button: "Continue to CybaKong" };
     case "magiclink":
       return { subject: "Your CybaKong sign-in link", heading: "Sign In to CybaKong", message: "Use the secure link below to sign in to your CybaKong account.", button: "Sign In to CybaKong" };
     case "invite":
@@ -182,7 +184,7 @@ Deno.serve(async (req: Request) => {
   }
 
   const user = payload.user;
-  const data = payload.email || payload.email_data;
+  const data = payload.email_data || payload.email;
   const action = data?.email_action_type || "";
   if (!user?.email || !data || !action) {
     return new Response("Missing required Auth email fields", { status: 400 });
@@ -198,7 +200,7 @@ Deno.serve(async (req: Request) => {
       return new Response("{}", { status: 200, headers: { "Content-Type": "application/json" } });
     }
 
-    const authActions = new Set(["signup", "recovery", "email_change", "magiclink", "invite", "reauthentication"]);
+    const authActions = new Set(["signup", "recovery", "email_change", "email", "magiclink", "invite", "reauthentication"]);
     if (!authActions.has(action)) return new Response("Unsupported Auth email action", { status: 400 });
 
     const targets: Array<{ to: string; tokenHash: string }> = [];
