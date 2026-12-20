@@ -224,7 +224,7 @@ function LoginForm() {
           password,
           options: {
             emailRedirectTo: `${window.location.origin}${getSafeNextPath()}`,
-            ...(isPublicCybaKong ? { data: { username: username.trim() } } : {}),
+            ...(isPublicCybaKong ? { data: { username: username.trim(), app_origin: "cybakong" } } : {}),
           },
         });
 
