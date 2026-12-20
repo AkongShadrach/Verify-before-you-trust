@@ -4,6 +4,8 @@ import { Webhook } from "https://esm.sh/standardwebhooks@1.0.0";
 type User = {
   email?: string;
   new_email?: string;
+  phone?: string;
+  app_metadata?: Record<string, unknown>;
   user_metadata?: Record<string, unknown>;
 };
 
@@ -21,7 +23,7 @@ type EmailData = {
   factor_type?: string;
 };
 
-type HookPayload = { user?: User; email_data?: EmailData };
+type HookPayload = { user?: User; email?: EmailData; email_data?: EmailData };
 
 const SUPABASE_PROJECT_REF = "uydfbmcfxwtjotxlmlqf";
 const RESEND_API_URL = "https://api.resend.com/emails";
@@ -36,7 +38,8 @@ function escapeHtml(value: string): string {
 }
 
 function isCybaKong(payload: HookPayload): boolean {
-  const redirect = payload.email_data?.redirect_to;
+  if (payload.user?.app_metadata?.app_origin === "cybakong") return true;
+  const redirect = (payload.email || payload.email_data)?.redirect_to;
   if (!redirect) return false;
   try {
     return CYBAKONG_HOSTS.has(new URL(redirect).hostname.toLowerCase());
@@ -114,6 +117,37 @@ function generalHtml(action: string, link: string): { subject: string; html: str
   return { subject, html, text: `${heading}\n\n${message}\n\n${link}` };
 }
 
+
+type NotificationCopy = { subject: string; heading: string; message: string };
+
+function notificationCopy(action: string, data: EmailData, user: User): NotificationCopy | null {
+  const oldEmail = data.old_email || "your previous email address";
+  const oldPhone = data.old_phone || "your previous phone number";
+  const currentEmail = user.email || "your account email address";
+  const currentPhone = user.phone || "your account phone number";
+  const provider = data.provider || "an external";
+  const factor = data.factor_type || "verification";
+  const messages: Record<string, NotificationCopy> = {
+    password_changed_notification: { subject: "Your CybaKong password was changed", heading: "Your Password Was Changed", message: "The password for your account was recently changed. If you did not make this change, reset your password immediately and contact support." },
+    email_changed_notification: { subject: "Your CybaKong email address was changed", heading: "Your Email Address Was Changed", message: "The email address for your account was changed from " + oldEmail + " to " + currentEmail + ". If you did not make this change, contact support immediately." },
+    phone_changed_notification: { subject: "Your CybaKong phone number was changed", heading: "Your Phone Number Was Changed", message: "The phone number for your account was changed from " + oldPhone + " to " + currentPhone + ". If you did not make this change, contact support immediately." },
+    identity_linked_notification: { subject: "A sign-in method was linked to your CybaKong account", heading: "A Sign-in Method Was Linked", message: "A " + provider + " account was linked as a sign-in method for your CybaKong account. If you did not make this change, contact support immediately." },
+    identity_unlinked_notification: { subject: "A sign-in method was removed from your CybaKong account", heading: "A Sign-in Method Was Removed", message: "A " + provider + " account was removed as a sign-in method for your CybaKong account. If you did not make this change, contact support immediately." },
+    mfa_factor_enrolled_notification: { subject: "A verification method was added to your CybaKong account", heading: "A Verification Method Was Added", message: "The " + factor + " sign-in verification method was added to your account. If you did not make this change, contact support immediately." },
+    mfa_factor_unenrolled_notification: { subject: "A verification method was removed from your CybaKong account", heading: "A Verification Method Was Removed", message: "The " + factor + " sign-in verification method was removed from your account. If you did not make this change, contact support immediately." }
+  };
+  return messages[action] || null;
+}
+
+function notificationHtml(copy: NotificationCopy, branded: boolean): string {
+  const heading = escapeHtml(copy.heading);
+  const message = escapeHtml(copy.message);
+  if (!branded) {
+    return "<!doctype html><html lang='en'><body style='margin:0;padding:24px;background:#fff;font-family:Arial,Helvetica,sans-serif;color:#222'><div style='max-width:520px;margin:0 auto'><h2>" + heading + "</h2><p>" + message + "</p><p>If you did not make this change, secure your account and contact support.</p></div></body></html>";
+  }
+  return "<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>CybaKong Security Notification</title></head><body style='margin:0;padding:30px 12px;background:#071521;font-family:Arial,Helvetica,sans-serif;color:#eaf2f8'><div style='max-width:520px;margin:0 auto;background:#102a3a;border:1px solid #24485a;border-radius:14px;overflow:hidden'><div style='padding:32px 25px;text-align:center'><div style='font-size:30px;font-weight:800;letter-spacing:-1px;color:#fff'>Cyba<span style='color:#55c7bc'>Kong</span></div><div style='width:50px;height:3px;background:#55c7bc;margin:16px auto 25px;border-radius:5px'></div><h2 style='margin:0 0 15px;color:#fff;font-size:23px'>" + heading + "</h2><p style='margin:0 0 22px;color:#bdcdd7;font-size:14px;line-height:1.8'>" + message + "</p><div style='margin-top:24px;padding:17px;background:#0b202e;border:1px solid #24485a;border-radius:9px;text-align:left'><p style='margin:0 0 8px;color:#55c7bc;font-size:13px;font-weight:bold'>Security Notice</p><p style='margin:0;color:#bdcdd7;font-size:12px;line-height:1.8'>If you did not make this change, take steps to secure your account and contact our support team. Do not share your password or verification codes.</p></div></div><div style='padding:22px 18px;background:#081b29;border-top:1px solid #24485a;text-align:center'><p style='margin:0 0 9px;color:#55c7bc;font-size:14px;font-weight:bold'>Stop. Verify. Stay Safe.</p><p style='margin:0;color:#8299a6;font-size:11px'>© 2026 Verify Before You Trust Ltd. All rights reserved.</p></div></div></body></html>";
+}
+
 async function sendEmail(to: string, from: string, subject: string, html: string, text: string, apiKey: string) {
   const response = await fetch(RESEND_API_URL, {
     method: "POST",
@@ -148,7 +182,7 @@ Deno.serve(async (req: Request) => {
   }
 
   const user = payload.user;
-  const data = payload.email_data;
+  const data = payload.email || payload.email_data;
   const action = data?.email_action_type || "";
   if (!user?.email || !data || !action) {
     return new Response("Missing required Auth email fields", { status: 400 });
@@ -156,6 +190,17 @@ Deno.serve(async (req: Request) => {
 
   try {
     const branded = isCybaKong(payload);
+    const notification = notificationCopy(action, data, user);
+    if (notification) {
+      const from = branded ? fromAddress.replace(/^([^<]+)</, "CybaKong <") : fromAddress;
+      await sendEmail(user.email, from, notification.subject, notificationHtml(notification, branded),
+        notification.heading + "\n\n" + notification.message + "\n\nStop. Verify. Stay Safe.", resendKey);
+      return new Response("{}", { status: 200, headers: { "Content-Type": "application/json" } });
+    }
+
+    const authActions = new Set(["signup", "recovery", "email_change", "magiclink", "invite", "reauthentication"]);
+    if (!authActions.has(action)) return new Response("Unsupported Auth email action", { status: 400 });
+
     const targets: Array<{ to: string; tokenHash: string }> = [];
 
     if (action === "email_change" && user.new_email && data.token_hash_new && data.token_hash) {
