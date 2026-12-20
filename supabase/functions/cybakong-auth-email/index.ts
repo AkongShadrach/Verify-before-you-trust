@@ -159,12 +159,17 @@ Deno.serve(async (req: Request) => {
     const targets: Array<{ to: string; tokenHash: string }> = [];
 
     if (action === "email_change" && user.new_email && data.token_hash_new && data.token_hash) {
+      // Supabase's field names are counterintuitive:
+      // token_hash_new belongs to the current email; token_hash belongs to the new email.
       targets.push({ to: user.email, tokenHash: data.token_hash_new });
+      targets.push({ to: user.new_email, tokenHash: data.token_hash });
+    } else if (action === "email_change" && user.new_email && data.token_hash) {
+      // Secure Email Change disabled: send only to the new address.
       targets.push({ to: user.new_email, tokenHash: data.token_hash });
     } else {
       const hash = data.token_hash;
       if (!hash) throw new Error("Missing Auth token hash.");
-      targets.push({ to: action === "email_change" && user.new_email ? user.new_email : user.email, tokenHash: hash });
+      targets.push({ to: user.email, tokenHash: hash });
     }
 
     for (const target of targets) {
