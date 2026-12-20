@@ -6,8 +6,8 @@ const sections = [
   {
     title: "1. Who we are",
     paragraphs: [
-      "CybaKong is a cybersecurity learning, awareness and practice platform developed and operated by Verify Before You Trust Limited, a company registered in Nigeria (RC No. 9925172). In this Privacy Policy, “we”, “us” and “our” refer to Verify Before You Trust Limited, and “you” means a person who visits or uses the public CybaKong service.",
-      "This policy applies to the public CybaKong website and installed Progressive Web App (PWA), including the account, learning, assessment, simulation, security-tool, community and subscription features made available through those services. It does not automatically apply to separate products or services operated by other organisations."
+      "CybaKong is a cybersecurity learning, awareness and practice platform developed and operated by Verify Before You Trust Limited, a company registered in Nigeria (RC No. 9925172). In this Privacy Policy, “we”, “us” and “our” refer to Verify Before You Trust Limited, and “you” means a person who visits or uses CybaKong.",
+      "This policy applies to the CybaKong website and installed Progressive Web App (PWA), including the account, learning, assessment, simulation, security-tool, community and subscription features made available through those services. It does not automatically apply to separate products or services operated by other organisations."
     ]
   },
   {
@@ -31,7 +31,7 @@ const sections = [
   {
     title: "4. Account registration and sign-in",
     paragraphs: [
-      "Public CybaKong accounts use the account registration and sign-in options presented on the public CybaKong service, including email-and-password authentication. We use account information to create and maintain your profile, authenticate access, preserve your session and protect the service against unauthorised use.",
+      "Public CybaKong accounts use the account registration and sign-in options presented on CybaKong, including email-and-password authentication. We use account information to create and maintain your profile, authenticate access, preserve your session and protect the service against unauthorised use.",
       "Authentication credentials are handled through the configured authentication infrastructure. We do not ask you to disclose your password or OTP to our staff or through support messages. You are responsible for keeping your sign-in details confidential and signing out of devices you no longer control."
     ]
   },
@@ -52,7 +52,7 @@ const sections = [
   {
     title: "7. Cookies, PWA and session technologies",
     paragraphs: [
-      "CybaKong uses necessary session and technical technologies to support sign-in, account security, application functionality and service delivery. The public PWA may also use device capabilities required for installation and app-like operation. These technologies do not mean that the application can access unrelated content on your device.",
+      "CybaKong uses necessary session and technical technologies to support sign-in, account security, application functionality and service delivery. The CybaKong PWA may also use device capabilities required for installation and app-like operation. These technologies do not mean that the application can access unrelated content on your device.",
       "If analytics, advertising or other non-essential tracking technologies are introduced, this policy will be updated and any notice or consent controls required by applicable law will be provided."
     ]
   },
@@ -131,7 +131,7 @@ const sections = [
 
 export const metadata = {
   title: "CybaKong Privacy Policy",
-  description: "How public CybaKong handles account, learning, security and subscription information.",
+  description: "How CybaKong handles account, learning, security and subscription information.",
 };
 
 export default function CyberTrustPrivacyPage() {
@@ -141,16 +141,16 @@ export default function CyberTrustPrivacyPage() {
         <Link href="/cybakong/dashboard" className="ct-legal-brand"><span className="ct-legal-mark"><Image src="/cybertrust-shield-v2.webp" alt="" width={40} height={40} priority /></span><span className="ct-legal-wordmark">Cyba<span>Kong</span></span></Link>
       </header>
       <section className="ct-legal-hero">
-        <span className="ct-legal-eyebrow">CYBAKONG · PUBLIC APP PRIVACY</span>
+        <span className="ct-legal-eyebrow">CYBAKONG · PRIVACY</span>
         <h1>Privacy <span>Policy.</span></h1>
-        <p>How public CybaKong handles account, learning, security and subscription information, and the choices and rights available to you.</p>
+        <p>How CybaKong handles account, learning, security and subscription information, and the choices and rights available to you.</p>
         <div className="ct-legal-meta"><span>Effective date: 20 December 2026</span><span>For users aged 18+</span></div>
       </section>
       <section className="ct-legal-content">
-        <div className="ct-legal-intro"><strong>Developed and operated by Verify Before You Trust Limited</strong><p>Public CybaKong is a product developed and operated by Verify Before You Trust Limited<br />Registered in Nigeria · RC No. 9925172<br />Privacy contact: <a href="mailto:info@verifybeforeyoutrust.com">info@verifybeforeyoutrust.com</a><br />Data Protection Officer: Not appointed as at the effective date of this policy.</p></div>
+        <div className="ct-legal-intro"><strong>Developed and operated by Verify Before You Trust Limited</strong><p>CybaKong is a product developed and operated by Verify Before You Trust Limited<br />Registered in Nigeria · RC No. 9925172<br />Privacy contact: <a href="mailto:info@verifybeforeyoutrust.com">info@verifybeforeyoutrust.com</a><br />Data Protection Officer: Not appointed as at the effective date of this policy.</p></div>
         {sections.map((section) => <article className="ct-legal-section" key={section.title}><h2>{section.title}</h2>{section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</article>)}
       </section>
-      <footer className="ct-legal-footer"><span>Public CybaKong is developed and operated by Verify Before You Trust Limited.</span><span>Stop. Verify. Stay Safe.</span><span>Privacy enquiries: <a href="mailto:info@verifybeforeyoutrust.com">info@verifybeforeyoutrust.com</a></span><span>© {new Date().getFullYear()} Verify Before You Trust Limited</span></footer>
+      <footer className="ct-legal-footer"><span>CybaKong is developed and operated by Verify Before You Trust Limited.</span><span>Stop. Verify. Stay Safe.</span><span>Privacy enquiries: <a href="mailto:info@verifybeforeyoutrust.com">info@verifybeforeyoutrust.com</a></span><span>© {new Date().getFullYear()} Verify Before You Trust Limited</span></footer>
     </main>
   );
 }
