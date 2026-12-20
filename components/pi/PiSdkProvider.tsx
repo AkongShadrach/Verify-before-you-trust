@@ -41,8 +41,9 @@ export default function PiSdkProvider({ isPublicHost }: { isPublicHost: boolean 
   const router = useRouter();
   const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
   const [session, setSession] = useState<AuthSession | null>(null);
-  // Keep the public landing page covered until the existing session check decides
-  // whether this visitor should see the landing page or return to the workspace.
+  // Keep the launch screen visible on both hosts until the session check
+  // completes. This prevents the public landing page from flashing for
+  // returning users while Supabase restores their authenticated session.
   const [sessionCheckPending, setSessionCheckPending] = useState(true);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
@@ -231,11 +232,11 @@ export default function PiSdkProvider({ isPublicHost }: { isPublicHost: boolean 
           justifyContent: "center", flexDirection: "column", gap: 16, padding: 24,
           background: "#061722", color: "#F4F8FA", textAlign: "center",
         }}>
-          <div style={{ fontSize: 13, fontWeight: 800, letterSpacing: "0.2em", color: "#65D3C7" }}>CYBAKONG</div>
-          <div style={{ fontSize: 25, fontWeight: 800 }}>Restoring your workspace</div>
-          <div style={{ fontSize: 14, color: "#A9BEC8" }}>{isPublicHost ? "Checking your secure email account…" : "Checking your secure Pi session…"}</div>
-          <div style={{ width: "min(280px, 78vw)", height: 5, borderRadius: 99, background: "#183443", overflow: "hidden" }}>
-            <div style={{ width: "45%", height: "100%", borderRadius: 99, background: "#4CC4B8" }} />
+          <style>{`@keyframes cybakong-session-progress { 0% { transform: translateX(-110%); } 100% { transform: translateX(260%); } }`}</style>
+          <div style={{ fontSize: 13, fontWeight: 800, letterSpacing: "0.2em", color: "#D6AE55" }}>CYBAKONG</div>
+          <div style={{ fontSize: 25, fontWeight: 800 }}>Restoring your CybaKong session</div>
+          <div style={{ width: "min(280px, 78vw)", height: 5, borderRadius: 99, background: "#263B56", overflow: "hidden" }}>
+            <div style={{ width: "38%", height: "100%", borderRadius: 99, background: "#D6AE55", animation: "cybakong-session-progress 1.35s ease-in-out infinite" }} />
           </div>
         </div>
       )}
