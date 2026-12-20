@@ -31,7 +31,7 @@ const sections = [
   {
     title: "4. Account registration and sign-in",
     paragraphs: [
-      "Public CybaKong accounts use the account registration and sign-in options presented on CybaKong, including email-and-password authentication. We use account information to create and maintain your profile, authenticate access, preserve your session and protect the service against unauthorised use.",
+      "CybaKong accounts use the account registration and sign-in options presented on CybaKong, including email-and-password authentication. We use account information to create and maintain your profile, authenticate access, preserve your session and protect the service against unauthorised use.",
       "Authentication credentials are handled through the configured authentication infrastructure. We do not ask you to disclose your password or OTP to our staff or through support messages. You are responsible for keeping your sign-in details confidential and signing out of devices you no longer control."
     ]
   },
@@ -122,7 +122,7 @@ const sections = [
   {
     title: "17. Contact and data protection enquiries",
     paragraphs: [
-      "For privacy questions, requests to exercise your rights, or concerns about how public CybaKong handles personal information, contact info@verifybeforeyoutrust.com.",
+      "For privacy questions, requests to exercise your rights, or concerns about how CybaKong handles personal information, contact info@verifybeforeyoutrust.com.",
       "Verify Before You Trust Limited has not appointed a Data Protection Officer as at the effective date of this policy. This contact address is the current channel for privacy enquiries; it should not be interpreted as identifying an appointed Data Protection Officer.",
       "You may also contact the relevant data-protection authority in your jurisdiction if you believe your rights have been infringed."
     ]
