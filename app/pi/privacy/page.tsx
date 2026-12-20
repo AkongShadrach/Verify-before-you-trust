@@ -147,7 +147,7 @@ export default function CyberTrustPrivacyPage() {
         <div className="ct-legal-meta"><span>Effective date: 20 December 2026</span><span>For users aged 18+</span></div>
       </section>
       <section className="ct-legal-content">
-        <div className="ct-legal-intro"><strong>Developed and operated by Verify Before You Trust Limited</strong><p>CybaKong is a product developed and operated by Verify Before You Trust Limited<br />Registered in Nigeria · RC No. 9925172<br />Privacy contact: <a href="mailto:info@verifybeforeyoutrust.com">info@verifybeforeyoutrust.com</a><br />Data Protection Officer: Not appointed as at the effective date of this policy.</p></div>
+        <div className="ct-legal-intro"><strong>Developed and operated by Verify Before You Trust Limited</strong><p>CybaKong is developed and operated by Verify Before You Trust Limited.<br />Registered in Nigeria · RC No. 9925172</p></div>
         {sections.map((section) => <article className="ct-legal-section" key={section.title}><h2>{section.title}</h2>{section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</article>)}
       </section>
       <footer className="ct-legal-footer"><span>CybaKong is developed and operated by Verify Before You Trust Limited.</span><span>Stop. Verify. Stay Safe.</span><span>Privacy enquiries: <a href="mailto:info@verifybeforeyoutrust.com">info@verifybeforeyoutrust.com</a></span><span>© {new Date().getFullYear()} Verify Before You Trust Limited</span></footer>
