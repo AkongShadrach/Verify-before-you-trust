@@ -41,9 +41,11 @@ export default function PiSdkProvider({ isPublicHost }: { isPublicHost: boolean 
   const router = useRouter();
   const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
   const [session, setSession] = useState<AuthSession | null>(null);
-  // Keep the public landing page covered until the existing session check decides
-  // whether this visitor should see the landing page or return to the workspace.
-  const [sessionCheckPending, setSessionCheckPending] = useState(true);
+  // The public CybaKong landing page should render immediately. Keep the
+  // blocking restoration screen only for the separate Pi Browser experience.
+  // Public-host session detection still runs in the background and can route
+  // an already-authenticated visitor to their workspace.
+  const [sessionCheckPending, setSessionCheckPending] = useState(!isPublicHost);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
 
