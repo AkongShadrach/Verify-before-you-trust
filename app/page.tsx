@@ -14,7 +14,7 @@ import { BookOpen, Building2, Compass, FileWarning, Gamepad2, Link2, LockKeyhole
 function CybaKongSessionFallback() {
   return (
     <main role="status" aria-live="polite" aria-label="Restoring your CybaKong session" style={{
-      position: "fixed", inset: 0, zIndex: 2147483000, display: "flex",
+      position: "fixed", top: 0, right: 0, bottom: 0, left: 0, width: "100vw", height: "100vh", minHeight: "100dvh", minWidth: "100vw", boxSizing: "border-box", overflow: "hidden", zIndex: 2147483000, display: "flex",
       alignItems: "center", justifyContent: "center", flexDirection: "column",
       gap: 16, padding: 24, background: "#061722", color: "#F4F8FA", textAlign: "center",
     }}>
