@@ -234,7 +234,7 @@ export default function PiSdkProvider({ isPublicHost }: { isPublicHost: boolean 
         }}>
           <style>{`@keyframes cybakong-session-progress { 0% { transform: translateX(-110%); } 100% { transform: translateX(260%); } }`}</style>
           <div style={{ fontSize: 13, fontWeight: 800, letterSpacing: "0.2em", color: "#D6AE55" }}>CYBAKONG</div>
-          <div style={{ fontSize: 25, fontWeight: 800 }}>Restoring your Supabase session</div>
+          <div style={{ fontSize: 25, fontWeight: 800 }}>Restoring your CybaKong session</div>
           <div style={{ width: "min(280px, 78vw)", height: 5, borderRadius: 99, background: "#263B56", overflow: "hidden" }}>
             <div style={{ width: "38%", height: "100%", borderRadius: 99, background: "#D6AE55", animation: "cybakong-session-progress 1.35s ease-in-out infinite" }} />
           </div>
