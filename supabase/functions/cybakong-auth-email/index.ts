@@ -130,7 +130,7 @@ Deno.serve(async (req: Request) => {
   if (req.method !== "POST") return new Response("Method not allowed", { status: 405 });
   const hookSecret = Deno.env.get("SEND_EMAIL_HOOK_SECRET");
   const resendKey = Deno.env.get("RESEND_API_KEY");
-  const fromAddress = Deno.env.get("AUTH_EMAIL_FROM");
+  const fromAddress = Deno.env.get("AUTH_EMAIL_FROM") || "Verify Before You Trust <consultant@verifybeforeyoutrust.com>";
   if (!hookSecret || !resendKey || !fromAddress) {
     console.error("Auth email hook is missing required server configuration.");
     return new Response("Email service unavailable", { status: 500 });
