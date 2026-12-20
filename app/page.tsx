@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { headers } from "next/headers";
+import { Suspense } from "react";
 import CybaKongPublicLanding from "./cybakong/page";
 import { PublicStats } from "@/components/PublicStats";
 import EpisodeCarousel from "@/components/EpisodeCarousel";
@@ -8,6 +9,24 @@ import ScrollReveal from "@/components/ScrollReveal";
 import ClosingAtmosphere from "@/components/ClosingAtmosphere";
 import TypewriterHero from "@/components/TypewriterHero";
 import { BookOpen, Building2, Compass, FileWarning, Gamepad2, Link2, LockKeyhole, Mail, MapPin, MessageCircleWarning, Phone, ShieldCheck, Siren, UserRoundCheck, WalletCards } from "lucide-react";
+
+
+function CybaKongSessionFallback() {
+  return (
+    <main role="status" aria-live="polite" aria-label="Restoring your CybaKong session" style={{
+      position: "fixed", inset: 0, zIndex: 2147483000, display: "flex",
+      alignItems: "center", justifyContent: "center", flexDirection: "column",
+      gap: 16, padding: 24, background: "#061722", color: "#F4F8FA", textAlign: "center",
+    }}>
+      <style>{`@keyframes cybakong-session-progress { 0% { transform: translateX(-110%); } 100% { transform: translateX(260%); } }`}</style>
+      <div style={{ fontSize: 13, fontWeight: 800, letterSpacing: "0.2em", color: "#D6AE55" }}>CYBAKONG</div>
+      <div style={{ fontSize: 25, fontWeight: 800 }}>Restoring your CybaKong session</div>
+      <div style={{ width: "min(280px, 78vw)", height: 5, borderRadius: 99, background: "#263B56", overflow: "hidden" }}>
+        <div style={{ width: "38%", height: "100%", borderRadius: 99, background: "#D6AE55", animation: "cybakong-session-progress 1.35s ease-in-out infinite" }} />
+      </div>
+    </main>
+  );
+}
 
 const actions = [
   { icon: MessageCircleWarning, title: "Suspicious message", href: "/analyzer" },
@@ -60,8 +79,12 @@ export default async function Home() {
   const requestHeaders = await headers();
   const hostname = (requestHeaders.get("host") ?? "").split(":")[0].toLowerCase();
 
-  if (hostname === "cybakong.verifybeforeyoutrust.com") {
-    return <CybaKongPublicLanding />;
+  if (hostname === "cybakong.verifybeforeyoutrust.com" || hostname.endsWith(".vercel.app")) {
+    return (
+      <Suspense fallback={<CybaKongSessionFallback />}>
+        <CybaKongPublicLanding />
+      </Suspense>
+    );
   }
 
   return (
