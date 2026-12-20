@@ -122,21 +122,22 @@ function generalHtml(action: string, link: string): { subject: string; html: str
 
 type NotificationCopy = { subject: string; heading: string; message: string };
 
-function notificationCopy(action: string, data: EmailData, user: User): NotificationCopy | null {
+function notificationCopy(action: string, data: EmailData, user: User, branded: boolean): NotificationCopy | null {
   const oldEmail = data.old_email || "your previous email address";
   const oldPhone = data.old_phone || "your previous phone number";
   const currentEmail = user.email || "your account email address";
   const currentPhone = user.phone || "your account phone number";
   const provider = data.provider || "an external";
   const factor = data.factor_type || "verification";
+  const brand = branded ? "CybaKong" : "your account";
   const messages: Record<string, NotificationCopy> = {
-    password_changed_notification: { subject: "Your CybaKong password was changed", heading: "Your Password Was Changed", message: "The password for your account was recently changed. If you did not make this change, reset your password immediately and contact support." },
-    email_changed_notification: { subject: "Your CybaKong email address was changed", heading: "Your Email Address Was Changed", message: "The email address for your account was changed from " + oldEmail + " to " + currentEmail + ". If you did not make this change, contact support immediately." },
-    phone_changed_notification: { subject: "Your CybaKong phone number was changed", heading: "Your Phone Number Was Changed", message: "The phone number for your account was changed from " + oldPhone + " to " + currentPhone + ". If you did not make this change, contact support immediately." },
-    identity_linked_notification: { subject: "A sign-in method was linked to your CybaKong account", heading: "A Sign-in Method Was Linked", message: "A " + provider + " account was linked as a sign-in method for your CybaKong account. If you did not make this change, contact support immediately." },
-    identity_unlinked_notification: { subject: "A sign-in method was removed from your CybaKong account", heading: "A Sign-in Method Was Removed", message: "A " + provider + " account was removed as a sign-in method for your CybaKong account. If you did not make this change, contact support immediately." },
-    mfa_factor_enrolled_notification: { subject: "A verification method was added to your CybaKong account", heading: "A Verification Method Was Added", message: "The " + factor + " sign-in verification method was added to your account. If you did not make this change, contact support immediately." },
-    mfa_factor_unenrolled_notification: { subject: "A verification method was removed from your CybaKong account", heading: "A Verification Method Was Removed", message: "The " + factor + " sign-in verification method was removed from your account. If you did not make this change, contact support immediately." }
+    password_changed_notification: { subject: "Your " + brand + " password was changed", heading: "Your Password Was Changed", message: "The password for your account was recently changed. If you did not make this change, reset your password immediately and contact support." },
+    email_changed_notification: { subject: "Your " + brand + " email address was changed", heading: "Your Email Address Was Changed", message: "The email address for your account was changed from " + oldEmail + " to " + currentEmail + ". If you did not make this change, contact support immediately." },
+    phone_changed_notification: { subject: "Your " + brand + " phone number was changed", heading: "Your Phone Number Was Changed", message: "The phone number for your account was changed from " + oldPhone + " to " + currentPhone + ". If you did not make this change, contact support immediately." },
+    identity_linked_notification: { subject: "A sign-in method was linked to " + brand, heading: "A Sign-in Method Was Linked", message: "A " + provider + " account was linked as a sign-in method for " + brand + ". If you did not make this change, contact support immediately." },
+    identity_unlinked_notification: { subject: "A sign-in method was removed from " + brand, heading: "A Sign-in Method Was Removed", message: "A " + provider + " account was removed as a sign-in method for " + brand + ". If you did not make this change, contact support immediately." },
+    mfa_factor_enrolled_notification: { subject: "A verification method was added to " + brand, heading: "A Verification Method Was Added", message: "The " + factor + " sign-in verification method was added to your account. If you did not make this change, contact support immediately." },
+    mfa_factor_unenrolled_notification: { subject: "A verification method was removed from " + brand, heading: "A Verification Method Was Removed", message: "The " + factor + " sign-in verification method was removed from your account. If you did not make this change, contact support immediately." }
   };
   return messages[action] || null;
 }
@@ -192,7 +193,7 @@ Deno.serve(async (req: Request) => {
 
   try {
     const branded = isCybaKong(payload);
-    const notification = notificationCopy(action, data, user);
+    const notification = notificationCopy(action, data, user, branded);
     if (notification) {
       const from = branded ? fromAddress.replace(/^([^<]+)</, "CybaKong <") : fromAddress;
       await sendEmail(user.email, from, notification.subject, notificationHtml(notification, branded),
