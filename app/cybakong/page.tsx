@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { Suspense } from "react";
 import { createSupabaseServerClient } from "@/lib/supabase-server";
 import { redirect } from "next/navigation";
 import {
@@ -12,7 +11,7 @@ export const metadata = {
   description: "Learn cybersecurity through practical lessons, realistic simulations and guided challenges.",
 };
 
-async function CybaKongLandingContent() {
+export default async function CybaKongPublicLanding() {
   const supabase = await createSupabaseServerClient();
   const { data: { user } } = await supabase.auth.getUser();
 
@@ -134,44 +133,3 @@ async function CybaKongLandingContent() {
     </main>
   );
 }
-
-
-function CybaKongSessionLaunchScreen() {
-  return (
-    <main
-      role="status"
-      aria-live="polite"
-      aria-label="Restoring your CybaKong session"
-      style={{
-        position: "fixed",
-        inset: 0,
-        zIndex: 2147483000,
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        flexDirection: "column",
-        gap: 18,
-        padding: 24,
-        background: "#061722",
-        color: "#F4F8FA",
-        textAlign: "center",
-      }}
-    >
-      <style>{`@keyframes cybakong-session-progress { 0% { transform: translateX(-110%); } 100% { transform: translateX(260%); } }`}</style>
-      <div style={{ fontSize: 13, fontWeight: 800, letterSpacing: "0.2em", color: "#D6AE55" }}>CYBAKONG</div>
-      <div style={{ fontSize: 25, fontWeight: 800 }}>Restoring your CybaKong session</div>
-      <div style={{ width: "min(280px, 78vw)", height: 5, borderRadius: 99, background: "#263B56", overflow: "hidden" }}>
-        <div style={{ width: "38%", height: "100%", borderRadius: 99, background: "#D6AE55", animation: "cybakong-session-progress 1.35s ease-in-out infinite" }} />
-      </div>
-    </main>
-  );
-}
-
-export default function CybaKongPublicLanding() {
-  return (
-    <Suspense fallback={<CybaKongSessionLaunchScreen />}>
-      <CybaKongLandingContent />
-    </Suspense>
-  );
-}
-
