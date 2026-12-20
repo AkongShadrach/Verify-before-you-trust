@@ -125,7 +125,7 @@ export default function CyberTrustTermsPage() {
       <section className="ct-legal-hero">
         <span className="ct-legal-eyebrow">CYBAKONG · LEGAL</span>
         <h1>Terms of <span>Service.</span></h1>
-        <p>The rules for using CybaKong responsibly and understanding what the service does—and does not—promise.</p>
+        <p>The rules for using CybaKong responsibly and understanding what the service does, and does not promise.</p>
         <div className="ct-legal-meta"><span>Effective date: 9 November 2026</span><span>Minimum age: 18+</span></div>
       </section>
        <section className="ct-legal-content">
