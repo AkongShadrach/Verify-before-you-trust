@@ -54,7 +54,7 @@ const sections = [
     title: "7. Learning records, points and achievements",
     paragraphs: [
       "CybaKong may record learning progress, assessment results, activity, points, levels, badges or other achievements to operate the Services and show your progress.",
-      "Unless a specific written offer expressly says otherwise, points, XP, levels, badges, rankings and achievements are virtual engagement indicators only. They are not Pi, cryptocurrency, money, property, an investment, or a promise of financial reward. We may correct scoring or display errors and adjust learning systems where reasonably necessary."
+      "Unless a specific written offer expressly says otherwise, points, XP, levels, badges, rankings and achievements are virtual engagement indicators only. They have no cash value and are not cryptocurrency, money, property, an investment, or a promise of financial reward. We may correct scoring or display errors and adjust learning systems where reasonably necessary."
     ]
   },
   {
