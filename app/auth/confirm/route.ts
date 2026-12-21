@@ -4,9 +4,12 @@ import { createSupabaseServerClient } from "@/lib/supabase-server";
 function isTrustedCybaKongHost(request: NextRequest) {
   const host = request.nextUrl.hostname.toLowerCase();
   const configured = process.env.CYBAKONG_PUBLIC_HOST?.trim().toLowerCase();
+  const isCybaKongVercelPreview =
+    /^verify-before-you-trust-cybakong-[a-z0-9-]+\.vercel\.app$/.test(host);
+
   return host === "cybakong.verifybeforeyoutrust.com" ||
     host === "verify-before-you-trust-cybakong.vercel.app" ||
-    host.endsWith(".vercel.app") ||
+    isCybaKongVercelPreview ||
     Boolean(configured && host === configured);
 }
 
