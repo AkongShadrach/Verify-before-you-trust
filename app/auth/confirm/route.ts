@@ -6,6 +6,7 @@ function isTrustedCybaKongHost(request: NextRequest) {
   const configured = process.env.CYBAKONG_PUBLIC_HOST?.trim().toLowerCase();
   return host === "cybakong.verifybeforeyoutrust.com" ||
     host === "verify-before-you-trust-cybakong.vercel.app" ||
+    host.endsWith(".vercel.app") ||
     Boolean(configured && host === configured);
 }
 
