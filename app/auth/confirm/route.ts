@@ -1,5 +1,4 @@
 import { NextRequest, NextResponse } from "next/server";
-import { createSupabaseServerClient } from "@/lib/supabase-server";
 
 function isTrustedCybaKongHost(request: NextRequest) {
   const host = request.nextUrl.hostname.toLowerCase();
@@ -26,23 +25,14 @@ export async function GET(request: NextRequest) {
     return NextResponse.redirect(failed);
   }
 
-  try {
-    const supabase = await createSupabaseServerClient();
-    const { error } = await supabase.auth.exchangeCodeForSession(code);
-    if (error) throw error;
-
-    // Email verification is complete. Ask the user to sign in normally so
-    // the existing CybaKong session-bootstrap flow remains the single
-    // authority for creating the app-specific session cookie.
-    const success = new URL("/login", request.url);
-    success.searchParams.set("app", "cybakong");
-    success.searchParams.set("confirmation", "success");
-    return NextResponse.redirect(success);
-  } catch (error) {
-    console.error("[CybaKong email confirmation] Verification failed:", error);
-    const failed = new URL("/login", request.url);
-    failed.searchParams.set("app", "cybakong");
-    failed.searchParams.set("confirmation", "invalid");
-    return NextResponse.redirect(failed);
-  }
+  // The signup flow uses the Supabase browser client, which stores the
+  // PKCE code verifier in browser storage. Do not exchange the code here:
+  // this server route cannot reliably access that verifier. Return the code
+  // to the same-origin login page so the browser client can complete the
+  // exchange using the verifier created during signup.
+  const pending = new URL("/login", request.url);
+  pending.searchParams.set("app", "cybakong");
+  pending.searchParams.set("confirmation", "pending");
+  pending.searchParams.set("code", code);
+  return NextResponse.redirect(pending);
 }
