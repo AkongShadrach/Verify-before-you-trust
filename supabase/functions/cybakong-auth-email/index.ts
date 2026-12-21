@@ -31,7 +31,7 @@ function isCybaKongHost(hostname: string): boolean {
   const host = hostname.toLowerCase();
   return host === "cybakong.verifybeforeyoutrust.com" ||
     host === "verify-before-you-trust-cybakong.vercel.app" ||
-    /^verify-before-you-trust-cybakong-[a-z0-9-]+\\.vercel\\.app$/.test(host);
+    /^verify-before-you-trust-cybakong-[a-z0-9-]+\.vercel\.app$/.test(host);
 }
 
 function escapeHtml(value: string): string {
