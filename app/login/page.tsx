@@ -72,6 +72,15 @@ function LoginForm() {
   const [verificationSent, setVerificationSent] = useState(false);
 
   useEffect(() => {
+    const confirmation = searchParams.get("confirmation");
+    if (confirmation === "success") {
+      setMsg("Your email address has been verified. Sign in to continue to CybaKong.");
+    } else if (confirmation === "invalid") {
+      setError("This confirmation link is invalid or has expired. Request a new confirmation email and try again.");
+    }
+  }, [searchParams]);
+
+  useEffect(() => {
     if (mode !== "signup" || !isPublicCybaKong) { setUsernameTaken(false); return; }
     const cleanUsername = username.trim();
     if (!/^[A-Za-z0-9_]{3,20}$/.test(cleanUsername)) { setUsernameTaken(false); return; }
