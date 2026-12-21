@@ -73,10 +73,41 @@ function LoginForm() {
 
   useEffect(() => {
     const confirmation = searchParams.get("confirmation");
+    const code = searchParams.get("code");
+
+    if (confirmation === "pending" && code) {
+      let active = true;
+      (async () => {
+        try {
+          // Complete the PKCE exchange in the browser, where the verifier
+          // created by signUp is stored by the Supabase browser client.
+          const supabase = createClient();
+          const { error: exchangeError } = await supabase.auth.exchangeCodeForSession(code);
+          if (exchangeError) throw exchangeError;
+          if (active) {
+            setError("");
+            setMsg("Your email address has been verified. Sign in to continue to CybaKong.");
+            const cleanUrl = new URL(window.location.href);
+            cleanUrl.searchParams.delete("code");
+            cleanUrl.searchParams.set("confirmation", "success");
+            window.history.replaceState({}, "", cleanUrl.toString());
+          }
+        } catch (exchangeError) {
+          console.error("[CybaKong email confirmation] Browser PKCE exchange failed:", exchangeError);
+          if (active) {
+            // Supabase may already have marked the email as verified even
+            // when this browser cannot complete the PKCE session exchange.
+            setMsg("We received your confirmation link, but couldn't complete this browser session. Try signing in. If sign-in is not available yet, request a fresh confirmation email.");
+          }
+        }
+      })();
+      return () => { active = false; };
+    }
+
     if (confirmation === "success") {
       setMsg("Your email address has been verified. Sign in to continue to CybaKong.");
     } else if (confirmation === "invalid") {
-      setError("This confirmation link is invalid or has expired. Request a new confirmation email and try again.");
+      setError("We couldn't complete this confirmation in this browser. Try signing in first; if your email is not verified, request a new confirmation email.");
     }
   }, [searchParams]);
 
