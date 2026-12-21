@@ -635,7 +635,7 @@ function LoginForm() {
 
         {msg && (
           <div className="notice" role="status">
-            <strong>Verification email sent.</strong>
+            <strong>{searchParams.get("confirmation") === "success" ? "Email verified." : "Email confirmation"}</strong>
             <p>{msg}</p>
           </div>
         )}
