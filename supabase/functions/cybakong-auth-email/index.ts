@@ -78,6 +78,18 @@ function confirmationUrl(data: EmailData, tokenHash: string, branded: boolean, u
       throw new Error("Missing or untrusted CybaKong redirect URL for Auth email.");
     }
   }
+  if (branded) {
+    // For CybaKong, send the one-time token hash directly to our callback.
+    // The callback uses Supabase verifyOtp({ token_hash, type }). Going through
+    // /auth/v1/verify first changes the parameters/flow and caused the callback
+    // to receive a code or an error instead of the token hash it expects.
+    const callback = new URL(redirect!);
+    callback.searchParams.set("token_hash", tokenHash);
+    callback.searchParams.set("type", type || "signup");
+    return callback.toString();
+  }
+
+  // Keep the established Supabase-hosted verification flow for general VBYT.
   const url = new URL(`https://${SUPABASE_PROJECT_REF}.supabase.co/auth/v1/verify`);
   url.searchParams.set("token", tokenHash);
   url.searchParams.set("type", type || "email");

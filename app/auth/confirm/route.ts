@@ -18,22 +18,43 @@ export async function GET(request: NextRequest) {
     return NextResponse.redirect(new URL("/login", request.url));
   }
 
+  const tokenHash = request.nextUrl.searchParams.get("token_hash");
+  const type = request.nextUrl.searchParams.get("type");
   const code = request.nextUrl.searchParams.get("code");
-  if (!code) {
-    const failed = new URL("/login", request.url);
-    failed.searchParams.set("app", "cybakong");
-    failed.searchParams.set("confirmation", "invalid");
-    return NextResponse.redirect(failed);
-  }
 
   try {
     const supabase = await createSupabaseServerClient();
-    const { error } = await supabase.auth.exchangeCodeForSession(code);
-    if (error) throw error;
 
-    // Email verification is complete. Ask the user to sign in normally so
-    // the existing CybaKong session-bootstrap flow remains the single
-    // authority for creating the app-specific session cookie.
+    // The CybaKong custom email hook generates Supabase verify links with
+    // token_hash + type. Verify those directly instead of requiring a PKCE code.
+    if (tokenHash && type) {
+      const allowedTypes = [
+        "signup",
+        "email",
+        "email_change",
+        "recovery",
+        "invite",
+        "magiclink",
+        "reauthentication",
+      ] as const;
+
+      if (!allowedTypes.includes(type as (typeof allowedTypes)[number])) {
+        throw new Error("Unsupported Supabase email verification type");
+      }
+
+      const { error } = await supabase.auth.verifyOtp({
+        token_hash: tokenHash,
+        type: type as (typeof allowedTypes)[number],
+      });
+      if (error) throw error;
+    } else if (code) {
+      // Preserve support for Supabase flows that return a PKCE authorization code.
+      const { error } = await supabase.auth.exchangeCodeForSession(code);
+      if (error) throw error;
+    } else {
+      throw new Error("Missing Supabase confirmation token");
+    }
+
     const success = new URL("/login", request.url);
     success.searchParams.set("app", "cybakong");
     success.searchParams.set("confirmation", "success");
