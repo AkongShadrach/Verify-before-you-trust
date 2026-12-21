@@ -27,10 +27,12 @@ type HookPayload = { user?: User; email?: EmailData; email_data?: EmailData };
 
 const SUPABASE_PROJECT_REF = "uydfbmcfxwtjotxlmlqf";
 const RESEND_API_URL = "https://api.resend.com/emails";
-const CYBAKONG_HOSTS = new Set([
-  "cybakong.verifybeforeyoutrust.com",
-  "verify-before-you-trust-cybakong.vercel.app",
-]);
+function isCybaKongHost(hostname: string): boolean {
+  const host = hostname.toLowerCase();
+  return host === "cybakong.verifybeforeyoutrust.com" ||
+    host === "verify-before-you-trust-cybakong.vercel.app" ||
+    /^verify-before-you-trust-cybakong-[a-z0-9-]+\\.vercel\\.app$/.test(host);
+}
 
 function escapeHtml(value: string): string {
   return value.replaceAll("&", "&amp;").replaceAll("<", "&lt;")
@@ -42,16 +44,19 @@ function isCybaKong(payload: HookPayload): boolean {
   const redirect = (payload.email_data || payload.email)?.redirect_to;
   if (!redirect) return false;
   try {
-    return CYBAKONG_HOSTS.has(new URL(redirect).hostname.toLowerCase());
+    return isCybaKongHost(new URL(redirect).hostname);
   } catch {
     return false;
   }
 }
 
-function confirmationUrl(data: EmailData, tokenHash: string): string {
+function confirmationUrl(data: EmailData, tokenHash: string, branded: boolean): string {
   if (!tokenHash) throw new Error("Missing token hash for Auth email.");
   const type = data.email_action_type;
-  const redirect = data.redirect_to || data.site_url;
+  // CybaKong links must retain the request's own host (Preview or Production).
+  // Never silently substitute the general VBYT Site URL for a branded email.
+  const redirect = branded ? data.redirect_to : (data.redirect_to || data.site_url);
+  if (branded && !redirect) throw new Error("Missing CybaKong redirect URL for Auth email.");
   const url = new URL(`https://${SUPABASE_PROJECT_REF}.supabase.co/auth/v1/verify`);
   url.searchParams.set("token", tokenHash);
   url.searchParams.set("type", type || "email");
@@ -222,7 +227,7 @@ Deno.serve(async (req: Request) => {
     }
 
     for (const target of targets) {
-      const link = confirmationUrl(data, target.tokenHash);
+      const link = confirmationUrl(data, target.tokenHash, branded);
       if (branded) {
         const copy = actionCopy(action);
         await sendEmail(target.to, fromAddress.replace(/^([^<]+)</, "CybaKong <"), copy.subject, cybakongHtml(copy, link),
