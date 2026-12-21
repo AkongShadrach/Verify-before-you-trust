@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { createSupabaseServerClient } from "../../../lib/supabase-server";
 
 function isTrustedCybaKongHost(request: NextRequest) {
   const host = request.nextUrl.hostname.toLowerCase();
