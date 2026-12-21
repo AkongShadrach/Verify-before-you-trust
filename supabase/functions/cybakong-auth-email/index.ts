@@ -59,17 +59,23 @@ function confirmationUrl(data: EmailData, tokenHash: string, branded: boolean, u
   const metadataRedirect = typeof user.user_metadata?.cybakong_redirect_to === "string"
     ? user.user_metadata.cybakong_redirect_to
     : undefined;
-  const redirect = branded
-    ? (data.redirect_to || metadataRedirect)
-    : (data.redirect_to || data.site_url);
-  if (branded && !redirect) throw new Error("Missing CybaKong redirect URL for Auth email.");
+  let redirect = data.redirect_to || data.site_url;
   if (branded) {
-    let redirectHost = "";
-    try { redirectHost = new URL(redirect!).hostname; } catch {
-      throw new Error("Invalid CybaKong redirect URL for Auth email.");
-    }
-    if (!isCybaKongHost(redirectHost)) {
-      throw new Error("Untrusted CybaKong redirect host for Auth email.");
+    // Supabase may supply its general VBYT site_url as redirect_to when the
+    // signup request did not override the project default. Prefer the saved
+    // CybaKong callback whenever the supplied URL is not an approved host.
+    const candidates = [data.redirect_to, metadataRedirect].filter(
+      (value): value is string => typeof value === "string" && value.length > 0,
+    );
+    redirect = candidates.find((candidate) => {
+      try {
+        return isCybaKongHost(new URL(candidate).hostname);
+      } catch {
+        return false;
+      }
+    });
+    if (!redirect) {
+      throw new Error("Missing or untrusted CybaKong redirect URL for Auth email.");
     }
   }
   const url = new URL(`https://${SUPABASE_PROJECT_REF}.supabase.co/auth/v1/verify`);
