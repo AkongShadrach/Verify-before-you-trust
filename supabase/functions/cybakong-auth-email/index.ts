@@ -109,6 +109,7 @@ function generalHtml(action: string, link: string): { subject: string; html: str
     signup: ["Confirm your email address", "Follow the link below to confirm this email address and finish signing up.", "Confirm email address", "Confirm your email address"],
     recovery: ["Reset your password", "Follow the link below to reset your password.", "Reset password", "Reset your password"],
     email_change: ["Confirm your email address", "Follow the link below to confirm this email address change.", "Confirm email address", "Confirm your email address"],
+    email: ["Continue to your account", "Follow the link below to continue to your account.", "Continue", "Continue to your account"],
     magiclink: ["Sign in to your account", "Follow the link below to sign in to your account.", "Sign in", "Sign in to your account"],
     invite: ["You have been invited", "Follow the link below to accept your invitation.", "Accept invitation", "You have been invited"],
     reauthentication: ["Confirm your identity", "Follow the link below to confirm this action.", "Confirm", "Confirm your identity"],
