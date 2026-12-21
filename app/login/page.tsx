@@ -223,7 +223,7 @@ function LoginForm() {
           email: cleanEmail,
           password,
           options: {
-            emailRedirectTo: `${window.location.origin}${getSafeNextPath()}`,
+            emailRedirectTo: isPublicCybaKong ? `${window.location.origin}/auth/confirm` : `${window.location.origin}${getSafeNextPath()}`,
             ...(isPublicCybaKong ? { data: { username: username.trim() } } : {}),
           },
         });
