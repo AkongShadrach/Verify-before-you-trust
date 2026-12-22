@@ -115,13 +115,41 @@ export async function POST(request: NextRequest) {
       const id = typeof body.invitation_id === "string" ? body.invitation_id : "";
       const status = body.status;
       if (!id || (status !== "accepted" && status !== "declined")) return fail("Invalid invitation response.", 400);
-      const { data, error } = await db.from("cybertrust_pi_competition_invitations")
-        .update({ status, responded_at: new Date().toISOString() })
-        .eq("id", id).eq("invitee_pi_uid", session.uid).eq("status", "pending")
-        .select("id,status").maybeSingle();
-      if (error) throw error;
-      if (!data) return fail("This invitation is no longer pending or cannot be updated.", 409);
-      return NextResponse.json({ success: true, invitation: data }, { headers: { "Cache-Control": "no-store" } });
+      const { data: existing, error: existingError } = await db.from("cybertrust_pi_competition_invitations")
+        .select("id,inviter_pi_uid,invitee_pi_uid,status").eq("id", id)
+        .eq("invitee_pi_uid", session.uid).maybeSingle();
+      if (existingError) throw existingError;
+      if (!existing) return fail("This invitation could not be found for your account.", 404);
+      if (existing.status === "pending") {
+        const { data: updated, error: updateError } = await db.from("cybertrust_pi_competition_invitations")
+          .update({ status, responded_at: new Date().toISOString() })
+          .eq("id", id).eq("invitee_pi_uid", session.uid).eq("status", "pending")
+          .select("id,status,inviter_pi_uid,invitee_pi_uid").maybeSingle();
+        if (updateError) throw updateError;
+        if (!updated) return fail("This invitation changed before your response was saved. Refresh and try again.", 409);
+        Object.assign(existing, updated);
+      } else if (existing.status !== status) {
+        return fail("This invitation has already received a different response.", 409);
+      }
+      if (status === "accepted") {
+        // Keep match creation idempotent here as well as in the database trigger.
+        // This repairs environments where the trigger migration was not applied.
+        const { error: matchError } = await db.from("cybertrust_pi_competition_matches")
+          .upsert({
+            invitation_id: existing.id,
+            player_one_pi_uid: existing.inviter_pi_uid,
+            player_two_pi_uid: existing.invitee_pi_uid,
+          }, { onConflict: "invitation_id", ignoreDuplicates: true });
+        if (matchError) throw matchError;
+        const { data: match, error: verifyError } = await db.from("cybertrust_pi_competition_matches")
+          .select("id,status").eq("invitation_id", existing.id).maybeSingle();
+        if (verifyError) throw verifyError;
+        if (!match) throw new Error("Accepted invitation did not produce a preparation match.");
+        return NextResponse.json({ success: true, invitation: { id: existing.id, status: existing.status }, match },
+          { headers: { "Cache-Control": "no-store" } });
+      }
+      return NextResponse.json({ success: true, invitation: { id: existing.id, status: existing.status } },
+        { headers: { "Cache-Control": "no-store" } });
     }
     return fail("Unsupported invitation action.", 400);
   } catch (error) {
