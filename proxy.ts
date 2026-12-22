@@ -48,6 +48,12 @@ export async function proxy(request: NextRequest) {
       requestHost.endsWith(".vercel.app") ||
       (Boolean(configuredPublicHost) && requestHost === configuredPublicHost));
 
+  if (isCybaKongPublicHost && (pathname === "/terms" || pathname === "/privacy")) {
+    const destination = request.nextUrl.clone();
+    destination.pathname = `/pi${pathname}`;
+    return NextResponse.rewrite(destination);
+  }
+
   if (isCybaKongPublicHost && pathname === "/") {
     // Preserve the established CybaKong public entry page and its existing
     // email sign-in experience. Do not send the public hostname to the

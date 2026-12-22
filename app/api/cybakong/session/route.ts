@@ -17,6 +17,14 @@ function isPublicCybaKongHost(request: NextRequest) {
   return !isPiHost && (isCanonicalPublicHost || host.endsWith(".vercel.app") || Boolean(configured && host === configured));
 }
 
+function isTrustedCybaKongIdentityHost(request: NextRequest) {
+  const host = request.nextUrl.hostname.toLowerCase();
+  const configured = (process.env.CYBAKONG_PUBLIC_HOST || process.env.NEXT_PUBLIC_CYBAKONG_PUBLIC_HOST)?.trim().toLowerCase();
+  return host === "cybakong.verifybeforeyoutrust.com" ||
+    host === "verify-before-you-trust-cybakong.vercel.app" ||
+    Boolean(configured && host === configured);
+}
+
 function sessionSecret() {
   const secret = process.env.PI_SESSION_SECRET;
   if (!secret || secret.length < 32) throw new Error("SESSION_SECRET_NOT_CONFIGURED");
@@ -133,6 +141,24 @@ export async function POST(request: NextRequest) {
     const username = canonicalProfile.username || canonicalProfile.display_name ||
       user.email.split("@")[0] || "CybaKong member";
     const admin = getSupabaseAdmin();
+
+    // Only the canonical CybaKong host and its known preview host may assign
+    // this server-managed identity marker. Never trust user_metadata for app
+    // identity: users can edit it themselves.
+    if (isTrustedCybaKongIdentityHost(request) &&
+        user.app_metadata?.app_origin !== "cybakong") {
+      const { error: metadataError } = await admin.auth.admin.updateUserById(user.id, {
+        app_metadata: {
+          ...(user.app_metadata || {}),
+          app_origin: "cybakong",
+        },
+      });
+      if (metadataError) {
+        console.error("[CybaKong public session] Trusted app identity update failed:", metadataError.message);
+        return noStore({ error: "CybaKong could not securely prepare your account. Please try again." }, 503);
+      }
+    }
+
     const now = new Date().toISOString();
 
     const { error: profileError } = await admin.from("cybertrust_pi_profiles").upsert({
