@@ -75,27 +75,27 @@ export default function CybaKongPremiumPage() {
   return (
     <main className="cbk-premium">
       <style>{`
-        .cbk-premium{min-height:100dvh;max-width:none;margin:0;padding:30px 16px 70px;box-sizing:border-box;color:#f4fbff;background:radial-gradient(ellipse at 50% -15%,#1b5965 0%,#102f40 38%,#071b28 78%)}
+        .cbk-premium{min-height:100dvh;max-width:none;margin:0;padding:30px 16px 70px;box-sizing:border-box;color:#f4fbff;background:radial-gradient(ellipse at 50% -15%,#174451 0%,#102a3a 40%,#071521 82%)}
         .cbk-premium>*{max-width:1040px;margin-left:auto;margin-right:auto}
         .cbk-premium a{text-decoration:none}
         .cbk-premium-back{display:inline-flex;align-items:center;gap:8px;color:#b9e8e3;font-size:.9rem;font-weight:850}
-        .cbk-premium-hero{margin-top:26px;margin-bottom:24px;padding:clamp(24px,5vw,38px);border:1px solid rgba(115,224,210,.3);border-radius:26px;background:linear-gradient(145deg,#164d63 0%,#12618a 60%,#174f68 100%);color:#fff;position:relative;overflow:hidden;box-shadow:0 22px 55px rgba(0,0,0,.2)}
+        .cbk-premium-hero{margin-top:26px;margin-bottom:24px;padding:clamp(24px,5vw,38px);border:1px solid rgba(85,199,188,.3);border-radius:26px;background:linear-gradient(155deg,#153c4d 0%,#102a3a 52%,#0c2938 100%);color:#f4fbff;position:relative;overflow:hidden;box-shadow:0 22px 55px rgba(0,0,0,.24)}
         .cbk-premium-hero:after{content:"";position:absolute;width:280px;height:280px;border:1px solid #ffffff26;border-radius:50%;right:-80px;top:-125px;box-shadow:0 0 0 35px #ffffff09,0 0 0 70px #ffffff08;pointer-events:none}
-        .cbk-premium-kicker{color:#82e5d8;font-size:.72rem;letter-spacing:.16em;font-weight:950;text-transform:uppercase}
+        .cbk-premium-kicker{color:#d6ae55;font-size:.72rem;letter-spacing:.16em;font-weight:950;text-transform:uppercase}
         .cbk-premium-hero h1{font-size:clamp(2.1rem,5vw,3.5rem);letter-spacing:-.055em;line-height:1.06;margin:14px 0;color:#fff!important;position:relative;z-index:1}
-        .cbk-premium-hero p{max-width:650px;color:#d2e7ed;line-height:1.7;margin:0;position:relative;z-index:1}
-        .cbk-premium-perks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:13px 18px;margin-top:24px;color:#f4ffff;font-size:.85rem;font-weight:800;position:relative;z-index:1}
-        .cbk-premium-perks span{display:flex;align-items:flex-start;gap:8px}.cbk-premium-perks svg{color:#80e6d7;flex:0 0 auto}
-        .cbk-premium-status{padding:22px;border:1px solid rgba(115,224,210,.28);border-radius:18px;margin-top:20px;margin-bottom:22px;background:linear-gradient(150deg,#153d4e,#0d2b3a);color:#effaff}
+        .cbk-premium-hero p{max-width:650px;color:#bdd2dc;line-height:1.7;margin:0;position:relative;z-index:1}
+        .cbk-premium-perks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:13px 18px;margin-top:24px;color:#e0edf1;font-size:.85rem;font-weight:800;position:relative;z-index:1}
+        .cbk-premium-perks span{display:flex;align-items:flex-start;gap:8px}.cbk-premium-perks svg{color:#55c7bc;flex:0 0 auto}
+        .cbk-premium-status{padding:22px;border:1px solid rgba(115,224,210,.28);border-radius:18px;margin-top:20px;margin-bottom:22px;background:linear-gradient(150deg,#102a3a,#0a202d);color:#effaff}
         .cbk-premium-status-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
         .cbk-premium-status h2{font-size:1.1rem;margin:0;color:#fff}
         .cbk-premium-status p{font-size:.85rem;color:#bdd2dc;margin:9px 0 0}
-        .cbk-premium-badge{padding:6px 10px;border-radius:99px;background:#164f48;color:#a2f0d4;font-size:.72rem;font-weight:900;text-transform:capitalize}
+        .cbk-premium-badge{padding:6px 10px;border-radius:99px;background:rgba(85,199,188,.14);color:#8de2d8;border:1px solid rgba(85,199,188,.28);font-size:.72rem;font-weight:900;text-transform:capitalize}
         .cbk-premium-controls{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;margin-top:28px;margin-bottom:18px}
         .cbk-premium-controls h2{font-size:1.35rem;margin:0;color:#eafaff}
-        .cbk-premium-currency{display:flex;gap:4px;padding:4px;background:#0a2634;border:1px solid #ffffff17;border-radius:12px}
+        .cbk-premium-currency{display:flex;gap:4px;padding:4px;background:#071e2b;border:1px solid #ffffff17;border-radius:12px}
         .cbk-premium-currency button{border:0;background:transparent;padding:10px 13px;border-radius:9px;font-weight:850;font-size:.78rem;color:#a9c4ce;cursor:pointer}
-        .cbk-premium-currency button[aria-pressed=true]{background:#1b5964;color:#f4ffff;box-shadow:0 2px 9px #0003}
+        .cbk-premium-currency button[aria-pressed=true]{background:#176b72;color:#f4ffff;box-shadow:0 2px 9px #0003}
         .cbk-premium-plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
         .cbk-premium-plan{border:1px solid rgba(115,224,210,.3);border-radius:20px;padding:clamp(19px,3vw,26px);background:linear-gradient(155deg,#153c4d,#0c2938);color:#eaf6fa;position:relative;box-shadow:0 14px 35px rgba(0,0,0,.16)}
         .cbk-premium-plan.featured{border:2px solid #69cfc5;box-shadow:0 12px 36px rgba(0,0,0,.22),inset 0 0 0 1px #69cfc51c}
@@ -106,10 +106,10 @@ export default function CybaKongPremiumPage() {
         .cbk-premium-plan ul{list-style:none;padding:0;margin:19px 0;display:grid;gap:12px}
         .cbk-premium-plan li{display:flex;gap:9px;align-items:flex-start;font-size:.84rem;line-height:1.5;color:#e0edf1}
         .cbk-premium-plan li svg{color:#72dfca;flex:0 0 auto;margin-top:1px}
-        .cbk-premium-plan button{width:100%;border:1px solid #70e0d1;border-radius:12px;padding:14px 12px;background:linear-gradient(100deg,#1b8585,#155b70);color:#fff;font-weight:950;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
+        .cbk-premium-plan button{width:100%;border:1px solid #70e0d1;border-radius:12px;padding:14px 12px;background:linear-gradient(100deg,#238f88,#176b72);color:#fff;font-weight:950;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
         .cbk-premium-plan button:disabled{opacity:.65;cursor:wait}
         .cbk-premium-error{padding:13px 15px;background:#482d25;color:#ffe1cc;border:1px solid #a45e42;border-radius:12px;font-size:.84rem;margin:16px auto}
-        .cbk-premium-history{margin-top:28px;padding:22px;border:1px solid rgba(115,224,210,.25);border-radius:18px;background:#102f40;color:#eaf6fa}
+        .cbk-premium-history{margin-top:28px;padding:22px;border:1px solid rgba(115,224,210,.25);border-radius:18px;background:linear-gradient(150deg,#102a3a,#0a202d);color:#eaf6fa}
         .cbk-premium-history h2{font-size:1.08rem;color:#fff;margin:0 0 12px}
         .cbk-premium-payment{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #ffffff17;font-size:.82rem}
         .cbk-premium-payment:last-child{border:0}.cbk-premium-payment small{display:block;color:#a9c3cd;margin-top:3px}
@@ -124,7 +124,15 @@ export default function CybaKongPremiumPage() {
         <h1>Go further with your cyber skills.</h1>
         <p>Unlock the full learning experience and get more room to practise, assess your security habits and grow your confidence.</p>
         <div className="cbk-premium-perks">
-          <span><Check size={16}/> Full Academy access</span><span><Check size={16}/> Adventure mode</span><span><Check size={16}/> Scam and link analysis tools</span><span><Check size={16}/> Crypto safety checks</span><span><Check size={16}/> Personal security and progress monitoring</span>
+          <span><Check size={16}/> Full access to all Academy learning paths</span>
+          <span><Check size={16}/> Adventure mode and story missions</span>
+          <span><Check size={16}/> Expanded practical Simulation Lab scenarios</span>
+          <span><Check size={16}/> Scam Analyzer for suspicious offers and activity</span>
+          <span><Check size={16}/> URL and link checker for risky websites</span>
+          <span><Check size={16}/> Message and email analyzer for phishing and impersonation</span>
+          <span><Check size={16}/> Crypto Safety Checker for wallets and transactions</span>
+          <span><Check size={16}/> Personal Security Checker and Security Clinic</span>
+          <span><Check size={16}/> Progress monitoring, XP, levels and achievements</span>
         </div>
       </section>
 
@@ -135,7 +143,7 @@ export default function CybaKongPremiumPage() {
           <p>{subscription.plan_key === "premium_annual" ? "Annual" : "Monthly"} plan · {money(subscription.amount_minor / 100, subscription.currency)} · {subscription.cancel_at_period_end ? "Scheduled to end" : "Next renewal"} {subscription.current_period_end ? new Date(subscription.current_period_end).toLocaleDateString() : "pending"}</p>
           {subscription.cancel_at_period_end && <p>Your Premium access remains available until the current billing period ends.</p>}
           <button type="button" onClick={() => void manageSubscription()} disabled={manageLoading}
-            style={{marginTop:16,border:0,borderRadius:11,padding:"11px 15px",background:"#edf2f5",color:"#0b3d5c",fontWeight:850,cursor:manageLoading?"wait":"pointer"}}>
+            style={{marginTop:16,border:"1px solid #55c7bc",borderRadius:11,padding:"11px 15px",background:"linear-gradient(100deg,#238f88,#176b72)",color:"#ffffff",fontWeight:850,cursor:manageLoading?"wait":"pointer"}}>
             {manageLoading ? "Opening secure billing…" : "Manage subscription / payment method"}
           </button>
         </section>
