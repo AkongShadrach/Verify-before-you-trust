@@ -26,10 +26,6 @@ export async function GET(req: NextRequest) {
   const key = process.env.SUPABASE_SECRET_KEY;
   if (!url || !key) return NextResponse.json({ error: "Competition storage is not configured." }, { status: 503 });
   const db = createClient(url, key, { auth: { autoRefreshToken: false, persistSession: false } });
-  const { data: profile, error: profileError } = await db.from("cybertrust_pi_profiles")
-    .select("pi_uid").eq("pi_uid", session.uid).maybeSingle();
-  if (profileError) return NextResponse.json({ error: "Could not verify your competition profile." }, { status: 503 });
-  if (!profile) return NextResponse.json({ error: "Your competition profile could not be found." }, { status: 403 });
   const { data, error } = await db.from("competition_challenge_paths")
     .select("id,slug,title,description,sort_order").eq("active", true).order("sort_order").order("title");
   if (error) {
