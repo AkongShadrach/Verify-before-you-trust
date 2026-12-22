@@ -44,7 +44,7 @@ export default function PiSdkProvider({ isPublicHost }: { isPublicHost: boolean 
   // Keep the launch screen visible on both hosts until the session check
   // completes. This prevents the public landing page from flashing for
   // returning users while Supabase restores their authenticated session.
-  const [sessionCheckPending, setSessionCheckPending] = useState(true);
+  const [sessionCheckPending, setSessionCheckPending] = useState(!isPublicHost);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
 
