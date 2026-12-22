@@ -79,13 +79,13 @@ export default function CybaKongPremiumPage() {
         .cbk-premium>*{max-width:1040px;margin-left:auto;margin-right:auto}
         .cbk-premium a{text-decoration:none}
         .cbk-premium-back{display:inline-flex;align-items:center;gap:8px;color:#b9e8e3;font-size:.9rem;font-weight:850}
-        .cbk-premium-hero{margin-top:26px;margin-bottom:24px;padding:clamp(24px,5vw,38px);border:1px solid rgba(115,224,210,.3);border-radius:26px;background:linear-gradient(145deg,#164d63 0%,#12618a 60%,#174f68 100%);color:#fff;position:relative;overflow:hidden;box-shadow:0 22px 55px rgba(0,0,0,.2)}
+        .cbk-premium-hero{margin-top:26px;margin-bottom:24px;padding:clamp(24px,5vw,38px);border:1px solid rgba(85,199,188,.3);border-radius:26px;background:linear-gradient(155deg,#153c4d 0%,#102a3a 52%,#0c2938 100%);color:#f4fbff;position:relative;overflow:hidden;box-shadow:0 22px 55px rgba(0,0,0,.24)}
         .cbk-premium-hero:after{content:"";position:absolute;width:280px;height:280px;border:1px solid #ffffff26;border-radius:50%;right:-80px;top:-125px;box-shadow:0 0 0 35px #ffffff09,0 0 0 70px #ffffff08;pointer-events:none}
-        .cbk-premium-kicker{color:#82e5d8;font-size:.72rem;letter-spacing:.16em;font-weight:950;text-transform:uppercase}
+        .cbk-premium-kicker{color:#d6ae55;font-size:.72rem;letter-spacing:.16em;font-weight:950;text-transform:uppercase}
         .cbk-premium-hero h1{font-size:clamp(2.1rem,5vw,3.5rem);letter-spacing:-.055em;line-height:1.06;margin:14px 0;color:#fff!important;position:relative;z-index:1}
-        .cbk-premium-hero p{max-width:650px;color:#d2e7ed;line-height:1.7;margin:0;position:relative;z-index:1}
-        .cbk-premium-perks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:13px 18px;margin-top:24px;color:#f4ffff;font-size:.85rem;font-weight:800;position:relative;z-index:1}
-        .cbk-premium-perks span{display:flex;align-items:flex-start;gap:8px}.cbk-premium-perks svg{color:#80e6d7;flex:0 0 auto}
+        .cbk-premium-hero p{max-width:650px;color:#bdd2dc;line-height:1.7;margin:0;position:relative;z-index:1}
+        .cbk-premium-perks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:13px 18px;margin-top:24px;color:#e0edf1;font-size:.85rem;font-weight:800;position:relative;z-index:1}
+        .cbk-premium-perks span{display:flex;align-items:flex-start;gap:8px}.cbk-premium-perks svg{color:#55c7bc;flex:0 0 auto}
         .cbk-premium-status{padding:22px;border:1px solid rgba(115,224,210,.28);border-radius:18px;margin-top:20px;margin-bottom:22px;background:linear-gradient(150deg,#102a3a,#0a202d);color:#effaff}
         .cbk-premium-status-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
         .cbk-premium-status h2{font-size:1.1rem;margin:0;color:#fff}
@@ -124,7 +124,15 @@ export default function CybaKongPremiumPage() {
         <h1>Go further with your cyber skills.</h1>
         <p>Unlock the full learning experience and get more room to practise, assess your security habits and grow your confidence.</p>
         <div className="cbk-premium-perks">
-          <span><Check size={16}/> Full Academy access</span><span><Check size={16}/> Adventure mode</span><span><Check size={16}/> Scam and link analysis tools</span><span><Check size={16}/> Crypto safety checks</span><span><Check size={16}/> Personal security and progress monitoring</span>
+          <span><Check size={16}/> Full access to all Academy learning paths</span>
+          <span><Check size={16}/> Adventure mode and story missions</span>
+          <span><Check size={16}/> Expanded practical Simulation Lab scenarios</span>
+          <span><Check size={16}/> Scam Analyzer for suspicious offers and activity</span>
+          <span><Check size={16}/> URL and link checker for risky websites</span>
+          <span><Check size={16}/> Message and email analyzer for phishing and impersonation</span>
+          <span><Check size={16}/> Crypto Safety Checker for wallets and transactions</span>
+          <span><Check size={16}/> Personal Security Checker and Security Clinic</span>
+          <span><Check size={16}/> Progress monitoring, XP, levels and achievements</span>
         </div>
       </section>
 
