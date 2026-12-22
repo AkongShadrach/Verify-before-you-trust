@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { usePathname, useRouter } from "next/navigation";
 
 function isEntryPath(pathname: string) {
@@ -11,7 +11,7 @@ export default function CybaKongPublicSessionGate({
   children,
   enabled,
 }: {
-  children: React.ReactNode;
+  children: ReactNode;
   enabled: boolean;
 }) {
   const pathname = usePathname();
