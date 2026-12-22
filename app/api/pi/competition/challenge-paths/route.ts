@@ -30,7 +30,7 @@ export async function GET(req: NextRequest) {
     .select("id,slug,title,description,sort_order").eq("active", true).order("sort_order").order("title");
   if (error) {
     console.error("Public competition challenge paths failed:", error);
-    return NextResponse.json({ error: "Could not load available challenge paths." }, { status: 503 });
+    return NextResponse.json({ error: "Could not load available challenge paths.", diagnostic: { code: error.code || null, message: error.message, details: error.details || null, hint: error.hint || null } }, { status: 503, headers: { "Cache-Control": "no-store" } });
   }
   return NextResponse.json({ paths: data || [] }, { headers: { "Cache-Control": "private, no-store" } });
 }
