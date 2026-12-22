@@ -135,7 +135,7 @@ export default function CybaKongPremiumPage() {
           <p>{subscription.plan_key === "premium_annual" ? "Annual" : "Monthly"} plan · {money(subscription.amount_minor / 100, subscription.currency)} · {subscription.cancel_at_period_end ? "Scheduled to end" : "Next renewal"} {subscription.current_period_end ? new Date(subscription.current_period_end).toLocaleDateString() : "pending"}</p>
           {subscription.cancel_at_period_end && <p>Your Premium access remains available until the current billing period ends.</p>}
           <button type="button" onClick={() => void manageSubscription()} disabled={manageLoading}
-            style={{marginTop:16,border:0,borderRadius:11,padding:"11px 15px",background:"linear-gradient(100deg,#238f88,#176b72)",color:"#ffffff",border:"1px solid #55c7bc",fontWeight:850,cursor:manageLoading?"wait":"pointer"}}>
+            style={{marginTop:16,border:"1px solid #55c7bc",borderRadius:11,padding:"11px 15px",background:"linear-gradient(100deg,#238f88,#176b72)",color:"#ffffff",fontWeight:850,cursor:manageLoading?"wait":"pointer"}}>
             {manageLoading ? "Opening secure billing…" : "Manage subscription / payment method"}
           </button>
         </section>
