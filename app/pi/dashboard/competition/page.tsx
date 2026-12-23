@@ -113,7 +113,7 @@ export default function CyberTrustCompetitionPage() {
           {competitionAreas.map(({title,description,href,label,Icon,tag})=><article className="ct-competition-card" key={title}>
             <div className="ct-competition-card-top"><span className="ct-competition-card-icon"><Icon size={23}/></span><span className="ct-competition-tag">{tag}</span></div>
             <h3>{title}</h3><p>{description}</p>
-            <Link href={href}>{label}<ArrowRight size={16}/></Link>
+            <Link href={isPublicHost && title === "Inter-Community" ? "/cybakong/competition/intercommunity" : href}>{label}<ArrowRight size={16}/></Link>
           </article>)}
         </section>
 
