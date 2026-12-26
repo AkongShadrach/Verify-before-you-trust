@@ -104,18 +104,33 @@ export default function InterCommunityCompetitionsPage() {
   useEffect(() => { void load(); }, [load]);
   useEffect(() => {
     let mounted = true;
-    const refreshCompetitionScores = async () => {
-      const { data, error } = await createClient().rpc("get_my_intercommunity_competitions");
-      if (error || !mounted || !data) return;
-      const refreshed = data as InterCommunityMatch[];
-      setMatches(previous => previous.map(current => {
-        const latest = refreshed.find(item => item.competition_id === current.competition_id && item.my_community_id === current.my_community_id);
-        return latest ? { ...current, my_community_xp: Number(latest.my_community_xp || 0), opponent_xp: Number(latest.opponent_xp || 0), status: latest.status } : current;
-      }));
+    let inFlight = false;
+    const refreshCompetitions = async () => {
+      if (inFlight || document.visibilityState !== "visible") return;
+      inFlight = true;
+      try {
+        const { data, error } = await createClient().rpc("get_my_intercommunity_competitions");
+        if (error || !mounted || !Array.isArray(data)) return;
+        // Replace the complete snapshot so newly sent and received invitations
+        // appear as well as status and score changes to existing competitions.
+        setMatches(data as InterCommunityMatch[]);
+      } catch {
+        // Keep the last successful snapshot visible during transient network errors.
+      } finally {
+        inFlight = false;
+      }
     };
-    void refreshCompetitionScores();
-    const timer = window.setInterval(() => void refreshCompetitionScores(), 2000);
-    return () => { mounted = false; window.clearInterval(timer); };
+    void refreshCompetitions();
+    const timer = window.setInterval(() => void refreshCompetitions(), 5000);
+    const onVisibilityChange = () => { if (document.visibilityState === "visible") void refreshCompetitions(); };
+    window.addEventListener("focus", refreshCompetitions);
+    document.addEventListener("visibilitychange", onVisibilityChange);
+    return () => {
+      mounted = false;
+      window.clearInterval(timer);
+      window.removeEventListener("focus", refreshCompetitions);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+    };
   }, []);
 
   useEffect(() => {
