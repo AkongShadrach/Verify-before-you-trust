@@ -10,7 +10,7 @@ import {
   LayoutDashboard, GraduationCap, ShieldCheck, Hospital, FlaskConical, Gamepad2,
   Trophy, ChartNoAxesCombined, Users, UserRound, Settings, Headset, PanelLeftClose,
   PanelLeftOpen, Menu, X, LifeBuoy, Info, BookOpen, ChevronDown,
-  ClipboardCheck, ShieldAlert, Wrench, ScanSearch, Link2, Mail, Wallet, ShieldCheck as ToolShieldCheck, Crown,
+  ClipboardCheck, ShieldAlert, Wrench, ScanSearch, Link2, Mail, Wallet, ShieldCheck as ToolShieldCheck, Crown, MessageCircle,
 } from "lucide-react";
 
 const sections = [
@@ -218,6 +218,13 @@ export default function CyberTrustNavigation() {
           <span className="ct-nav-icon"><Headset size={20} strokeWidth={1.9}/></span>
           <span className="ct-nav-label">Consultancy</span>
         </a>
+        {isPublicHost && <a href="https://chat.whatsapp.com/LSwgpAI7sEdBDTeRcjvLA3?s=cl&p=a&iam=2"
+          target="_blank" rel="noopener noreferrer"
+          className="ct-nav-link"
+          onClick={() => setMobileOpen(false)}>
+          <span className="ct-nav-icon"><MessageCircle size={20} strokeWidth={1.9}/></span>
+          <span className="ct-nav-label">Drop Review</span>
+        </a>}
       </nav>
       <div className="ct-nav-divider"/>
       <div className="ct-workspace-label ct-account-label">ACCOUNT</div>
