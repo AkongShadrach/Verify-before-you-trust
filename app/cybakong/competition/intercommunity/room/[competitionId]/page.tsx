@@ -16,28 +16,57 @@ export default function InterCommunityPreparationRoom(){
  const {competitionId:id}=useParams<{competitionId:string}>(),db=useMemo(()=>createClient(),[]);
  const [room,setRoom]=useState<Room|null>(null),[roster,setRoster]=useState<Roster|null>(null),[interested,setInterested]=useState<Interest[]>([]);
  const [admin,setAdmin]=useState(false),[replacementRequests,setReplacementRequests]=useState<ReplacementRequest[]>([]),[proposal,setProposal]=useState<Proposal|null>(null),[size,setSize]=useState("5"),[interestError,setInterestError]=useState(""),[rosterError,setRosterError]=useState(""),[interestState,setInterestState]=useState<"unknown"|"interested"|"withdrawn">("unknown");
- const [error,setError]=useState(""),[notice,setNotice]=useState(""),[busy,setBusy]=useState(false),[now,setNow]=useState(Date.now());
+ const [error,setError]=useState(""),[notice,setNotice]=useState(""),[busy,setBusy]=useState(false),[now,setNow]=useState(Date.now()),[roomLoading,setRoomLoading]=useState(true);
+ const loadingRef=useRef(false),hasLoadedRef=useRef(false);
  const noticeRef=useRef<HTMLParagraphElement|null>(null);
  const scrollToNotice=()=>{requestAnimationFrame(()=>requestAnimationFrame(()=>noticeRef.current?.scrollIntoView({behavior:"smooth",block:"center"})))};
  const load=useCallback(async()=>{
-  const {data:existingMatch,error:matchRouteError}=await db.rpc("get_intercommunity_match_route",{p_competition_id:id});
-  if(matchRouteError){setError(matchRouteError.message);return}
-  const activeMatch=Array.isArray(existingMatch)?existingMatch[0]:null;
-  if(activeMatch?.match_id&&["starting","live","round_break","completed"].includes(activeMatch.match_status)){
-   window.location.replace("/cybakong/competition/intercommunity/match/"+activeMatch.match_id);
-   return;
+  if(loadingRef.current)return;
+  loadingRef.current=true;
+  if(!hasLoadedRef.current)setRoomLoading(true);
+  try{
+   const {data:existingMatch,error:matchRouteError}=await db.rpc("get_intercommunity_match_route",{p_competition_id:id});
+   if(matchRouteError)throw matchRouteError;
+   const activeMatch=Array.isArray(existingMatch)?existingMatch[0]:null;
+   if(activeMatch?.match_id&&["starting","live","round_break","completed"].includes(activeMatch.match_status)){
+    window.location.replace("/cybakong/competition/intercommunity/match/"+activeMatch.match_id);
+    return;
+   }
+   const {data,error:e}=await db.rpc("get_intercommunity_preparation_room",{p_competition_id:id});
+   if(e)throw e;
+   if(!data||typeof data!=="object"||!(data as Room).competition||!Array.isArray((data as Room).teams)){
+    throw new Error("The preparation room returned incomplete data. Please try again.");
+   }
+   const roomData=data as Room;setRoom(roomData);setError("");
+   const {data:a,error:authError}=await db.auth.getUser();
+   if(authError)throw authError;
+   const uid=a.user?.id;if(!uid)throw new Error("Your CybaKong session has expired. Sign in again to enter this room.");
+   const {data:myInterest,error:myInterestErr}=await db.rpc("get_my_intercommunity_interest_status",{p_competition_id:id});
+   if(myInterestErr){setInterestError(myInterestErr.message)}else{setInterestState(myInterest==="interested"?"interested":myInterest==="withdrawn"?"withdrawn":"unknown");}
+   const {data:isAdminResult,error:adminCheckError}=await db.rpc("is_intercommunity_competition_admin",{p_competition_id:id});
+   if(adminCheckError){setAdmin(false);throw new Error("Could not verify community admin access: "+adminCheckError.message);}
+   const isAdmin=Boolean(isAdminResult);setAdmin(isAdmin);
+   if(isAdmin){
+    const [i,rs,n,repl]=await Promise.all([
+     db.rpc("get_intercommunity_interested_members",{p_competition_id:id}),
+     db.rpc("get_intercommunity_roster",{p_competition_id:id}),
+     db.from("user_notifications").select("data").eq("user_id",uid).eq("type","intercommunity_team_size_proposed").order("created_at",{ascending:false}).limit(30),
+     db.rpc("get_intercommunity_replacement_requests",{p_competition_id:id})
+    ]);
+    if(i.error){setInterested([]);setInterestError(i.error.message)}else{setInterested((i.data||[]) as Interest[]);setInterestError("")}
+    if(rs.error){setRoster(null);setRosterError(rs.error.message)}else{setRoster(rs.data as Roster);setRosterError("")}
+    if(repl.error){setReplacementRequests([]);setRosterError(repl.error.message)}else{setReplacementRequests((repl.data||[]) as ReplacementRequest[])}
+    const p=(n.data||[]).map((x:any)=>x.data).find((x:any)=>x?.competition_id===id&&typeof x.proposal_id==="string");
+    setProposal(p?{proposal_id:String(p.proposal_id),team_size:Number(p.team_size)}:null);
+   }else{setInterested([]);setInterestError("");setRoster(null);setRosterError("");setProposal(null);setReplacementRequests([])}
+  }catch(cause){
+   const message=cause instanceof Error?cause.message:"An unexpected error interrupted the preparation room.";
+   setError(message||"The preparation room could not be loaded. Please try again.");
+  }finally{
+   loadingRef.current=false;
+   hasLoadedRef.current=true;
+   setRoomLoading(false);
   }
-  const {data,error:e}=await db.rpc("get_intercommunity_preparation_room",{p_competition_id:id});if(e){setError(e.message);return}
-  const r=data as Room;setRoom(r);setError("");const {data:a}=await db.auth.getUser();const uid=a.user?.id;if(!uid)return;const {data:myInterest,error:myInterestErr}=await db.rpc("get_my_intercommunity_interest_status",{p_competition_id:id});if(myInterestErr){setInterestError(myInterestErr.message)}else{setInterestState(myInterest==="interested"?"interested":myInterest==="withdrawn"?"withdrawn":"unknown");}
-  const {data:isAdminResult,error:adminCheckError}=await db.rpc("is_intercommunity_competition_admin",{p_competition_id:id});if(adminCheckError){setAdmin(false);setError("Could not verify community admin access: "+adminCheckError.message);return}const isAdmin=Boolean(isAdminResult);setAdmin(isAdmin);
-  if(isAdmin){
-   const [i,rs,n,repl]=await Promise.all([db.rpc("get_intercommunity_interested_members",{p_competition_id:id}),db.rpc("get_intercommunity_roster",{p_competition_id:id}),db.from("user_notifications").select("data").eq("user_id",uid).eq("type","intercommunity_team_size_proposed").order("created_at",{ascending:false}).limit(30),db.rpc("get_intercommunity_replacement_requests",{p_competition_id:id})]);
-   if(i.error){setInterested([]);setInterestError(i.error.message)}else{setInterested((i.data||[]) as Interest[]);setInterestError("")}
-   if(rs.error){setRoster(null);setRosterError(rs.error.message)}else{setRoster(rs.data as Roster);setRosterError("")}
-   if(repl.error){setReplacementRequests([]);setRosterError(repl.error.message)}else{setReplacementRequests((repl.data||[]) as ReplacementRequest[])}
-   const p=(n.data||[]).map((x:any)=>x.data).find((x:any)=>x?.competition_id===id&&typeof x.proposal_id==="string");
-   setProposal(p?{proposal_id:String(p.proposal_id),team_size:Number(p.team_size)}:null);
-  }else{setInterested([]);setInterestError("");setRoster(null);setRosterError("");setProposal(null);setReplacementRequests([])}
  },[db,id]);
  useEffect(()=>{void load();const t=window.setInterval(()=>setNow(Date.now()),1000),r=window.setInterval(()=>void load(),15000);return()=>{window.clearInterval(t);window.clearInterval(r)}},[load]);
  useEffect(()=>{if(typeof window!=="undefined"&&window.location.hash==="#team-size-proposal"&&proposal){requestAnimationFrame(()=>document.getElementById("team-size-proposal")?.scrollIntoView({behavior:"smooth",block:"center"}))}},[proposal]);
@@ -58,7 +87,7 @@ export default function InterCommunityPreparationRoom(){
  const canRemove=admin&&rosterWindowOpen&&!["locked"].includes(myRoster?.roster_status||"")&&!["lineup_locked","scheduled","completed","cancelled"].includes(workflow||"");
  return <main className="preparation-room-page" style={{minHeight:"100vh",background:"radial-gradient(ellipse at top,#0c3445,#04131d 75%)",color:"#eef8fc",padding:"1rem 1rem 4rem"}}><header style={{maxWidth:1000,margin:"0 auto 1rem",display:"flex",justifyContent:"space-between",alignItems:"center"}}><Link href="/cybakong/dashboard" style={{color:"#9bdff1",fontWeight:900,textDecoration:"none"}}>CybaKong</Link><span style={{color:"#82b9c8",fontSize:12}}>INTER-COMMUNITY COMPETITION</span></header><div style={{maxWidth:1000,margin:"0 auto",display:"grid",gap:"1rem"}}>
  <Link href="/cybakong/dashboard" style={{color:"#9bdff1"}}>← Back to inter-community competitions</Link>
- {!room&&!error&&<p>Loading preparation room…</p>}{error&&<p role="alert" style={{background:"#51252b",padding:"1rem",borderRadius:12}}>{error}</p>}{notice&&<div className="room-notice-slot"><p ref={noticeRef} role="status" aria-live="polite" className="community-alert success room-success-notice">{notice}</p></div>}
+ {!room&&roomLoading&&!error&&<p role="status">Loading preparation room…</p>}{error&&<div role="alert" style={{background:"#51252b",padding:"1rem",borderRadius:12}}><p>{error}</p><button type="button" onClick={()=>void load()} disabled={roomLoading}>Try again</button></div>}{notice&&<div className="room-notice-slot"><p ref={noticeRef} role="status" aria-live="polite" className="community-alert success room-success-notice">{notice}</p></div>}
  {room&&<>
  <header className="room-hero" style={{position:"relative",textAlign:"center",background:"#082535",border:"1px solid #235064",borderRadius:20,padding:"2rem"}}><span style={{color:"#67d8f2",fontWeight:900}}>INTER-COMMUNITY COMPETITION</span><h1>{room.competition.title}</h1><p>{room.competition.description||"Prepare your community representatives."}</p><strong>{workflow?.replaceAll("_"," ").toUpperCase()}</strong><div style={{fontSize:"2.5rem",fontWeight:900,color:"#ffdc79",margin:"1rem"}}>{before?countdown:"Scheduled start time reached"}</div><p>{new Date(room.competition.starts_at).toLocaleString()} – {new Date(room.competition.ends_at).toLocaleString()}</p>
  <div className="preparation-deadline" role="timer" aria-live="off"><span>REGISTRATION &amp; LINEUP CONFIRMATION CLOSE</span><strong>{preparationClosed?"CLOSED":preparationCountdown}</strong><small>{preparationClosed?"The 24-hour preparation deadline has passed.":"Interest registration, participant selection, replacements, roster submission and player confirmations close 24 hours before the match."}</small><small>Deadline: {new Date(preparationClosesAt).toLocaleString()}</small></div></header>
