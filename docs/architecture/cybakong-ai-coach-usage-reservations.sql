@@ -258,7 +258,7 @@ returns jsonb
 language plpgsql
 security invoker
 set search_path = pg_catalog, public
-as $
+as $$
 declare
   v_reservation public.cybakong_ai_coach_reservations%rowtype;
 begin
