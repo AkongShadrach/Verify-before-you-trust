@@ -181,7 +181,9 @@ as $$
 declare
   v_reservation public.cybakong_ai_coach_reservations%rowtype;
 begin
-  if p_reservation_id is null then raise exception 'Invalid CybaKong AI reservation'; end if;
+  if p_reservation_id is null or p_now is null then
+    raise exception 'Invalid CybaKong AI reservation';
+  end if;
 
   select * into v_reservation
   from public.cybakong_ai_coach_reservations
