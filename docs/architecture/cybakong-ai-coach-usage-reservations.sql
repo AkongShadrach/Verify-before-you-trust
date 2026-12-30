@@ -6,6 +6,8 @@
 -- IMPORTANT: expires_at is an operational age marker, NOT an automatic quota release.
 -- Reserved rows continue counting until finalization or a verified safe release.
 -- Never expire/release an ambiguous provider outcome automatically.
+-- RPCs run as SECURITY INVOKER: service_role has explicit table privileges,
+-- so these functions do not need SECURITY DEFINER or an RLS bypass.
 -- Existing public tool usage keys and Pi usage are deliberately untouched.
 
 create table if not exists public.cybakong_ai_coach_usage_monthly (
@@ -50,7 +52,7 @@ create or replace function public.reserve_cybakong_ai_coach_usage(
 )
 returns jsonb
 language plpgsql
-security definer
+security invoker
 set search_path = pg_catalog, public
 as $$
 declare
@@ -124,7 +126,7 @@ create or replace function public.finalize_cybakong_ai_coach_usage(
 )
 returns jsonb
 language plpgsql
-security definer
+security invoker
 set search_path = pg_catalog, public
 as $$
 declare
@@ -173,7 +175,7 @@ create or replace function public.release_cybakong_ai_coach_usage(
 )
 returns jsonb
 language plpgsql
-security definer
+security invoker
 set search_path = pg_catalog, public
 as $$
 declare
