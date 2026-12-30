@@ -54,8 +54,8 @@ export async function completeWithOpenAi(
       },
       body: JSON.stringify({
         model,
-        temperature: options.temperature ?? 0.2,
-        max_tokens: maxOutputTokens,
+        max_completion_tokens: maxOutputTokens,
+        ...(model.startsWith("gpt-5") ? { reasoning_effort: "low" } : {}),
         messages: options.messages,
       }),
       cache: "no-store",
