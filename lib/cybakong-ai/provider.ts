@@ -94,6 +94,7 @@ export async function completeWithOpenAi(
   return {
     text: text.slice(0, 12000),
     model,
+    providerRequestId,
     usage: {
       inputTokens: Number.isFinite(payload.usage?.prompt_tokens) ? Math.max(0, payload.usage?.prompt_tokens ?? 0) : 0,
       outputTokens: Number.isFinite(payload.usage?.completion_tokens) ? Math.max(0, payload.usage?.completion_tokens ?? 0) : 0,
