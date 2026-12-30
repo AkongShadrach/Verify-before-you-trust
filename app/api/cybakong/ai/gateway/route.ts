@@ -132,15 +132,29 @@ export async function POST(request: NextRequest) {
       message: safeMessage,
     });
 
-    try {
-      await finalizeCybaKongAiCoachUse(reservation, {
-        input: result.usage.inputTokens,
-        output: result.usage.outputTokens,
-        model: result.model,
-      });
-    } catch {
-      // Do not return a successful paid AI response when usage settlement failed.
-      console.error("[CybaKong AI Gateway] Usage finalization failed.");
+    let finalized = false;
+    // The database function is idempotent: retrying also safely handles a
+    // committed transaction whose HTTP response was lost in transit.
+    for (let attempt = 0; attempt < 3; attempt += 1) {
+      try {
+        await finalizeCybaKongAiCoachUse(reservation, {
+          input: result.usage.inputTokens,
+          output: result.usage.outputTokens,
+          model: result.model,
+        });
+        finalized = true;
+        break;
+      } catch {
+        if (attempt < 2) {
+          await new Promise((resolve) => setTimeout(resolve, 250 * (attempt + 1)));
+        }
+      }
+    }
+
+    if (!finalized) {
+      // Keep the reservation held; releasing it could grant a free retry after
+      // the provider has already generated a billable response.
+      console.error("[CybaKong AI Gateway] Usage finalization failed after retries.");
       return json({ error: "The AI response could not be safely recorded. Please try again." }, 503);
     }
 
