@@ -105,7 +105,7 @@ export async function finalizeCybaKongAiCoachUse(
 export async function recordCybaKongAiProviderOutcome(
   reservation: CybaKongAiReservation,
   outcome: "succeeded" | "unknown",
-  details: { providerRequestId: string | null; errorCode?: string | null },
+  details: { providerRequestId: string | null; errorCode?: string | null; inputTokens?: number; outputTokens?: number; model?: string },
 ): Promise<void> {
   const client = createAdminClient();
   const { error } = await client.rpc("record_cybakong_ai_coach_provider_outcome", {
@@ -114,6 +114,9 @@ export async function recordCybaKongAiProviderOutcome(
     p_provider_request_id: details.providerRequestId,
     p_provider_error_code: details.errorCode ?? null,
     p_now: new Date().toISOString(),
+    p_input_tokens: details.inputTokens ?? null,
+    p_output_tokens: details.outputTokens ?? null,
+    p_model: details.model?.slice(0, 120) ?? null,
   });
   if (error) throw new Error("CYBAKONG_AI_PROVIDER_OUTCOME_RECORD_FAILED");
 }
