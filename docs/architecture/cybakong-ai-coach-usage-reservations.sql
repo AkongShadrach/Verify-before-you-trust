@@ -269,8 +269,10 @@ end;
 $$;
 
 revoke all on function public.reserve_cybakong_ai_coach_usage(uuid, uuid, text, integer, timestamptz) from public, anon, authenticated;
-revoke all on function public.finalize_cybakong_ai_coach_usage(uuid, integer, integer, text, text, timestamptz) from public, anon, authenticated;\nrevoke all on function public.record_cybakong_ai_coach_provider_outcome(uuid, text, text, text, timestamptz) from public, anon, authenticated;
+revoke all on function public.finalize_cybakong_ai_coach_usage(uuid, integer, integer, text, text, timestamptz) from public, anon, authenticated;
+revoke all on function public.record_cybakong_ai_coach_provider_outcome(uuid, text, text, text, timestamptz) from public, anon, authenticated;
 revoke all on function public.release_cybakong_ai_coach_usage(uuid, timestamptz) from public, anon, authenticated;
 grant execute on function public.reserve_cybakong_ai_coach_usage(uuid, uuid, text, integer, timestamptz) to service_role;
-grant execute on function public.finalize_cybakong_ai_coach_usage(uuid, integer, integer, text, text, timestamptz) to service_role;\ngrant execute on function public.record_cybakong_ai_coach_provider_outcome(uuid, text, text, text, timestamptz) to service_role;
+grant execute on function public.finalize_cybakong_ai_coach_usage(uuid, integer, integer, text, text, timestamptz) to service_role;
+grant execute on function public.record_cybakong_ai_coach_provider_outcome(uuid, text, text, text, timestamptz) to service_role;
 grant execute on function public.release_cybakong_ai_coach_usage(uuid, timestamptz) to service_role;
