@@ -244,6 +244,66 @@ begin
 end;
 $$;
 
+-- Operator/service-role recovery: consume a reservation only after the
+-- provider success and its actual token usage have been durably recorded.
+-- This function never resolves unknown outcomes and never releases quota.
+create or replace function public.reconcile_cybakong_ai_coach_succeeded(
+  p_reservation_id uuid,
+  p_now timestamptz default now()
+)
+returns jsonb
+language plpgsql
+security invoker
+set search_path = pg_catalog, public
+as $
+declare
+  v_reservation public.cybakong_ai_coach_reservations%rowtype;
+begin
+  if p_reservation_id is null or p_now is null then
+    raise exception 'Invalid CybaKong AI reconciliation request';
+  end if;
+
+  select * into v_reservation
+  from public.cybakong_ai_coach_reservations
+  where reservation_id = p_reservation_id
+  for update;
+
+  if not found then raise exception 'CybaKong AI reservation not found'; end if;
+  perform pg_advisory_xact_lock(hashtextextended(v_reservation.user_id::text || ':' || v_reservation.usage_month::text, 0));
+
+  if v_reservation.status = 'consumed' then
+    return jsonb_build_object('reconciled', true, 'idempotent', true);
+  end if;
+  if v_reservation.status <> 'reserved' then
+    raise exception 'CybaKong AI reservation is no longer active';
+  end if;
+  if v_reservation.provider_outcome <> 'succeeded'
+     or v_reservation.input_tokens < 0
+     or v_reservation.output_tokens < 0
+     or nullif(trim(coalesce(v_reservation.model, '')), '') is null then
+    raise exception 'Reservation lacks durable confirmed provider success and token usage';
+  end if;
+
+  update public.cybakong_ai_coach_reservations
+  set status = 'consumed',
+      finalized_at = p_now,
+      reconciliation_status = 'reconciled',
+      provider_error_code = null,
+      last_checked_at = p_now
+  where reservation_id = p_reservation_id;
+
+  update public.cybakong_ai_coach_usage_monthly
+  set used_count = used_count + 1, updated_at = p_now
+  where user_id = v_reservation.user_id and usage_month = v_reservation.usage_month;
+
+  if not found then
+    raise exception 'Monthly usage ledger row is missing; transaction rolled back';
+  end if;
+
+  return jsonb_build_object('reconciled', true, 'idempotent', false);
+end;
+$;
+
 create or replace function public.release_cybakong_ai_coach_usage(
   p_reservation_id uuid,
   p_now timestamptz default now()
@@ -298,8 +358,8 @@ $$;
 revoke all on function public.reserve_cybakong_ai_coach_usage(uuid, uuid, text, integer, timestamptz) from public, anon, authenticated;
 revoke all on function public.finalize_cybakong_ai_coach_usage(uuid, integer, integer, text, text, timestamptz) from public, anon, authenticated;
 revoke all on function public.record_cybakong_ai_coach_provider_outcome(uuid, text, text, text, timestamptz, integer, integer, text) from public, anon, authenticated;
-revoke all on function public.release_cybakong_ai_coach_usage(uuid, timestamptz) from public, anon, authenticated;
+revoke all on function public.reconcile_cybakong_ai_coach_succeeded(uuid, timestamptz) from public, anon, authenticated;\nrevoke all on function public.release_cybakong_ai_coach_usage(uuid, timestamptz) from public, anon, authenticated;
 grant execute on function public.reserve_cybakong_ai_coach_usage(uuid, uuid, text, integer, timestamptz) to service_role;
 grant execute on function public.finalize_cybakong_ai_coach_usage(uuid, integer, integer, text, text, timestamptz) to service_role;
 grant execute on function public.record_cybakong_ai_coach_provider_outcome(uuid, text, text, text, timestamptz, integer, integer, text) to service_role;
-grant execute on function public.release_cybakong_ai_coach_usage(uuid, timestamptz) to service_role;
+grant execute on function public.reconcile_cybakong_ai_coach_succeeded(uuid, timestamptz) to service_role;\ngrant execute on function public.release_cybakong_ai_coach_usage(uuid, timestamptz) to service_role;
