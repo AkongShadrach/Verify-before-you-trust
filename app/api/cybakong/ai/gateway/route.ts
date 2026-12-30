@@ -17,6 +17,12 @@ function json(body: unknown, status = 200) {
   });
 }
 
+function isPreviewUserAllowed(userId: string): boolean {
+  const configured = process.env.CYBAKONG_AI_PREVIEW_USER_IDS || "";
+  const allowedIds = configured.split(",").map((value) => value.trim()).filter(Boolean);
+  return allowedIds.includes(userId);
+}
+
 function isPreviewRateLimited(userId: string): boolean {
   const now = Date.now();
   const recent = (requestLog.get(userId) ?? []).filter((time) => now - time < RATE_WINDOW_MS);
@@ -54,6 +60,12 @@ export async function POST(request: NextRequest) {
     }
     console.error("[CybaKong AI Gateway] Authentication failed.");
     return json({ error: "Your CybaKong session could not be verified." }, 503);
+  }
+
+  // Preview deployments can be publicly reachable. Require an explicit
+  // server-side allowlist in addition to the feature flag and Supabase auth.
+  if (!isPreviewUserAllowed(user.id)) {
+    return json({ error: "This AI Gateway preview is limited to approved test accounts." }, 403);
   }
 
   if (isPreviewRateLimited(user.id)) {
