@@ -83,12 +83,20 @@ export async function completeWithOpenAi(
   try {
     payload = await response.json();
   } catch {
-    throw new AiProviderError("AI provider returned an unreadable response.", "INVALID_RESPONSE");
+    throw new AiProviderError(
+      "AI provider returned an unreadable response.",
+      "INVALID_RESPONSE",
+      providerRequestId,
+    );
   }
 
   const text = payload.choices?.[0]?.message?.content;
   if (typeof text !== "string" || !text.trim()) {
-    throw new AiProviderError("AI provider returned an empty response.", "INVALID_RESPONSE");
+    throw new AiProviderError(
+      "AI provider returned an empty response.",
+      "INVALID_RESPONSE",
+      providerRequestId,
+    );
   }
 
   return {
