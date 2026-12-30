@@ -181,6 +181,10 @@ begin
   set used_count = used_count + 1, updated_at = p_now
   where user_id = v_reservation.user_id and usage_month = v_reservation.usage_month;
 
+  if not found then
+    raise exception 'Monthly usage ledger row is missing; transaction rolled back';
+  end if;
+
   return jsonb_build_object('finalized', true, 'idempotent', false);
 end;
 $$;
@@ -258,7 +262,7 @@ returns jsonb
 language plpgsql
 security invoker
 set search_path = pg_catalog, public
-as $$$
+as $$
 declare
   v_reservation public.cybakong_ai_coach_reservations%rowtype;
 begin
