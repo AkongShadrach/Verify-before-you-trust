@@ -130,6 +130,7 @@ export async function POST(request: NextRequest) {
       user,
       task: "gateway_test",
       message: safeMessage,
+      correlationId: reservation.id,
     });
 
     let finalized = false;
@@ -154,9 +155,11 @@ export async function POST(request: NextRequest) {
     if (!finalized) {
       // Keep the reservation held; releasing it could grant a free retry after
       // the provider has already generated a billable response.
-      console.error("[CybaKong AI Gateway] Usage finalization failed after retries.");
+      console.error(JSON.stringify({ event: "cybakong_ai_usage_finalization_uncertain", reservationId: reservation.id, providerRequestId: result.providerRequestId, model: result.model, occurredAt: new Date().toISOString() }));
       return json({ error: "The AI response could not be safely recorded. Please try again." }, 503);
     }
+
+    console.info(JSON.stringify({ event: "cybakong_ai_request_completed", reservationId: reservation.id, providerRequestId: result.providerRequestId, model: result.model, inputTokens: result.usage.inputTokens, outputTokens: result.usage.outputTokens, occurredAt: new Date().toISOString() }));
 
     return json({
       result: result.text,
@@ -180,11 +183,11 @@ export async function POST(request: NextRequest) {
     // Keep ambiguous outcomes reserved for reconciliation. The database must
     // continue counting reserved rows even after expires_at has passed.
     if (error instanceof AiProviderError) {
-      console.error("[CybaKong AI Gateway] Provider outcome is uncertain; reservation retained.");
+      console.error(JSON.stringify({ event: "cybakong_ai_provider_outcome_uncertain", reservationId: reservation.id, providerRequestId: error.providerRequestId, providerError: error.code, occurredAt: new Date().toISOString() }));
       return json({ error: "AI analysis is temporarily unavailable. Your allowance is being protected while the request is checked." }, 503);
     }
 
-    console.error("[CybaKong AI Gateway] Request failed; reservation retained for reconciliation.");
+    console.error(JSON.stringify({ event: "cybakong_ai_request_uncertain", reservationId: reservation.id, occurredAt: new Date().toISOString() }));
     return json({ error: "AI analysis could not be safely completed. Your allowance is being protected." }, 503);
   }
 }
