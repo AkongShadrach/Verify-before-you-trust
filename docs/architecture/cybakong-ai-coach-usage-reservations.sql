@@ -9,9 +9,12 @@
 -- RPCs run as SECURITY INVOKER: service_role has explicit table privileges,
 -- so these functions do not need SECURITY DEFINER or an RLS bypass.
 -- Existing public tool usage keys and Pi usage are deliberately untouched.
+-- user_id is the verified UUID from the primary CybaKong auth project. This
+-- isolated ledger intentionally has no auth.users foreign key: test identities
+-- remain in the primary auth project and are not copied into this database.
 
 create table if not exists public.cybakong_ai_coach_usage_monthly (
-  user_id uuid not null references auth.users(id) on delete cascade,
+  user_id uuid not null,
   usage_month date not null,
   used_count integer not null default 0 check (used_count >= 0),
   updated_at timestamptz not null default now(),
@@ -20,7 +23,7 @@ create table if not exists public.cybakong_ai_coach_usage_monthly (
 
 create table if not exists public.cybakong_ai_coach_reservations (
   reservation_id uuid primary key,
-  user_id uuid not null references auth.users(id) on delete cascade,
+  user_id uuid not null,
   usage_month date not null,
   plan text not null check (plan in ('free', 'premium')),
   status text not null check (status in ('reserved', 'consumed', 'released')),
