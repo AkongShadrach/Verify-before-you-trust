@@ -193,7 +193,7 @@ returns jsonb
 language plpgsql
 security invoker
 set search_path = pg_catalog, public
-as $
+as $$
 declare
   v_status text;
 begin
@@ -223,7 +223,7 @@ begin
 
   return jsonb_build_object('recorded', true, 'reconciliation_status', 'pending');
 end;
-$;
+$$;
 
 create or replace function public.release_cybakong_ai_coach_usage(
   p_reservation_id uuid,
