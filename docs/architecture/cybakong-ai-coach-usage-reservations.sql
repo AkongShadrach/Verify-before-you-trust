@@ -3,6 +3,9 @@
 -- Review locally, apply only to a non-production/preview database, then verify.
 --
 -- Atomic monthly reservation ledger for public CybaKong AI Cyber Coach.
+-- IMPORTANT: expires_at is an operational age marker, NOT an automatic quota release.
+-- Reserved rows continue counting until finalization or a verified safe release.
+-- Never expire/release an ambiguous provider outcome automatically.
 -- Existing public tool usage keys and Pi usage are deliberately untouched.
 
 create table if not exists public.cybakong_ai_coach_usage_monthly (
@@ -84,8 +87,7 @@ begin
   from public.cybakong_ai_coach_reservations
   where user_id = p_user_id
     and usage_month = v_month
-    and status = 'reserved'
-    and expires_at > p_now;
+    and status = 'reserved';
 
   if v_used + v_reserved >= v_limit then
     return jsonb_build_object(
@@ -145,7 +147,7 @@ begin
   if v_reservation.status = 'consumed' then
     return jsonb_build_object('finalized', true, 'idempotent', true);
   end if;
-  if v_reservation.status <> 'reserved' or v_reservation.expires_at <= p_now then
+  if v_reservation.status <> 'reserved' then
     raise exception 'CybaKong AI reservation is no longer active';
   end if;
 
