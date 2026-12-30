@@ -19,6 +19,7 @@ export async function runCybaKongAiTask(input: {
   user: PublicCybaKongUser;
   task: CybaKongAiTask;
   message: unknown;
+  correlationId: string;
 }): Promise<AiCompletionResult> {
   // The user ID is intentionally required in the server-side call context.
   // It is not sent to the model provider.
@@ -39,5 +40,6 @@ export async function runCybaKongAiTask(input: {
     ],
     maxOutputTokens: 500,
     temperature: 0.2,
+    correlationId: input.correlationId,
   });
 }
