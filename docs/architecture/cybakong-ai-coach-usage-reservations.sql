@@ -57,7 +57,8 @@ declare
   v_limit integer;
   v_resets_at timestamptz;
 begin
-  if p_user_id is null or p_reservation_id is null
+  if p_user_id is null or p_reservation_id is null or p_now is null
+     or p_plan is null or p_monthly_limit is null
      or p_plan not in ('free', 'premium')
      or (p_plan = 'free' and p_monthly_limit <> 10)
      or (p_plan = 'premium' and p_monthly_limit <> 100) then
@@ -127,7 +128,9 @@ as $$
 declare
   v_reservation public.cybakong_ai_coach_reservations%rowtype;
 begin
-  if p_reservation_id is null or p_input_tokens < 0 or p_output_tokens < 0 then
+  if p_reservation_id is null or p_now is null
+     or p_input_tokens is null or p_output_tokens is null
+     or p_input_tokens < 0 or p_output_tokens < 0 then
     raise exception 'Invalid CybaKong AI usage finalization';
   end if;
 
