@@ -1,0 +1,207 @@
+-- DESIGN DRAFT ONLY — not a migration and not applied to any database.
+-- Generate the final migration with `supabase migration new cybakong_ai_coach_usage_reservations`.
+-- Review locally, apply only to a non-production/preview database, then verify.
+--
+-- Atomic monthly reservation ledger for public CybaKong AI Cyber Coach.
+-- Existing public tool usage keys and Pi usage are deliberately untouched.
+
+create table if not exists public.cybakong_ai_coach_usage_monthly (
+  user_id uuid not null references auth.users(id) on delete cascade,
+  usage_month date not null,
+  used_count integer not null default 0 check (used_count >= 0),
+  updated_at timestamptz not null default now(),
+  primary key (user_id, usage_month)
+);
+
+create table if not exists public.cybakong_ai_coach_reservations (
+  reservation_id uuid primary key,
+  user_id uuid not null references auth.users(id) on delete cascade,
+  usage_month date not null,
+  plan text not null check (plan in ('free', 'premium')),
+  status text not null check (status in ('reserved', 'consumed', 'released')),
+  created_at timestamptz not null default now(),
+  expires_at timestamptz not null,
+  finalized_at timestamptz,
+  input_tokens integer not null default 0 check (input_tokens >= 0),
+  output_tokens integer not null default 0 check (output_tokens >= 0),
+  model text
+);
+
+create index if not exists cybakong_ai_coach_reservations_active_idx
+  on public.cybakong_ai_coach_reservations (user_id, usage_month, expires_at)
+  where status = 'reserved';
+
+alter table public.cybakong_ai_coach_usage_monthly enable row level security;
+alter table public.cybakong_ai_coach_reservations enable row level security;
+revoke all on public.cybakong_ai_coach_usage_monthly from anon, authenticated;
+revoke all on public.cybakong_ai_coach_reservations from anon, authenticated;
+grant select, insert, update, delete on public.cybakong_ai_coach_usage_monthly to service_role;
+grant select, insert, update, delete on public.cybakong_ai_coach_reservations to service_role;
+
+create or replace function public.reserve_cybakong_ai_coach_usage(
+  p_user_id uuid,
+  p_reservation_id uuid,
+  p_plan text,
+  p_monthly_limit integer,
+  p_now timestamptz default now()
+)
+returns jsonb
+language plpgsql
+security definer
+set search_path = pg_catalog, public
+as $$
+declare
+  v_month date;
+  v_used integer;
+  v_reserved integer;
+  v_limit integer;
+  v_resets_at timestamptz;
+begin
+  if p_user_id is null or p_reservation_id is null
+     or p_plan not in ('free', 'premium')
+     or (p_plan = 'free' and p_monthly_limit <> 10)
+     or (p_plan = 'premium' and p_monthly_limit <> 100) then
+    raise exception 'Invalid CybaKong AI usage reservation';
+  end if;
+
+  v_limit := p_monthly_limit;
+  v_month := date_trunc('month', p_now at time zone 'UTC')::date;
+  v_resets_at := ((v_month + interval '1 month')::timestamp at time zone 'UTC');
+
+  perform pg_advisory_xact_lock(hashtextextended(p_user_id::text || ':' || v_month::text, 0));
+
+  insert into public.cybakong_ai_coach_usage_monthly (user_id, usage_month)
+  values (p_user_id, v_month)
+  on conflict (user_id, usage_month) do nothing;
+
+  select used_count into v_used
+  from public.cybakong_ai_coach_usage_monthly
+  where user_id = p_user_id and usage_month = v_month
+  for update;
+
+  select count(*)::integer into v_reserved
+  from public.cybakong_ai_coach_reservations
+  where user_id = p_user_id
+    and usage_month = v_month
+    and status = 'reserved'
+    and expires_at > p_now;
+
+  if v_used + v_reserved >= v_limit then
+    return jsonb_build_object(
+      'allowed', false,
+      'used', v_used,
+      'limit', v_limit,
+      'remaining', 0,
+      'resetsAt', v_resets_at
+    );
+  end if;
+
+  insert into public.cybakong_ai_coach_reservations (
+    reservation_id, user_id, usage_month, plan, status, created_at, expires_at
+  ) values (
+    p_reservation_id, p_user_id, v_month, p_plan, 'reserved', p_now, p_now + interval '2 minutes'
+  );
+
+  return jsonb_build_object(
+    'allowed', true,
+    'used', v_used,
+    'limit', v_limit,
+    'remaining', greatest(v_limit - v_used - v_reserved - 1, 0),
+    'resetsAt', v_resets_at
+  );
+end;
+$$;
+
+create or replace function public.finalize_cybakong_ai_coach_usage(
+  p_reservation_id uuid,
+  p_input_tokens integer,
+  p_output_tokens integer,
+  p_model text,
+  p_now timestamptz default now()
+)
+returns jsonb
+language plpgsql
+security definer
+set search_path = pg_catalog, public
+as $$
+declare
+  v_reservation public.cybakong_ai_coach_reservations%rowtype;
+begin
+  if p_reservation_id is null or p_input_tokens < 0 or p_output_tokens < 0 then
+    raise exception 'Invalid CybaKong AI usage finalization';
+  end if;
+
+  select * into v_reservation
+  from public.cybakong_ai_coach_reservations
+  where reservation_id = p_reservation_id
+  for update;
+
+  if not found then raise exception 'CybaKong AI reservation not found'; end if;
+  perform pg_advisory_xact_lock(hashtextextended(v_reservation.user_id::text || ':' || v_reservation.usage_month::text, 0));
+
+  if v_reservation.status = 'consumed' then
+    return jsonb_build_object('finalized', true, 'idempotent', true);
+  end if;
+  if v_reservation.status <> 'reserved' or v_reservation.expires_at <= p_now then
+    raise exception 'CybaKong AI reservation is no longer active';
+  end if;
+
+  update public.cybakong_ai_coach_reservations
+  set status = 'consumed',
+      finalized_at = p_now,
+      input_tokens = p_input_tokens,
+      output_tokens = p_output_tokens,
+      model = left(coalesce(p_model, ''), 120)
+  where reservation_id = p_reservation_id;
+
+  update public.cybakong_ai_coach_usage_monthly
+  set used_count = used_count + 1, updated_at = p_now
+  where user_id = v_reservation.user_id and usage_month = v_reservation.usage_month;
+
+  return jsonb_build_object('finalized', true, 'idempotent', false);
+end;
+$$;
+
+create or replace function public.release_cybakong_ai_coach_usage(
+  p_reservation_id uuid,
+  p_now timestamptz default now()
+)
+returns jsonb
+language plpgsql
+security definer
+set search_path = pg_catalog, public
+as $$
+declare
+  v_reservation public.cybakong_ai_coach_reservations%rowtype;
+begin
+  if p_reservation_id is null then raise exception 'Invalid CybaKong AI reservation'; end if;
+
+  select * into v_reservation
+  from public.cybakong_ai_coach_reservations
+  where reservation_id = p_reservation_id
+  for update;
+
+  if not found then raise exception 'CybaKong AI reservation not found'; end if;
+  perform pg_advisory_xact_lock(hashtextextended(v_reservation.user_id::text || ':' || v_reservation.usage_month::text, 0));
+
+  if v_reservation.status = 'released' then
+    return jsonb_build_object('released', true, 'idempotent', true);
+  end if;
+  if v_reservation.status = 'consumed' then
+    return jsonb_build_object('released', false, 'already_consumed', true);
+  end if;
+
+  update public.cybakong_ai_coach_reservations
+  set status = 'released', finalized_at = p_now
+  where reservation_id = p_reservation_id;
+
+  return jsonb_build_object('released', true, 'idempotent', false);
+end;
+$$;
+
+revoke all on function public.reserve_cybakong_ai_coach_usage(uuid, uuid, text, integer, timestamptz) from public, anon, authenticated;
+revoke all on function public.finalize_cybakong_ai_coach_usage(uuid, integer, integer, text, timestamptz) from public, anon, authenticated;
+revoke all on function public.release_cybakong_ai_coach_usage(uuid, timestamptz) from public, anon, authenticated;
+grant execute on function public.reserve_cybakong_ai_coach_usage(uuid, uuid, text, integer, timestamptz) to service_role;
+grant execute on function public.finalize_cybakong_ai_coach_usage(uuid, integer, integer, text, timestamptz) to service_role;
+grant execute on function public.release_cybakong_ai_coach_usage(uuid, timestamptz) to service_role;
