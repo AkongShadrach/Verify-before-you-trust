@@ -187,7 +187,10 @@ create or replace function public.record_cybakong_ai_coach_provider_outcome(
   p_provider_outcome text,
   p_provider_request_id text,
   p_provider_error_code text,
-  p_now timestamptz default now()
+  p_now timestamptz default now(),
+  p_input_tokens integer default null,
+  p_output_tokens integer default null,
+  p_model text default null
 )
 returns jsonb
 language plpgsql
@@ -199,7 +202,12 @@ declare
 begin
   if p_reservation_id is null or p_now is null
      or p_provider_outcome is null
-     or p_provider_outcome not in ('succeeded', 'unknown') then
+     or p_provider_outcome not in ('succeeded', 'unknown')
+     or ((p_input_tokens is null) <> (p_output_tokens is null))
+     or (p_input_tokens is not null and p_input_tokens < 0)
+     or (p_output_tokens is not null and p_output_tokens < 0)
+     or (p_provider_outcome = 'succeeded' and
+         (p_input_tokens is null or p_output_tokens is null or nullif(trim(coalesce(p_model, '')), '') is null)) then
     raise exception 'Invalid CybaKong AI provider outcome';
   end if;
 
@@ -213,7 +221,7 @@ begin
     return jsonb_build_object('recorded', false, 'reservation_status', v_status);
   end if;
 
-  -- Never downgrade a previously recorded provider success.
+  -- Preserve a prior success; allow later success evidence to resolve unknown.
   update public.cybakong_ai_coach_reservations
   set provider_outcome = case
         when provider_outcome = 'succeeded' then 'succeeded'
@@ -222,8 +230,12 @@ begin
       provider_request_id = coalesce(nullif(left(coalesce(p_provider_request_id, ''), 200), ''), provider_request_id),
       provider_error_code = case
         when provider_outcome = 'succeeded' then provider_error_code
+        when p_provider_outcome = 'succeeded' then null
         else nullif(left(coalesce(p_provider_error_code, ''), 80), '')
       end,
+      input_tokens = coalesce(p_input_tokens, input_tokens),
+      output_tokens = coalesce(p_output_tokens, output_tokens),
+      model = coalesce(nullif(left(coalesce(p_model, ''), 120), ''), model),
       reconciliation_status = 'pending',
       last_checked_at = p_now
   where reservation_id = p_reservation_id;
@@ -285,9 +297,9 @@ $$;
 
 revoke all on function public.reserve_cybakong_ai_coach_usage(uuid, uuid, text, integer, timestamptz) from public, anon, authenticated;
 revoke all on function public.finalize_cybakong_ai_coach_usage(uuid, integer, integer, text, text, timestamptz) from public, anon, authenticated;
-revoke all on function public.record_cybakong_ai_coach_provider_outcome(uuid, text, text, text, timestamptz) from public, anon, authenticated;
+revoke all on function public.record_cybakong_ai_coach_provider_outcome(uuid, text, text, text, timestamptz, integer, integer, text) from public, anon, authenticated;
 revoke all on function public.release_cybakong_ai_coach_usage(uuid, timestamptz) from public, anon, authenticated;
 grant execute on function public.reserve_cybakong_ai_coach_usage(uuid, uuid, text, integer, timestamptz) to service_role;
 grant execute on function public.finalize_cybakong_ai_coach_usage(uuid, integer, integer, text, text, timestamptz) to service_role;
-grant execute on function public.record_cybakong_ai_coach_provider_outcome(uuid, text, text, text, timestamptz) to service_role;
+grant execute on function public.record_cybakong_ai_coach_provider_outcome(uuid, text, text, text, timestamptz, integer, integer, text) to service_role;
 grant execute on function public.release_cybakong_ai_coach_usage(uuid, timestamptz) to service_role;
