@@ -12,6 +12,7 @@ export type AiCompletionOptions = {
 export type AiCompletionResult = {
   text: string;
   model: string;
+  usage: { inputTokens: number; outputTokens: number };
 };
 
 export class AiProviderError extends Error {
@@ -71,6 +72,7 @@ export async function completeWithOpenAi(
 
   let payload: {
     choices?: Array<{ message?: { content?: string | null } }>;
+    usage?: { prompt_tokens?: number; completion_tokens?: number };
   };
   try {
     payload = await response.json();
@@ -83,5 +85,12 @@ export async function completeWithOpenAi(
     throw new AiProviderError("AI provider returned an empty response.", "INVALID_RESPONSE");
   }
 
-  return { text: text.slice(0, 12000), model };
+  return {
+    text: text.slice(0, 12000),
+    model,
+    usage: {
+      inputTokens: Number.isFinite(payload.usage?.prompt_tokens) ? Math.max(0, payload.usage?.prompt_tokens ?? 0) : 0,
+      outputTokens: Number.isFinite(payload.usage?.completion_tokens) ? Math.max(0, payload.usage?.completion_tokens ?? 0) : 0,
+    },
+  };
 }
