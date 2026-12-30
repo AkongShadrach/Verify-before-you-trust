@@ -36,7 +36,8 @@ export async function completeWithOpenAi(
     throw new AiProviderError("AI provider is not configured.", "NOT_CONFIGURED");
   }
 
-  const model = process.env.OPENAI_MODEL || "gpt-4.1-mini";
+  // Use a current, cost-efficient model by default; deployments may override via OPENAI_MODEL.
+  const model = process.env.OPENAI_MODEL || "gpt-5.4-mini";
   const maxOutputTokens = Math.min(
     1200,
     Math.max(100, Math.floor(options.maxOutputTokens ?? 700)),
