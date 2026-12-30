@@ -41,6 +41,11 @@ function isPreviewRateLimited(userId: string): boolean {
 }
 
 export async function POST(request: NextRequest) {
+  const origin = request.headers.get("origin");
+  if (origin && origin !== request.nextUrl.origin) {
+    return json({ error: "Request origin was not accepted." }, 403);
+  }
+
   // This first milestone is preview-only. Production remains disabled until
   // persistent usage accounting, entitlement policy and cost controls are approved.
   if (process.env.VERCEL_ENV === "production") {
