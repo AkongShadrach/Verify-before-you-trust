@@ -99,13 +99,30 @@ export async function completeWithOpenAi(
     );
   }
 
+  // Do not silently record missing token usage as zero. A successful provider
+  // response without authoritative usage must remain held for reconciliation.
+  const inputTokens = payload.usage?.prompt_tokens;
+  const outputTokens = payload.usage?.completion_tokens;
+  if (
+    !Number.isSafeInteger(inputTokens) ||
+    !Number.isSafeInteger(outputTokens) ||
+    (inputTokens ?? -1) < 0 ||
+    (outputTokens ?? -1) < 0
+  ) {
+    throw new AiProviderError(
+      "AI provider response did not include valid token usage.",
+      "INVALID_RESPONSE",
+      providerRequestId,
+    );
+  }
+
   return {
     text: text.slice(0, 12000),
     model,
     providerRequestId,
     usage: {
-      inputTokens: Number.isFinite(payload.usage?.prompt_tokens) ? Math.max(0, payload.usage?.prompt_tokens ?? 0) : 0,
-      outputTokens: Number.isFinite(payload.usage?.completion_tokens) ? Math.max(0, payload.usage?.completion_tokens ?? 0) : 0,
+      inputTokens: inputTokens as number,
+      outputTokens: outputTokens as number,
     },
   };
 }
