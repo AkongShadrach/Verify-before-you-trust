@@ -7,18 +7,21 @@ export type AiCompletionOptions = {
   messages: AiMessage[];
   maxOutputTokens?: number;
   temperature?: number;
+  correlationId: string;
 };
 
 export type AiCompletionResult = {
   text: string;
   model: string;
   usage: { inputTokens: number; outputTokens: number };
+  providerRequestId: string | null;
 };
 
 export class AiProviderError extends Error {
   constructor(
     message: string,
     public readonly code: "NOT_CONFIGURED" | "UNAVAILABLE" | "INVALID_RESPONSE",
+    public readonly providerRequestId: string | null = null,
   ) {
     super(message);
     this.name = "AiProviderError";
@@ -51,6 +54,7 @@ export async function completeWithOpenAi(
       headers: {
         Authorization: "Bearer " + apiKey,
         "Content-Type": "application/json",
+        "X-Client-Request-Id": options.correlationId,
       },
       body: JSON.stringify({
         model,
@@ -65,9 +69,11 @@ export async function completeWithOpenAi(
     throw new AiProviderError("AI provider could not be reached.", "UNAVAILABLE");
   }
 
+  const providerRequestId = response.headers.get("x-request-id");
+
   if (!response.ok) {
     // Do not forward provider response bodies, which may contain sensitive details.
-    throw new AiProviderError("AI provider returned an unsuccessful response.", "UNAVAILABLE");
+    throw new AiProviderError("AI provider returned an unsuccessful response.", "UNAVAILABLE", providerRequestId);
   }
 
   let payload: {
