@@ -1,0 +1,112 @@
+import { randomUUID } from "node:crypto";
+import { createClient } from "@supabase/supabase-js";
+import { hasPublicCybaKongPremium } from "@/lib/cybakong-public-entitlements";
+
+const FREE_MONTHLY_LIMIT = 10;
+const PREMIUM_MONTHLY_LIMIT = 100;
+
+function createAdminClient() {
+  const url = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key = process.env.SUPABASE_SECRET_KEY;
+  if (!url || !key) throw new Error("CYBAKONG_AI_USAGE_NOT_CONFIGURED");
+  return createClient(url, key, {
+    auth: { autoRefreshToken: false, persistSession: false, detectSessionInUrl: false },
+  });
+}
+
+export type CybaKongAiUsageSnapshot = {
+  allowed: boolean;
+  premium: boolean;
+  used: number;
+  limit: number;
+  remaining: number;
+  resetsAt: string;
+};
+
+export type CybaKongAiReservation = {
+  id: string;
+  userId: string;
+  usage: CybaKongAiUsageSnapshot;
+};
+
+function parseSnapshot(value: unknown, premium: boolean): CybaKongAiUsageSnapshot {
+  if (!value || typeof value !== "object") throw new Error("CYBAKONG_AI_USAGE_INVALID_RESPONSE");
+  const row = value as Record<string, unknown>;
+  if (
+    typeof row.allowed !== "boolean" ||
+    typeof row.used !== "number" ||
+    typeof row.limit !== "number" ||
+    typeof row.remaining !== "number" ||
+    typeof row.resetsAt !== "string"
+  ) throw new Error("CYBAKONG_AI_USAGE_INVALID_RESPONSE");
+
+  return {
+    allowed: row.allowed,
+    premium,
+    used: row.used,
+    limit: row.limit,
+    remaining: row.remaining,
+    resetsAt: row.resetsAt,
+  };
+}
+
+/**
+ * Resolve entitlement on the server and reserve one monthly Coach request.
+ * The RPC is service-role-only and performs the quota check transactionally.
+ */
+export async function reserveCybaKongAiCoachUse(userId: string): Promise<CybaKongAiReservation> {
+  if (!userId.trim()) throw new Error("CYBAKONG_AUTH_REQUIRED");
+
+  const client = createAdminClient();
+  const premium = await hasPublicCybaKongPremium(client, userId);
+  const plan = premium ? "premium" : "free";
+  const limit = premium ? PREMIUM_MONTHLY_LIMIT : FREE_MONTHLY_LIMIT;
+  const reservationId = randomUUID();
+
+  const { data, error } = await client.rpc("reserve_cybakong_ai_coach_usage", {
+    p_user_id: userId,
+    p_reservation_id: reservationId,
+    p_plan: plan,
+    p_monthly_limit: limit,
+    p_now: new Date().toISOString(),
+  });
+
+  if (error) throw new Error("CYBAKONG_AI_USAGE_RESERVATION_FAILED");
+
+  const usage = parseSnapshot(data, premium);
+  if (!usage.allowed) {
+    const error = new Error("CYBAKONG_AI_MONTHLY_LIMIT_REACHED");
+    Object.assign(error, { usage });
+    throw error;
+  }
+
+  return { id: reservationId, userId, usage };
+}
+
+/** Finalization is idempotent; the database records actual provider token usage. */
+export async function finalizeCybaKongAiCoachUse(
+  reservation: CybaKongAiReservation,
+  tokens: { input: number; output: number; model: string },
+): Promise<void> {
+  const client = createAdminClient();
+  const { error } = await client.rpc("finalize_cybakong_ai_coach_usage", {
+    p_reservation_id: reservation.id,
+    p_input_tokens: Math.max(0, Math.floor(tokens.input)),
+    p_output_tokens: Math.max(0, Math.floor(tokens.output)),
+    p_model: tokens.model.slice(0, 120),
+    p_now: new Date().toISOString(),
+  });
+  if (error) throw new Error("CYBAKONG_AI_USAGE_FINALIZATION_FAILED");
+}
+
+/** Provider failures release the reservation, so failed calls are not charged. */
+export async function releaseCybaKongAiCoachUse(
+  reservation: CybaKongAiReservation,
+): Promise<void> {
+  const client = createAdminClient();
+  const { error } = await client.rpc("release_cybakong_ai_coach_usage", {
+    p_reservation_id: reservation.id,
+    p_now: new Date().toISOString(),
+  });
+  if (error) throw new Error("CYBAKONG_AI_USAGE_RELEASE_FAILED");
+}
