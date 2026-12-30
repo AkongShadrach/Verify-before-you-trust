@@ -213,10 +213,17 @@ begin
     return jsonb_build_object('recorded', false, 'reservation_status', v_status);
   end if;
 
+  -- Never downgrade a previously recorded provider success.
   update public.cybakong_ai_coach_reservations
-  set provider_outcome = p_provider_outcome,
+  set provider_outcome = case
+        when provider_outcome = 'succeeded' then 'succeeded'
+        else p_provider_outcome
+      end,
       provider_request_id = coalesce(nullif(left(coalesce(p_provider_request_id, ''), 200), ''), provider_request_id),
-      provider_error_code = nullif(left(coalesce(p_provider_error_code, ''), 80), ''),
+      provider_error_code = case
+        when provider_outcome = 'succeeded' then provider_error_code
+        else nullif(left(coalesce(p_provider_error_code, ''), 80), '')
+      end,
       reconciliation_status = 'pending',
       last_checked_at = p_now
   where reservation_id = p_reservation_id;
@@ -254,6 +261,14 @@ begin
   end if;
   if v_reservation.status = 'consumed' then
     return jsonb_build_object('released', false, 'already_consumed', true);
+  end if;
+  -- Only release when the provider was never invoked.
+  if v_reservation.provider_outcome <> 'pending' then
+    return jsonb_build_object(
+      'released', false,
+      'provider_outcome', v_reservation.provider_outcome,
+      'requires_reconciliation', true
+    );
   end if;
 
   update public.cybakong_ai_coach_reservations
