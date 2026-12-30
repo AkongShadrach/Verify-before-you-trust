@@ -99,7 +99,7 @@ export async function finalizeCybaKongAiCoachUse(
   if (error) throw new Error("CYBAKONG_AI_USAGE_FINALIZATION_FAILED");
 }
 
-/** Provider failures release the reservation, so failed calls are not charged. */
+/** Release only when the caller has proved the provider was never invoked. Ambiguous outcomes stay reserved for reconciliation. */
 export async function releaseCybaKongAiCoachUse(
   reservation: CybaKongAiReservation,
 ): Promise<void> {
