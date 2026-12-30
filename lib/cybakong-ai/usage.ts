@@ -86,7 +86,7 @@ export async function reserveCybaKongAiCoachUse(userId: string): Promise<CybaKon
 /** Finalization is idempotent; the database records actual provider token usage. */
 export async function finalizeCybaKongAiCoachUse(
   reservation: CybaKongAiReservation,
-  tokens: { input: number; output: number; model: string },
+  tokens: { input: number; output: number; model: string; providerRequestId: string | null },
 ): Promise<void> {
   const client = createAdminClient();
   const { error } = await client.rpc("finalize_cybakong_ai_coach_usage", {
@@ -94,9 +94,28 @@ export async function finalizeCybaKongAiCoachUse(
     p_input_tokens: Math.max(0, Math.floor(tokens.input)),
     p_output_tokens: Math.max(0, Math.floor(tokens.output)),
     p_model: tokens.model.slice(0, 120),
+    p_provider_request_id: tokens.providerRequestId,
     p_now: new Date().toISOString(),
   });
   if (error) throw new Error("CYBAKONG_AI_USAGE_FINALIZATION_FAILED");
+}
+
+
+/** Persist an ambiguous or successful provider outcome for later reconciliation. */
+export async function recordCybaKongAiProviderOutcome(
+  reservation: CybaKongAiReservation,
+  outcome: "succeeded" | "unknown",
+  details: { providerRequestId: string | null; errorCode?: string | null },
+): Promise<void> {
+  const client = createAdminClient();
+  const { error } = await client.rpc("record_cybakong_ai_coach_provider_outcome", {
+    p_reservation_id: reservation.id,
+    p_provider_outcome: outcome,
+    p_provider_request_id: details.providerRequestId,
+    p_provider_error_code: details.errorCode ?? null,
+    p_now: new Date().toISOString(),
+  });
+  if (error) throw new Error("CYBAKONG_AI_PROVIDER_OUTCOME_RECORD_FAILED");
 }
 
 /** Release only when the caller has proved the provider was never invoked. Ambiguous outcomes stay reserved for reconciliation. */
