@@ -160,6 +160,9 @@ export async function POST(request: NextRequest) {
       try {
         await recordCybaKongAiProviderOutcome(reservation, "succeeded", {
           providerRequestId: result.providerRequestId,
+          inputTokens: result.usage.inputTokens,
+          outputTokens: result.usage.outputTokens,
+          model: result.model,
         });
       } catch {
         console.error("[CybaKong AI Gateway] Provider success reconciliation record failed.");
