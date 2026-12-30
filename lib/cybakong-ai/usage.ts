@@ -5,9 +5,18 @@ import { hasPublicCybaKongPremium } from "@/lib/cybakong-public-entitlements";
 const FREE_MONTHLY_LIMIT = 10;
 const PREMIUM_MONTHLY_LIMIT = 100;
 
-function createAdminClient() {
-  const url = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
+function createPrimaryAdminClient() {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.SUPABASE_SECRET_KEY;
+  if (!url || !key) throw new Error("CYBAKONG_AI_ENTITLEMENTS_NOT_CONFIGURED");
+  return createClient(url, key, {
+    auth: { autoRefreshToken: false, persistSession: false, detectSessionInUrl: false },
+  });
+}
+
+function createUsageAdminClient() {
+  const url = process.env.CYBAKONG_AI_USAGE_SUPABASE_URL;
+  const key = process.env.CYBAKONG_AI_USAGE_SUPABASE_SECRET_KEY;
   if (!url || !key) throw new Error("CYBAKONG_AI_USAGE_NOT_CONFIGURED");
   return createClient(url, key, {
     auth: { autoRefreshToken: false, persistSession: false, detectSessionInUrl: false },
@@ -57,13 +66,14 @@ function parseSnapshot(value: unknown, premium: boolean): CybaKongAiUsageSnapsho
 export async function reserveCybaKongAiCoachUse(userId: string): Promise<CybaKongAiReservation> {
   if (!userId.trim()) throw new Error("CYBAKONG_AUTH_REQUIRED");
 
-  const client = createAdminClient();
-  const premium = await hasPublicCybaKongPremium(client, userId);
+  const entitlementClient = createPrimaryAdminClient();
+  const usageClient = createUsageAdminClient();
+  const premium = await hasPublicCybaKongPremium(entitlementClient, userId);
   const plan = premium ? "premium" : "free";
   const limit = premium ? PREMIUM_MONTHLY_LIMIT : FREE_MONTHLY_LIMIT;
   const reservationId = randomUUID();
 
-  const { data, error } = await client.rpc("reserve_cybakong_ai_coach_usage", {
+  const { data, error } = await usageClient.rpc("reserve_cybakong_ai_coach_usage", {
     p_user_id: userId,
     p_reservation_id: reservationId,
     p_plan: plan,
@@ -88,8 +98,8 @@ export async function finalizeCybaKongAiCoachUse(
   reservation: CybaKongAiReservation,
   tokens: { input: number; output: number; model: string; providerRequestId: string | null },
 ): Promise<void> {
-  const client = createAdminClient();
-  const { error } = await client.rpc("finalize_cybakong_ai_coach_usage", {
+  const usageClient = createUsageAdminClient();
+  const { error } = await usageClient.rpc("finalize_cybakong_ai_coach_usage", {
     p_reservation_id: reservation.id,
     p_input_tokens: Math.max(0, Math.floor(tokens.input)),
     p_output_tokens: Math.max(0, Math.floor(tokens.output)),
@@ -107,8 +117,8 @@ export async function recordCybaKongAiProviderOutcome(
   outcome: "succeeded" | "unknown",
   details: { providerRequestId: string | null; errorCode?: string | null; inputTokens?: number; outputTokens?: number; model?: string },
 ): Promise<void> {
-  const client = createAdminClient();
-  const { error } = await client.rpc("record_cybakong_ai_coach_provider_outcome", {
+  const usageClient = createUsageAdminClient();
+  const { error } = await usageClient.rpc("record_cybakong_ai_coach_provider_outcome", {
     p_reservation_id: reservation.id,
     p_provider_outcome: outcome,
     p_provider_request_id: details.providerRequestId,
@@ -125,8 +135,8 @@ export async function recordCybaKongAiProviderOutcome(
 export async function releaseCybaKongAiCoachUse(
   reservation: CybaKongAiReservation,
 ): Promise<void> {
-  const client = createAdminClient();
-  const { error } = await client.rpc("release_cybakong_ai_coach_usage", {
+  const usageClient = createUsageAdminClient();
+  const { error } = await usageClient.rpc("release_cybakong_ai_coach_usage", {
     p_reservation_id: reservation.id,
     p_now: new Date().toISOString(),
   });
