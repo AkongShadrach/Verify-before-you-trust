@@ -1,0 +1,86 @@
+export type AiMessage = {
+  role: "system" | "user";
+  content: string;
+};
+
+export type AiCompletionOptions = {
+  messages: AiMessage[];
+  maxOutputTokens?: number;
+  temperature?: number;
+};
+
+export type AiCompletionResult = {
+  text: string;
+  model: string;
+};
+
+export class AiProviderError extends Error {
+  constructor(
+    message: string,
+    public readonly code: "NOT_CONFIGURED" | "UNAVAILABLE" | "INVALID_RESPONSE",
+  ) {
+    super(message);
+    this.name = "AiProviderError";
+  }
+}
+
+/**
+ * Provider adapter boundary. Provider credentials remain server-side.
+ * Keep provider-specific request/response handling inside this module.
+ */
+export async function completeWithOpenAi(
+  options: AiCompletionOptions,
+): Promise<AiCompletionResult> {
+  const apiKey = process.env.OPENAI_API_KEY;
+  if (!apiKey) {
+    throw new AiProviderError("AI provider is not configured.", "NOT_CONFIGURED");
+  }
+
+  const model = process.env.OPENAI_MODEL || "gpt-4.1-mini";
+  const maxOutputTokens = Math.min(
+    1200,
+    Math.max(100, Math.floor(options.maxOutputTokens ?? 700)),
+  );
+
+  let response: Response;
+  try {
+    response = await fetch("https://api.openai.com/v1/chat/completions", {
+      method: "POST",
+      headers: {
+        Authorization: "Bearer " + apiKey,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        model,
+        temperature: options.temperature ?? 0.2,
+        max_tokens: maxOutputTokens,
+        messages: options.messages,
+      }),
+      cache: "no-store",
+      signal: AbortSignal.timeout(20_000),
+    });
+  } catch {
+    throw new AiProviderError("AI provider could not be reached.", "UNAVAILABLE");
+  }
+
+  if (!response.ok) {
+    // Do not forward provider response bodies, which may contain sensitive details.
+    throw new AiProviderError("AI provider returned an unsuccessful response.", "UNAVAILABLE");
+  }
+
+  let payload: {
+    choices?: Array<{ message?: { content?: string | null } }>;
+  };
+  try {
+    payload = await response.json();
+  } catch {
+    throw new AiProviderError("AI provider returned an unreadable response.", "INVALID_RESPONSE");
+  }
+
+  const text = payload.choices?.[0]?.message?.content;
+  if (typeof text !== "string" || !text.trim()) {
+    throw new AiProviderError("AI provider returned an empty response.", "INVALID_RESPONSE");
+  }
+
+  return { text: text.slice(0, 12000), model };
+}
