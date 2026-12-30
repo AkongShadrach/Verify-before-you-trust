@@ -26,7 +26,7 @@ The reservation ledger is deliberately conservative:
 For each reservation in `pending` reconciliation:
 
 1. Use the reservation ID and provider request ID (if present) to correlate the Vercel application log and provider-side support/usage evidence.
-2. If a successful provider response and actual token counts are confirmed, finalize the reservation with those actual values using the service-role-only finalization RPC. Verify the reservation becomes `consumed` and the monthly `used_count` increments exactly once.
+2. If a successful provider response and actual token counts are durably recorded on the reservation (`provider_outcome = 'succeeded'`), use the service-role-only `reconcile_cybakong_ai_coach_succeeded` RPC. It reads the stored token counts/model, consumes the reservation atomically, and increments monthly `used_count` exactly once. If success is confirmed externally but not durably recorded, first record the evidence through the restricted provider-outcome operation; never invent token counts.
 3. If authoritative evidence confirms the provider was never invoked, release the reservation using the release RPC. The RPC must refuse release when the recorded provider outcome is `succeeded` or `unknown`.
 4. If the evidence is inconclusive, leave the reservation held and escalate for manual review. Do not grant a replacement request by releasing quota.
 5. Record the investigation outcome in the approved internal incident/ticket system. Do not put message content, secrets, OTPs, passwords, or personal data in reconciliation notes.
@@ -42,12 +42,12 @@ For each reservation in `pending` reconciliation:
 
 ## Known limitations / release blockers
 
-- There is no scheduled reconciliation worker or operator dashboard yet.
+- There is no scheduled reconciliation worker or operator dashboard yet. The SQL draft now includes a service-role-only, idempotent RPC for reconciling durably recorded `succeeded` outcomes; it is not yet a deployed operator interface.
 - The current provider request ID cannot by itself establish final token usage or prove non-invocation.
 - If recording the provider outcome itself fails, the reservation may remain in its initial `pending` state. Application logs then become an investigation aid, but not a durable source of truth.
 - The SQL file is a design draft, not a Supabase migration. It has not been applied to any database.
 - The connected production database must not be used for migration validation. Create and validate an isolated non-production Supabase project before enabling functional tests.
-- Before pilot release, add an audited operator-only reconciliation mechanism and test reservation/finalization/release concurrency and failure paths.
+- Before pilot release, build an audited operator workflow around the service-role-only reconciliation RPC and test reservation/finalization/release concurrency and failure paths.
 
 ## Pilot safety position
 
