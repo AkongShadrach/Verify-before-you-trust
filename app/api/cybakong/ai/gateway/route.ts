@@ -165,21 +165,26 @@ export async function POST(request: NextRequest) {
       tokens: result.usage,
     });
   } catch (error) {
-    try {
-      await releaseCybaKongAiCoachUse(reservation);
-    } catch {
-      // The reservation has a short expiry as a recovery path if release fails.
-      console.error("[CybaKong AI Gateway] Usage release failed.");
-    }
-
-    if (error instanceof AiProviderError) {
-      if (error.code === "NOT_CONFIGURED") {
-        return json({ error: "AI analysis is not configured for this preview." }, 503);
+    // Only release when configuration validation proves no provider request
+    // was attempted. Network failures, timeouts, provider errors, and unreadable
+    // responses are ambiguous: the provider may have processed a billable call.
+    if (error instanceof AiProviderError && error.code === "NOT_CONFIGURED") {
+      try {
+        await releaseCybaKongAiCoachUse(reservation);
+      } catch {
+        console.error("[CybaKong AI Gateway] Safe preflight release failed.");
       }
-      return json({ error: "AI analysis is temporarily unavailable." }, 503);
+      return json({ error: "AI analysis is not configured for this preview." }, 503);
     }
 
-    console.error("[CybaKong AI Gateway] Request failed.");
-    return json({ error: "AI analysis could not be completed." }, 503);
+    // Keep ambiguous outcomes reserved for reconciliation. The database must
+    // continue counting reserved rows even after expires_at has passed.
+    if (error instanceof AiProviderError) {
+      console.error("[CybaKong AI Gateway] Provider outcome is uncertain; reservation retained.");
+      return json({ error: "AI analysis is temporarily unavailable. Your allowance is being protected while the request is checked." }, 503);
+    }
+
+    console.error("[CybaKong AI Gateway] Request failed; reservation retained for reconciliation.");
+    return json({ error: "AI analysis could not be safely completed. Your allowance is being protected." }, 503);
   }
 }
