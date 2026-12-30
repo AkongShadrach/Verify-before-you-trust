@@ -29,7 +29,14 @@ create table if not exists public.cybakong_ai_coach_reservations (
   finalized_at timestamptz,
   input_tokens integer not null default 0 check (input_tokens >= 0),
   output_tokens integer not null default 0 check (output_tokens >= 0),
-  model text
+  model text,
+  provider_request_id text,
+  provider_outcome text not null default 'pending'
+    check (provider_outcome in ('pending', 'not_invoked', 'succeeded', 'unknown')),
+  reconciliation_status text not null default 'not_required'
+    check (reconciliation_status in ('not_required', 'pending', 'reconciled', 'manual_review')),
+  provider_error_code text,
+  last_checked_at timestamptz
 );
 
 create index if not exists cybakong_ai_coach_reservations_active_idx
@@ -122,6 +129,7 @@ create or replace function public.finalize_cybakong_ai_coach_usage(
   p_input_tokens integer,
   p_output_tokens integer,
   p_model text,
+  p_provider_request_id text,
   p_now timestamptz default now()
 )
 returns jsonb
@@ -158,7 +166,12 @@ begin
       finalized_at = p_now,
       input_tokens = p_input_tokens,
       output_tokens = p_output_tokens,
-      model = left(coalesce(p_model, ''), 120)
+      model = left(coalesce(p_model, ''), 120),
+      provider_request_id = nullif(left(coalesce(p_provider_request_id, ''), 200), ''),
+      provider_outcome = 'succeeded',
+      reconciliation_status = 'reconciled',
+      provider_error_code = null,
+      last_checked_at = p_now
   where reservation_id = p_reservation_id;
 
   update public.cybakong_ai_coach_usage_monthly
@@ -168,6 +181,49 @@ begin
   return jsonb_build_object('finalized', true, 'idempotent', false);
 end;
 $$;
+
+create or replace function public.record_cybakong_ai_coach_provider_outcome(
+  p_reservation_id uuid,
+  p_provider_outcome text,
+  p_provider_request_id text,
+  p_provider_error_code text,
+  p_now timestamptz default now()
+)
+returns jsonb
+language plpgsql
+security invoker
+set search_path = pg_catalog, public
+as $
+declare
+  v_status text;
+begin
+  if p_reservation_id is null or p_now is null
+     or p_provider_outcome is null
+     or p_provider_outcome not in ('succeeded', 'unknown') then
+    raise exception 'Invalid CybaKong AI provider outcome';
+  end if;
+
+  select status into v_status
+  from public.cybakong_ai_coach_reservations
+  where reservation_id = p_reservation_id
+  for update;
+
+  if not found then raise exception 'CybaKong AI reservation not found'; end if;
+  if v_status <> 'reserved' then
+    return jsonb_build_object('recorded', false, 'reservation_status', v_status);
+  end if;
+
+  update public.cybakong_ai_coach_reservations
+  set provider_outcome = p_provider_outcome,
+      provider_request_id = coalesce(nullif(left(coalesce(p_provider_request_id, ''), 200), ''), provider_request_id),
+      provider_error_code = nullif(left(coalesce(p_provider_error_code, ''), 80), ''),
+      reconciliation_status = 'pending',
+      last_checked_at = p_now
+  where reservation_id = p_reservation_id;
+
+  return jsonb_build_object('recorded', true, 'reconciliation_status', 'pending');
+end;
+$;
 
 create or replace function public.release_cybakong_ai_coach_usage(
   p_reservation_id uuid,
@@ -201,7 +257,11 @@ begin
   end if;
 
   update public.cybakong_ai_coach_reservations
-  set status = 'released', finalized_at = p_now
+  set status = 'released',
+      finalized_at = p_now,
+      provider_outcome = 'not_invoked',
+      reconciliation_status = 'reconciled',
+      last_checked_at = p_now
   where reservation_id = p_reservation_id;
 
   return jsonb_build_object('released', true, 'idempotent', false);
@@ -209,8 +269,8 @@ end;
 $$;
 
 revoke all on function public.reserve_cybakong_ai_coach_usage(uuid, uuid, text, integer, timestamptz) from public, anon, authenticated;
-revoke all on function public.finalize_cybakong_ai_coach_usage(uuid, integer, integer, text, timestamptz) from public, anon, authenticated;
+revoke all on function public.finalize_cybakong_ai_coach_usage(uuid, integer, integer, text, text, timestamptz) from public, anon, authenticated;\nrevoke all on function public.record_cybakong_ai_coach_provider_outcome(uuid, text, text, text, timestamptz) from public, anon, authenticated;
 revoke all on function public.release_cybakong_ai_coach_usage(uuid, timestamptz) from public, anon, authenticated;
 grant execute on function public.reserve_cybakong_ai_coach_usage(uuid, uuid, text, integer, timestamptz) to service_role;
-grant execute on function public.finalize_cybakong_ai_coach_usage(uuid, integer, integer, text, timestamptz) to service_role;
+grant execute on function public.finalize_cybakong_ai_coach_usage(uuid, integer, integer, text, text, timestamptz) to service_role;\ngrant execute on function public.record_cybakong_ai_coach_provider_outcome(uuid, text, text, text, timestamptz) to service_role;
 grant execute on function public.release_cybakong_ai_coach_usage(uuid, timestamptz) to service_role;
