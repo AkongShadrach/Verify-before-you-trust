@@ -2,6 +2,13 @@ import { NextRequest, NextResponse } from "next/server";
 import { requirePublicCybaKongUser } from "@/lib/cybakong-ai/auth";
 import { runCybaKongAiTask } from "@/lib/cybakong-ai/gateway";
 import { AiProviderError } from "@/lib/cybakong-ai/provider";
+import { validateAiInput } from "@/lib/cybakong-ai/input";
+import {
+  finalizeCybaKongAiCoachUse,
+  releaseCybaKongAiCoachUse,
+  reserveCybaKongAiCoachUse,
+  type CybaKongAiReservation,
+} from "@/lib/cybakong-ai/usage";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -46,8 +53,8 @@ export async function POST(request: NextRequest) {
     return json({ error: "Request origin was not accepted." }, 403);
   }
 
-  // This first milestone is preview-only. Production remains disabled until
-  // persistent usage accounting, entitlement policy and cost controls are approved.
+  // Preview-only until persistent usage accounting and entitlement controls
+  // have been migrated and verified in a non-production environment.
   if (process.env.VERCEL_ENV === "production") {
     return json({ error: "The CybaKong AI Gateway is not enabled in production." }, 503);
   }
@@ -67,12 +74,9 @@ export async function POST(request: NextRequest) {
     return json({ error: "Your CybaKong session could not be verified." }, 503);
   }
 
-  // Preview deployments can be publicly reachable. Require an explicit
-  // server-side allowlist in addition to the feature flag and Supabase auth.
   if (!isPreviewUserAllowed(user.id)) {
     return json({ error: "This AI Gateway preview is limited to approved test accounts." }, 403);
   }
-
   if (isPreviewRateLimited(user.id)) {
     return json({ error: "Please wait before sending another AI request." }, 429);
   }
@@ -89,21 +93,10 @@ export async function POST(request: NextRequest) {
     return json({ error: "This AI Gateway task is not enabled." }, 400);
   }
 
+  let safeMessage: string;
   try {
-    const result = await runCybaKongAiTask({
-      user,
-      task: "gateway_test",
-      message: record.message,
-    });
-    return json({ result: result.text, model: result.model });
+    safeMessage = validateAiInput(record.message);
   } catch (error) {
-    if (error instanceof AiProviderError) {
-      if (error.code === "NOT_CONFIGURED") {
-        return json({ error: "AI analysis is not configured for this preview." }, 503);
-      }
-      return json({ error: "AI analysis is temporarily unavailable." }, 503);
-    }
-
     const code = error instanceof Error ? error.message : "";
     if (code === "CYBAKONG_AI_INPUT_TOO_SHORT") {
       return json({ error: "Please provide a little more detail for analysis." }, 400);
@@ -111,10 +104,68 @@ export async function POST(request: NextRequest) {
     if (code === "CYBAKONG_AI_INPUT_TOO_LONG") {
       return json({ error: "Your message is too long. Please shorten it and try again." }, 413);
     }
-    if (code === "CYBAKONG_AI_INVALID_INPUT") {
-      return json({ error: "Please provide a valid text message." }, 400);
+    return json({ error: "Please provide a valid text message." }, 400);
+  }
+
+  let reservation: CybaKongAiReservation;
+  try {
+    reservation = await reserveCybaKongAiCoachUse(user.id);
+  } catch (error) {
+    const code = error instanceof Error ? error.message : "";
+    const usage = error && typeof error === "object" && "usage" in error
+      ? (error as { usage?: unknown }).usage
+      : undefined;
+    if (code === "CYBAKONG_AI_MONTHLY_LIMIT_REACHED") {
+      return json({
+        error: "Your monthly AI Cyber Coach allowance has been used.",
+        usage,
+      }, 429);
     }
-    console.error("[CybaKong AI Gateway] Request failed:", code || "Unknown error");
+    console.error("[CybaKong AI Gateway] Usage reservation failed.");
+    return json({ error: "AI usage could not be checked. Please try again." }, 503);
+  }
+
+  try {
+    const result = await runCybaKongAiTask({
+      user,
+      task: "gateway_test",
+      message: safeMessage,
+    });
+
+    try {
+      await finalizeCybaKongAiCoachUse(reservation, {
+        input: result.usage.inputTokens,
+        output: result.usage.outputTokens,
+        model: result.model,
+      });
+    } catch {
+      // Do not return a successful paid AI response when usage settlement failed.
+      console.error("[CybaKong AI Gateway] Usage finalization failed.");
+      return json({ error: "The AI response could not be safely recorded. Please try again." }, 503);
+    }
+
+    return json({
+      result: result.text,
+      model: result.model,
+      usage: reservation.usage,
+      tokens: result.usage,
+    });
+  } catch (error) {
+    try {
+      await releaseCybaKongAiCoachUse(reservation);
+    } catch {
+      // The reservation has a short expiry as a recovery path if release fails.
+      console.error("[CybaKong AI Gateway] Usage release failed.");
+    }
+
+    if (error instanceof AiProviderError) {
+      if (error.code === "NOT_CONFIGURED") {
+        return json({ error: "AI analysis is not configured for this preview." }, 503);
+      }
+      return json({ error: "AI analysis is temporarily unavailable." }, 503);
+    }
+
+    console.error("[CybaKong AI Gateway] Request failed.");
     return json({ error: "AI analysis could not be completed." }, 503);
   }
 }
