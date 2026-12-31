@@ -1,6 +1,7 @@
 "use client";
 
-import { FormEvent, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
+import type { FormEvent } from "react";
 import Link from "next/link";
 import CyberTrustNavigation from "@/components/pi/CyberTrustNavigation";
 import { ArrowLeft, Bot, Send, ShieldCheck, Sparkles, UserRound, RotateCcw } from "lucide-react";
@@ -60,7 +61,7 @@ export default function CybaKongAiCoachPage() {
       setMessages((current) => [...current, { role: "assistant", content: data.result || "I couldn't produce a response. Please try again." }]);
       if (data.usage) {
         const snapshot = data.usage as Usage;
-        setUsage({ ...snapshot, used: Math.min(snapshot.limit, snapshot.used + 1), remaining: Math.max(0, snapshot.remaining - 1) });
+        setUsage({ ...snapshot, used: Math.min(snapshot.limit, snapshot.used + 1) });
       }
     } catch (err) {
       setError(err instanceof Error ? err.message : "The AI Coach could not complete that request.");
