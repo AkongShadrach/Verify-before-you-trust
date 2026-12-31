@@ -6,7 +6,7 @@ import Image from "next/image";
 import CyberTrustNavigation from "@/components/pi/CyberTrustNavigation";
 import { CybaKongFooterContent } from "@/components/pi/CybaKongFooter";
 import { useRouter } from "next/navigation";
-import { Activity, Award, Flame, FlaskConical, Gamepad2, GraduationCap, ShieldCheck, Trophy, UserRound, LayoutDashboard, Settings, Zap } from "lucide-react";
+import { Activity, Award, Flame, FlaskConical, Gamepad2, GraduationCap, ShieldCheck, Trophy, UserRound, LayoutDashboard, Settings, Zap, Sparkles } from "lucide-react";
 
 type PiUser = { uid: string; username: string; displayName?: string };
 type PiProgress = { total_xp: number; current_level: number; lessons_started: number; lessons_completed: number; challenges_attempted: number; challenges_completed: number; simulations_started: number; simulations_completed: number; adventure_episodes_completed: number; current_streak: number; longest_streak: number };
@@ -203,6 +203,17 @@ export default function CyberTrustDashboardPage() {
               <Link href="/pi/dashboard/competition" className="ct-overview-module module-competition"><span className="ct-overview-module-index">05</span><span className="ct-overview-module-icon"><Trophy size={23} /></span><span className="ct-overview-module-kicker">COLLABORATE & COMPETE</span><strong>Competition Centre</strong><span className="ct-overview-module-description">Participate in individual and community competitions, track matches and develop through collaboration.</span><span className="ct-overview-module-link">Open Competition Centre <b>→</b></span></Link>
             </div>
           </section>
+          {isPublicHost && (
+            <section className="ct-ai-launch-card" aria-labelledby="ct-ai-launch-title">
+              <div className="ct-ai-launch-mark"><Sparkles size={25}/></div>
+              <div className="ct-ai-launch-copy">
+                <span>YOUR CYBERSECURITY COMPANION</span>
+                <h2 id="ct-ai-launch-title">Meet your AI Coach</h2>
+                <p>Ask questions, understand suspicious messages and get practical, safety-first cybersecurity guidance for everyday digital life.</p>
+              </div>
+              <Link href="/cybakong/ai-coach" className="ct-ai-launch-link">Open AI Coach <span aria-hidden="true">→</span></Link>
+            </section>
+          )}
           <section className="ct-overview-lower-grid">
             <div className="ct-overview-panel ct-overview-achievements">
               <div className="ct-overview-panel-head"><div><span className="ct-overview-eyebrow">RECOGNITION</span><h2>Recent achievements</h2></div><Link href="/pi/dashboard/profile">View all <span aria-hidden="true">→</span></Link></div>
@@ -234,6 +245,13 @@ export default function CyberTrustDashboardPage() {
         </div>
       </section>
       <style jsx>{`
+        .ct-ai-launch-card{display:flex;align-items:center;gap:18px;margin:26px 0;padding:22px 24px;border:1px solid rgba(93,204,194,.36);border-radius:18px;background:linear-gradient(115deg,#102e3d,#123b43 70%,#183c46);box-shadow:0 14px 34px rgba(0,0,0,.16)}
+        .ct-ai-launch-mark{width:52px;height:52px;flex:0 0 52px;display:grid;place-items:center;border-radius:15px;background:#1b5058;color:#86e4d9}
+        .ct-ai-launch-copy{flex:1;min-width:0}.ct-ai-launch-copy>span{font-size:10px;letter-spacing:.13em;font-weight:800;color:#7cdbd1}
+        .ct-ai-launch-copy h2{font-size:21px;color:#f1fbfb;margin:5px 0}.ct-ai-launch-copy p{font-size:13px;line-height:1.55;color:#b4cbd0;margin:0;max-width:650px}
+        .ct-ai-launch-link{display:inline-flex;align-items:center;gap:10px;padding:11px 15px;border-radius:10px;background:#67d2c7;color:#082832;text-decoration:none;font-size:13px;font-weight:800;white-space:nowrap}
+        @media(max-width:650px){.ct-ai-launch-card{align-items:flex-start;flex-wrap:wrap;padding:18px}.ct-ai-launch-copy{flex-basis:calc(100% - 72px)}.ct-ai-launch-link{margin-left:70px}}
+
         .ct-overview-shell{
           position:relative;isolation:isolate;max-width:1160px;margin:0 auto;
           padding:clamp(22px,4.5vw,52px);
