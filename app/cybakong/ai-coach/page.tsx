@@ -165,6 +165,7 @@ export default function CybaKongAiCoachPage() {
         </div>
       </section>
       <style jsx>{`
+        .ct-ai-capability-copy strong{color:#7edbd1}
         .ct-ai-content{padding:clamp(16px,3vw,32px);width:100%;box-sizing:border-box}.ct-ai-shell{max-width:1200px;margin:0 auto;color:#e8f4f5}
         .ct-ai-breadcrumb{display:flex;gap:10px;align-items:center;font-size:13px;color:#8daab3}.ct-ai-breadcrumb a{color:#a9c7cd;text-decoration:none}.ct-ai-breadcrumb strong{color:#e8f4f5}
         .ct-ai-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;margin:4px 0 22px}.ct-ai-eyebrow{display:inline-flex;align-items:center;gap:7px;color:#78d9ce;font-size:10px;font-weight:800;letter-spacing:.14em}
