@@ -1,5 +1,6 @@
 import "./globals.css";
 import "./cybakong-auth.css";
+import "./cybakong-ai-coach.css";
 import { headers } from "next/headers";
 import "./security-area-cards.css";
 import "./admin-polish.css";
