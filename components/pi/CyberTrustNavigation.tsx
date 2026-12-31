@@ -8,7 +8,7 @@ import NotificationBell from "@/components/NotificationBell";
 import { BackToTop } from "@/components/BackToTopButton";
 import {
   LayoutDashboard, GraduationCap, ShieldCheck, Hospital, FlaskConical, Gamepad2,
-  Trophy, ChartNoAxesCombined, Users, UserRound, Settings, Headset, PanelLeftClose,
+  Trophy, ChartNoAxesCombined, Users, UserRound, Settings, Headset, PanelLeftClose, Sparkles,
   PanelLeftOpen, Menu, X, LifeBuoy, Info, BookOpen, ChevronDown,
   ClipboardCheck, ShieldAlert, Wrench, ScanSearch, Link2, Mail, Wallet, ShieldCheck as ToolShieldCheck, Crown,
 } from "lucide-react";
@@ -147,6 +147,13 @@ export default function CyberTrustNavigation() {
       <div className="ct-workspace-label">WORKSPACE</div>
       <nav className="ct-side-nav" aria-label="CybaKong main navigation">
         {links([sections[0]])}
+        {isPublicHost && <a href="/cybakong/ai-coach"
+          aria-current={pathname === "/cybakong/ai-coach" ? "page" : undefined}
+          className={pathname === "/cybakong/ai-coach" ? "ct-nav-link active" : "ct-nav-link"}
+          onClick={() => setMobileOpen(false)}>
+          <span className="ct-nav-icon"><Sparkles size={20} strokeWidth={1.9}/></span>
+          <span className="ct-nav-label">AI Coach</span>
+        </a>}
         <div className={academyActive ? "ct-academy-nav-group is-active" : "ct-academy-nav-group"}>
           <button
             type="button"
