@@ -72,7 +72,31 @@ export async function completeWithOpenAi(
   const providerRequestId = response.headers.get("x-request-id");
 
   if (!response.ok) {
-    // Do not forward provider response bodies, which may contain sensitive details.
+    // Capture only non-sensitive diagnostic fields. Never log or return the provider
+    // response body/message, which may contain request content or account details.
+    let providerErrorType: string | null = null;
+    let providerErrorCode: string | null = null;
+    let providerErrorParam: string | null = null;
+    try {
+      const errorPayload = await response.clone().json() as {
+        error?: { type?: unknown; code?: unknown; param?: unknown };
+      };
+      const providerError = errorPayload?.error;
+      if (typeof providerError?.type === "string") providerErrorType = providerError.type.slice(0, 120);
+      if (typeof providerError?.code === "string") providerErrorCode = providerError.code.slice(0, 120);
+      if (typeof providerError?.param === "string") providerErrorParam = providerError.param.slice(0, 120);
+    } catch {
+      // Some provider failures do not return JSON.
+    }
+    console.error(JSON.stringify({
+      event: "cybakong_ai_provider_http_error",
+      httpStatus: response.status,
+      providerRequestId,
+      providerErrorType,
+      providerErrorCode,
+      providerErrorParam,
+      occurredAt: new Date().toISOString(),
+    }));
     throw new AiProviderError("AI provider returned an unsuccessful response.", "UNAVAILABLE", providerRequestId);
   }
 
