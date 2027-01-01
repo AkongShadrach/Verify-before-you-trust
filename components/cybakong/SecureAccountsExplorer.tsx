@@ -35,6 +35,24 @@ const serviceIcons: Record<string, LucideIcon> = {
   metamask: Wallet,
   bitwarden: KeyRound,
 };
+const brandLogos: Record<string, { src: string; alt: string }> = {
+  opay: { src: "https://gstatic.opayweb.com/website-ng/img/opay-logo.684aa98.svg", alt: "OPay logo" },
+  moniepoint: { src: "https://moniepoint.com/icon.svg", alt: "Moniepoint logo" },
+  google: { src: "https://cdn.simpleicons.org/google", alt: "Google logo" },
+  outlook: { src: "https://cdn.simpleicons.org/microsoftoutlook", alt: "Outlook logo" },
+  yahoo: { src: "https://cdn.simpleicons.org/yahoo", alt: "Yahoo logo" },
+  whatsapp: { src: "https://cdn.simpleicons.org/whatsapp", alt: "WhatsApp logo" },
+  binance: { src: "https://cdn.simpleicons.org/binance", alt: "Binance logo" },
+  metamask: { src: "https://cdn.simpleicons.org/metamask", alt: "MetaMask logo" },
+  bitwarden: { src: "https://cdn.simpleicons.org/bitwarden", alt: "Bitwarden logo" },
+};
+
+function ServiceMark({ id, fallback: Fallback }: { id: string; fallback: LucideIcon }) {
+  const logo = brandLogos[id];
+  if (!logo) return <Fallback className="ct-sa-item-icon" size={19} aria-hidden="true" />;
+  return <img className="ct-sa-brand-logo" src={logo.src} alt="" aria-label={logo.alt} loading="lazy" />;
+}
+
 const PROGRESS_KEY_PREFIX = "cybakong:secure-accounts:v1:";
 
 export default function SecureAccountsExplorer({
@@ -198,7 +216,7 @@ export default function SecureAccountsExplorer({
               className={item.id === category?.id ? "ct-sa-category is-active" : "ct-sa-category"}
               aria-pressed={item.id === category?.id}
               onClick={() => chooseCategory(item.id)}>
-              {(() => { const Icon = categoryIcons[item.id] ?? ShieldCheck; return <Icon className="ct-sa-item-icon" size={19} aria-hidden="true" />; })()}<strong>{item.title}</strong><ChevronRight size={16} />
+              <span className="ct-sa-category-copy">{(() => { const Icon = categoryIcons[item.id] ?? ShieldCheck; return <Icon className="ct-sa-item-icon" size={19} aria-hidden="true" />; })()}<strong>{item.title}</strong></span><ChevronRight size={16} />
             </button>
           ))}
         </div>
@@ -217,7 +235,7 @@ export default function SecureAccountsExplorer({
                 className={item.id === service?.id ? "ct-sa-service is-active" : "ct-sa-service"}
                 aria-pressed={item.id === service?.id}
                 onClick={() => chooseService(item.id)}>
-                <span className="ct-sa-service-title">{(() => { const Icon = serviceIcons[item.id] ?? ShieldCheck; return <Icon className="ct-sa-item-icon" size={19} aria-hidden="true" />; })()}<strong>{item.name}</strong></span><span>{item.description}</span>
+                <span className="ct-sa-service-title"><ServiceMark id={item.id} fallback={serviceIcons[item.id] ?? ShieldCheck} /><strong>{item.name}</strong></span><span>{item.description}</span>
               </button>
             ))}
           </div>
@@ -297,10 +315,10 @@ const styles = `
 .ct-sa-stage-heading small{margin-top:3px;color:#a9c0ca;font-size:.76rem;line-height:1.45}
 .ct-sa-category-list,.ct-sa-service-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px}
 .ct-sa-category,.ct-sa-service{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;border:1px solid rgba(150,190,205,.18);border-radius:11px;background:rgba(255,255,255,.035);color:#dce9ed;padding:12px;cursor:pointer}
-.ct-sa-category strong,.ct-sa-service strong{font-size:.82rem;color:#eaf3f6!important}.ct-sa-category{color:#eaf3f6!important}.ct-sa-category.is-active{color:#fff!important}
+.ct-sa-category strong,.ct-sa-service strong{font-size:.82rem;color:#eaf3f6!important}.ct-sa-category{color:#eaf3f6!important;text-align:left}.ct-sa-category.is-active{color:#fff!important}.ct-sa-category-copy{display:inline-flex!important;align-items:center;justify-content:flex-start;gap:9px;min-width:0;margin:0!important}.ct-sa-category-copy strong{display:inline;text-align:left}
 .ct-sa-category.is-active,.ct-sa-service.is-active{border-color:#55c7bc;background:rgba(85,199,188,.11);color:#fff}
 .ct-sa-category-description{margin-top:11px}
-.ct-sa-service{display:block}.ct-sa-service-title{display:flex!important;align-items:center;gap:9px}.ct-sa-item-icon{flex:0 0 auto;color:#65d3c5}.ct-sa-category.is-active .ct-sa-item-icon,.ct-sa-service.is-active .ct-sa-item-icon{color:#8ce5d9}
+.ct-sa-service{display:block;text-align:left}.ct-sa-service-title{display:flex!important;align-items:center;justify-content:flex-start;gap:9px;margin:0!important;text-align:left}.ct-sa-service-title strong{display:inline;text-align:left}.ct-sa-item-icon{flex:0 0 auto;color:#65d3c5}.ct-sa-brand-logo{display:block;flex:0 0 22px;width:22px;height:22px;object-fit:contain}.ct-sa-service>span:not(.ct-sa-service-title){text-align:left}.ct-sa-category.is-active .ct-sa-item-icon,.ct-sa-service.is-active .ct-sa-item-icon{color:#8ce5d9}
 .ct-sa-service span{display:block;margin-top:5px;color:#a9c0ca;font-size:.73rem;line-height:1.45}
 .ct-sa-safety-note,.ct-sa-warning,.ct-sa-recovery{padding:11px 12px;border-radius:10px;background:rgba(243,183,83,.09);border:1px solid rgba(243,183,83,.24);color:#f0d7a9;font-size:.82rem;line-height:1.6;margin-bottom:12px}
 .ct-sa-search{display:flex;align-items:center;gap:8px;padding:10px 12px;border:1px solid rgba(150,190,205,.2);border-radius:10px;color:#9db8c3;margin-bottom:10px}
