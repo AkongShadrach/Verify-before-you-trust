@@ -3,6 +3,7 @@ import type { CoachLearningSource } from "./learning-context-provider";
 type QueryResult = { data: unknown; error: unknown };
 type SimulationAttemptQuery = PromiseLike<QueryResult> & {
   eq(column: string, value: string): SimulationAttemptQuery;
+  limit(count: number): SimulationAttemptQuery;
 };
 
 export type SimulationProgressClient = {
@@ -37,7 +38,8 @@ export function createSimulationLearningSource(
         .from("cybakong_public_simulation_attempts")
         .select("id,status,completed_at")
         .eq("user_id", authenticatedUserId)
-        .eq("status", "completed");
+        .eq("status", "completed")
+        .limit(1001);
 
       if (result.error) throw new Error("Simulation progress is unavailable");
       if (!Array.isArray(result.data)) throw new Error("Invalid simulation progress response");
