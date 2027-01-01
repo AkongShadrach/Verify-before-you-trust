@@ -145,6 +145,19 @@ export function classifyCoachIntent(message: string): CoachTriage {
     }
   }
 
+  const describesWhatsAppTakeover = text.includes("whatsapp")
+    && (/\\b(hijack(?:ed|ing)?|hack(?:ed|ing)?|take(?:n)? over|stolen|compromis(?:ed|e))\\b/.test(text)
+      || /\\b(lost access|cannot access|can t access|no longer access|logged out)\\b/.test(text));
+  if (!credentialExposure && describesWhatsAppTakeover) {
+    return {
+      intent: "account-compromise",
+      recommendedCapability: "incident",
+      priority: "urgent",
+      rationale: "The description suggests the learner may have lost control of their own WhatsApp account. This is an account-recovery and containment situation, not merely someone impersonating them.",
+      nextStep: "Treat this as a possible account takeover: re-register your own phone number in the official WhatsApp app, never share the SMS registration code, and warn your contacts through another channel.",
+    };
+  }
+
   const match = matches[0];
 
   if (!match) {
