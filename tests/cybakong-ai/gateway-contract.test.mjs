@@ -5,6 +5,7 @@ import { readFile } from "node:fs/promises";
 const gateway = await readFile(new URL("../../lib/cybakong-ai/coach-gateway.ts", import.meta.url), "utf8");
 const route = await readFile(new URL("../../app/api/cybakong/ai/coach/route.ts", import.meta.url), "utf8");
 const capabilityRouter = await readFile(new URL("../../lib/cybakong-ai/capability-router.ts", import.meta.url), "utf8");
+const requestValidator = await readFile(new URL("../../lib/cybakong-ai/coach-request.ts", import.meta.url), "utf8");
 
 test("shared gateway sanitises input before executing the selected adapter", () => {
   assert.ok(gateway.indexOf("prepareCoachInput(input)") < gateway.indexOf("adapter.execute(safeInput)"));
@@ -27,7 +28,8 @@ test("all six released capabilities explicitly use the offline adapter", () => {
     assert.match(capabilityRouter, new RegExp(`^  ${capability}: \\{ adapter: offlineCoachAdapter, execution: "explicit" \\}`, "m"));
   }
   assert.doesNotMatch(capabilityRouter, /image:/);
-  assert.match(route, /resolveCoachCapability\(record\.capability\)/);
+  assert.match(route, /validateCoachRequest\(body\)/);
+  assert.match(requestValidator, /resolveCoachCapability\(record\.capability\)/);
 });
 
 test("public Coach route cannot invoke the live metered provider", () => {
@@ -50,7 +52,7 @@ test("public route bounds request bodies before parsing JSON", () => {
 });
 
 test("public route rejects array payloads instead of treating them as request objects", () => {
-  assert.match(route, /!Array\.isArray\(body\)/);
+  assert.match(requestValidator, /!Array\.isArray\(value\)/);
 });
 
 test("request body is size-limited while streaming, including chunked requests", () => {
