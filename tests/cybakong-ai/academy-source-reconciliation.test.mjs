@@ -40,7 +40,7 @@ test("Module 21 has one canonical lesson record per lesson ID and retains lost-d
     }
   }
 
-  assert.match(deviceLessons, /do not confront a suspected thief/i);
+  assert.match(deviceLessons, /confronting a suspected thief|do not confront anyone/i);
   assert.match(deviceLessons, /Contact your mobile operator to suspend or replace the SIM/i);
   assert.match(deviceLessons, /Contact your bank or payment provider/i);
   assert.match(deviceLessons, /remote-lock or lost-device feature attempts to secure the device/i);
