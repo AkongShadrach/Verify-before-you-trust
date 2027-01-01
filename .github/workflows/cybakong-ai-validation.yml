@@ -1,0 +1,40 @@
+name: CybaKong AI validation
+
+on:
+  push:
+    branches:
+      - feature/cybakong-ai-gateway
+  pull_request:
+    branches:
+      - feature/cybakong-ai-gateway
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cybakong-ai-validation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Tests and TypeScript
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install locked dependencies
+        run: npm ci
+
+      - name: Run automated tests
+        run: npm test
+
+      - name: Validate TypeScript
+        run: npx tsc --noEmit
