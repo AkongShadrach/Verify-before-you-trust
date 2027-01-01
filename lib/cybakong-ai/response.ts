@@ -13,8 +13,42 @@ function boundedText(value: unknown, maximum: number): string | null {
 
 /** Reject model output that appears to repeat a credential or recovery secret. */
 function containsSensitiveDisclosure(value: string): boolean {
-  return /\b(?:otp|one[- ]time password|verification code|security code|authentication code|pin|password|passphrase)\s*(?:is|:|=)\s*["']?[A-Za-z0-9!@#$%^&*_.-]{4,}/i.test(value)
-    || /\b(?:recovery phrase|seed phrase|private key|secret key)\s*(?:is|:|=)\s*["']?[\s\S]{8,}/i.test(value);
+  const labels = [
+    "one-time password",
+    "one time password",
+    "verification code",
+    "security code",
+    "authentication code",
+    "recovery phrase",
+    "seed phrase",
+    "private key",
+    "secret key",
+    "passphrase",
+    "password",
+    "otp",
+    "pin",
+  ];
+
+  const text = value.toLowerCase();
+  for (const label of labels) {
+    let fromIndex = 0;
+    while (fromIndex < text.length) {
+      const index = text.indexOf(label, fromIndex);
+      if (index === -1) break;
+      fromIndex = index + label.length;
+
+      const before = index === 0 ? "" : text[index - 1];
+      const afterLabel = text.slice(fromIndex);
+      if (/[a-z0-9]/.test(before) || /^[a-z0-9]/.test(afterLabel)) continue;
+
+      const separator = afterLabel.match(/^\s*(?:is\b|:|=)\s*/);
+      if (!separator) continue;
+
+      const disclosedValue = afterLabel.slice(separator[0].length).replace(/^["']+/, "").trim();
+      if (disclosedValue.length >= 4) return true;
+    }
+  }
+  return false;
 }
 
 /**
@@ -33,7 +67,7 @@ export function validateCoachResponse(value: unknown): CoachResponse {
   const disclaimer = boundedText(row.disclaimer, 600);
   const responseText = [title, summary, lesson, disclaimer, ...(Array.isArray(row.steps) ? row.steps : [])]
     .filter((part): part is string => typeof part === "string")
-    .join("\\n");
+    .join("\n");
 
   if (
     containsSensitiveDisclosure(responseText) ||
