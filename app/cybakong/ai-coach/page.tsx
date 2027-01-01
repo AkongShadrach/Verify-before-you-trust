@@ -23,6 +23,22 @@ type CoachResult = {
   disclaimer: string;
 };
 
+function isCoachResult(value: unknown): value is CoachResult {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return false;
+  const result = value as Record<string, unknown>;
+  const validLanguages: Language[] = ["english", "pidgin", "yoruba", "igbo", "hausa"];
+  const validRisks = ["low", "caution", "high", "unknown"];
+  return typeof result.title === "string" && result.title.length > 0 && result.title.length <= 120
+    && typeof result.summary === "string" && result.summary.length > 0 && result.summary.length <= 1200
+    && Array.isArray(result.steps) && result.steps.length > 0 && result.steps.length <= 8
+    && result.steps.every((step) => typeof step === "string" && step.length > 0 && step.length <= 500)
+    && typeof result.lesson === "string" && result.lesson.length > 0 && result.lesson.length <= 800
+    && typeof result.disclaimer === "string" && result.disclaimer.length > 0 && result.disclaimer.length <= 500
+    && typeof result.risk === "string" && validRisks.includes(result.risk)
+    && result.mode === "offline-knowledge"
+    && typeof result.language === "string" && validLanguages.includes(result.language as Language);
+}
+
 const capabilities: { id: Capability; title: string; description: string; icon: typeof MessageCircle; prompt: string }[] = [
   { id: "ask", title: "Ask CybaKong", description: "Get clear answers to everyday cybersecurity questions.", icon: MessageCircle, prompt: "How can I protect myself from common online scams?" },
   { id: "threat", title: "Scam & Threat Analysis", description: "Understand warning signs in suspicious messages and situations.", icon: ShieldAlert, prompt: "Someone sent me a WhatsApp message promising a cash prize if I pay a fee. What should I check?" },
@@ -92,9 +108,17 @@ export default function CybaKongAiCoachPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ capability, language, message }),
       });
-      const data = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error(data.error || `The Coach could not respond (HTTP ${response.status}).`);
-      setResult(data.result as CoachResult);
+      const data: unknown = await response.json().catch(() => null);
+      if (!response.ok) {
+        const message = data && typeof data === "object" && "error" in data && typeof data.error === "string"
+          ? data.error
+          : `The Coach could not respond (HTTP ${response.status}).`;
+        throw new Error(message);
+      }
+      if (!data || typeof data !== "object" || !("result" in data) || !isCoachResult(data.result)) {
+        throw new Error("CybaKong returned an unexpected response. Please try again.");
+      }
+      setResult(data.result);
       setDraft("");
     } catch (err) {
       setError(err instanceof Error ? err.message : "The Coach could not complete that request.");
