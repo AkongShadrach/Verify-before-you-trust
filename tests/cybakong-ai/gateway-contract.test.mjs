@@ -33,3 +33,14 @@ test("public route remains production-disabled and preview-allowlisted", () => {
   assert.match(route, /CYBAKONG_AI_PREVIEW_USER_IDS/);
   assert.match(route, /requirePublicCybaKongUser/);
 });
+
+test("public route bounds request bodies before parsing JSON", () => {
+  assert.match(route, /MAX_REQUEST_BODY_BYTES = 12_288/);
+  assert.match(route, /request\.headers\.get\("content-length"\)/);
+  assert.match(route, /new TextEncoder\(\)\.encode\(rawBody\)\.byteLength/);
+  assert.match(route, /return json\(\{ error: "The request is too large/);
+});
+
+test("public route rejects array payloads instead of treating them as request objects", () => {
+  assert.match(route, /!Array\.isArray\(body\)/);
+});
