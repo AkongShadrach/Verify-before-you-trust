@@ -51,3 +51,8 @@ The input contract tests also exercise hostile instructions embedded in user-sub
 ## Generated-response disclosure checks
 
 The response contract rejects output that appears to repeat labelled passwords, PINs, OTPs, verification codes, recovery phrases or private keys. Tests also ensure ordinary safety education can mention these credential types without triggering the disclosure guard, and that undocumented provider/debug fields are not returned to callers. This is a deterministic safeguard, not a guarantee that every possible secret format can be detected.
+
+
+## Offline language support honesty
+
+The offline Coach currently offers English and a basic Pidgin adaptation. Yoruba, Igbo and Hausa are not yet reviewed translations. When one of those languages is requested in offline mode, the response is explicitly returned as English and its disclaimer states that reviewed translation is not yet available. This avoids presenting English text as a completed African-language experience. Qualified translation and review remain required before those languages are advertised as supported.
