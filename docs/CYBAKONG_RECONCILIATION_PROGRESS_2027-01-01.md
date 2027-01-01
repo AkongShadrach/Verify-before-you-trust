@@ -284,3 +284,15 @@ Completed the source-to-Academy objective comparison for `check-the-pos-amount` 
 Audit: `docs/CYBAKONG_GENERAL_LEARNING_PAGE_AUDIT_09_CHECK_POS_AMOUNT.md`.
 
 **Detailed general Learning Center audits:** 9 of 24 completed. Fifteen pages remain.
+
+
+## General Learning Center detailed audit — Page 10
+
+- Audited source `protect-your-personal-information` against all six Module 11 lesson records and checked supporting Modules 12 and 13.
+- Confirmed coverage of minimum-necessary disclosure, sensitive data, BVN/NIN and identity identifiers, OTP/PIN secrecy, oversharing, family/children privacy, digital documents, data minimisation, redaction, safe channels and exposure response.
+- The source's excessive training-registration form, NIN giveaway, unsolicited network OTP call, unnecessary ID copy and fake-support scenarios are represented across M11 and M12.
+- Disposition: covered; no new lesson or runtime change. M11 lessons estimate 22 minutes each; a later editorial pass should condense repeated explanations while preserving distinctions and practical checks.
+- Audit: `docs/CYBAKONG_GENERAL_LEARNING_PAGE_AUDIT_10_PROTECT_PERSONAL_INFORMATION.md`.
+- Audit commit: `79f9fb4896370a23d4e00cd63cd213de6f3a81a3`.
+- Detailed general Learning Center audits: **10 of 24 completed; 14 remain**.
+- No production database change or production deployment.
