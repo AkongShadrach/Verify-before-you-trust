@@ -30,6 +30,12 @@ test("all six released capabilities explicitly use the offline adapter", () => {
   assert.match(route, /resolveCoachCapability\(record\.capability\)/);
 });
 
+test("public Coach route cannot invoke the live metered provider", () => {
+  assert.match(route, /runCoachGateway\([\s\S]*?route\.adapter\)/);
+  assert.doesNotMatch(route, /executeMeteredCoachProvider|CYBAKONG_AI_LIVE_PROVIDER_ENABLED|OPENAI_API_KEY/);
+  assert.match(route, /learningJourney/);
+});
+
 test("public route remains production-disabled and preview-allowlisted", () => {
   assert.match(route, /VERCEL_ENV === "production"/);
   assert.match(route, /CYBAKONG_AI_PREVIEW_USER_IDS/);
