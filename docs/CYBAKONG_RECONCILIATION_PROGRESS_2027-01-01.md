@@ -555,3 +555,13 @@ Audit: `docs/CYBAKONG_GENERAL_LEARNING_PAGE_AUDIT_09_CHECK_POS_AMOUNT.md`.
 - Full findings: `docs/CYBAKONG_KNOWLEDGE_CENTER_AUDIT_CONSUMER_AND_BUSINESS_PAYMENTS.md`.
 - Detailed Knowledge Center audits: **66 of 109**; **43 remain**.
 - No production database mutation, paid API call or production deployment.
+
+
+## Knowledge Center detailed audit — device, app and shared-device safety
+
+- Audited seven published source slugs: `shared-device-account-safety`, `malware-protection`, `screen-locks`, `app-permissions-explained`, `device-updates-explained`, `lost-stolen-phone-explained` and `app-website-permissions`.
+- Compared source bodies against M06 L04, M18 L01–L06, M19 L01–L06, M21 L01–L06 and supporting M13 L03/M30 content. Reviewed relevant structured blocks, practical scenarios, assessment content and registry/resolver paths.
+- All seven sources are **covered — map only**. No new lesson or runtime expansion is justified.
+- Full findings: `docs/CYBAKONG_KNOWLEDGE_CENTER_AUDIT_DEVICE_APP_AND_SHARED_DEVICE_SAFETY.md`.
+- Detailed Knowledge Center audits: **73 of 109**; **36 remain**.
+- No production database mutation, paid API call or production deployment.
