@@ -461,3 +461,18 @@ Audit: `docs/CYBAKONG_GENERAL_LEARNING_PAGE_AUDIT_09_CHECK_POS_AMOUNT.md`.
 - Audit commit: `c55bf59c3e7690c5a34936dbb447ea3aa4a18d72`.
 - Detailed general Learning Center audits: **22 of 24 completed; 2 remain**.
 - No production deployment or production database mutation.
+
+## General Learning Center detailed audit — Page 23
+
+- Audited `business-account-security` (Knowledge Center article `business-account-security-explained`) against all six Module 34 business-account-protection lessons, all six Module 35 business-access-management lessons and all six supporting Module 36 onboarding/offboarding lessons; checked Module 37's distinct business-payment controls.
+- Confirmed the M34, M35 and M36 lesson registries are exported, imported and included in the `getAcademyLessonContent` resolver. The 18 inspected records are distinct top-level records, each with four knowledge-check questions (72 total).
+- M34 covers account inventory/impact, ownership, privileged accounts, MFA, recovery, shared credentials, connected services, monitoring and account lifecycle. M35 supplies roles, permissions, least privilege, access reviews and device/role changes. M36 covers onboarding/offboarding, session/token/factor revocation, record transfer and closure verification. M37 remains the destination for independent payment/beneficiary-change controls.
+- Recorded all 12 source scenario slugs and mapped their objectives to Academy modules. This does not claim one-to-one published simulation database coverage for every slug.
+- Inspected `app/verify/business-account-security/page.tsx`; its practical verification guidance includes 12 checks and 12 operational examples aligned with the source page. The route is present in the repository, but this audit is not an end-to-end browser test.
+- Preserved key distinctions: authentication versus authorisation; MFA's limitations and phishing-resistant options; recovery as an alternate authentication path; named accounts/delegated roles versus shared credentials; least privilege versus separation of duties; complete offboarding beyond disabling one login; and independent verification of supplier/urgent payment changes.
+- Regional relevance includes Nigerian SMEs, schools, clinics, retailers, POS/finance administrators, supplier changes and business social-media accounts. Small organisations can use documented owner/manager review as a compensating control where a dedicated IT team is unavailable.
+- Disposition: existing M34–M37 coverage is sufficient; no new lesson or runtime code change. M34 defaults to 14 minutes and M35 to 24 minutes; future editorial work should remove repetition across M34–M36 without collapsing distinct skills or making one oversized lesson.
+- Audit: `docs/CYBAKONG_GENERAL_LEARNING_PAGE_AUDIT_23_BUSINESS_ACCOUNT_SECURITY.md`.
+- Audit commit: `2d46607e0333bf0978f7fc2e9acf7954645916ac`.
+- Detailed general Learning Center audits: **23 of 24 completed; 1 remains**.
+- No production deployment or production database mutation.
