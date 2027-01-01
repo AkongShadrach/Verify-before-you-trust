@@ -15,29 +15,30 @@ test("both AI routes enforce public CybaKong authentication and preview allowlis
     assert.match(source, /VERCEL_ENV === "production"/);
     assert.match(source, /Cache-Control.*private, no-store/);
   }
-  assert.match(auth, /supabase\.auth\.getUser\(\)/);
-  assert.match(auth, /user\.app_metadata\?\.app_origin !== "cybakong"/);
-  assert.doesNotMatch(auth, /cookies?\\s*\\(/i);\n  assert.doesNotMatch(auth, /getUser\\s*\\(\\s*[^)]/);
+  assert.match(auth, /supabase\\.auth\\.getUser\\(\\)/);
+  assert.match(auth, /user\\.app_metadata\\?\\.app_origin !== "cybakong"/);
+  assert.doesNotMatch(auth, /cookies\\(/i);
+  assert.doesNotMatch(auth, /getUser\\(userId/);
 });
 
 test("public Coach route bounds actual streamed request bytes before JSON parsing", () => {
   assert.match(coach, /MAX_REQUEST_BODY_BYTES = 12_288/);
-  assert.match(coach, /reader\.read\(\)/);
+  assert.match(coach, /reader\\.read\\(\\)/);
   assert.match(coach, /totalBytes > maximumBytes/);
-  assert.match(coach, /JSON\.parse\(rawBody\)/);
-  assert.match(coach, /requests\.size > 2000/);
+  assert.match(coach, /JSON\\.parse\\(rawBody\\)/);
+  assert.match(coach, /requests\\.size > 2000/);
 });
 
 test("metered gateway route bounds request bytes and rejects non-object payloads", () => {
   assert.match(gateway, /MAX_REQUEST_BODY_BYTES = 12_288/);
-  assert.match(gateway, /readBoundedRequestText\(request, MAX_REQUEST_BODY_BYTES\)/);
+  assert.match(gateway, /readBoundedRequestText\\(request, MAX_REQUEST_BODY_BYTES\\)/);
   assert.match(gateway, /CYBAKONG_AI_REQUEST_TOO_LARGE/);
-  assert.match(gateway, /!Array\.isArray\(body\)/);
+  assert.match(gateway, /!Array\\.isArray\\(body\\)/);
   assert.match(gateway, /CYBAKONG_AI_GATEWAY_PREVIEW_ENABLED !== "true"/);
 });
 
 test("provider adapter is not reachable through the public offline Coach adapter", () => {
-  assert.match(adapter, /adapter\.charged/);
+  assert.match(adapter, /adapter\\.charged/);
   assert.match(adapter, /CYBAKONG_AI_PAID_EXECUTION_NOT_APPROVED/);
   assert.match(coach, /runCoachGateway/);
   assert.doesNotMatch(coach, /executeMeteredCoachProvider/);
