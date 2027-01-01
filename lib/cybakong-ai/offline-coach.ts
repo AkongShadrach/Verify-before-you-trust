@@ -1,3 +1,5 @@
+import { retrieveCoachKnowledge } from "./context";
+
 export type CoachCapability =
   | "ask"
   | "threat"
@@ -87,6 +89,18 @@ export function runOfflineCoach(input: CoachInput): CoachResponse {
     summary = topic.summary;
     steps = topic.steps;
     lesson = "Remember: warning signs help you decide what to check; independent verification helps establish what is genuine.";
+  } else if (input.capability === "ask" || input.capability === "threat") {
+    const knowledge = retrieveCoachKnowledge(input).entries.find((entry) => entry.id !== "shared-independent-verification");
+    if (knowledge) {
+      title = knowledge.title;
+      summary = knowledge.content;
+      steps = [
+        "Pause before taking action or sharing information.",
+        "Check the request using a separate, independently trusted channel.",
+        "Keep passwords, OTPs, PINs and recovery details private.",
+      ];
+      lesson = "This guidance explains a safety pattern; it does not prove that a specific person, message or website is fraudulent.";
+    }
   }
 
   const response: CoachResponse = {
