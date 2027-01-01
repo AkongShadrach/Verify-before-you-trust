@@ -18,7 +18,7 @@ const isolatedCoachWithTriage = isolatedCoachSource.replace(
   'import { classifyCoachIntent } from "./triage";',
   triageSource.replace(/^import type .*;\s*/m, ""),
 );
-const isolatedCoachWithScenarios = isolatedCoachWithTriage.replace(/import\\s+\\{\\s*matchCoachScenario\\s*\\}\\s+from\\s+["\']\\.\\/scenario-library["\'];/, scenarioSource);
+const isolatedCoachWithScenarios = isolatedCoachWithTriage.replace(/import\s+\{\s*matchCoachScenario\s*\}\s+from\s+["\']\.\\/scenario-library["\'];/, scenarioSource);
 const compiledCoach = ts.transpileModule(isolatedCoachWithScenarios, {
   compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ES2022 },
 }).outputText;
@@ -212,7 +212,7 @@ test("triage-first response normalisation removes duplicate actions", () => {
     capability: "incident",
     message: "I transferred money to someone pretending to be a vendor",
   });
-  const normalised = response.steps.map((step) => step.toLowerCase().replace(/\\s+/g, " ").trim());
+  const normalised = response.steps.map((step) => step.toLowerCase().replace(/\s+/g, " ").trim());
   assert.equal(new Set(normalised).size, normalised.length);
 });
 
