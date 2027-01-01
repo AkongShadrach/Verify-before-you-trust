@@ -98,3 +98,8 @@ The triage evaluation now distinguishes several situations that should not recei
 - Vague descriptions remain in the general guidance path rather than being forced into a threat category.
 
 These are fixed deterministic test cases. They validate proportionate routing and wording, not the truth of a real-world report or the safety of a particular link, account or transaction.
+
+
+## Cross-capability response consistency
+
+A recognised risk now contributes the same prioritised next action at the top of the response regardless of whether the user opened Ask, Threat, Personal, Learn, Incident or Language. Capability-specific explanations and supporting steps remain in place, duplicate actions are removed, and the eight-step limit is preserved. The regression matrix checks confirmed financial loss, uncertain transfers and opened-link scenarios across all six experiences. This ensures a capability choice does not suppress a more time-sensitive safety action; it still does not verify the underlying event.
