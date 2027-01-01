@@ -71,7 +71,7 @@ test("structured supplier-payment-change scenario provides out-of-band verificat
   assert.match(output, /previously known number/i);
   assert.match(output, /contact your bank immediately/i);
   assert.match(output, /dual approval/i);
-  assert.equal(response.risk, "caution");
+  assert.equal(response.risk, "high");
 });
 
 test("scenario matching does not claim a message is definitely fraudulent", () => {
