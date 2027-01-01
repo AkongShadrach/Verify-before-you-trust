@@ -85,3 +85,11 @@ test("learner context is capability-scoped, bounded, and treated as non-authorit
   });
   assert.doesNotMatch(unavailablePrompt, /Optional learner progress summary/);
 });
+
+test("metered provider accepts only the server-supplied validated learner summary", async () => {
+  const providerSource = await readFile(new URL("../../lib/cybakong-ai/metered-provider.ts", import.meta.url), "utf8");
+  assert.match(providerSource, /learningContext\?: CoachLearningContextResult/);
+  assert.match(providerSource, /buildCoachSystemPrompt\(safeInput, knowledgeContext, learningContext\)/);
+  assert.match(providerSource, /executeMeteredCoachProvider\([\s\S]*?userId: string,[\s\S]*?learningContext\?: CoachLearningContextResult/);
+  assert.doesNotMatch(providerSource, /learningContext\s*=\s*input\.|learningContext\s*=\s*request/);
+});
