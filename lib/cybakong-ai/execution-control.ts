@@ -20,6 +20,7 @@ export async function withCoachExecutionDeadline<T>(
     throw new Error("CYBAKONG_AI_EXECUTION_TIMEOUT_INVALID_CONFIG");
   }
 
+  if (options.parentSignal?.aborted) throw new Error("CYBAKONG_AI_EXECUTION_ABORTED");
   const controller = new AbortController();
   let timer: ReturnType<typeof setTimeout> | undefined;
   let rejectAbort: ((reason: Error) => void) | undefined;
