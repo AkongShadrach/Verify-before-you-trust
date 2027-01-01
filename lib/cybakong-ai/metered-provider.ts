@@ -11,6 +11,7 @@ import { buildCoachSystemPrompt } from "./prompts";
 import { retrieveCoachKnowledge } from "./context";
 import type { CybaKongAiReservation } from "./usage";
 import type { CoachInput, CoachResponse } from "./offline-coach";
+import type { CoachLearningContextResult } from "./user-context";
 
 type ProviderPayload = {
   model?: string;
@@ -49,6 +50,7 @@ function parseCoachResponse(content: string, language: CoachInput["language"]): 
 export async function executeMeteredCoachProvider(
   input: CoachInput,
   userId: string,
+  learningContext?: CoachLearningContextResult,
 ): Promise<{ result: CoachResponse; engine: string; charged: true; usage: unknown }> {
   if (process.env.CYBAKONG_AI_LIVE_PROVIDER_ENABLED !== "true") {
     throw new Error("CYBAKONG_AI_LIVE_PROVIDER_DISABLED");
@@ -80,7 +82,7 @@ export async function executeMeteredCoachProvider(
           messages: [
             {
               role: "system",
-              content: buildCoachSystemPrompt(safeInput, knowledgeContext),
+              content: buildCoachSystemPrompt(safeInput, knowledgeContext, learningContext),
             },
             { role: "user", content: wrapAsUntrustedContent(safeInput.message) },
           ],
