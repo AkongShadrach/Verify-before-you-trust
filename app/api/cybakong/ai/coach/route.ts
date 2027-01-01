@@ -1,11 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import { requirePublicCybaKongUser } from "@/lib/cybakong-ai/auth";
 import { runCoachGateway } from "@/lib/cybakong-ai/coach-gateway";
-import { resolveCoachCapability } from "@/lib/cybakong-ai/capability-router";
+import { validateCoachRequest } from "@/lib/cybakong-ai/coach-request";
 import { buildCoachLearningJourney } from "@/lib/cybakong-ai/learning-journey";
 import { loadDevelopmentCoachLearningContext } from "@/lib/cybakong-ai/server-learning-context";
 import {
-  type CoachLanguage,
 } from "@/lib/cybakong-ai/offline-coach";
 
 export const runtime = "nodejs";
@@ -95,30 +94,14 @@ export async function POST(request: NextRequest) {
     return json({ error: "The request could not be read." }, 400);
   }
 
-  const record = body && typeof body === "object" && !Array.isArray(body)
-    ? body as Record<string, unknown>
-    : {};
-  const acceptedFields = new Set(["capability", "language", "message"]);
-  if (Object.keys(record).some((key) => !acceptedFields.has(key))) {
-    return json({ error: "The request contains unsupported fields." }, 400);
-  }
-
-  const route = resolveCoachCapability(record.capability);
-  if (!route) return json({ error: "Choose a valid Coach capability." }, 400);
-
-  if (typeof record.message !== "string" || record.message.trim().length < 3 || record.message.length > 3000) {
-    return json({ error: "Enter a question or describe what happened (3–3,000 characters)." }, 400);
-  }
-
-  if (!allowedLanguages.includes(record.language as CoachLanguage)) {
-    return json({ error: "Choose a supported Coach language." }, 400);
-  }
-  const language = record.language as CoachLanguage;
+  const validation = validateCoachRequest(body);
+  if (!validation.ok) return json({ error: validation.error }, 400);
+  const { capability, message, language } = validation.value;
 
   try {
     const execution = await runCoachGateway({
-      capability: route.capability,
-      message: record.message.slice(0, 3000),
+      capability,
+      message,
       language,
     }, route.adapter);
 
@@ -129,7 +112,7 @@ export async function POST(request: NextRequest) {
     let learningJourney;
     try {
       const learningContext = await loadDevelopmentCoachLearningContext(user.id);
-      learningJourney = buildCoachLearningJourney(route.capability, learningContext.context);
+      learningJourney = buildCoachLearningJourney(capability, learningContext.context);
     } catch {
       learningJourney = { status: "unavailable" as const, stages: [] };
     }
