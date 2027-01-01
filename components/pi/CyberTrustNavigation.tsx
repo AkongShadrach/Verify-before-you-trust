@@ -31,7 +31,7 @@ const account = [
   { label: "About CybaKong", href: "/pi/dashboard/about", Icon: Info },
 ];
 
-export default function CyberTrustNavigation() {
+export default function CyberTrustNavigation({ openToolsOnMount = false }: { openToolsOnMount?: boolean }) {
   const pathname = usePathname();
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -55,6 +55,13 @@ export default function CyberTrustNavigation() {
   useEffect(() => {
     if (toolsActive) setToolsExpanded(true);
   }, [toolsActive]);
+
+  useEffect(() => {
+    if (!openToolsOnMount) return;
+    setCollapsed(false);
+    setToolsExpanded(true);
+    setMobileOpen(true);
+  }, [openToolsOnMount]);
 
   useEffect(() => {
     const hostname = window.location.hostname.toLowerCase();
