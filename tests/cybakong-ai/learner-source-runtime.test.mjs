@@ -28,6 +28,7 @@ function fakeClient(table, data, error = null) {
       const query = {
         select(columns) { call.columns = columns; return query; },
         eq(column, value) { call.filters.push([column, value]); return query; },
+        order(column, options) { call.orders ??= []; call.orders.push([column, options]); return query; },
         limit(value) { call.limit = value; return query; },
         then(resolve, reject) { return Promise.resolve({ data, error }).then(resolve, reject); },
       };
@@ -100,6 +101,79 @@ test("both runtime adapters reject an invalid authenticated UID before querying"
   for (const source of [
     createAcademyLearningSource(fakeClient("", [])),
     createSimulationLearningSource(fakeClient("", [])),
+  ]) {
+    await assert.rejects(source.getOwnedSummary("bad"), /Invalid authenticated CybaKong user/);
+  }
+});
+
+
+test("Assessment runtime adapter returns only the latest submitted score and scopes its query", async () => {
+  const { createAssessmentLearningSource } = await loadModule("assessment-learning-source.ts");
+  const userId = "verified-public-user-123";
+  const client = fakeClient("cybakong_public_assessment_attempts", [{
+    status: "submitted", score_percent: 72, submitted_at: "2026-12-30T10:00:00Z",
+  }]);
+  const summary = await createAssessmentLearningSource(client).getOwnedSummary(userId);
+  assert.deepEqual(summary, { assessmentScorePercent: 72 });
+  assert.deepEqual(client.calls[0].filters, [["user_id", userId], ["status", "submitted"]]);
+  assert.deepEqual(client.calls[0].orders, [["submitted_at", { ascending: false }]]);
+  assert.equal(client.calls[0].limit, 1);
+});
+
+test("Assessment runtime adapter handles empty history and rejects invalid results", async () => {
+  const { createAssessmentLearningSource } = await loadModule("assessment-learning-source.ts");
+  const source = data => createAssessmentLearningSource(fakeClient("", data));
+  assert.deepEqual(await source([]).getOwnedSummary("verified-public-user-123"), {});
+  for (const row of [
+    { status: "in_progress", score_percent: 72, submitted_at: "2026-12-30T10:00:00Z" },
+    { status: "submitted", score_percent: -1, submitted_at: "2026-12-30T10:00:00Z" },
+    { status: "submitted", score_percent: 101, submitted_at: "2026-12-30T10:00:00Z" },
+    { status: "submitted", score_percent: 72, submitted_at: "not-a-date" },
+  ]) {
+    await assert.rejects(source([row]).getOwnedSummary("verified-public-user-123"), /Invalid submitted assessment summary/);
+  }
+  await assert.rejects(
+    createAssessmentLearningSource(fakeClient("", [], { message: "db unavailable" })).getOwnedSummary("verified-public-user-123"),
+    /Assessment progress is unavailable/,
+  );
+});
+
+test("Personal Clinic runtime adapter reads only the latest personal risk band", async () => {
+  const { createPersonalClinicLearningSource } = await loadModule("personal-clinic-learning-source.ts");
+  const userId = "verified-public-user-123";
+  const client = fakeClient("cybakong_public_clinic_assessments", [{
+    assessment_type: "personal", risk_level: "high", completed_at: "2026-12-30T10:00:00Z",
+  }]);
+  const summary = await createPersonalClinicLearningSource(client).getOwnedSummary(userId);
+  assert.deepEqual(summary, { personalClinicRiskLevel: "high" });
+  assert.deepEqual(client.calls[0].filters, [["user_id", userId], ["assessment_type", "personal"]]);
+  assert.deepEqual(client.calls[0].orders, [["completed_at", { ascending: false }]]);
+  assert.equal(client.calls[0].limit, 1);
+});
+
+test("Personal Clinic runtime adapter handles empty history and rejects business or malformed records", async () => {
+  const { createPersonalClinicLearningSource } = await loadModule("personal-clinic-learning-source.ts");
+  const source = data => createPersonalClinicLearningSource(fakeClient("", data));
+  assert.deepEqual(await source([]).getOwnedSummary("verified-public-user-123"), {});
+  for (const row of [
+    { assessment_type: "business", risk_level: "high", completed_at: "2026-12-30T10:00:00Z" },
+    { assessment_type: "personal", risk_level: "unknown", completed_at: "2026-12-30T10:00:00Z" },
+    { assessment_type: "personal", risk_level: "high", completed_at: "not-a-date" },
+  ]) {
+    await assert.rejects(source([row]).getOwnedSummary("verified-public-user-123"), /Invalid personal Security Clinic summary/);
+  }
+  await assert.rejects(
+    createPersonalClinicLearningSource(fakeClient("", [], { message: "db unavailable" })).getOwnedSummary("verified-public-user-123"),
+    /Personal Security Clinic progress is unavailable/,
+  );
+});
+
+test("Assessment and Personal Clinic runtime adapters reject invalid authenticated UIDs before querying", async () => {
+  const { createAssessmentLearningSource } = await loadModule("assessment-learning-source.ts");
+  const { createPersonalClinicLearningSource } = await loadModule("personal-clinic-learning-source.ts");
+  for (const source of [
+    createAssessmentLearningSource(fakeClient("", [])),
+    createPersonalClinicLearningSource(fakeClient("", [])),
   ]) {
     await assert.rejects(source.getOwnedSummary("bad"), /Invalid authenticated CybaKong user/);
   }
