@@ -78,3 +78,7 @@ When one description contains multiple recognised risk signals, triage now evalu
 ## Recommendation explainability
 
 Each deterministic triage result now includes a fixed, plain-language rationale explaining the risk pattern and why the next action is prioritised. The offline Coach appends that rationale to its existing lesson field for recognised patterns, followed by an explicit reminder that classification is not confirmation that fraud occurred. When several signals overlap, the explanation includes up to two rationales from the highest-priority tier only. The rationale does not quote the submitted message, expose hidden model reasoning, inspect external records or claim verification. Tests cover all triage outcomes, mixed urgent signals and the user-facing offline explanation.
+
+## Response quality and consistency controls
+
+The offline Coach applies capability-specific quality constraints: personal coaching is limited to three focused improvements, learning guidance includes a practical reflection, and urgent incident triage places its time-sensitive action first. Risk labels are aligned with deterministic triage priority (urgent becomes high, high becomes caution) without representing the label as verification. Regression tests cover these behaviours alongside the existing six-capability safety corpus. These controls improve consistency but do not replace human review or guarantee suitability for every individual situation.
