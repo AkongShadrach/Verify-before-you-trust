@@ -1,8 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { requirePublicCybaKongUser } from "@/lib/cybakong-ai/auth";
-import { offlineCoachAdapter, runCoachGateway } from "@/lib/cybakong-ai/coach-gateway";
+import { runCoachGateway } from "@/lib/cybakong-ai/coach-gateway";
+import { resolveCoachCapability } from "@/lib/cybakong-ai/capability-router";
 import {
-  type CoachCapability,
   type CoachLanguage,
 } from "@/lib/cybakong-ai/offline-coach";
 
@@ -12,34 +12,6 @@ export const dynamic = "force-dynamic";
 const allowedLanguages: CoachLanguage[] = ["english", "pidgin", "yoruba", "igbo", "hausa"];
 const requests = new Map<string, number[]>();
 const MAX_REQUEST_BODY_BYTES = 12_288;
-
-/**
- * Capability routing remains explicit: the user-selected capability determines
- * the workflow. All currently released choices use the offline adapter until
- * reviewed specialist adapters are available. Image analysis is not enabled.
- */
-type CoachCapabilityRoute = {
-  adapter: typeof offlineCoachAdapter;
-  mode: "explicit";
-};
-
-const capabilityRoutes: Record<CoachCapability, CoachCapabilityRoute> = {
-  ask: { adapter: offlineCoachAdapter, mode: "explicit" },
-  threat: { adapter: offlineCoachAdapter, mode: "explicit" },
-  personal: { adapter: offlineCoachAdapter, mode: "explicit" },
-  learn: { adapter: offlineCoachAdapter, mode: "explicit" },
-  incident: { adapter: offlineCoachAdapter, mode: "explicit" },
-  language: { adapter: offlineCoachAdapter, mode: "explicit" },
-};
-
-function resolveCoachCapability(value: unknown): { capability: CoachCapability; adapter: typeof offlineCoachAdapter } | null {
-  if (typeof value !== "string" || !Object.prototype.hasOwnProperty.call(capabilityRoutes, value)) {
-    return null;
-  }
-
-  const capability = value as CoachCapability;
-  return { capability, adapter: capabilityRoutes[capability].adapter };
-}
 
 function json(body: unknown, status = 200) {
   return NextResponse.json(body, { status, headers: { "Cache-Control": "private, no-store" } });
