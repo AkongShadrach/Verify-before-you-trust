@@ -80,3 +80,15 @@
 ## Audit boundary
 
 All 38 business articles have candidate Academy homes across existing modules 33–40. This supports reuse and targeted expansion rather than creating 38 new lessons. The table is a preliminary structural crosswalk; each article must still be checked against the exact lesson blocks, scenarios and knowledge checks. Items marked as overlap clusters need explicit deduplication decisions before content edits.
+
+
+## Detailed audit update — business incident response
+
+- `business-incident-response-explained` — **Covered / map only** by M38 L01.
+- `business-account-compromise-incident` and `business-account-compromise-response` — both **Covered / map only** by M38 L02/L03, supported by M34. Keep as source references; do not duplicate the Academy lessons.
+- `business-data-exposure-incident` — **Covered / map only** by M38 L04, supported by M38 L01/L03 and M40.
+- `business-lost-stolen-device-incident` and `business-malware-ransomware-incident` — **Covered / map only** by M38 L05, supported by M21 and M39 L04.
+- `business-payment-incident-response` and `business-suspicious-payment-incident` — both **Covered / map only** by M38 L06, supported by M37 L01–L05 and M38 L02. Do not create duplicate payment-incident lessons.
+- `business-incident-escalation` — **Covered / map only** by M38 L01/L06, supported by the incident-specific M38 lessons.
+- Reviewed all six M38 lesson records and supporting M37/M21 coverage; confirmed M38 and supporting registries are in the resolver. The shared lesson builder creates four knowledge-check questions per M38 lesson (24 total).
+- Full findings: `docs/CYBAKONG_KNOWLEDGE_CENTER_AUDIT_BUSINESS_INCIDENT_RESPONSE.md`.
