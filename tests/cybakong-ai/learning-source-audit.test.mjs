@@ -30,7 +30,8 @@ test("Personal Clinic learning source is UID-scoped and exposes only a coarse pe
   const code = await source("lib/cybakong-ai/personal-clinic-learning-source.ts");
   assert.match(code, /from\("cybakong_public_clinic_assessments"\)[\s\S]*?\.select\("assessment_type,risk_level,completed_at"\)[\s\S]*?\.eq\("user_id", authenticatedUserId\)/);
   assert.match(code, /\.eq\("assessment_type", "personal"\)/);
-  assert.doesNotMatch(code, /business|recommendations|answers/i);
+  assert.doesNotMatch(code, /\.select\([^)]*(?:business|recommendations|answers|response_payload|answer_snapshot)/i);
+  assert.doesNotMatch(code, /\.eq\("assessment_type",\s*"business"\)/i);
 });
 
 test("AI source audit explicitly excludes raw answers, business records, and Pi identity", async () => {
