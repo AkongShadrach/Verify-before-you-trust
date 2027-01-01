@@ -267,3 +267,20 @@ Completed the source-to-Academy objective comparison for `payment-screenshots-ar
 Audit: `docs/CYBAKONG_GENERAL_LEARNING_PAGE_AUDIT_08_PAYMENT_SCREENSHOTS_NOT_PROOF.md`.
 
 **Detailed general Learning Center audits:** 8 of 24 completed. Sixteen pages remain.
+
+
+## General Learning Center page 09 audit — Check the POS Amount
+
+Completed the source-to-Academy objective comparison for `check-the-pos-amount` (knowledge source `pos-safety-nigeria`).
+
+- Destination: Module 09 — POS Transaction Safety in Nigeria, all six existing lesson records.
+- Coverage includes final amount checks, amount-switching/extra-zero manipulation, customer visibility of the terminal, receipt interpretation, pending/failed/reversed transactions, duplicate-debit handling, PIN/card/phone safety and suspicious POS operators.
+- Source scenarios `pos-amount-change` and `pos-double-charge` are represented across M09 L01/L02/L05 and L03/L04 respectively.
+- Disposition: **covered; no new lesson and no runtime code change**.
+- Boundary finding: M07 is pre-payment legitimacy; M08 is receipt/status/evidence; M09 is POS terminal approval and POS-specific disputes. Avoid copying M08's full transaction lifecycle into M09.
+- Editorial finding: M09 lessons are estimated at 22 minutes each and contain approximately 24–27 blocks. Consolidate repeated screen-check and amount-switching explanations while preserving the before-approval routine, PIN safety and POS-specific failure/duplicate-debit response. A 5–8 minute standard lesson is a guide, not a rigid limit.
+- Do not copy general VBYT simulation, knowledge or assessment routes into CybaKong without confirming a native destination.
+
+Audit: `docs/CYBAKONG_GENERAL_LEARNING_PAGE_AUDIT_09_CHECK_POS_AMOUNT.md`.
+
+**Detailed general Learning Center audits:** 9 of 24 completed. Fifteen pages remain.
