@@ -7,6 +7,7 @@ import { buildCoachLearningJourney } from "@/lib/cybakong-ai/learning-journey";
 import { loadDevelopmentCoachLearningContext } from "@/lib/cybakong-ai/server-learning-context";
 import { createConfiguredCoachRateLimiter } from "@/lib/cybakong-ai/rate-limit";
 import { createCoachConcurrencyGuard } from "@/lib/cybakong-ai/concurrency";
+import { withCoachExecutionDeadline, CoachExecutionTimeoutError } from "@/lib/cybakong-ai/execution-control";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -141,11 +142,10 @@ export async function POST(request: NextRequest) {
   if (!releaseExecution) return rateLimitedResponse(2);
 
   try {
-    const execution = await runCoachGateway({
-      capability,
-      message,
-      language,
-    }, route.adapter);
+    const execution = await withCoachExecutionDeadline(
+      (signal) => runCoachGateway({ capability, message, language }, route.adapter, signal),
+      { parentSignal: request.signal },
+    );
 
     // The loader is opt-in and hard-pinned to the isolated development
     // Supabase project. Production and unconfigured environments fail closed.
@@ -165,7 +165,13 @@ export async function POST(request: NextRequest) {
         learningJourney,
       },
     });
-  } catch {
+  } catch (error) {
+    if (error instanceof CoachExecutionTimeoutError) {
+      return json({ error: "The Coach took too long to respond. Please try again." }, 504);
+    }
+    if (error instanceof Error && error.message === "CYBAKONG_AI_EXECUTION_ABORTED") {
+      return json({ error: "The Coach request was cancelled." }, 408);
+    }
     return json({ error: "CybaKong could not complete this request. Please try again." }, 500);
   } finally {
     releaseExecution();
