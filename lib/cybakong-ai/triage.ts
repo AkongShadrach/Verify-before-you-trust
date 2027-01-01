@@ -5,6 +5,7 @@ export type CoachIntent =
   | "financial-loss"
   | "suspicious-link"
   | "impersonation"
+  | "account-compromise"
   | "payment-evidence"
   | "transaction-uncertain"
   | "advance-fee"
@@ -50,6 +51,14 @@ const RULES: Array<{
     priority: "high",
     terms: ["unexpected link", "login link", "suspicious link", "click this link", "verify my account link", "fake website"],
     nextStep: "Do not open the link; reach the organisation through its official app or independently typed address.",
+  },
+  {
+    intent: "account-compromise",
+    rationale: "The description suggests the user may have lost control of their own account or an unauthorised person may have gained access. Recovery and containment take priority over impersonation checks.",
+    capability: "incident",
+    priority: "urgent",
+    terms: ["my whatsapp was hijacked", "my whatsapp account was hijacked", "whatsapp account hijacked", "my whatsapp was hacked", "my whatsapp account was hacked", "whatsapp account hacked", "my account was taken over", "my whatsapp was taken over", "someone took over my whatsapp", "someone has taken over my account", "my whatsapp was stolen", "i was logged out of whatsapp", "logged out of my whatsapp", "cannot access my whatsapp", "can't access my whatsapp", "lost access to my whatsapp", "someone else is using my whatsapp"],
+    nextStep: "Treat this as a possible account takeover: re-register your own phone number in the official WhatsApp app, never share the SMS registration code, and warn your contacts through another channel.",
   },
   {
     intent: "impersonation",
