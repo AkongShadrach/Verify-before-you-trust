@@ -605,3 +605,13 @@ Audit: `docs/CYBAKONG_GENERAL_LEARNING_PAGE_AUDIT_09_CHECK_POS_AMOUNT.md`.
 - Full findings: `docs/CYBAKONG_KNOWLEDGE_CENTER_AUDIT_IDENTITY_INFORMATION_AND_PRIVACY.md`.
 - Detailed Knowledge Center audits: **89 of 109**; **20 remain**.
 - No production database mutation, paid API call or production deployment.
+
+
+## Knowledge Center detailed audit — crypto wallet recovery, troubleshooting and transaction verification
+
+- Audited six published source slugs: `crypto-recovery-phrase`, `wallet-troubleshooting-explained`, `network-rpc-explained`, `token-visibility-explained`, `crypto-transaction-verification` and `wrong-wallet-address-explained`.
+- Compared source bodies against all six M24 wallet-recovery lessons, all six M25 transaction lessons, all six M26 networks/RPC lessons and all six M27 token-troubleshooting lessons. Confirmed four knowledge-check questions per lesson (96 total), relevant structured content and registry/resolver inclusion.
+- All six sources are **covered — map only**. Preserve the separate learning objectives for recovery secrets, network/RPC trust, token display/troubleshooting and transaction/address verification. The long recovery-phrase source repeats its core warning and should not be copied wholesale into the Academy.
+- Full findings: `docs/CYBAKONG_KNOWLEDGE_CENTER_AUDIT_CRYPTO_WALLET_AND_TRANSACTIONS.md`.
+- Detailed Knowledge Center audits: **95 of 109**; **14 remain**.
+- No production database mutation, paid API call or production deployment.
