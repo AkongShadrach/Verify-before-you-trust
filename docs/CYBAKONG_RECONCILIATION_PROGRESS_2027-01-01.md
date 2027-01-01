@@ -532,3 +532,15 @@ Audit: `docs/CYBAKONG_GENERAL_LEARNING_PAGE_AUDIT_09_CHECK_POS_AMOUNT.md`.
 - Reviewed M12 L01 (identity-document handling), L02 (NIN protection), L03 (verify the verifier), L04 (safe document sharing), L05 (sensitive identity requests) and L06 (identity misuse response), including scenarios and four-question knowledge checks for each reviewed lesson. Confirmed the module is exported, imported and included in the Academy resolver.
 - All three sources are **covered — map only**. Existing content addresses secure copies, redaction, official submission channels, Nigerian NIN/BVN context, impersonation, excessive requests, urgency and authentication-secret boundaries. No new lesson or runtime expansion is needed.
 - Detailed Knowledge Center audits: **56 of 109**; **53 remain**. No production database mutation, paid API call or production deployment.
+
+
+## Knowledge Center detailed audit — network and website safety
+
+- Audited five published production sources: `network-internet-security-explained`, `public-wifi`, `safe-browsing`, `secure-connections` and `website-verification`.
+- Compared the source bodies against all six M22 network lessons in `lib/academy/lesson-content/network.ts` and all six M23 browsing lessons in `lib/academy/lesson-content/browsing.ts`.
+- Confirmed 12 distinct lesson records, 48 knowledge-check questions (four per lesson), 12 practical scenarios and registry export/import/resolver coverage in `lib/academy/index.ts`.
+- M22 covers network components and trust boundaries, router security, public Wi-Fi, evil-twin/interception risks, HTTPS/TLS and VPN limitations, shared networks and safe response. M23 covers safe browsing, exact-domain verification, certificates and browser warnings, redirects, shortened links, permissions, independent verification and post-interaction response.
+- All five sources are **covered — map only**. No new lesson or runtime change is justified.
+- Audit: `docs/CYBAKONG_KNOWLEDGE_CENTER_AUDIT_NETWORK_AND_WEBSITE_SAFETY.md`.
+- Detailed Knowledge Center audits: **61 of 109**; **48 remain**. This count reflects five additional source-body/lesson-level audits after the previous 56.
+- No production database mutation, paid API call or production deployment.
