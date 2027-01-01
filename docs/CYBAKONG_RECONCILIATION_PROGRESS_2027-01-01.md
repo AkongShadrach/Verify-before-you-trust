@@ -296,3 +296,15 @@ Audit: `docs/CYBAKONG_GENERAL_LEARNING_PAGE_AUDIT_09_CHECK_POS_AMOUNT.md`.
 - Audit commit: `79f9fb4896370a23d4e00cd63cd213de6f3a81a3`.
 - Detailed general Learning Center audits: **10 of 24 completed; 14 remain**.
 - No production database change or production deployment.
+
+
+## General Learning Center detailed audit — Page 11
+
+- Audited `identity-information` against all six Module 12 lesson records and their knowledge checks; compared scope with Module 11.
+- Confirmed coverage of physical/digital identity documents, NIN protection, requester and authority verification, safe submission, accepted redaction, identity harvesting, and suspected identity misuse/theft response.
+- Page 11 overlaps with Page 10's minimum-necessary disclosure principle but provides a distinct identity-document workflow. No new lesson or runtime change is needed.
+- M12 lessons estimate 22 minutes each; future compression should remove repeated generic privacy explanations while preserving the six distinct skills. NIN/document images are sensitive identifiers, not passwords or OTPs; never disclose OTPs for routine identity verification.
+- Audit: `docs/CYBAKONG_GENERAL_LEARNING_PAGE_AUDIT_11_SHARE_ONLY_WHAT_IS_NEEDED.md`.
+- Audit commit: `7a6ab0299273aeaa4dc11ff18ee7b7233751cfca`.
+- Detailed general Learning Center audits: **11 of 24 completed; 13 remain**.
+- No production database change or production deployment.
