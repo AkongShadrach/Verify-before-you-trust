@@ -44,3 +44,10 @@ test("public route bounds request bodies before parsing JSON", () => {
 test("public route rejects array payloads instead of treating them as request objects", () => {
   assert.match(route, /!Array\.isArray\(body\)/);
 });
+
+test("request body is size-limited while streaming, including chunked requests", () => {
+  assert.match(route, /request\.body\?\.getReader\(\)/);
+  assert.match(route, /totalBytes \+= value\.byteLength/);
+  assert.match(route, /if \(totalBytes > maximumBytes\)/);
+  assert.match(route, /reader\.cancel\(\)/);
+});
