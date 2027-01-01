@@ -476,3 +476,17 @@ Audit: `docs/CYBAKONG_GENERAL_LEARNING_PAGE_AUDIT_09_CHECK_POS_AMOUNT.md`.
 - Audit commit: `2d46607e0333bf0978f7fc2e9acf7954645916ac`.
 - Detailed general Learning Center audits: **23 of 24 completed; 1 remains**.
 - No production deployment or production database mutation.
+
+
+## General Learning Center detailed audit — Page 24
+
+- Audited `verify-business-payments` — Verify Business Payments and Changes — against all six Module 37 business-payment lesson records and supporting Module 38 L06 business-payment incident response.
+- Confirmed all six M37 records are distinct top-level lessons, each with four knowledge-check questions (24 total). The registry is exported, imported and included in `getAcademyLessonContent`. M38 L06 is also registered and contains four questions.
+- M37 covers transaction and beneficiary verification, approval controls/separation of duties, invoice substitution, executive impersonation, supplier bank-detail changes and complete payment procedures. M38 L06 covers organisational response to a suspected fraudulent business payment.
+- Inspected `app/verify/payment-fraud/page.tsx`: 12 verification checks and 12 practical examples cover supplier changes, executive requests, changed invoices, crypto wallets, QR codes, payment links, fake screenshots, test payments, duplicate payments, urgent changes and new supplier contacts.
+- Preserved key distinctions: verify the underlying business obligation and beneficiary separately; a known supplier email may be compromised; beneficiary-name matching does not authenticate the request; a test payment does not replace verification; screenshots are not proof of receipt; use authoritative bank/payment records; contact providers through verified official channels and never promise recovery.
+- Regional relevance includes Nigerian business use of bank transfers, invoices, WhatsApp/email instructions, POS/payment platforms and supplier relationships. Small organisations can use documented owner review and independent reconciliation as compensating controls.
+- Disposition: existing M37/M38 coverage is sufficient; no new lesson or runtime code change. A later concise editorial pass should remove repeated explanations without collapsing distinct approval, invoice, impersonation, supplier-change and incident-response skills.
+- Audit: `docs/CYBAKONG_GENERAL_LEARNING_PAGE_AUDIT_24_VERIFY_BUSINESS_PAYMENTS.md`.
+- Detailed general Learning Center audits: **24 of 24 completed**.
+- No production database mutation or production deployment.
