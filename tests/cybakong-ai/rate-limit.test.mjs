@@ -36,3 +36,31 @@ test("rate limiter fails closed when the shared store fails or returns invalid d
   const malformed = createCoachRateLimiter({ async consume() { return { count:NaN, retryAfterMs:0 }; } });
   await assert.rejects(() => malformed({ verifiedUserId:uid }), /INVALID_STORE_RESULT/);
 });
+
+test("concurrent requests rely on atomic shared-store decisions", async () => {
+  const buckets = new Map();
+  let tail = Promise.resolve();
+  const store = {
+    async consume(input) {
+      let release;
+      const previous = tail;
+      tail = new Promise(resolve => { release = resolve; });
+      await previous;
+      try {
+        const current = buckets.get(input.key) ?? [];
+        const active = current.filter(timestamp => input.now - timestamp < input.windowMs);
+        active.push(input.now);
+        buckets.set(input.key, active);
+        return { count: active.length, retryAfterMs: input.windowMs };
+      } finally {
+        release();
+      }
+    }
+  };
+  const check = createCoachRateLimiter(store);
+  const decisions = await Promise.all(Array.from({ length: 20 }, () =>
+    check({ verifiedUserId:uid, now:1000, maximum:12 })
+  ));
+  assert.equal(decisions.filter(item => item.allowed).length, 12);
+  assert.equal(decisions.filter(item => !item.allowed).length, 8);
+});
