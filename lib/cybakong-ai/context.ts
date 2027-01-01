@@ -115,9 +115,8 @@ export type CoachKnowledgeReleaseTarget = "preview" | "production";
 /** Production is the default release boundary in a production runtime. */
 export function getCoachKnowledgeReleaseTarget(): CoachKnowledgeReleaseTarget {
   const environment = typeof process !== "undefined" ? process.env : {};
-  return environment.VERCEL_ENV === "production" || environment.NODE_ENV === "production"
-    ? "production"
-    : "preview";
+  if (environment.VERCEL_ENV) return environment.VERCEL_ENV === "production" ? "production" : "preview";
+  return environment.NODE_ENV === "production" ? "production" : "preview";
 }
 
 function isProductionApproved(entry: CoachKnowledgeEntry): boolean {
