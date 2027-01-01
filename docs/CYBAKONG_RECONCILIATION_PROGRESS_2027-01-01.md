@@ -39,7 +39,7 @@ The 24 pages still require detailed comparison of their lesson text, practice fo
 
 ## Academy registry finding
 
-The 240-lesson inventory is recorded. A duplicate content-source issue was found for Module 21: the same six lesson IDs exist in both `devices.ts` and `lost-devices.ts`. The runtime lookup uses the `devices.ts` version; the separate `lost-devices.ts` version is not included in the `getAcademyLessonContent` lookup chain.
+The 240-lesson inventory is recorded. A duplicate content-source issue was found for Module 21: the same six lesson IDs exist in both `devices.ts` and `lost-devices.ts`. The runtime lookup checks the `devices.ts` version before the `lost-devices.ts` version. Both registries are included in the fallback chain, but the `devices.ts` records win for the six duplicate IDs because they appear first.
 
 The active `devices.ts` version has more extensive lesson content and scenarios. The unused file contains alternative/localised scenarios, including a cybercafé example in Ugep. The two versions should be compared and their unique useful material consolidated into one canonical source before the unused file is removed or the lookup chain is changed.
 
@@ -119,8 +119,8 @@ The 38-article business crosswalk remains preliminary for the business sources n
 
 ## Latest continuation — Module 21 duplicate-source review
 
-- Rechecked the six duplicate lesson IDs in `devices.ts` and `lost-devices.ts` against the runtime lookup.
-- Confirmed `devices.ts` remains the canonical runtime source; the second file is not selected by `getAcademyLessonContent`.
+- Rechecked the six duplicate lesson IDs in `devices.ts` and `lost-devices.ts` against the actual runtime lookup in `lib/academy/index.ts`.
+- Confirmed both registries are in the fallback chain, but `ACADEMY_LESSON_CONTENT` from `devices.ts` is checked before `LOST_DEVICE_LESSON_CONTENT` from `lost-devices.ts`. The `devices.ts` records therefore win for all six duplicated IDs; the second records are shadowed, not omitted from the chain.
 - Recorded a targeted comparison in `CYBAKONG_ACADEMY_CONTENT_REGISTRY_CONFLICTS.md`. The active content is broader, while the unused version contributes useful response details that must be checked against the active blocks before any deletion.
 - The active file already includes Nigerian examples such as a Ugep phone-sharing scenario, a Calabar–Ugep missing-device journey and a Calabar cybercafé session. This avoids treating the local context as absent simply because the alternate file also contains it.
 - Consolidation is not yet complete: all six complete block arrays and knowledge checks still need a final comparison. No learner-facing lesson code was changed in this continuation.
@@ -139,3 +139,12 @@ The next content pass should continue with source-body-to-lesson comparisons for
 - Code change commit: `3711b6cf150fa66e2b600b1db1bd998762d32079` on `feature/cybakong-ai-gateway`.
 - GitHub Actions run `53140324712` was queued at checkpoint time; no test result is claimed yet.
 - Production branch and production database remain untouched. No production deployment was requested or performed.
+
+
+## Registry precedence correction — 2027-01-01
+
+A direct re-read of `lib/academy/index.ts` corrected the earlier wording in this checkpoint: `LOST_DEVICE_LESSON_CONTENT` **is** imported and included in the `getAcademyLessonContent` fallback chain. However, `ACADEMY_LESSON_CONTENT` from `devices.ts` is checked first, and it already contains all six Module 21 IDs. Consequently, the second set of Module 21 records in `lost-devices.ts` is shadowed by first-match precedence. The detailed registry audit has been corrected to reflect this distinction.
+
+No runtime lesson content or lookup order was changed in this correction. Keep `devices.ts` canonical while completing the full six-lesson comparison. Do not delete the second file until all useful unique content has been checked and repository references are reviewed.
+
+Documentation correction commit is on `feature/cybakong-ai-gateway`; `main`, production data and production deployment remain outside this work.
