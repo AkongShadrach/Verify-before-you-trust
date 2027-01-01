@@ -1,0 +1,116 @@
+import type { CoachCapability } from "./offline-coach";
+
+export type CoachKnowledgeEntry = {
+  id: string;
+  capability: CoachCapability | "shared";
+  title: string;
+  keywords: string[];
+  content: string;
+};
+
+export type CoachKnowledgeContext = {
+  version: "curated-v1";
+  entries: Array<Pick<CoachKnowledgeEntry, "id" | "title" | "content">>;
+};
+
+const MAX_CONTEXT_CHARS = 2400;
+const MAX_CONTEXT_ENTRIES = 3;
+
+/**
+ * Curated, version-controlled safety guidance. This catalogue contains no
+ * user records, account identifiers, conversation history, or live threat data.
+ */
+const KNOWLEDGE: CoachKnowledgeEntry[] = [
+  {
+    id: "shared-independent-verification",
+    capability: "shared",
+    title: "Independent verification",
+    keywords: ["verify", "urgent", "request", "sender", "identity", "trust"],
+    content: "Verify unexpected requests through a separate channel you already trust. Do not use phone numbers, links, or contact details supplied in the suspicious message. A familiar name, logo, profile photo, or caller ID is not proof of identity.",
+  },
+  {
+    id: "threat-payment-pressure",
+    capability: "threat",
+    title: "Payment pressure and advance-fee warning signs",
+    keywords: ["payment", "fee", "prize", "grant", "investment", "profit", "transfer", "money"],
+    content: "Pressure to pay quickly, guaranteed returns, unexpected prizes, and fees to release money are warning signs. They are indicators, not proof by themselves. Pause, independently verify the organisation, and do not pay a recovery agent an upfront fee.",
+  },
+  {
+    id: "threat-link-safety",
+    capability: "threat",
+    title: "Unexpected link safety",
+    keywords: ["link", "url", "website", "login", "click", "phishing"],
+    content: "Visible link text may differ from its destination. Avoid opening unexpected links or entering credentials from message links. Visit the service through its official app or by typing an independently known address. A text-only review cannot certify that a website is safe.",
+  },
+  {
+    id: "personal-account-protection",
+    capability: "personal",
+    title: "Account protection basics",
+    keywords: ["password", "account", "authentication", "otp", "pin", "security"],
+    content: "Use unique passwords for important accounts, enable multi-factor authentication, keep recovery options current, and never share OTPs or PINs. If credentials may have been exposed, change them through the official service from a trusted device.",
+  },
+  {
+    id: "learn-social-engineering",
+    capability: "learn",
+    title: "Social engineering fundamentals",
+    keywords: ["social", "engineering", "impersonation", "whatsapp", "relative", "friend", "urgency"],
+    content: "Social engineering uses trust, urgency, fear, or curiosity to influence a person. Verify requests for money or codes through a previously known contact route. Do not rely only on a profile photo, display name, or voice note.",
+  },
+  {
+    id: "incident-first-response",
+    capability: "incident",
+    title: "Incident first response",
+    keywords: ["incident", "stolen", "lost", "compromised", "clicked", "installed", "scammed", "sent"],
+    content: "Stop interacting with the suspicious source. Contact the affected bank or service through an independently verified official channel if money or account access is at risk. Preserve relevant messages, screenshots, dates, and transaction references. Do not promise or assume recovery.",
+  },
+  {
+    id: "language-plain-communication",
+    capability: "language",
+    title: "Clear and respectful communication",
+    keywords: ["explain", "translate", "meaning", "language", "pidgin", "yoruba", "igbo", "hausa"],
+    content: "Explain digital-safety terms in plain, respectful language. Preserve the meaning of warnings and instructions when translating. If a local expression is uncertain, say so rather than inventing a translation.",
+  },
+  {
+    id: "ask-evidence-limits",
+    capability: "ask",
+    title: "Evidence and certainty limits",
+    keywords: ["evidence", "proof", "real", "genuine", "safe", "confirm", "legitimate"],
+    content: "Separate what the user actually supplied from possible explanations and confirmed facts. A screenshot, message, alert, or logo alone cannot prove a payment, identity, or transaction. State what remains unknown and suggest a safe independent check.",
+  },
+];
+
+function scoreEntry(entry: CoachKnowledgeEntry, capability: CoachCapability, message: string): number {
+  if (entry.capability !== "shared" && entry.capability !== capability) return 0;
+  const matches = entry.keywords.reduce((score, keyword) => {
+    return score + (message.includes(keyword) ? 1 : 0);
+  }, 0);
+  return matches + (entry.capability === capability ? 1 : 0);
+}
+
+/** Selects a small, capability-scoped set from the curated local catalogue. */
+export function retrieveCoachKnowledge(input: {
+  capability: CoachCapability;
+  message: string;
+}): CoachKnowledgeContext {
+  const message = input.message.toLowerCase();
+  const shared = KNOWLEDGE.find((entry) => entry.id === "shared-independent-verification")!;
+  const ranked = KNOWLEDGE
+    .filter((entry) => entry.id !== shared.id)
+    .map((entry) => ({ entry, score: scoreEntry(entry, input.capability, message) }))
+    .filter(({ score }) => score > 1)
+    .sort((a, b) => b.score - a.score || a.entry.id.localeCompare(b.entry.id));
+
+  const selected = [shared, ...ranked.slice(0, MAX_CONTEXT_ENTRIES - 1).map(({ entry }) => entry)];
+  const entries: CoachKnowledgeContext["entries"] = [];
+  let used = 0;
+
+  for (const entry of selected) {
+    const candidate = { id: entry.id, title: entry.title, content: entry.content };
+    const size = JSON.stringify(candidate).length;
+    if (used + size > MAX_CONTEXT_CHARS) continue;
+    entries.push(candidate);
+    used += size;
+  }
+
+  return { version: "curated-v1", entries };
+}
