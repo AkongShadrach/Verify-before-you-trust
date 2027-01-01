@@ -47,7 +47,13 @@ test("expanded collection covers Telegram, impersonation, account recovery and s
   }
 });
 
-test("financial fraud expressions map to their intended scenario", () => {\n  assert.equal(scenarioModule.matchCoachScenario("Buyer sent fake transfer receipt but no money entered my account")?.id, "FIN-BANK-001");\n  assert.equal(scenarioModule.matchCoachScenario("Caller says they are from my bank and asks for OTP")?.id, "FIN-BANK-002");\n  assert.equal(scenarioModule.matchCoachScenario("Investment group guarantees daily returns")?.id, "FIN-BANK-010");\n});\n\ntest("Telegram and impersonation expressions map to their intended scenario", () => {
+test("financial fraud expressions map to their intended scenario", () => {
+  assert.equal(scenarioModule.matchCoachScenario("Buyer sent fake transfer receipt but no money entered my account")?.id, "FIN-BANK-001");
+  assert.equal(scenarioModule.matchCoachScenario("Caller says they are from my bank and asks for OTP")?.id, "FIN-BANK-002");
+  assert.equal(scenarioModule.matchCoachScenario("Investment group guarantees daily returns")?.id, "FIN-BANK-010");
+});
+
+test("Telegram and impersonation expressions map to their intended scenario", () => {
   assert.equal(scenarioModule.matchCoachScenario("A Telegram admin wants my login code")?.id, "MSG-TG-001");
   assert.equal(scenarioModule.matchCoachScenario("My boss texted from a new number asking for urgent payment")?.id, "MSG-IMP-003");
   assert.equal(scenarioModule.matchCoachScenario("I sent my Telegram login code to someone")?.id, "MSG-REC-002");
