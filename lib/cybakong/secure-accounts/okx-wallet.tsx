@@ -613,7 +613,7 @@ const sourceGuides = [
 ];
 
 // Migrated directly from the general VBYT Secure Accounts guide.
-export const okx-walletTopics: SecureAccountTopic[] = sourceGuides.map((guide, index) => ({
+export const okxWalletTopics: SecureAccountTopic[] = sourceGuides.map((guide, index) => ({
   ...guide,
   id: "okx-wallet-" + String(index + 1).padStart(2, "0"),
 }));
