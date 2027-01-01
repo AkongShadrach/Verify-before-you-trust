@@ -396,6 +396,23 @@ export const PASSWORD_SECURITY_LESSON_CONTENT: AcademyLessonContentRecord = {
         ]
       },
       {
+        "type": "heading",
+        "text": "Password spraying is a different attack pattern"
+      },
+      {
+        "type": "paragraph",
+        "text": "Credential stuffing uses a known username-and-password pair exposed elsewhere and tests it against other services. Password spraying starts with one or a small set of commonly used passwords and tries them against many different accounts, often limiting attempts per account to reduce the chance of triggering lockouts. It can target weak, default or predictable credentials even when the person has not reused a password from another site. Unique passwords reduce credential-stuffing risk, while strong unpredictable passwords and multi-factor authentication also help defend against password spraying."
+      },
+      {
+        "type": "bullet-list",
+        "title": "The difference at a glance",
+        "items": [
+          "Credential stuffing: reuse of a known exposed password against other services.",
+          "Password spraying: a small set of common passwords tried against many accounts.",
+          "Brute-force guessing: repeated password guesses directed at an account or a limited set of accounts."
+        ]
+      },
+      {
         "type": "callout",
         "tone": "warning",
         "title": "One password can create several points of failure",
@@ -557,6 +574,18 @@ export const PASSWORD_SECURITY_LESSON_CONTENT: AcademyLessonContentRecord = {
         ],
         "correctOption": 3,
         "explanation": "Secure key accounts, replace the exposed credential everywhere it was reused, enable MFA and review account activity and recovery settings."
+      },
+      {
+        "id": "CT-A02-M03-L03-Q05",
+        "prompt": "Which statement correctly distinguishes password spraying from credential stuffing?",
+        "options": [
+          "Password spraying tests a leaked username-and-password pair against other services",
+          "Password spraying tries one or a few common passwords against many accounts",
+          "Password spraying means storing passwords in a manager",
+          "Password spraying is the same as changing a password after a breach"
+        ],
+        "correctOption": 1,
+        "explanation": "Credential stuffing reuses a known exposed credential pair across services. Password spraying tries a small set of common passwords against many accounts, often limiting attempts per account to avoid lockouts."
       }
     ]
   },
