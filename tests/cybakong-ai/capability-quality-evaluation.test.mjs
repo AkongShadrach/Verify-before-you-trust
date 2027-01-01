@@ -130,3 +130,41 @@ test("offline Coach explains the reason for a detected risk without asserting fr
   assert.match(response.lesson, /unexpected or login-related link/i);
   assert.match(response.lesson, /not confirmation that fraud occurred/i);
 });
+
+
+test("personal coaching stays focused on no more than three achievable improvements", () => {
+  const response = coachModule.runOfflineCoach({
+    capability: "personal",
+    message: "How can I improve my account security?",
+  });
+  assert.ok(response.steps.length <= 3);
+  assert.ok(response.steps.some((step) => /password/i.test(step)));
+  assert.ok(response.steps.some((step) => /multi-factor/i.test(step)));
+});
+
+test("learning responses include a practical reflection rather than advice alone", () => {
+  const response = coachModule.runOfflineCoach({
+    capability: "learn",
+    message: "Teach me to pause before I pay an urgent fee",
+  });
+  assert.ok(response.steps.some((step) => /quick check|what independent evidence/i.test(step)));
+});
+
+test("urgent incident triage puts the time-sensitive action first and marks high risk", () => {
+  const response = coachModule.runOfflineCoach({
+    capability: "incident",
+    message: "I transferred money to someone pretending to be a vendor",
+  });
+  assert.equal(response.risk, "high");
+  assert.match(response.steps[0], /sending bank immediately/i);
+  assert.ok(response.steps.length <= 8);
+});
+
+test("high-priority payment evidence receives caution without claiming payment verification", () => {
+  const response = coachModule.runOfflineCoach({
+    capability: "ask",
+    message: "A customer sent a payment screenshot as proof of payment",
+  });
+  assert.equal(response.risk, "caution");
+  assert.match([response.summary, ...response.steps].join(" "), /account|payment-provider/i);
+});
