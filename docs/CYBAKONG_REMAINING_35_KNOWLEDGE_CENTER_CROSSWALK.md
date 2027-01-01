@@ -111,3 +111,16 @@ All six Module 16 lesson records, their scenarios and four knowledge-check quest
 - Compared the five published source bodies with all six M07 lessons and all six M10 lessons, including their structured blocks, practical scenarios and 24 knowledge-check questions per module. Reviewed all six M37 lesson records, their scenario-led content and 24 generated knowledge-check questions.
 - Confirmed the three content registries are exported/imported and included in the Academy resolver.
 - No new lesson or runtime expansion is justified. Full findings: `docs/CYBAKONG_KNOWLEDGE_CENTER_AUDIT_CONSUMER_AND_BUSINESS_PAYMENTS.md`.
+
+
+## Detailed audit update — device, app and shared-device safety
+
+- `shared-device-account-safety` — **Covered / map only** by M06 L04, supported by M18 L01/L02.
+- `malware-protection` — **Covered / map only** by M18 L01/L04/L05 and M19 L01/L02/L04/L05/L06.
+- `screen-locks` — **Covered / map only** by M18 L02.
+- `app-permissions-explained` — **Covered / map only** by M19 L03 and M13 L03.
+- `device-updates-explained` — **Covered / map only** by M18 L03 and L01.
+- `lost-stolen-phone-explained` — **Covered / map only** across M21 L01–L06, supported by M18 L06 and M30. M21 remains in the canonical `devices.ts` registry after the previously documented duplicate cleanup.
+- `app-website-permissions` — **Covered / map only** by M13 L03 and M19 L03.
+- Compared all seven published source bodies with existing lesson content, scenarios and knowledge checks; confirmed relevant registries and resolver inclusion. No new lesson or runtime change is justified.
+- Full findings: `docs/CYBAKONG_KNOWLEDGE_CENTER_AUDIT_DEVICE_APP_AND_SHARED_DEVICE_SAFETY.md`.
