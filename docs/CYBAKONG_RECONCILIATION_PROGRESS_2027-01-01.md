@@ -575,3 +575,13 @@ Audit: `docs/CYBAKONG_GENERAL_LEARNING_PAGE_AUDIT_09_CHECK_POS_AMOUNT.md`.
 - Full findings: `docs/CYBAKONG_KNOWLEDGE_CENTER_AUDIT_ACCOUNT_SESSIONS_MFA_NOTIFICATIONS.md`.
 - Detailed Knowledge Center audits: **77 of 109**; **32 remain**.
 - No production database mutation, paid API call or production deployment.
+
+
+## Knowledge Center detailed audit — account recovery, authentication secrets and SIM security
+
+- Audited three published source slugs: `account-recovery-explained`, `protect-otp-and-pins` and `sim-mobile-security-explained`.
+- Compared source bodies against all six M05 recovery lessons, all six M04 authentication lessons and all six M20 SIM/mobile lessons, including lesson blocks, scenarios and four knowledge-check questions per lesson (72 questions reviewed). Confirmed registry export/import and resolver inclusion.
+- All three sources are **covered — map only**. No new lesson or runtime expansion is justified. M20's relatively long existing lesson durations are flagged for the broader editorial compression pass, not as a source coverage gap.
+- Full findings: `docs/CYBAKONG_KNOWLEDGE_CENTER_AUDIT_ACCOUNT_RECOVERY_AUTH_SECRETS_SIM.md`.
+- Detailed Knowledge Center audits: **80 of 109**; **29 remain**.
+- No production database mutation, paid API call or production deployment.
