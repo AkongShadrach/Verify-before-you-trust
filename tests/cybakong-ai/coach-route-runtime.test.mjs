@@ -92,6 +92,7 @@ test("route executes only the offline adapter and returns a safe Coach envelope"
   const response = await route.POST(makeRequest({ capability:"ask", language:"english", message:"Is this suspicious?" }));
   const payload = await response.json();
   assert.equal(response.status, 200);
+  assert.match(response.headers.get("x-cybakong-request-id"), /^[0-9a-f-]{36}$/i);
   assert.equal(payload.engine, "cybakong-offline-knowledge");
   assert.equal(payload.charged, false);
   assert.equal(payload.result.learningJourney.status, "available");
