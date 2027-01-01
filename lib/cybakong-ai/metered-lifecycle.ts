@@ -2,7 +2,7 @@ export type MeteredProviderOutcome = "succeeded" | "unknown";
 
 export type MeteredLifecycleDependencies<Reservation, Usage, Value> = {
   reserve: () => Promise<Reservation>;
-  invoke: (reservation: Reservation) => Promise<{ value: Value; usage: Usage }>;
+  prepare?: (reservation: Reservation) => Promise<void>;\n  invoke: (reservation: Reservation) => Promise<{ value: Value; usage: Usage }>;
   finalize: (reservation: Reservation, usage: Usage) => Promise<void>;
   recordOutcome: (reservation: Reservation, outcome: MeteredProviderOutcome, usage?: Usage) => Promise<void>;
   release: (reservation: Reservation) => Promise<void>;
