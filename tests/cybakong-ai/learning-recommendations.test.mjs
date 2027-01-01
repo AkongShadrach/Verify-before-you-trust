@@ -22,7 +22,7 @@ test("recommendations are restricted to relevant Coach capabilities and bounded"
 
 test("historical risk is not represented as a current security verdict", () => {
   assert.match(source, /historical result is not a diagnosis of your current security/);
-  assert.match(source, /never an override for urgent deterministic incident triage/);
+  assert.match(source, /never\\s+an override for urgent deterministic incident triage/);
 });
 
 test("recommendations do not read identifiers, answers, or free-text learner records", () => {
