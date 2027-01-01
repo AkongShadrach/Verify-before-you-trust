@@ -33,7 +33,7 @@ test("all six released capabilities explicitly use the offline adapter", () => {
 });
 
 test("public Coach route cannot invoke the live metered provider", () => {
-  assert.match(route, /runCoachGateway\([\s\S]*?route\\.adapter, signal\\)//);
+  assert.match(route, /runCoachGateway\([\s\S]*?route\.adapter, signal\)/);
   assert.doesNotMatch(route, /executeMeteredCoachProvider|CYBAKONG_AI_LIVE_PROVIDER_ENABLED|OPENAI_API_KEY/);
   assert.match(route, /learningJourney/);
 });
@@ -88,7 +88,7 @@ test("Coach execution is deadline-bounded and propagates request cancellation", 
   assert.match(route, /parentSignal: request\.signal/);
   assert.match(route, /CoachExecutionTimeoutError/);
   assert.match(executionControl, /COACH_EXECUTION_TIMEOUT_MS = 15_000/);
-  assert.match(executionControl, /reject\\(timeoutError\\)[\\s\\S]*?controller\\.abort\\(timeoutError\\)/);
+  assert.match(executionControl, /reject\(timeoutError\)[\s\S]*?controller\.abort\(timeoutError\)/);
   assert.match(gateway, /execute\(input: CoachInput, signal\?: AbortSignal\)/);
   assert.match(gateway, /adapter\.execute\(safeInput, signal\)/);
 });
