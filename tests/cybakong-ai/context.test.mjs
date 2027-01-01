@@ -43,7 +43,7 @@ test("retrieved context contains only curated reference fields, not user identit
   const result = contextModule.retrieveCoachKnowledge({ capability: "threat", message });
   assert.deepEqual(Object.keys(result), ["version", "entries"]);
   for (const entry of result.entries) {
-    assert.deepEqual(Object.keys(entry).sort(), ["content", "id", "title"]);
+    assert.deepEqual(Object.keys(entry).sort(), ["content", "governance", "id", "title"]);
   }
   assert.doesNotMatch(JSON.stringify(result), /private@example\.com|123456/);
 });
@@ -58,4 +58,19 @@ test("offline Coach consumes curated knowledge only as a fallback for ask and th
   assert.match(offlineSource, /input\.capability === "ask" \|\| input\.capability === "threat"/);
   assert.match(offlineSource, /knowledge\.content/);
   assert.match(offlineSource, /does not prove that a specific person, message or website is fraudulent/);
+});
+
+
+test("knowledge records honest provenance and remains preview-only until production approval", () => {
+  const preview = contextModule.retrieveCoachKnowledge({ capability: "ask", message: "Is this genuine?", releaseTarget: "preview" });
+  assert.ok(preview.entries.length > 0);
+  for (const entry of preview.entries) {
+    assert.equal(entry.governance.sourceKind, "internal-authored");
+    assert.equal(entry.governance.sourceReference, "CybaKong internal curated guidance catalogue");
+    assert.equal(entry.governance.reviewStatus, "preview-only");
+    assert.equal(entry.governance.reviewedAt, null);
+    assert.equal(entry.governance.reviewedBy, null);
+  }
+  const production = contextModule.retrieveCoachKnowledge({ capability: "ask", message: "Is this genuine?", releaseTarget: "production" });
+  assert.deepEqual(production.entries, []);
 });
