@@ -13,26 +13,25 @@ The exact six lesson IDs for Module 21 (`CT-A06-M21-L01` through `CT-A06-M21-L06
 
 The `devices.ts` file contains the Module 18, Module 19 and Module 21 lesson records. The separate `lost-devices.ts` file contains another six records using the same Module 21 IDs.
 
-## Runtime lookup behaviour
+## Runtime lookup behaviour — verified against the current branch
 
 In `lib/academy/index.ts`:
 
 - `ACADEMY_LESSON_CONTENT` is imported from `./lesson-content/devices`.
-- `LOST_DEVICE_LESSON_CONTENT` is exported from `./lesson-content/lost-devices`.
-- The `getAcademyLessonContent(lessonId)` fallback chain includes `ACADEMY_LESSON_CONTENT[lessonId]`.
-- The fallback chain does **not** include `LOST_DEVICE_LESSON_CONTENT[lessonId]`.
+- `LOST_DEVICE_LESSON_CONTENT` is imported from `./lesson-content/lost-devices` and also exported.
+- The `getAcademyLessonContent(lessonId)` fallback chain checks `ACADEMY_LESSON_CONTENT[lessonId]` **before** `LOST_DEVICE_LESSON_CONTENT[lessonId]`.
 
-Therefore, the content returned at runtime for the six Module 21 IDs is the version in `devices.ts`. The separate `lost-devices.ts` version is not selected by this lookup function.
+Therefore, for the six duplicated Module 21 IDs, the `devices.ts` record wins and is returned first. The `lost-devices.ts` record is present in the lookup chain but is shadowed for those six IDs; it is not the runtime-selected content for them. This is a precedence conflict, not an unimported-file finding.
 
 ## Targeted content comparison
 
 A targeted comparison of all six lesson IDs, their opening content and representative scenarios confirms that the files are not interchangeable copies:
 
 - The active `devices.ts` records are substantially longer (about 22 minutes per lesson) and provide broader explanations, additional controls and more extensive scenario/assessment material.
-- The unused `lost-devices.ts` records are shorter (roughly 12–14 minutes) and use a more compact, action-oriented teaching sequence.
+- The shadowed `lost-devices.ts` records are shorter (roughly 12–14 minutes) and use a more compact, action-oriented teaching sequence.
 - Both versions include Nigerian context. The active source already contains local examples including a Ugep business owner lending a phone, a Calabar–Ugep missing-device journey, and a Calabar cybercafé session.
-- The unused source's missing-phone scenario adds practical response emphasis: distinguish loss from confirmed theft, do not confront a suspected thief, contact the mobile operator through an official route to suspend/replace a SIM when appropriate, contact banks/payment providers promptly if exposed, and weigh evidence/recovery needs before remote erasure.
-- The active source already covers the core concepts of connected accounts, SIM/recovery dependency, device-finding limits, IMEI limitations and account recovery. The unused source should therefore be treated as a source of candidate refinements, not as a second lesson sequence.
+- The shadowed source's missing-phone scenario adds practical response emphasis: distinguish loss from confirmed theft, do not confront a suspected thief, contact the mobile operator through an official route to suspend/replace a SIM when appropriate, contact banks/payment providers promptly if exposed, and weigh evidence/recovery needs before remote erasure.
+- The active source already covers the core concepts of connected accounts, SIM/recovery dependency, device-finding limits, IMEI limitations and account recovery. The shadowed source should therefore be treated as a source of candidate refinements, not as a second lesson sequence.
 
 ## Consolidation decision
 
@@ -47,12 +46,12 @@ Before removing `lost-devices.ts`, compare all six complete block arrays and kno
 5. Preserve useful evidence and consider the consequences before remotely erasing a device.
 6. Treat unexpected recovery-help messages and requests for OTPs, PINs or passwords as suspicious.
 
-After the complete comparison, remove the orphaned duplicate only if repository-wide import/reference checks confirm it is unused. Add a regression test that proves every Academy lesson ID resolves to one canonical content record and flags duplicate IDs across lesson-content files.
+After the complete comparison, remove the shadowed duplicate only if repository-wide import/reference checks confirm it is no longer needed. Add a regression test that proves every Academy lesson ID resolves to one canonical content record and flags duplicate IDs across lesson-content files.
 
 ## Why this matters
 
 - There are two competing content sources for the same six learner-facing lesson IDs.
-- Future edits made only to `lost-devices.ts` would not change the content returned by `getAcademyLessonContent`.
+- Future edits made only to `lost-devices.ts` will not change the content returned by `getAcademyLessonContent` while the earlier `devices.ts` record remains.
 - The duplicate file may contain useful alternative or earlier content that should be reviewed before it is discarded.
 - This is a content-source/maintainability issue, not evidence that learners lack a Module 21 lesson.
 
