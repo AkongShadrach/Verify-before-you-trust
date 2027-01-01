@@ -6,15 +6,30 @@ export type CoachKnowledgeEntry = {
   title: string;
   keywords: string[];
   content: string;
+  governance: {
+    sourceKind: "internal-authored" | "official-publication" | "partner-verified";
+    sourceReference: string;
+    reviewStatus: "preview-only" | "production-approved" | "retired";
+    reviewedAt: string | null;
+    reviewedBy: string | null;
+  };
 };
 
 export type CoachKnowledgeContext = {
   version: "curated-v1";
-  entries: Array<Pick<CoachKnowledgeEntry, "id" | "title" | "content">>;
+  entries: Array<Pick<CoachKnowledgeEntry, "id" | "title" | "content" | "governance">>;
 };
 
 const MAX_CONTEXT_CHARS = 2400;
 const MAX_CONTEXT_ENTRIES = 3;
+
+const PREVIEW_GOVERNANCE: CoachKnowledgeEntry["governance"] = {
+  sourceKind: "internal-authored",
+  sourceReference: "CybaKong internal curated guidance catalogue",
+  reviewStatus: "preview-only",
+  reviewedAt: null,
+  reviewedBy: null,
+};
 
 /**
  * Curated, version-controlled safety guidance. This catalogue contains no
@@ -22,6 +37,7 @@ const MAX_CONTEXT_ENTRIES = 3;
  */
 const KNOWLEDGE: CoachKnowledgeEntry[] = [
   {
+    governance: PREVIEW_GOVERNANCE,
     id: "shared-independent-verification",
     capability: "shared",
     title: "Independent verification",
@@ -91,10 +107,16 @@ function scoreEntry(entry: CoachKnowledgeEntry, capability: CoachCapability, mes
 export function retrieveCoachKnowledge(input: {
   capability: CoachCapability;
   message: string;
+  releaseTarget?: "preview" | "production";
 }): CoachKnowledgeContext {
   const message = input.message.toLowerCase();
-  const shared = KNOWLEDGE.find((entry) => entry.id === "shared-independent-verification")!;
-  const ranked = KNOWLEDGE
+  const eligible = KNOWLEDGE.filter((entry) =>
+    entry.governance.reviewStatus !== "retired" &&
+    (input.releaseTarget !== "production" || entry.governance.reviewStatus === "production-approved")
+  );
+  const shared = eligible.find((entry) => entry.id === "shared-independent-verification");
+  if (!shared) return { version: "curated-v1", entries: [] };
+  const ranked = eligible
     .filter((entry) => entry.id !== shared.id)
     .map((entry) => ({ entry, score: scoreEntry(entry, input.capability, message) }))
     .filter(({ score }) => score > 1)
@@ -105,7 +127,7 @@ export function retrieveCoachKnowledge(input: {
   let used = 0;
 
   for (const entry of selected) {
-    const candidate = { id: entry.id, title: entry.title, content: entry.content };
+    const candidate = { id: entry.id, title: entry.title, content: entry.content, governance: entry.governance };
     const size = JSON.stringify(candidate).length;
     if (used + size > MAX_CONTEXT_CHARS) continue;
     entries.push(candidate);
