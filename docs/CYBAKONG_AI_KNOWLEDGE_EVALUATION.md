@@ -152,3 +152,12 @@ Added `lib/cybakong-ai/learning-context-provider.ts` as an injectable server-sid
 The provider intentionally creates no Supabase client and performs no database queries. A source adapter is not eligible for connection until its exact table/schema, access model, and query-level `.eq("user_id", authenticatedUserId)` ownership filter have been inspected. The provider must never be given a browser-supplied UID. It is not invoked by the public Coach route; the route continues to accept only capability, language, and message.
 
 This milestone is infrastructure and contract coverage, not a live learner-data integration. The Academy schema/path still requires exact source inspection, and public API responses must not be blindly reused because they may contain raw attempts, correct answers, or business assessment details. No production data was read, no database was changed, and no deployment was triggered.
+
+
+## Step 81 — Existing learner source audit
+
+Inspected the public Academy lesson-progress, Assessment, Simulation Lab, and Security Clinic route implementations. Added `docs/CYBAKONG_AI_LEARNING_SOURCE_AUDIT.md` documenting the candidate aggregate fields, query-level ownership filters, source-specific exclusions, and unresolved legacy Pi progress boundary.
+
+The four candidate signals map to the existing Step 79 allowlist: completed Academy modules, latest submitted assessment score percentage, completed simulation count, and latest personal-only Clinic risk level. Business Clinic records, raw answers, answer snapshots, simulation choices/metadata, identifiers, and Pi identity are excluded.
+
+Added `tests/cybakong-ai/learning-source-audit.test.mjs` to guard the observed ownership filters and privacy boundaries. This remains a source-code audit, not a production schema/data validation. The Step 80 provider remains unconnected and the Coach route unchanged. No production user records were read and no database or deployment changes were made.
