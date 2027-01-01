@@ -167,3 +167,12 @@ All six Module 16 lesson records, their scenarios and four knowledge-check quest
 - `wrong-wallet-address-explained` — **Covered / map only** by M25 L02, supported by M25 L04/L06, M26 L06 and M27 L03.
 - Reviewed M24, M25, M26 and M27 lesson records (24 four-question checks per module; 96 total) and confirmed all four registries are imported and present in the resolver. No new lesson or runtime expansion is justified.
 - Full findings: `docs/CYBAKONG_KNOWLEDGE_CENTER_AUDIT_CRYPTO_WALLET_AND_TRANSACTIONS.md`.
+
+
+## Detailed audit update — business access reviews
+
+- `business-access-reviews` — **Covered / map only** by `CT-A09-M35-L03`, supported by M35 L01/L02/L05/L06.
+- Compared the published article with the complete M35 lesson sequence, including the access-review lesson's structured content, scenario and four knowledge-check questions.
+- Existing L03 already covers review scope, current account evidence, accountable reviewers, dormant and orphaned identities, effective permissions, privileged/external/service identities, retain/reduce/remove decisions, remediation ownership, implementation and verification.
+- Confirmed the six-record Module 35 content registry is exported/imported and included in the central Academy lesson resolver.
+- No new lesson or runtime expansion is justified. Full findings: `docs/CYBAKONG_KNOWLEDGE_CENTER_AUDIT_BUSINESS_ACCESS_REVIEWS.md`.
