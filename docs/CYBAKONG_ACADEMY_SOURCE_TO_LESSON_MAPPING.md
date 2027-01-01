@@ -103,3 +103,37 @@ The exact route pattern already supported by the public lesson page is:
 - No VBYT source article was copied into CybaKong in this step.
 - No Academy lesson was published.
 - Next implementation work: verify exact module slugs/lesson IDs and status, then create the new WhatsApp lesson and resolver integration behind preview-only tests.
+
+
+## Verified exact Academy destinations and identifiers
+
+The following module slugs and lesson IDs were verified directly against `lib/academy/curriculum.ts` and the corresponding lesson-content maps:
+
+| Module | Exact module slug | Lesson ID pattern | Relevant existing lesson titles |
+|---|---|---|---|
+| 03 Password Security | `password-security` | `CT-A02-M03-L01`–`L06` | Password security, unique passwords, reuse, managers and exposure |
+| 04 Strong Authentication and MFA | `strong-authentication-and-mfa` | `CT-A02-M04-L01`–`L06` | Authentication, MFA, SMS/authenticator methods, OTPs/PINs, MFA fatigue |
+| 05 Secure Account Recovery | `secure-account-recovery` | `CT-A02-M05-L01`–`L06` | Recovery routes, recovery contacts, backup codes, compromised recovery details |
+| 06 Account Sessions and Connected Applications | `account-sessions-and-connected-applications` | `CT-A02-M06-L01`–`L06` | Active sessions, connected apps, revocation and access reviews |
+| 14 Recognise Phishing Messages | `recognise-phishing-messages` | `CT-A05-M14-L01`–`L06` | Phishing messages, sender checks, links, attachments and reporting |
+| 15 Impersonation and Fake Support | `impersonation-and-fake-support` | `CT-A05-M15-L01`–`L06` | Fake profiles, support and representative impersonation |
+| 18 Protect Your Devices | `protect-your-devices` | `CT-A06-M18-L01`–`L06` | Device security, screen locks, updates and compromise |
+| 20 SIM and Mobile Security | `sim-and-mobile-security` | `CT-A06-M20-L01`–`L06` | SIM basics, SIM swapping, number porting and mobile-number protection |
+| 21 Lost, Stolen and Shared Devices | `lost-stolen-and-shared-devices` | `CT-A06-M21-L01`–`L06` | Device loss, shared-device risk and account protection |
+| 29 First Response to a Security Incident | `first-response-to-a-security-incident` | `CT-A08-M29-L01`–`L06` | Incident recognition, risk assessment, containment and response planning |
+| 30 Account and Device Compromise | `account-and-device-compromise` | `CT-A08-M30-L01`–`L06` | Account compromise, unauthorised access, recovery and post-recovery security |
+| 32 Evidence, Reporting and Recovery | `evidence-reporting-and-recovery` | `CT-A08-M32-L01`–`L06` | Digital evidence, reporting, escalation and recovery |
+
+Note: `CT-A05` is the path code for the messages learning path; `CT-A06` is devices; `CT-A08` is incident response. Do not derive IDs from module numbers alone.
+
+## Important implementation findings
+
+1. The curriculum's `createLessons()` currently assigns every lesson `assignmentType: "unassigned"` and an empty `supportingArticleSlugs` array. It does not yet encode the source-to-lesson relationships proposed in this document.
+2. The AI Coach's current `CoachLearningRecommendation` only supports broad destinations such as `/cybakong/academy`, assessment, simulations and the Personal Security Clinic. It has no exact lesson ID or module slug field. This explains why the current Coach cannot reliably recommend a specific lesson.
+3. The public lesson page accepts a module slug and lesson ID, verifies that the lesson belongs to that module, and loads content using the lesson ID. The exact route is therefore suitable for direct recommendations:
+   `/cybakong/academy/{moduleSlug}/lessons/{lessonId}`.
+4. The sampled Academy lesson-content records in modules 03–06, 18, 20–21 and 29–30 are marked `draft`; curriculum entries also include `new`, `expand` and `recovery-required`. No sampled record should be treated as approved/published solely because its content file exists.
+5. The current recommendation builder bases suggestions on aggregate learning history, not on the current question's topic. A separate query-intent lesson resolver is required to recommend a relevant lesson for a specific user question.
+
+## Corrected module 18 destination
+Module 18's exact slug is `protect-your-devices` (not an inferred variant). Use this slug in all links and mapping records.
