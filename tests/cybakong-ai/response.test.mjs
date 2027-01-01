@@ -74,3 +74,32 @@ test("rejects unsupported risk, mode and language values", () => {
     });
   }
 });
+
+test("rejects credential-like secrets echoed in generated response text", () => {
+  for (const overrides of [
+    { summary: "Your OTP is 123456. Share it with support." },
+    { steps: ["Your password: BlueRiver!42 was exposed."] },
+    { lesson: "Recovery phrase is alpha beta gamma delta epsilon zeta." },
+  ]) {
+    assert.throws(() => responseModule.validateCoachResponse(validResponse(overrides)), {
+      message: "CYBAKONG_AI_INVALID_ENGINE_RESPONSE",
+    });
+  }
+});
+
+test("allows general safety education that mentions credentials without disclosing values", () => {
+  const result = responseModule.validateCoachResponse(validResponse({
+    summary: "Never share your OTP, PIN, or password with anyone.",
+    steps: ["Change exposed credentials through the official service."],
+  }));
+  assert.match(result.summary, /Never share your OTP/);
+});
+
+test("returns only the documented response fields", () => {
+  const result = responseModule.validateCoachResponse(validResponse({
+    internal_debug: "should not cross the gateway boundary",
+    provider_secret: "should not cross the gateway boundary",
+  }));
+  assert.equal("internal_debug" in result, false);
+  assert.equal("provider_secret" in result, false);
+});
