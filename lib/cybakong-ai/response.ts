@@ -11,6 +11,12 @@ function boundedText(value: unknown, maximum: number): string | null {
   return text;
 }
 
+/** Reject model output that appears to repeat a credential or recovery secret. */
+function containsSensitiveDisclosure(value: string): boolean {
+  return /\\b(?:otp|one[- ]time password|verification code|security code|authentication code|pin|password|passphrase)\\s*(?:is|:|=)\\s*["']?[A-Za-z0-9!@#$%^&*_.-]{4,}/i.test(value)
+    || /\\b(?:recovery phrase|seed phrase|private key|secret key)\\s*(?:is|:|=)\\s*["']?[^\\n"']{8,}/i.test(value);
+}
+
 /**
  * Validate untrusted engine output before it crosses the gateway boundary.
  * Reject malformed or overlong content rather than silently truncating it.
@@ -25,8 +31,12 @@ export function validateCoachResponse(value: unknown): CoachResponse {
   const summary = boundedText(row.summary, 2400);
   const lesson = boundedText(row.lesson, 1000);
   const disclaimer = boundedText(row.disclaimer, 600);
+  const responseText = [title, summary, lesson, disclaimer, ...(Array.isArray(row.steps) ? row.steps : [])]
+    .filter((part): part is string => typeof part === "string")
+    .join("\\n");
 
   if (
+    containsSensitiveDisclosure(responseText) ||
     !title ||
     !summary ||
     !lesson ||
