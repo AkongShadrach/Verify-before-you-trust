@@ -92,3 +92,18 @@ All 38 business articles have candidate Academy homes across existing modules 33
 - `business-incident-escalation` — **Covered / map only** by M38 L01/L06, supported by the incident-specific M38 lessons.
 - Reviewed all six M38 lesson records and supporting M37/M21 coverage; confirmed M38 and supporting registries are in the resolver. The shared lesson builder creates four knowledge-check questions per M38 lesson (24 total).
 - Full findings: `docs/CYBAKONG_KNOWLEDGE_CENTER_AUDIT_BUSINESS_INCIDENT_RESPONSE.md`.
+
+
+## Detailed audit update — business backup, recovery and post-incident improvement
+
+- `business-backups-explained` — **Covered / map only** by M39 L01.
+- `business-backup-protection` — **Covered / map only** by M39 L02.
+- `business-backup-restoration-testing` — **Covered / map only** by M39 L03.
+- `business-ransomware-data-recovery` — **Covered / map only** by M39 L04.
+- `business-recovery-planning` — **Covered / map only** by M39 L05.
+- `business-recovery-responsibility` — **Covered / map only** by M39 L06.
+- `business-evidence-preservation` — **Covered / map only** by M40 L01/L02.
+- `business-post-incident-review` — **Covered / map only** across M40 L03–L06.
+- Compared all eight published source bodies with the complete M39 and M40 lesson registries: 12 lesson records and 48 knowledge-check questions. Confirmed both registries are imported and included in the central resolver.
+- No new lesson or runtime expansion is justified. Preserve the distinction between backup completion and successful service restoration, and between evidence preservation and urgent containment.
+- Full findings: `docs/CYBAKONG_KNOWLEDGE_CENTER_AUDIT_BUSINESS_BACKUP_RECOVERY_IMPROVEMENT.md`.
