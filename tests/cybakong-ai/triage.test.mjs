@@ -205,3 +205,65 @@ test("mixed urgent signals explain why urgent action is prioritised", () => {
   assert.match(result.rationale, /verification code may have been disclosed/i);
   assert.match(result.rationale, /cannot be guaranteed/i);
 });
+
+
+test("opening a suspicious link without entering details is not treated as confirmed compromise", () => {
+  const result = triage.classifyCoachIntent("I clicked a suspicious link but did not enter any details");
+  assert.equal(result.intent, "suspicious-link");
+  assert.equal(result.priority, "high");
+  assert.match(result.rationale, /does not prove.*compromised/i);
+  assert.match(result.nextStep, /Close the page/i);
+  assert.match(result.nextStep, /If you entered a password/i);
+});
+
+test("credential entry after opening a link takes urgent precedence", () => {
+  const result = triage.classifyCoachIntent("I clicked a link and entered my password");
+  assert.equal(result.intent, "credential-exposure");
+  assert.equal(result.priority, "urgent");
+  assert.match(result.nextStep, /Secure the affected account/i);
+});
+
+test("uncertain transfer status is not misclassified as confirmed financial loss", () => {
+  const result = triage.classifyCoachIntent("I am not sure if the transfer went through");
+  assert.equal(result.intent, "transaction-uncertain");
+  assert.equal(result.recommendedCapability, "ask");
+  assert.equal(result.priority, "high");
+  assert.match(result.nextStep, /transaction status and balance/i);
+  assert.doesNotMatch(result.nextStep, /sending bank immediately.*preserve transaction details/i);
+});
+
+test("pending payment status is checked in the account rather than inferred from a message", () => {
+  const result = triage.classifyCoachIntent("The payment is pending and I cannot tell if money left");
+  assert.equal(result.intent, "transaction-uncertain");
+  assert.match(result.nextStep, /bank or payment-provider app independently/i);
+});
+
+test("OTP disclosure is urgent even when no financial loss is known", () => {
+  const result = triage.classifyCoachIntent("I shared my OTP but no money has been lost");
+  assert.equal(result.intent, "credential-exposure");
+  assert.equal(result.priority, "urgent");
+  assert.match(result.rationale, /may have been disclosed/i);
+  assert.doesNotMatch(result.rationale, /money.*left an account/i);
+});
+
+test("possible family impersonation recommends separate verification without accusation", () => {
+  const result = triage.classifyCoachIntent("A person using a new number says they are my sister");
+  assert.equal(result.intent, "impersonation");
+  assert.equal(result.priority, "high");
+  assert.match(result.nextStep, /previously trusted contact channel/i);
+  assert.doesNotMatch(result.rationale, /is a scammer|fraud is confirmed/i);
+});
+
+test("urgent advance-fee pressure recommends pausing rather than paying", () => {
+  const result = triage.classifyCoachIntent("They say I must pay an upfront fee today to release my grant");
+  assert.equal(result.intent, "advance-fee");
+  assert.equal(result.priority, "high");
+  assert.match(result.nextStep, /Do not pay/i);
+});
+
+test("ambiguous requests remain general and do not invent a threat", () => {
+  const result = triage.classifyCoachIntent("Something happened and I am not sure what it means");
+  assert.equal(result.intent, "general");
+  assert.equal(result.priority, "normal");
+  assert.match(result.nextStep, /verify the request independently/i);
+});
