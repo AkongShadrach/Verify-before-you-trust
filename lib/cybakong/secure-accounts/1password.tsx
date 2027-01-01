@@ -449,7 +449,7 @@ const sourceGuides = [
 ];
 
 // Migrated directly from the general VBYT Secure Accounts guide.
-export const 1passwordTopics: SecureAccountTopic[] = sourceGuides.map((guide, index) => ({
+export const onePasswordTopics: SecureAccountTopic[] = sourceGuides.map((guide, index) => ({
   ...guide,
   id: "1password-" + String(index + 1).padStart(2, "0"),
 }));
