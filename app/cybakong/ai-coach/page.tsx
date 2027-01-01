@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import Link from "next/link";
 import CyberTrustNavigation from "@/components/pi/CyberTrustNavigation";
@@ -135,6 +135,21 @@ export default function CybaKongAiCoachPage() {
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
   const [completedSecureTopics, setCompletedSecureTopics] = useState<string[]>([]);
+  const composerRef = useRef<HTMLFormElement | null>(null);
+  const responseRegionRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (!sending && !result && !error) return;
+    responseRegionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, [sending, result, error]);
+
+  function chooseCapability(item: (typeof capabilities)[number]) {
+    setCapability(item.id);
+    setResult(null);
+    setError("");
+    setDraft(item.prompt);
+    window.setTimeout(() => composerRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 0);
+  }
 
   async function submit(event?: FormEvent, preset?: string) {
     event?.preventDefault();
@@ -201,7 +216,7 @@ export default function CybaKongAiCoachPage() {
               {capabilities.map((item) => {
                 const Icon = item.icon;
                 return (
-                  <button key={item.id} type="button" className={capability === item.id ? "ct-ai-capability is-active" : "ct-ai-capability"} onClick={() => { setCapability(item.id); setResult(null); setError(""); setDraft(item.prompt); }}>
+                  <button key={item.id} type="button" className={capability === item.id ? "ct-ai-capability is-active" : "ct-ai-capability"} onClick={() => chooseCapability(item)}>
                     <span className="ct-ai-capability-icon"><Icon size={20}/></span>
                     <span className="ct-ai-capability-copy"><strong>{item.title}</strong><small>{item.description}</small></span>
                     <ArrowRight size={16} className="ct-ai-capability-arrow"/>
@@ -217,7 +232,7 @@ export default function CybaKongAiCoachPage() {
                   <div><span className="ct-ai-eyebrow">YOUR COACH</span><h2>{selected.title}</h2><p>{selected.description}</p></div>
                   <button className="ct-ai-reset" type="button" onClick={reset} disabled={sending} aria-label="Clear response"><RotateCcw size={16}/></button>
                 </div>
-                <form className="ct-ai-composer" onSubmit={(event) => submit(event)}>
+                <form ref={composerRef} className="ct-ai-composer" style={{ scrollMarginTop: "104px" }} onSubmit={(event) => submit(event)}>
                   <label htmlFor="ct-ai-message">What would you like help with?</label>
                   <textarea id="ct-ai-message" value={draft} onChange={(event) => setDraft(event.target.value)} placeholder="Describe what happened or ask a question…" rows={3} maxLength={3000} disabled={sending}/>
                   <div className="ct-ai-composer-foot">
@@ -226,6 +241,7 @@ export default function CybaKongAiCoachPage() {
                   </div>
                 </form>
 
+                <div ref={responseRegionRef} style={{ scrollMarginTop: "104px" }}>
                 {error && <div className="ct-ai-error" role="alert">{error}</div>}
                 {sending && <div className="ct-ai-loading"><span/><span/><span/> Preparing guidance from CybaKong's offline knowledge…</div>}
                 {result && (
@@ -286,6 +302,7 @@ export default function CybaKongAiCoachPage() {
                     <button type="button" onClick={() => submit(undefined, selected.prompt)}><ArrowRight size={16}/></button>
                   </div>
                 )}
+                </div>
               </section>
 
               <aside className="ct-ai-side-panel">
