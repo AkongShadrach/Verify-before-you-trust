@@ -615,3 +615,13 @@ Audit: `docs/CYBAKONG_GENERAL_LEARNING_PAGE_AUDIT_09_CHECK_POS_AMOUNT.md`.
 - Full findings: `docs/CYBAKONG_KNOWLEDGE_CENTER_AUDIT_CRYPTO_WALLET_AND_TRANSACTIONS.md`.
 - Detailed Knowledge Center audits: **95 of 109**; **14 remain**.
 - No production database mutation, paid API call or production deployment.
+
+
+## Knowledge Center detailed audit — business incident response
+
+- Audited nine published source slugs: `business-incident-response-explained`, `business-account-compromise-incident`, `business-account-compromise-response`, `business-data-exposure-incident`, `business-lost-stolen-device-incident`, `business-malware-ransomware-incident`, `business-payment-incident-response`, `business-suspicious-payment-incident` and `business-incident-escalation`.
+- Compared the source bodies with all six M38 business incident-response lesson records, supporting M37 payment controls and M21 device-safety coverage. Confirmed M38's six records and 24 knowledge-check questions, plus registry/resolver inclusion.
+- All nine sources are **covered — map only**. Two duplicate clusters (account-compromise articles and payment-incident articles) remain mapped to their shared Academy lessons; no duplicate lessons or runtime changes are justified.
+- Full findings: `docs/CYBAKONG_KNOWLEDGE_CENTER_AUDIT_BUSINESS_INCIDENT_RESPONSE.md`.
+- Detailed Knowledge Center audits: **104 of 109**; **5 remain**.
+- No production database mutation, paid API call or production deployment.
