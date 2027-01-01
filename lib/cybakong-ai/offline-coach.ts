@@ -103,12 +103,16 @@ export function runOfflineCoach(input: CoachInput): CoachResponse {
     }
   }
 
+  const supportedOfflineLanguage: CoachLanguage = language === "pidgin" ? "pidgin" : "english";
+  const languageDisclaimer = ["yoruba", "igbo", "hausa"].includes(language)
+    ? " This offline version does not yet provide reviewed " + language + " translations, so the guidance is returned in English."
+    : "";
   const response: CoachResponse = {
     title, summary, steps, lesson,
     risk: topic?.risk ?? (input.capability === "incident" ? "caution" : "unknown"),
     mode: "offline-knowledge",
-    language,
-    disclaimer: SAFETY,
+    language: supportedOfflineLanguage,
+    disclaimer: SAFETY + languageDisclaimer,
   };
-  return language === "pidgin" ? toPidgin(response) : response;
+  return supportedOfflineLanguage === "pidgin" ? toPidgin(response) : response;
 }
