@@ -7,7 +7,7 @@ const source = await readFile(new URL("../../app/api/cybakong/ai/coach/route.ts"
 const stubs = {
   next: `export const NextResponse = { json(body, init = {}) { return new Response(JSON.stringify(body), { status: init.status ?? 200, headers: init.headers }); } };`,
   auth: `export let user = { id: "verified-user-123", email: "test@example.com" }; export let authError = false; export function setAuthError(value) { authError = value; } export function setUser(value) { user = value; } export async function requirePublicCybaKongUser() { if (authError) throw new Error("unauthenticated"); return user; }`,
-  gateway: `export let calls = []; export async function runCoachGateway(input, adapter) { calls.push({ input, adapter }); return { engine: "cybakong-offline-knowledge", charged: false, result: { title: "Guidance", summary: "Stay cautious.", steps: ["Verify independently."], lesson: "Check the source.", risk: "caution", mode: "offline-knowledge", language: input.language, disclaimer: "Not a forensic determination." } }; }`,
+  gateway: `export let calls = []; export function resetCalls() { calls = []; } export async function runCoachGateway(input, adapter) { calls.push({ input, adapter }); return { engine: "cybakong-offline-knowledge", charged: false, result: { title: "Guidance", summary: "Stay cautious.", steps: ["Verify independently."], lesson: "Check the source.", risk: "caution", mode: "offline-knowledge", language: input.language, disclaimer: "Not a forensic determination." } }; }`,
   request: `export function validateCoachRequest(value) { if (!value || Array.isArray(value) || typeof value !== "object" || Object.keys(value).some(k => !["capability","language","message"].includes(k))) return { ok:false, error:"invalid" }; if (!["ask","threat","personal","learn","incident","language"].includes(value.capability) || !["english","pidgin","yoruba","igbo","hausa"].includes(value.language) || typeof value.message !== "string" || value.message.trim().length < 3 || value.message.length > 3000) return { ok:false,error:"invalid" }; return { ok:true,value }; }`,
   capability: `export function resolveCoachCapability(capability) { return ["ask","threat","personal","learn","incident","language"].includes(capability) ? { capability, adapter: { id:"offline", charged:false } } : null; }`,
   journey: `export function buildCoachLearningJourney() { return { status:"available", stages:[] }; }`,
@@ -45,7 +45,7 @@ function configure() {
   process.env.CYBAKONG_AI_LEARNING_CONTEXT_ENABLED = "false";
   auth.setAuthError(false);
   auth.setUser({ id:"verified-user-123", email:"test@example.com" });
-  gateway.calls = [];
+  gateway.resetCalls();
   learning.setShouldFail(false);
   learning.receivedUid = null;
 }
