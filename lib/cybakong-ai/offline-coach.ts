@@ -99,7 +99,7 @@ export function runOfflineCoach(input: CoachInput): CoachResponse {
       : topic.steps;
     lesson = "Remember: warning signs help you decide what to check; independent verification helps establish what is genuine.";
     if (triage.intent === "financial-loss") {
-      lesson += " Recovery is not guaranteed; contact the sending bank promptly and avoid anyone demanding an upfront recovery fee.";
+      lesson += " Recovery is not guaranteed; contact the sending bank promptly and reject anyone asking for advance payment to retrieve funds.";
     }
   } else if (input.capability === "learn") {
     const item = LEARNING.find((entry) => entry.title.toLowerCase().split(" ").some((word) => word.length > 4 && message.toLowerCase().includes(word))) ?? LEARNING[0];
