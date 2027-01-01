@@ -148,3 +148,25 @@ A direct re-read of `lib/academy/index.ts` corrected the earlier wording in this
 No runtime lesson content or lookup order was changed in this correction. Keep `devices.ts` canonical while completing the full six-lesson comparison. Do not delete the second file until all useful unique content has been checked and repository references are reviewed.
 
 Documentation correction commit is on `feature/cybakong-ai-gateway`; `main`, production data and production deployment remain outside this work.
+
+
+## Latest continuation — general Learning Center page audits 01–02
+
+Two of the 24 general VBYT Learning Center pages have now received lesson-by-lesson comparisons against all six corresponding Academy lesson records, including scenarios and knowledge-check prompts:
+
+- `verify-before-you-trust` → Module 01. Existing lessons cover the verification mindset, claim identification, evidence matching, independent channels, source/context/destination checks and a repeatable routine. No new lesson is needed. Any tool CTA must use a verified native CybaKong route rather than the general VBYT `/analyzer` route.
+- `slow-down-under-pressure` → Module 02. Existing lessons cover urgency, artificial deadlines, fear, threats, authority/familiarity, rewards and a complete response process. Nigerian examples include family emergency requests, grant fees/NIN requests, fake police payment demands, executive WhatsApp instructions and crypto reward traps. No new lesson is needed.
+
+Audit records:
+- `docs/CYBAKONG_GENERAL_LEARNING_PAGE_AUDIT_01_VERIFICATION_MINDSET.md`
+- `docs/CYBAKONG_GENERAL_LEARNING_PAGE_AUDIT_02_PRESSURE_RESISTANCE.md`
+
+**General Learning Center detailed page audits:** 2 of 24 completed. The remaining 22 pages still require the same lesson-body, scenario, assessment and native-link comparison.
+
+## Latest validation and preview state
+
+- The workflow run for code commit `3711b6cf150fa66e2b600b1db1bd998762d32079` was initially cancelled during the test step. The cancelled job was re-run and the run subsequently completed successfully. This validates the BVN/NIN identity-verification content change on that code commit.
+- The latest documentation-only push has a separate GitHub Actions run queued; it is not yet a completed CI result.
+- A fresh Vercel preview was requested for feature branch commit `9fa13034c5d459b03a69e2cf5b097c262eccb785`: deployment `dpl_223qGkbRqZLBKXEodjUpGGnWJEdc`, URL `https://verify-before-you-trust-cybakong-2rqxkmcvd.vercel.app`. Its current state is **QUEUED**, with no build events returned. It is not ready or preview-verified.
+- The earlier preview deployment for `217e66df6a9ec716f775849761b90a025a335b6b` also remains queued. Do not use either URL as a verified test environment until Vercel reports READY and the expected commit is confirmed.
+- No production deployment or production database mutation was performed.
