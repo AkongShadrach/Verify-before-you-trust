@@ -1,0 +1,53 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import ts from "typescript";
+
+const source = await readFile(new URL("../../lib/cybakong-ai/context.ts", import.meta.url), "utf8");
+const compiled = ts.transpileModule(source, {
+  compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ES2022 },
+}).outputText;
+const contextModule = await import(`data:text/javascript;base64,${Buffer.from(compiled).toString("base64")}`);
+
+test("retrieval always includes independent-verification guidance and matches relevant threat knowledge", () => {
+  const result = contextModule.retrieveCoachKnowledge({
+    capability: "threat",
+    message: "Someone sent me a website link and asked me to log in",
+  });
+  assert.equal(result.version, "curated-v1");
+  assert.ok(result.entries.some((entry) => entry.id === "shared-independent-verification"));
+  assert.ok(result.entries.some((entry) => entry.id === "threat-link-safety"));
+});
+
+test("retrieval scopes specialist knowledge to the selected capability", () => {
+  const result = contextModule.retrieveCoachKnowledge({
+    capability: "personal",
+    message: "How do I protect my password and account?",
+  });
+  assert.ok(result.entries.some((entry) => entry.id === "personal-account-protection"));
+  assert.ok(result.entries.every((entry) => entry.id !== "threat-link-safety"));
+});
+
+test("retrieval is bounded and returns no more than three curated entries", () => {
+  const result = contextModule.retrieveCoachKnowledge({
+    capability: "threat",
+    message: "payment fee prize grant investment transfer link website login",
+  });
+  assert.ok(result.entries.length <= 3);
+  assert.ok(JSON.stringify(result).length <= 2600);
+});
+
+test("retrieved context contains only curated reference fields, not user identity or raw message", () => {
+  const message = "My email is private@example.com and my OTP is 123456. Is this a scam?";
+  const result = contextModule.retrieveCoachKnowledge({ capability: "threat", message });
+  assert.deepEqual(Object.keys(result), ["version", "entries"]);
+  for (const entry of result.entries) {
+    assert.deepEqual(Object.keys(entry).sort(), ["content", "id", "title"]);
+  }
+  assert.doesNotMatch(JSON.stringify(result), /private@example\.com|123456/);
+});
+
+test("retrieval uses a version-controlled catalogue and never queries user data", () => {
+  assert.match(source, /const KNOWLEDGE: CoachKnowledgeEntry\[\] = \[/);
+  assert.doesNotMatch(source, /supabase|fetch\(|userId|email:/i);
+});
