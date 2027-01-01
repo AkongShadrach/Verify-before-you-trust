@@ -22,6 +22,8 @@ import { bybitTopics } from "./bybit";
 import { facebookTopics } from "./facebook";
 import { instagramTopics } from "./instagram";
 import { linkedinTopics } from "./linkedin";
+import { tiktokTopics } from "./tiktok";
+import { xTopics } from "./x";
 import { appleTopics } from "./apple";
 import { samsungTopics } from "./samsung";
 import { trustWalletTopics } from "./trust-wallet";
@@ -29,7 +31,7 @@ import { phantomTopics } from "./phantom";
 import { binanceWalletTopics } from "./binance-wallet";
 import { bitgetWalletTopics } from "./bitget-wallet";
 import { okxWalletTopics } from "./okx-wallet";
-import { 1passwordTopics } from "./1password";
+import { onePasswordTopics } from "./1password";
 import { protonPassTopics } from "./proton-pass";
 import { googleDriveTopics } from "./google-drive";
 import { icloudTopics } from "./icloud";
@@ -71,6 +73,8 @@ export const secureAccountCategories: SecureAccountCategory[] = [
     { id: "facebook", name: "Facebook", description: "Login security, recovery and active sessions.", topics: facebookTopics },
     { id: "instagram", name: "Instagram", description: "Two-factor authentication, sessions and privacy.", topics: instagramTopics },
     { id: "linkedin", name: "LinkedIn", description: "Professional identity, sign-in and account recovery.", topics: linkedinTopics },
+    { id: "tiktok", name: "TikTok", description: "Login security, privacy, devices and recovery.", topics: tiktokTopics },
+    { id: "x", name: "X", description: "Two-factor authentication, sessions, apps and recovery.", topics: xTopics },
   ] },
   { id: "phone-devices", title: "Phone & device accounts", description: "Protect the accounts that control access to your phones and connected devices.", services: [
     { id: "apple", name: "Apple Account", description: "Trusted devices, recovery and two-factor authentication.", topics: appleTopics },
