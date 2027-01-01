@@ -43,7 +43,7 @@ export default function CybaKongSecureAccountsPage() {
             <div className="ct-ai-heading">
               <div>
                 <span className="ct-ai-eyebrow"><ShieldCheck size={14}/> PERSONAL CYBERSECURITY COACH</span>
-                <h1>Secure Accounts</h1>
+                <h1>Secure my accounts</h1>
                 <p>Choose a service and follow practical, expandable protection steps.</p>
               </div>
               <Link href="/cybakong/ai-coach" className="ct-ai-resource-link">
