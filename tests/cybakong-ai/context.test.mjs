@@ -4,6 +4,7 @@ import { readFile } from "node:fs/promises";
 import ts from "typescript";
 
 const source = await readFile(new URL("../../lib/cybakong-ai/context.ts", import.meta.url), "utf8");
+const offlineSource = await readFile(new URL("../../lib/cybakong-ai/offline-coach.ts", import.meta.url), "utf8");
 const compiled = ts.transpileModule(source, {
   compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ES2022 },
 }).outputText;
@@ -50,4 +51,11 @@ test("retrieved context contains only curated reference fields, not user identit
 test("retrieval uses a version-controlled catalogue and never queries user data", () => {
   assert.match(source, /const KNOWLEDGE: CoachKnowledgeEntry\[\] = \[/);
   assert.doesNotMatch(source, /supabase|fetch\(|userId|email:/i);
+});
+
+test("offline Coach consumes curated knowledge only as a fallback for ask and threat", () => {
+  assert.match(offlineSource, /import \{ retrieveCoachKnowledge \} from "\.\/context"/);
+  assert.match(offlineSource, /input\.capability === "ask" \|\| input\.capability === "threat"/);
+  assert.match(offlineSource, /knowledge\.content/);
+  assert.match(offlineSource, /does not prove that a specific person, message or website is fraudulent/);
 });
