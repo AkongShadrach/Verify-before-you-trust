@@ -17,12 +17,47 @@ export const dynamic = "force-dynamic";
 const RATE_WINDOW_MS = 60_000;
 const RATE_LIMIT = 4;
 const requestLog = new Map<string, number[]>();
+const MAX_REQUEST_BODY_BYTES = 12_288;
 
 function json(body: unknown, status = 200) {
   return NextResponse.json(body, {
     status,
     headers: { "Cache-Control": "private, no-store" },
   });
+}
+
+async function readBoundedRequestText(request: Request, maximumBytes: number): Promise<string> {
+  const declaredLength = Number(request.headers.get("content-length") || 0);
+  if (Number.isFinite(declaredLength) && declaredLength > maximumBytes) {
+    throw new Error("CYBAKONG_AI_REQUEST_TOO_LARGE");
+  }
+
+  const reader = request.body?.getReader();
+  if (!reader) throw new Error("CYBAKONG_AI_INVALID_REQUEST_BODY");
+  const chunks: Uint8Array[] = [];
+  let totalBytes = 0;
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      totalBytes += value.byteLength;
+      if (totalBytes > maximumBytes) {
+        await reader.cancel();
+        throw new Error("CYBAKONG_AI_REQUEST_TOO_LARGE");
+      }
+      chunks.push(value);
+    }
+  } finally {
+    reader.releaseLock();
+  }
+
+  const bytes = new Uint8Array(totalBytes);
+  let offset = 0;
+  for (const chunk of chunks) {
+    bytes.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  return new TextDecoder().decode(bytes);
 }
 
 function isPreviewUserAllowed(userId: string): boolean {
@@ -84,12 +119,17 @@ export async function POST(request: NextRequest) {
 
   let body: unknown;
   try {
-    body = await request.json();
-  } catch {
+    body = JSON.parse(await readBoundedRequestText(request, MAX_REQUEST_BODY_BYTES));
+  } catch (error) {
+    if (error instanceof Error && error.message === "CYBAKONG_AI_REQUEST_TOO_LARGE") {
+      return json({ error: "The request is too large. Shorten the message and try again." }, 413);
+    }
     return json({ error: "The request could not be read." }, 400);
   }
 
-  const record = body && typeof body === "object" ? body as Record<string, unknown> : {};
+  const record = body && typeof body === "object" && !Array.isArray(body)
+    ? body as Record<string, unknown>
+    : {};
   if (record.task !== "gateway_test") {
     return json({ error: "This AI Gateway task is not enabled." }, 400);
   }
