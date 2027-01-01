@@ -176,4 +176,4 @@ export const whatsappGuides = [
 },
 ];
 
-export const whatsappTopics = whatsappGuides.map((topic, index) => ({ ...topic, id: `whatsapp-${index+1}` })) as SecureAccountTopic[];
+export const whatsappTopics = whatsappGuides.map((topic, index) => ({ ...topic, id: "whatsapp-" + (index + 1), verify: "Re-open the relevant WhatsApp privacy or security setting and confirm the option reflects the protection you intended. If anything is unfamiliar, stop and investigate before continuing." })) as SecureAccountTopic[];

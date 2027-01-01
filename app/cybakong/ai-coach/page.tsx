@@ -4,6 +4,8 @@ import { useState } from "react";
 import type { FormEvent } from "react";
 import Link from "next/link";
 import CyberTrustNavigation from "@/components/pi/CyberTrustNavigation";
+import SecureAccountsExplorer from "@/components/cybakong/SecureAccountsExplorer";
+import { secureAccountCategories } from "@/lib/cybakong/secure-accounts";
 import {
   ArrowRight, BookOpen, Bot, BrainCircuit, Languages, LifeBuoy,
   MessageCircle, RotateCcw, Send, ShieldAlert, ShieldCheck, Sparkles,
@@ -101,6 +103,7 @@ const resourcesByCapability: Record<Capability, CoachResource[]> = {
   personal: [
     { title: "Personal Security Clinic", description: "Review your personal security habits and improvement areas.", href: "/cybakong/security-clinic/personal" },
     { title: "Simulation Lab", description: "Practise responding to realistic digital-safety scenarios.", href: "/cybakong/simulations" },
+    { title: "Secure Accounts", description: "Choose a service and follow practical, expandable protection steps.", href: "#cybakong-secure-accounts" },
   ],
   learn: [
     { title: "Learning Academy", description: "Continue with structured cybersecurity lessons.", href: "/cybakong/academy" },
@@ -131,6 +134,7 @@ export default function CybaKongAiCoachPage() {
   const [result, setResult] = useState<CoachResult | null>(null);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
+  const [completedSecureTopics, setCompletedSecureTopics] = useState<string[]>([]);
 
   async function submit(event?: FormEvent, preset?: string) {
     event?.preventDefault();
@@ -290,6 +294,19 @@ export default function CybaKongAiCoachPage() {
                 <div className="ct-ai-preview-note"><strong>Development mode</strong><p>This first version uses curated rules and guidance, not a live AI model. It does not inspect links, messages, accounts or devices automatically.</p></div>
               </aside>
             </div>
+            {capability === "personal" && (
+              <section id="cybakong-secure-accounts" className="ct-ai-secure-accounts">
+                <SecureAccountsExplorer
+                  categories={secureAccountCategories}
+                  completedTopicIds={completedSecureTopics}
+                  onTopicCompleted={(topicId, completed) => setCompletedSecureTopics((current) =>
+                    completed
+                      ? (current.includes(topicId) ? current : [...current, topicId])
+                      : current.filter((id) => id !== topicId)
+                  )}
+                />
+              </section>
+            )}
             <p className="ct-ai-footer-note">CybaKong guidance is educational and may not identify every threat. For suspected financial fraud, contact your bank through its official channel immediately.</p>
           </div>
         </div>
