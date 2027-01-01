@@ -22,6 +22,7 @@ export async function runMeteredProviderLifecycle<Reservation, Usage, Value>(
   let confirmedUsage: Usage | undefined;
 
   try {
+    await dependencies.prepare?.(reservation);
     providerInvoked = true;
     const execution = await dependencies.invoke(reservation);
     confirmedUsage = execution.usage;
