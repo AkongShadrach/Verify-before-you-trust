@@ -2,15 +2,13 @@ import { NextRequest, NextResponse } from "next/server";
 import { requirePublicCybaKongUser } from "@/lib/cybakong-ai/auth";
 import { runCoachGateway } from "@/lib/cybakong-ai/coach-gateway";
 import { validateCoachRequest } from "@/lib/cybakong-ai/coach-request";
+import { resolveCoachCapability } from "@/lib/cybakong-ai/capability-router";
 import { buildCoachLearningJourney } from "@/lib/cybakong-ai/learning-journey";
 import { loadDevelopmentCoachLearningContext } from "@/lib/cybakong-ai/server-learning-context";
-import {
-} from "@/lib/cybakong-ai/offline-coach";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const allowedLanguages: CoachLanguage[] = ["english", "pidgin", "yoruba", "igbo", "hausa"];
 const requests = new Map<string, number[]>();
 const MAX_REQUEST_BODY_BYTES = 12_288;
 
@@ -97,6 +95,8 @@ export async function POST(request: NextRequest) {
   const validation = validateCoachRequest(body);
   if (!validation.ok) return json({ error: validation.error }, 400);
   const { capability, message, language } = validation.value;
+  const route = resolveCoachCapability(capability);
+  if (!route) return json({ error: "Choose a valid Coach capability." }, 400);
 
   try {
     const execution = await runCoachGateway({
