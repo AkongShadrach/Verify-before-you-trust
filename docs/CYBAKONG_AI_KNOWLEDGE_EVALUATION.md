@@ -103,3 +103,12 @@ These are fixed deterministic test cases. They validate proportionate routing an
 ## Cross-capability response consistency
 
 A recognised risk now contributes the same prioritised next action at the top of the response regardless of whether the user opened Ask, Threat, Personal, Learn, Incident or Language. Capability-specific explanations and supporting steps remain in place, duplicate actions are removed, and the eight-step limit is preserved. The regression matrix checks confirmed financial loss, uncertain transfers and opened-link scenarios across all six experiences. This ensures a capability choice does not suppress a more time-sensitive safety action; it still does not verify the underlying event.
+
+
+## Public route security and integration readiness
+
+The current public Coach route and metered gateway route are preview-only. Both require the authenticated public CybaKong Supabase user, check the trusted `app_metadata.app_origin` boundary, apply a configured user-ID allowlist, reject production execution, and return private no-store responses. The Coach route invokes only the offline adapter; the shared gateway rejects charged adapters until paid execution is separately approved. Neither route accepts Pi session identity as a substitute for public CybaKong authentication.
+
+Both routes now cap streamed request bodies at 12 KiB before JSON parsing. The metered gateway rejects array payloads, and the offline Coach preview rate-limit map removes stale entries when its size grows beyond the cleanup threshold.
+
+Important release limitation: the current in-memory rate limits are per running application instance and are not a distributed abuse-control system. They are suitable only as an additional preview safeguard. Before wider public release, replace or supplement them with shared, persistent rate limiting and abuse monitoring, review the preview allowlist process, and complete the separate entitlement, privacy, retention and production-release reviews. The development usage ledger is not proof that commercial entitlements or production accounting are ready. No production schema or data is changed by these route checks.
