@@ -114,3 +114,27 @@ test("duplicate request guard is scoped, bounded and releases idempotently", asy
   assert.throws(() => guard.acquire("not-a-uuid", fingerprint));
   assert.throws(() => guard.acquire(userA, "not-a-hash"));
 });
+
+
+test("Coach operational telemetry is allowlisted and excludes learner content", async () => {
+  const source = await readFile(new URL("../../lib/cybakong-ai/operational-telemetry.ts", import.meta.url), "utf8");
+  const compiled = ts.transpileModule(source, { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ES2022 } }).outputText;
+  const moduleUrl = `data:text/javascript;base64,${Buffer.from(compiled).toString("base64")}`;
+  const { createCoachRequestContext } = await import(moduleUrl);
+  const originalInfo = console.info;
+  const events = [];
+  console.info = (value) => events.push(JSON.parse(value));
+  try {
+    const context = createCoachRequestContext(1000);
+    const event = context.complete("completed", 1450);
+    assert.match(context.requestId, /^[0-9a-f-]{36}$/i);
+    assert.equal(event.durationMs, 450);
+    assert.deepEqual(Object.keys(event).sort(), ["durationMs", "event", "outcome", "requestId"]);
+    assert.equal(events.length, 1);
+    assert.equal(events[0].outcome, "completed");
+    assert.equal(JSON.stringify(event).includes("learner prompt"), false);
+    assert.equal(context.complete("failed", 999).durationMs, 0);
+  } finally {
+    console.info = originalInfo;
+  }
+});
