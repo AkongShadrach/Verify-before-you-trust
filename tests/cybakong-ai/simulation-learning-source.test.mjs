@@ -9,6 +9,7 @@ test("Simulation adapter scopes completed attempts to authenticated UID", () => 
   assert.match(source, /select\("id,status,completed_at"\)/);
   assert.match(source, /\.eq\("user_id", authenticatedUserId\)/);
   assert.match(source, /\.eq\("status", "completed"\)/);
+  assert.match(source, /\.limit\(1001\)/);
 });
 
 test("Simulation adapter excludes answers, choices, scores and scenario content", () => {
