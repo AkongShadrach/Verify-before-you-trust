@@ -114,18 +114,6 @@ function scoreEntry(entry: CoachKnowledgeEntry, capability: CoachCapability, mes
     return score + (keywordMatches(message, keyword) ? 1 : 0);
   }, 0);
   return matches + (entry.capability === capability ? 1 : 0);
-}");
-  // Match whole words and common English plurals; avoid substring false positives
-  // such as "fee" inside "coffee" or "link" inside "blink".
-  return new RegExp(`(?:^|[^a-z0-9])${escaped}(?:s|es)?(?:$|[^a-z0-9])`, "i").test(message);
-}
-
-function scoreEntry(entry: CoachKnowledgeEntry, capability: CoachCapability, message: string): number {
-  if (entry.capability !== "shared" && entry.capability !== capability) return 0;
-  const matches = entry.keywords.reduce((score, keyword) => {
-    return score + (keywordMatches(message, keyword) ? 1 : 0);
-  }, 0);
-  return matches + (entry.capability === capability ? 1 : 0);
 }
 
 export type CoachKnowledgeReleaseTarget = "preview" | "production";
