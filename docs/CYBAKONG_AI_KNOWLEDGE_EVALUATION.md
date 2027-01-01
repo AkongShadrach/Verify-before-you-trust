@@ -70,3 +70,7 @@ All six Coach capabilities inherit a common recommendation standard in the syste
 ## Scenario-based recommendation evaluation
 
 The triage test suite includes a realistic everyday-fraud matrix covering WhatsApp support OTP disclosure, a transfer to an impersonator, a fake bank login page, a relative using a new number, customer payment screenshots, grant-release fees and routine account hardening. Each case asserts the selected intent, Coach capability, urgency and concrete next action. Additional contract checks constrain outputs to the six released capabilities and three approved priority levels. These are deterministic routing tests, not proof that a real-world event is genuine or fraudulent.
+
+## Mixed-signal priority and conflict handling
+
+When one description contains multiple recognised risk signals, triage now evaluates all matches and orders them by priority (urgent, high, normal) rather than accepting the first catalogue match. It returns the highest-priority workflow and combines at most two next actions from that same priority tier. Lower-priority actions cannot displace or dilute an urgent response. Tests cover simultaneous financial loss and OTP disclosure, urgent-versus-high/normal conflicts, multiple high-priority signals and unchanged single-signal wording. This remains deterministic routing, not event verification.
