@@ -128,7 +128,7 @@ export function runOfflineCoach(input: CoachInput): CoachResponse {
     const prioritisedSteps = [triage.nextStep, ...steps].filter((step, index, all) =>
       all.findIndex((candidate) => normaliseStep(candidate) === normaliseStep(step)) === index,
     );
-    steps = prioritisedSteps.slice(0, 8);
+    steps = prioritisedSteps.slice(0, input.capability === "personal" ? 3 : 8);
   }
 
   const supportedOfflineLanguage: CoachLanguage = language === "pidgin" ? "pidgin" : "english";
