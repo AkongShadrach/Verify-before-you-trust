@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ChevronDown, ChevronRight, Search, ShieldCheck } from "lucide-react";
 import type { SecureAccountCategory, SecureAccountService } from "@/lib/cybakong/secure-accounts/types";
 
@@ -10,28 +10,96 @@ type Props = {
   completedTopicIds?: string[];
 };
 
+type ProgressSession = "loading" | "ready" | "unavailable";
+const PROGRESS_KEY_PREFIX = "cybakong:secure-accounts:v1:";
+
 export default function SecureAccountsExplorer({
   categories,
   onTopicCompleted,
-  completedTopicIds = [],
 }: Props) {
   const [categoryId, setCategoryId] = useState(categories[0]?.id ?? "");
   const [serviceId, setServiceId] = useState("");
   const [search, setSearch] = useState("");
   const [expandedTopicIds, setExpandedTopicIds] = useState<string[]>([]);
+  const [completedTopicIds, setCompletedTopicIds] = useState<string[]>([]);
+  const [progressUid, setProgressUid] = useState<string | null>(null);
+  const [progressSession, setProgressSession] = useState<ProgressSession>("loading");
 
   const category = categories.find((item) => item.id === categoryId) ?? categories[0];
   const services = category?.services ?? [];
   const service: SecureAccountService | undefined =
     services.find((item) => item.id === serviceId) ?? services[0];
 
-  const visibleTopics = useMemo(() => {
-    const query = search.trim().toLowerCase();
-    if (!query) return service?.topics ?? [];
-    return (service?.topics ?? []).filter((topic) =>
-      [topic.title, topic.summary].some((value) => value.toLowerCase().includes(query)),
-    );
-  }, [search, service]);
+  const knownTopicIds = useMemo(
+    () => new Set(categories.flatMap((item) => item.services.flatMap((entry) => entry.topics.map((topic) => topic.id)))),
+    [categories],
+  );
+
+  useEffect(() => {
+    let active = true;
+
+    async function loadProgress() {
+      try {
+        const response = await fetch("/api/cybakong/session", {
+          method: "GET",
+          credentials: "same-origin",
+          cache: "no-store",
+        });
+        if (!response.ok) {
+          if (active) setProgressSession("unavailable");
+          return;
+        }
+
+        const data: unknown = await response.json();
+        const user = data && typeof data === "object" && "user" in data
+          ? (data as { user?: { uid?: unknown } }).user
+          : undefined;
+        const uid = user?.uid;
+        if (typeof uid !== "string" || !uid.startsWith("public:") || uid.length > 100) {
+          if (active) setProgressSession("unavailable");
+          return;
+        }
+
+        let saved: string[] = [];
+        try {
+          const raw = window.localStorage.getItem(PROGRESS_KEY_PREFIX + uid);
+          const parsed: unknown = raw ? JSON.parse(raw) : [];
+          if (Array.isArray(parsed)) {
+            saved = parsed.filter((value): value is string =>
+              typeof value === "string" && knownTopicIds.has(value),
+            );
+          }
+        } catch {
+          // Storage may be unavailable; this session can still track progress in memory.
+        }
+
+        if (active) {
+          setProgressUid(uid);
+          setCompletedTopicIds([...new Set(saved)]);
+          setProgressSession("ready");
+        }
+      } catch {
+        if (active) setProgressSession("unavailable");
+      }
+    }
+
+    void loadProgress();
+    return () => {
+      active = false;
+    };
+  }, [knownTopicIds]);
+
+  useEffect(() => {
+    if (progressSession !== "ready" || !progressUid) return;
+    try {
+      window.localStorage.setItem(
+        PROGRESS_KEY_PREFIX + progressUid,
+        JSON.stringify(completedTopicIds.filter((id) => knownTopicIds.has(id))),
+      );
+    } catch {
+      // Keep progress usable in memory if browser storage is blocked or full.
+    }
+  }, [completedTopicIds, knownTopicIds, progressSession, progressUid]);
 
   function chooseCategory(nextId: string) {
     setCategoryId(nextId);
@@ -54,6 +122,15 @@ export default function SecureAccountsExplorer({
     );
   }
 
+  function markTopicCompleted(topicId: string, completed: boolean) {
+    setCompletedTopicIds((current) =>
+      completed
+        ? (current.includes(topicId) ? current : [...current, topicId])
+        : current.filter((id) => id !== topicId),
+    );
+    onTopicCompleted?.(topicId, completed);
+  }
+
   if (!categories.length) {
     return <div className="ct-sa-empty">Secure Account guides are being prepared.</div>;
   }
@@ -65,6 +142,13 @@ export default function SecureAccountsExplorer({
         <span className="ct-sa-eyebrow"><ShieldCheck size={14} /> PERSONAL CYBERSECURITY COACH</span>
         <h2>Secure your accounts</h2>
         <p>Choose an account, follow the practical steps, then verify the protection is active.</p>
+        <p className="ct-sa-storage-status" role="status">
+          {progressSession === "loading"
+            ? "Checking your CybaKong account before loading your learning progress…"
+            : progressSession === "ready"
+              ? "Your reviewed topics are saved on this device for your signed-in CybaKong account."
+              : "Sign in to your CybaKong account to save reviewed topics. You can still read every guide."}
+        </p>
       </header>
 
       <div className="ct-sa-stage">
@@ -136,11 +220,15 @@ export default function SecureAccountsExplorer({
                       {topic.recovery && <div className="ct-sa-recovery"><strong>If you lose access</strong><div>{topic.recovery}</div></div>}
                       <label className="ct-sa-progress">
                         <input type="checkbox" checked={completed}
-                          onChange={(event) => onTopicCompleted?.(topic.id, event.target.checked)}
-                          disabled={!onTopicCompleted} />
+                          onChange={(event) => markTopicCompleted(topic.id, event.target.checked)}
+                          disabled={progressSession !== "ready"} />
                         <span>I have reviewed these steps</span>
                       </label>
-                      <p className="ct-sa-progress-note">This is learning progress only. CybaKong does not inspect or change the account.</p>
+                      <p className="ct-sa-progress-note">
+                        {progressSession === "ready"
+                          ? "This records learning progress only. CybaKong does not inspect or change the account."
+                          : "Learning progress cannot be saved until your CybaKong session is verified."}
+                      </p>
                     </div>
                   )}
                 </article>
@@ -165,6 +253,7 @@ const styles = `
 .ct-sa-eyebrow{display:inline-flex;align-items:center;gap:7px;color:#65d3c5;font-size:.7rem;font-weight:900;letter-spacing:.1em}
 .ct-sa-intro h2{margin:9px 0 5px;font-size:1.35rem;color:#fff}
 .ct-sa-intro p,.ct-sa-category-description{margin:0;color:#b7cbd3;font-size:.88rem;line-height:1.6}
+.ct-sa-storage-status{margin-top:8px!important;color:#65d3c5!important;font-size:.74rem!important}
 .ct-sa-stage-heading{display:flex;align-items:center;gap:11px;margin-bottom:13px}
 .ct-sa-stage-heading>span{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:rgba(85,199,188,.12);color:#65d3c5;font-size:.75rem;font-weight:900}
 .ct-sa-stage-heading strong,.ct-sa-stage-heading small{display:block}
