@@ -15,7 +15,7 @@ test("retrieval always includes independent-verification guidance and matches re
     capability: "threat",
     message: "Someone sent me a website link and asked me to log in",
   });
-  assert.equal(result.version, "curated-v1");
+  assert.equal(result.version, "curated-v2");
   assert.ok(result.entries.some((entry) => entry.id === "shared-independent-verification"));
   assert.ok(result.entries.some((entry) => entry.id === "threat-link-safety"));
 });
@@ -73,4 +73,27 @@ test("knowledge records honest provenance and remains preview-only until product
   }
   const production = contextModule.retrieveCoachKnowledge({ capability: "ask", message: "Is this genuine?", releaseTarget: "production" });
   assert.deepEqual(production.entries, []);
+});
+
+test("production runtime automatically selects the production knowledge gate", () => {
+  const previousVercel = process.env.VERCEL_ENV;
+  const previousNode = process.env.NODE_ENV;
+  process.env.VERCEL_ENV = "production";
+  try {
+    assert.equal(contextModule.getCoachKnowledgeReleaseTarget(), "production");
+    const result = contextModule.retrieveCoachKnowledge({ capability: "ask", message: "How do I verify this?" });
+    assert.deepEqual(result.entries, []);
+  } finally {
+    if (previousVercel === undefined) delete process.env.VERCEL_ENV;
+    else process.env.VERCEL_ENV = previousVercel;
+    if (previousNode === undefined) delete process.env.NODE_ENV;
+    else process.env.NODE_ENV = previousNode;
+  }
+});
+
+test("production approval requires a valid review date, reviewer, and source reference", () => {
+  const sourceText = source;
+  assert.match(sourceText, /Number\.isFinite\(Date\.parse\(entry\.governance\.reviewedAt\)\)/);
+  assert.match(sourceText, /entry\.governance\.reviewedBy\.trim\(\)\.length > 0/);
+  assert.match(sourceText, /entry\.governance\.sourceReference\.trim\(\)\.length > 0/);
 });
