@@ -69,12 +69,12 @@ test("learner context is optional enrichment and cannot block the core Coach res
   assert.match(contextBlock, /try\s*\{/);
   assert.match(contextBlock, /loadDevelopmentCoachLearningContext\(user\.id\)/);
   assert.match(contextBlock, /catch\s*\{/);
-  assert.match(contextBlock, /status: "unavailable", stages: \[\]/);
+  assert.match(contextBlock, /status: "unavailable" as const, stages: \[\]/);
   assert.match(route, /result:\s*\{[\s\S]*learningJourney/);
 });
 
 test("unavailable learning journey is represented as an empty, explicit state", () => {
-  const page = route;
-  assert.match(page, /status: "unavailable" as const, stages: \[\]/);
+  const page = await readFile(new URL("../../app/cybakong/ai-coach/page.tsx", import.meta.url), "utf8");
+  assert.match(route, /status: "unavailable" as const, stages: \[\]/);
   assert.match(page, /status: "available" \| "unavailable"/);
 });
