@@ -119,3 +119,13 @@ test("offline Coach uses context-aware triage to prioritise overlapping risk sig
   assert.match(coachSource, /payment-evidence.*Act quickly on a suspicious payment/s);
   assert.match(coachSource, /suspicious-link.*Treat unexpected links with caution/s);
 });
+
+test("offline Coach explains the reason for a detected risk without asserting fraud", () => {
+  const response = coachModule.runOfflineCoach({
+    capability: "threat",
+    message: "I received an unexpected login link asking for my bank details",
+  });
+  assert.match(response.lesson, /Why this guidance:/i);
+  assert.match(response.lesson, /unexpected or login-related link/i);
+  assert.match(response.lesson, /not confirmation that fraud occurred/i);
+});
