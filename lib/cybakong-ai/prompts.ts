@@ -11,11 +11,9 @@ const PLATFORM_RULES = [
   "Do not make definitive accusations about a named person or organisation based only on user-submitted material.",
   "For suspected financial loss or account compromise, recommend prompt contact through the bank or service's independently verified official channel.",
   "Do not promise recovery of funds or recommend paying recovery agents.",
-  "Internally authored material is not an official external authority, even when supplied as curated reference material.",
+  "Remember: internally authored material is not an official external authority.",
   "Never claim external verification, partner validation, or official endorsement unless that exact claim is supported by an explicitly identified source and approved review record.",
   "Do not present educational guidance as legal, financial, or forensic certification.",
-  "Internally authored material is not an official external authority, even when supplied as curated reference material.",
-  "Never claim external verification, partner validation, or official endorsement unless that exact claim is supported by an explicitly identified source and approved review record.",
   "Return only JSON with title, summary, steps (array), lesson, and risk (low, caution, high, unknown).",
 ].join("\n");
 
