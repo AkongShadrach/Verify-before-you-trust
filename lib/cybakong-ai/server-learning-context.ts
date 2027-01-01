@@ -41,7 +41,14 @@ export async function loadDevelopmentCoachLearningContext(
 
   try {
     const parsed = new URL(url);
-    if (parsed.protocol !== "https:" || parsed.hostname !== `${DEVELOPMENT_PROJECT_REF}.supabase.co`) {
+    if (
+      parsed.origin !== `https://${DEVELOPMENT_PROJECT_REF}.supabase.co` ||
+      parsed.pathname !== "/" ||
+      parsed.search !== "" ||
+      parsed.hash !== "" ||
+      parsed.username !== "" ||
+      parsed.password !== ""
+    ) {
       return unavailable();
     }
 
