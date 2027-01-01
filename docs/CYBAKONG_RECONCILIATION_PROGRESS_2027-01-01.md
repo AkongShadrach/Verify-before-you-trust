@@ -200,3 +200,19 @@ Completed the content-objective review for `protect-the-email-gateway`.
 Audit: `docs/CYBAKONG_GENERAL_LEARNING_PAGE_AUDIT_04_PROTECT_EMAIL_GATEWAY.md`.
 
 **Detailed general Learning Center audits:** 4 of 24 completed. The remaining 20 pages still require the same source-to-lesson comparison. Existing learner access remains unchanged.
+
+
+## General Learning Center page 05 audit — Build Strong Authentication
+
+Completed the source-to-Academy objective comparison for `build-strong-authentication`.
+
+- Destination: Module 04 — Strong Authentication, all six existing lesson records.
+- Coverage includes authentication factors, MFA, authenticator choices (SMS, authenticator apps, security keys and passkeys), OTP/PIN/recovery-secret protection, MFA fatigue, approval scams and response to unexpected prompts.
+- The source's WhatsApp-code and bank-call-OTP scenarios align with existing OTP and social-engineering objectives; no duplicate lesson is required.
+- Disposition: **covered; no new lesson and no runtime code change**.
+- Editorial finding: M04 is comprehensive but some lessons are estimated at 20–22 minutes and have substantial sections. Future refinement should consolidate repeated introductions and warnings, preserve important safety distinctions, and retain focused scenario-based checks. A 5–8 minute standard lesson is a guide, not a rigid limit.
+- General VBYT practice/assessment links must not be copied into the separate CybaKong app; any future CTA must use a verified CybaKong-native route.
+
+Audit: `docs/CYBAKONG_GENERAL_LEARNING_PAGE_AUDIT_05_STRONG_AUTHENTICATION.md`.
+
+**Detailed general Learning Center audits:** 5 of 24 completed. Nineteen pages remain.
