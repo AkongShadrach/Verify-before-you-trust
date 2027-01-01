@@ -13,7 +13,7 @@ const scenarioModule = await import(`data:text/javascript;base64,${Buffer.from(c
 
 
 test("scenario library starts with a structured messaging, SMS and email collection", () => {
-  assert.ok(scenarioModule.COACH_SCENARIOS.length >= 80);
+  assert.ok(scenarioModule.COACH_SCENARIOS.length >= 95);
   assert.equal(new Set(scenarioModule.COACH_SCENARIOS.map((item) => item.id)).size, scenarioModule.COACH_SCENARIOS.length);
   for (const scenario of scenarioModule.COACH_SCENARIOS) {
     assert.ok(scenario.id);
@@ -30,6 +30,7 @@ test("scenario library starts with a structured messaging, SMS and email collect
   assert.ok(scenarioModule.COACH_SCENARIOS.some((item) => item.category === "sms"));
   assert.ok(scenarioModule.COACH_SCENARIOS.some((item) => item.category === "email"));
   assert.ok(scenarioModule.COACH_SCENARIOS.some((item) => item.category === "financial"));
+  assert.ok(scenarioModule.COACH_SCENARIOS.some((item) => item.category === "device"));
 });
 
 test("alternative descriptions resolve to the same canonical scenario", () => {
@@ -68,4 +69,17 @@ test("marketplace, identity theft and social account scenarios are present and m
   assert.equal(scenarioModule.matchCoachScenario("Seller asks me to pay outside the marketplace")?.id, "MKT-001");
   assert.equal(scenarioModule.matchCoachScenario("Someone created a fake account with my pictures")?.id, "ID-004");
   assert.equal(scenarioModule.matchCoachScenario("My social media account was logged in from another country")?.id, "SOC-001");
+});
+
+
+test("device security and malware scenarios cover common compromise symptoms and recovery", () => {
+  const ids = new Set(scenarioModule.COACH_SCENARIOS.map((item) => item.id));
+  for (const id of ["DEV-001", "DEV-004", "DEV-005", "DEV-011", "DEV-012", "DEV-015"]) {
+    assert.ok(ids.has(id), "missing " + id);
+  }
+  assert.equal(scenarioModule.matchCoachScenario("I installed an APK sent to me on WhatsApp")?.id, "DEV-001");
+  assert.equal(scenarioModule.matchCoachScenario("I think someone installed spyware on my phone")?.id, "DEV-004");
+  assert.equal(scenarioModule.matchCoachScenario("Caller asked me to install AnyDesk to fix my phone")?.id, "DEV-005");
+  assert.equal(scenarioModule.matchCoachScenario("My phone was stolen and my bank apps are on it")?.id, "DEV-011");
+  assert.equal(scenarioModule.matchCoachScenario("My files are locked and a message demands payment")?.id, "DEV-012");
 });
