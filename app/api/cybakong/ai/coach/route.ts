@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { createHash } from "node:crypto";
 import { requirePublicCybaKongUser } from "@/lib/cybakong-ai/auth";
 import { runCoachGateway } from "@/lib/cybakong-ai/coach-gateway";
 import { validateCoachRequest } from "@/lib/cybakong-ai/coach-request";
@@ -7,6 +8,7 @@ import { buildCoachLearningJourney } from "@/lib/cybakong-ai/learning-journey";
 import { loadDevelopmentCoachLearningContext } from "@/lib/cybakong-ai/server-learning-context";
 import { createConfiguredCoachRateLimiter } from "@/lib/cybakong-ai/rate-limit";
 import { createCoachConcurrencyGuard } from "@/lib/cybakong-ai/concurrency";
+import { createCoachIdempotencyGuard } from "@/lib/cybakong-ai/idempotency";
 import { withCoachExecutionDeadline, CoachExecutionTimeoutError } from "@/lib/cybakong-ai/execution-control";
 
 export const runtime = "nodejs";
@@ -14,6 +16,7 @@ export const dynamic = "force-dynamic";
 
 const requests = new Map<string, number[]>();
 const coachConcurrency = createCoachConcurrencyGuard({ maximumPerUser: 2, maximumGlobal: 100 });
+const coachIdempotency = createCoachIdempotencyGuard();
 const MAX_REQUEST_BODY_BYTES = 12_288;
 
 function json(body: unknown, status = 200) {
@@ -138,8 +141,20 @@ export async function POST(request: NextRequest) {
   const route = resolveCoachCapability(capability);
   if (!route) return json({ error: "Choose a valid Coach capability." }, 400);
 
+  // Hash validated request content so the guard never retains raw learner text.
+  const fingerprint = createHash("sha256")
+    .update(JSON.stringify([capability, language, message]))
+    .digest("hex");
+  const releaseDuplicateGuard = coachIdempotency.acquire(user.id, fingerprint);
+  if (!releaseDuplicateGuard) {
+    return json({ error: "A matching Coach request is already being processed. Please wait for it to finish." }, 409);
+  }
+
   const releaseExecution = coachConcurrency.acquire(user.id);
-  if (!releaseExecution) return rateLimitedResponse(2);
+  if (!releaseExecution) {
+    releaseDuplicateGuard();
+    return rateLimitedResponse(2);
+  }
 
   try {
     const execution = await withCoachExecutionDeadline(
@@ -175,5 +190,6 @@ export async function POST(request: NextRequest) {
     return json({ error: "CybaKong could not complete this request. Please try again." }, 500);
   } finally {
     releaseExecution();
+    releaseDuplicateGuard();
   }
 }
