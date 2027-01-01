@@ -636,3 +636,13 @@ Audit: `docs/CYBAKONG_GENERAL_LEARNING_PAGE_AUDIT_09_CHECK_POS_AMOUNT.md`.
 - Full findings: `docs/CYBAKONG_KNOWLEDGE_CENTER_AUDIT_BUSINESS_ACCESS_REVIEWS.md`.
 - Detailed Knowledge Center audits: **105 of 109**; **4 remain**.
 - No production database mutation, paid API call or production deployment.
+
+
+## Additional detailed audit — business backup, recovery and post-incident improvement
+
+- Audited eight published business sources: `business-backups-explained`, `business-backup-protection`, `business-backup-restoration-testing`, `business-ransomware-data-recovery`, `business-recovery-planning`, `business-recovery-responsibility`, `business-evidence-preservation` and `business-post-incident-review`.
+- Compared source bodies with all six M39 and all six M40 lesson records, including structured blocks, scenarios and 48 knowledge-check questions. Confirmed both registry export/import and resolver inclusion.
+- All eight sources are **covered — map only**. No new lesson or runtime change is justified.
+- Full findings: `docs/CYBAKONG_KNOWLEDGE_CENTER_AUDIT_BUSINESS_BACKUP_RECOVERY_IMPROVEMENT.md`.
+- **Headline detailed-audit count remains 105/109 pending source-level deduplication.** This cluster adds eight audited source references, but they must not be arithmetically added to the existing count because earlier priority audits and crosswalks overlap. The exact four outstanding unique source slugs still require a reconciled set comparison.
+- No production database mutation, paid API call or production deployment.
