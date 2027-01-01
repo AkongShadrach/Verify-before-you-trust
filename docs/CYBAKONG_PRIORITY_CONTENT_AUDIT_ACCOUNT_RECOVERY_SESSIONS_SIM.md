@@ -67,3 +67,14 @@
 ## Audit boundary
 
 The initial review supports reusing existing Academy lessons rather than adding duplicate modules for these six sources. A full completion claim requires comparing every source section and example against the corresponding Academy lesson blocks and knowledge-check explanations. This audit does not certify provider-specific procedures as current.
+
+
+## Detailed source-body and lesson audit — account recovery, authentication secrets and SIM security
+
+The following three published articles have now been compared against actual Academy lesson blocks, practical scenarios and knowledge-check questions:
+
+- `account-recovery-explained` — **Covered / map only** by M05 L01–L06, supported by M04/M06/M30. All six M05 lessons and their 24 knowledge-check questions were reviewed. The source's recovery lifecycle, recovery contacts, backup methods, fake recovery requests, compromise response, email forwarding and recovery planning are already represented.
+- `protect-otp-and-pins` — **Covered / map only** by M04 L04, supported by M04 L02/L05/L06, M05 L03–L05, fake-support and financial lessons. All six M04 lessons and their 24 questions were reviewed. OTP/PIN/recovery-secret protection is an existing focused learning objective; splitting it would duplicate content.
+- `sim-mobile-security-explained` — **Covered / map only** by M20 L01–L06, supported by M05/M04/M30. All six M20 lessons and their 24 questions were reviewed. The Academy already covers SIM/eSIM, SIM swap, replacement, number porting, account dependencies, ordinary network faults versus compromise signals, operator verification and incident response.
+
+Confirmed M04, M05 and M20 registry export/import and resolver inclusion. No new lesson or runtime expansion is justified. M20's existing lesson durations are relatively long and should be considered in the Academy-wide compression pass; this is not a gap requiring source-text duplication. Full findings: `docs/CYBAKONG_KNOWLEDGE_CENTER_AUDIT_ACCOUNT_RECOVERY_AUTH_SECRETS_SIM.md`.
