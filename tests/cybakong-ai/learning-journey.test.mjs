@@ -26,6 +26,7 @@ const compiledJourney = ts.transpileModule(journeySource, {
 const journeyModule = await import(`data:text/javascript;base64,${Buffer.from(compiledJourney).toString("base64")}`);
 const { buildCoachLearningJourney } = journeyModule;
 
+// Keep personalised clinic recommendations aligned with the public personal-clinic route.
 const context = (signals) => ({
   version: "learning-summary-v1",
   status: "available",
