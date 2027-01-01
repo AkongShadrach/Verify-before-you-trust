@@ -249,3 +249,21 @@ Completed the source-to-Academy objective comparison for `verify-before-you-pay`
 Audit: `docs/CYBAKONG_GENERAL_LEARNING_PAGE_AUDIT_07_VERIFY_BEFORE_YOU_PAY.md`.
 
 **Detailed general Learning Center audits:** 7 of 24 completed. Seventeen pages remain.
+
+
+## General Learning Center page 08 audit — A Payment Screenshot Is Not Proof
+
+Completed the source-to-Academy objective comparison for `payment-screenshots-are-not-proof` (knowledge source `payment-confirmation-explained`).
+
+- Destination: Module 08 — Payment Confirmation and Evidence, all six existing lesson records.
+- Coverage includes screenshot/alert limitations, receiving-account confirmation, transaction references, initiation/authorisation/settlement, pending/failed/reversed states, evidence preservation and dispute/fraud response.
+- Source scenario `fake-payment-screenshot` is directly represented in M08 L01 and reinforced in L02/L03.
+- Critical rule retained: a sender's screenshot, debit alert or reference number does not prove the recipient has received funds. Confirm through the recipient-controlled account or authorised merchant record.
+- Disposition: **covered; no new lesson and no runtime code change**.
+- Boundary finding: M07 is pre-payment legitimacy; M08 is transaction receipt/status/evidence; M09 is POS terminal amount approval and POS-specific disputes.
+- Editorial finding: M08 lessons are estimated at 22 minutes each and contain approximately 26–30 blocks. Reduce repeated confirmation instructions while preserving the distinct payment lifecycle, status, evidence and incident-response skills. A 5–8 minute standard lesson is a guide, not a rigid limit.
+- Do not copy general VBYT verification, simulation or assessment routes into CybaKong without confirming a native destination.
+
+Audit: `docs/CYBAKONG_GENERAL_LEARNING_PAGE_AUDIT_08_PAYMENT_SCREENSHOTS_NOT_PROOF.md`.
+
+**Detailed general Learning Center audits:** 8 of 24 completed. Sixteen pages remain.
