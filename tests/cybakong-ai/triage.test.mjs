@@ -139,3 +139,42 @@ test("triage actions remain bounded to approved capability and priority values",
     assert.ok(result.nextStep.length > 0 && result.nextStep.length <= 240);
   }
 });
+
+
+test("urgent financial loss and credential exposure are both surfaced without priority conflict", () => {
+  const result = triage.classifyCoachIntent(
+    "I transferred money to them and also shared my OTP",
+  );
+  assert.equal(result.priority, "urgent");
+  assert.equal(result.recommendedCapability, "incident");
+  assert.match(result.nextStep, /sending bank immediately/i);
+  assert.match(result.nextStep, /Secure the affected account/i);
+});
+
+test("urgent actions take precedence over high and normal signals in mixed messages", () => {
+  const result = triage.classifyCoachIntent(
+    "I shared my password, received a suspicious link, and want a strong password",
+  );
+  assert.equal(result.intent, "credential-exposure");
+  assert.equal(result.priority, "urgent");
+  assert.match(result.nextStep, /Secure the affected account/i);
+  assert.doesNotMatch(result.nextStep, /Do not open the link|Start with a unique password/i);
+});
+
+test("multiple same-priority high-risk signals produce at most two concise actions", () => {
+  const result = triage.classifyCoachIntent(
+    "A customer sent a payment screenshot and is demanding an upfront fee",
+  );
+  assert.equal(result.priority, "high");
+  assert.match(result.nextStep, /own bank or payment-provider account/i);
+  assert.match(result.nextStep, /Do not pay/i);
+  assert.ok(result.nextStep.length <= 500);
+});
+
+test("single-signal triage preserves its original next-step wording", () => {
+  const result = triage.classifyCoachIntent("I received an unexpected login link");
+  assert.equal(
+    result.nextStep,
+    "Do not open the link; reach the organisation through its official app or independently typed address.",
+  );
+});
