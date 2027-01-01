@@ -230,6 +230,19 @@ export default function CybaKongAiCoachPage() {
                   <div><span className="ct-ai-eyebrow">YOUR COACH</span><h2>{selected.title}</h2><p>{selected.description}</p></div>
                   <button className="ct-ai-reset" type="button" onClick={reset} disabled={sending} aria-label="Clear response"><RotateCcw size={16}/></button>
                 </div>
+                {capability === "personal" && (
+                  <section className="ct-ai-resources" aria-label="Secure Accounts quick access">
+                    <h4><ShieldCheck size={16} /> Secure your accounts</h4>
+                    <p>Choose your email, messaging, social, banking or crypto service and follow its practical protection checklist.</p>
+                    <div className="ct-ai-resource-list">
+                      <Link href="/cybakong/ai-coach/secure-accounts" className="ct-ai-resource-link">
+                        <span><strong>Open Secure Accounts</strong><small>Browse provider-specific steps, verification checks and recovery guidance.</small></span>
+                        <ArrowRight size={15}/>
+                      </Link>
+                    </div>
+                  </section>
+                )}
+
                 <form ref={composerRef} className="ct-ai-composer" style={{ scrollMarginTop: "104px" }} onSubmit={(event) => submit(event)}>
                   <label htmlFor="ct-ai-message">What would you like help with?</label>
                   <textarea id="ct-ai-message" value={draft} onChange={(event) => setDraft(event.target.value)} placeholder="Describe what happened or ask a question…" rows={3} maxLength={3000} disabled={sending}/>
