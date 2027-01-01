@@ -6,6 +6,7 @@ export type CoachIntent =
   | "suspicious-link"
   | "impersonation"
   | "payment-evidence"
+  | "transaction-uncertain"
   | "advance-fee"
   | "account-protection"
   | "general";
@@ -106,6 +107,33 @@ export function classifyCoachIntent(message: string): CoachTriage {
       return (" " + text + " ").includes(" " + needle + " ");
     }),
   ).sort((left, right) => priorityRank[right.priority] - priorityRank[left.priority]);
+
+  const credentialExposure = matches.find((rule) => rule.intent === "credential-exposure");
+  if (!credentialExposure) {
+    const transactionUncertain = /\\b(not sure|unsure|unclear|pending|may have|might have|cannot tell|can.t tell)\\b/.test(text)
+      && /\\b(payment|transfer|transaction|money|debit)\\b/.test(text);
+    if (transactionUncertain) {
+      return {
+        intent: "transaction-uncertain",
+        recommendedCapability: "ask",
+        priority: "high",
+        rationale: "The description says the transaction status is uncertain. A pending message or sender's claim does not establish whether funds left or arrived, so check the account and transaction record directly.",
+        nextStep: "Open your bank or payment-provider app independently and check the transaction status and balance. If your account was debited, the status remains unclear, or you did not authorise it, contact the provider through its official channel.",
+      };
+    }
+
+    const linkWasOpened = /\\b(clicked|opened|visited|tapped)\\b/.test(text)
+      && /\\b(link|url|website|page)\\b/.test(text);
+    if (linkWasOpened) {
+      return {
+        intent: "suspicious-link",
+        recommendedCapability: "threat",
+        priority: "high",
+        rationale: "Opening a link alone does not prove that a device or account was compromised. The important distinction is whether credentials, payment details or files were involved.",
+        nextStep: "Close the page and do not download anything or approve prompts. If you entered a password or payment details, secure the affected account through its official service from a trusted route; contact your bank promptly if payment details may be exposed.",
+      };
+    }
+  }
 
   const match = matches[0];
 
