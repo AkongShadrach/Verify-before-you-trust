@@ -36,11 +36,11 @@ test("provider merges only normalised allowlisted summaries and rejects collisio
 });
 
 test("public Coach route uses only the verified identity for optional, development-only context", async () => {
-  assert.match(route, /loadDevelopmentCoachLearningContext\\(user\\.id\\)/);
-  assert.doesNotMatch(route, /record\\.context|record\\.learningHistory|record\\.profile/);
-  assert.match(route, /validateCoachRequest\\(body\\)/);
-  assert.match(serverLoader, /CYBAKONG_AI_LEARNING_CONTEXT_ENABLED !== "true"/);
-  assert.match(serverLoader, /process\\.env\\.VERCEL_ENV === "production"/);
+  assert.ok(route.includes("loadDevelopmentCoachLearningContext(user.id)"));
+  assert.doesNotMatch(route, /record\.context|record\.learningHistory|record\.profile/);
+  assert.ok(route.includes("validateCoachRequest(body)"));
+  assert.ok(serverLoader.includes('CYBAKONG_AI_LEARNING_CONTEXT_ENABLED !== "true"'));
+  assert.ok(serverLoader.includes('process.env.VERCEL_ENV === "production"'));
   const requestValidator = await readFile(new URL("../../lib/cybakong-ai/coach-request.ts", import.meta.url), "utf8");
-  assert.match(requestValidator, /new Set\\(\\["capability", "language", "message"\\]\\)/);
+  assert.ok(requestValidator.includes('new Set(["capability", "language", "message"])'));
 });
