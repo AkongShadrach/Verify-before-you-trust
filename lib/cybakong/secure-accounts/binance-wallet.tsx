@@ -538,7 +538,7 @@ const sourceGuides = [
 ];
 
 // Migrated directly from the general VBYT Secure Accounts guide.
-export const binance-walletTopics: SecureAccountTopic[] = sourceGuides.map((guide, index) => ({
+export const binanceWalletTopics: SecureAccountTopic[] = sourceGuides.map((guide, index) => ({
   ...guide,
   id: "binance-wallet-" + String(index + 1).padStart(2, "0"),
 }));
