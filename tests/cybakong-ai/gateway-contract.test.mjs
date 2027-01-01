@@ -99,7 +99,7 @@ test("duplicate request guard is scoped, bounded and releases idempotently", asy
   const compiled = ts.transpileModule(source, { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ES2022 } }).outputText;
   const moduleUrl = `data:text/javascript;base64,${Buffer.from(compiled).toString("base64")}`;
   const { createCoachIdempotencyGuard } = await import(moduleUrl);
-  const guard = createCoachIdempotencyGuard({ maximumEntries: 2 });
+  const guard = createCoachIdempotencyGuard({ maximumEntries: 3 });
   const userA = "11111111-2222-4333-8444-555555555555";
   const userB = "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee";
   const fingerprint = "a".repeat(64);
