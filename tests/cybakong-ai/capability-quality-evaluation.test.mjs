@@ -169,3 +169,51 @@ test("high-priority payment evidence receives caution without claiming payment v
   assert.match(response.summary, /screenshot or forwarded payment alert/i);
   assert.match([response.summary, ...response.steps].join(" "), /receiving account|payment-provider/i);
 });
+
+
+test("risk-led next action remains consistent across all six capabilities", () => {
+  const capabilities = ["ask", "threat", "personal", "learn", "incident", "language"];
+  const scenarios = [
+    {
+      message: "I transferred money to someone pretending to be a vendor",
+      expectedRisk: "high",
+      expectedAction: /sending bank immediately/i,
+    },
+    {
+      message: "I am not sure if the transfer went through",
+      expectedRisk: "caution",
+      expectedAction: /transaction status and balance/i,
+    },
+    {
+      message: "I clicked a suspicious link but did not enter any details",
+      expectedRisk: "caution",
+      expectedAction: /close the page/i,
+    },
+  ];
+
+  for (const scenario of scenarios) {
+    const responses = capabilities.map((capability) => coachModule.runOfflineCoach({
+      capability,
+      message: scenario.message,
+    }));
+    for (const response of responses) {
+      assert.equal(response.risk, scenario.expectedRisk, capabilityLabel(response));
+      assert.match(response.steps[0], scenario.expectedAction);
+      assert.ok(response.steps.length <= 8);
+    }
+    assert.equal(new Set(responses.map((response) => response.steps[0])).size, 1);
+  }
+});
+
+test("triage-first response normalisation removes duplicate actions", () => {
+  const response = coachModule.runOfflineCoach({
+    capability: "incident",
+    message: "I transferred money to someone pretending to be a vendor",
+  });
+  const normalised = response.steps.map((step) => step.toLowerCase().replace(/\\s+/g, " ").trim());
+  assert.equal(new Set(normalised).size, normalised.length);
+});
+
+function capabilityLabel(response) {
+  return response.title + ": " + response.summary;
+}
