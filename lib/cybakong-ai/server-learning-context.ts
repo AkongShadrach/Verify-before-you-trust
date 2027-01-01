@@ -18,7 +18,7 @@ function unavailable(): CoachLearningProviderResult {
  * Server-only, opt-in learner context loader.
  *
  * It deliberately accepts credentials only for the dedicated development
- * Supabase project. It never falls back to NEXT_PUBLIC_SUPABASE_URL,
+ * Supabase project. It never falls back to public or production credentials,
  * production credentials, or the signed-in browser client. Enable it only
  * after the development project's reviewed tables are present.
  */
