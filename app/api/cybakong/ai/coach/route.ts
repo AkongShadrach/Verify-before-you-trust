@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { requirePublicCybaKongUser } from "@/lib/cybakong-ai/auth";
 import { runCoachGateway } from "@/lib/cybakong-ai/coach-gateway";
 import { resolveCoachCapability } from "@/lib/cybakong-ai/capability-router";
+import { buildCoachLearningJourney } from "@/lib/cybakong-ai/learning-journey";
+import { loadDevelopmentCoachLearningContext } from "@/lib/cybakong-ai/server-learning-context";
 import {
   type CoachLanguage,
 } from "@/lib/cybakong-ai/offline-coach";
@@ -120,13 +122,15 @@ export async function POST(request: NextRequest) {
       language,
     }, route.adapter);
 
-    // Learner context is not connected to this route yet. Return an explicit
-    // unavailable state so the UI never implies that personal progress was read.
+    // The loader is opt-in and hard-pinned to the isolated development
+    // Supabase project. Production and unconfigured environments fail closed.
+    const learningContext = await loadDevelopmentCoachLearningContext(user.id);
+    const learningJourney = buildCoachLearningJourney(route.capability, learningContext.context);
     return json({
       ...execution,
       result: {
         ...execution.result,
-        learningJourney: { status: "unavailable", stages: [] },
+        learningJourney,
       },
     });
   } catch {
