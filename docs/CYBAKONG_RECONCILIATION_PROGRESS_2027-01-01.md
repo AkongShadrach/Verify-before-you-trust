@@ -499,4 +499,18 @@ Audit: `docs/CYBAKONG_GENERAL_LEARNING_PAGE_AUDIT_09_CHECK_POS_AMOUNT.md`.
 - Removed the shadowed registry's export/import and lookup entry from `lib/academy/index.ts`, then removed `lib/academy/lesson-content/lost-devices.ts`. No lesson IDs or learner-facing canonical lesson content were changed.
 - Added regression checks for exactly one canonical record for each of the six IDs, retained safety controls, and absence of the shadow registry from the resolver.
 - Detailed comparison and cleanup: `docs/CYBAKONG_ACADEMY_CONTENT_REGISTRY_CONFLICTS.md`.
-- Automated test execution and CI status are to be verified separately. No production deployment or production database mutation.
+- GitHub Actions validation run #360 completed successfully after the final test correction: automated tests and TypeScript validation both passed. No production deployment or production database mutation.
+
+
+## Knowledge Center detailed audit — charity, grant and investment scam cluster
+
+- Read the three published production Knowledge Center records (`charity-scams`, `grant-scams`, `investment-scams`) directly from `public.knowledge_articles` using a read-only query. Source lengths are 343–377 characters.
+- Compared them with all six Module 16 records in `lib/academy/lesson-content/recognise-fake-opportunities.ts`, including structured content sections, scenarios and four knowledge-check questions per lesson (24 total). Confirmed registry export/import and resolver inclusion; Module 16 is present in the Academy curriculum.
+- `charity-scams`: covered by `CT-A05-M16-L05`, supported by L06. The lesson distinguishes charity registration from authorisation of a specific fundraiser, and verifies campaign, beneficiary and payment route.
+- `grant-scams`: covered by `CT-A05-M16-L03`, supported by L06. The lesson verifies funder, programme, eligibility, portal, fee, representative and member-data requests; includes a Calabar youth-organisation WhatsApp grant scenario.
+- `investment-scams`: covered by `CT-A05-M16-L04`, supported by L06. The lesson tests guaranteed returns, recruitment incentives, regulator authorisation for the specific activity, withdrawal conditions, fake screenshots and wallet-secret protection.
+- Disposition for all three: **covered — map only**. No new lesson or runtime expansion is justified. Avoid copying short reference notes into already comprehensive Academy content.
+- Module 16 records are substantial (approximately 12.4k–16.4k source characters per lesson); future editorial compression should remove repetition without collapsing distinct objectives.
+- Audit: `docs/CYBAKONG_KNOWLEDGE_CENTER_AUDIT_CHARITY_GRANT_INVESTMENT.md`.
+- Detailed Knowledge Center audits: **51 of 109** (previous 48 plus these three); remaining **58** still require focused source-body/lesson comparison. Other preliminary crosswalk counts remain unchanged.
+- No production database mutation, paid API call or production deployment.
