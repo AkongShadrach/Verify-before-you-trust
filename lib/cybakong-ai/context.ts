@@ -45,6 +45,7 @@ const KNOWLEDGE: CoachKnowledgeEntry[] = [
     content: "Verify unexpected requests through a separate channel you already trust. Do not use phone numbers, links, or contact details supplied in the suspicious message. A familiar name, logo, profile photo, or caller ID is not proof of identity.",
   },
   {
+    governance: PREVIEW_GOVERNANCE,
     id: "threat-payment-pressure",
     capability: "threat",
     title: "Payment pressure and advance-fee warning signs",
@@ -52,6 +53,7 @@ const KNOWLEDGE: CoachKnowledgeEntry[] = [
     content: "Pressure to pay quickly, guaranteed returns, unexpected prizes, and fees to release money are warning signs. They are indicators, not proof by themselves. Pause, independently verify the organisation, and do not pay a recovery agent an upfront fee.",
   },
   {
+    governance: PREVIEW_GOVERNANCE,
     id: "threat-link-safety",
     capability: "threat",
     title: "Unexpected link safety",
@@ -59,6 +61,7 @@ const KNOWLEDGE: CoachKnowledgeEntry[] = [
     content: "Visible link text may differ from its destination. Avoid opening unexpected links or entering credentials from message links. Visit the service through its official app or by typing an independently known address. A text-only review cannot certify that a website is safe.",
   },
   {
+    governance: PREVIEW_GOVERNANCE,
     id: "personal-account-protection",
     capability: "personal",
     title: "Account protection basics",
@@ -66,6 +69,7 @@ const KNOWLEDGE: CoachKnowledgeEntry[] = [
     content: "Use unique passwords for important accounts, enable multi-factor authentication, keep recovery options current, and never share OTPs or PINs. If credentials may have been exposed, change them through the official service from a trusted device.",
   },
   {
+    governance: PREVIEW_GOVERNANCE,
     id: "learn-social-engineering",
     capability: "learn",
     title: "Social engineering fundamentals",
@@ -73,6 +77,7 @@ const KNOWLEDGE: CoachKnowledgeEntry[] = [
     content: "Social engineering uses trust, urgency, fear, or curiosity to influence a person. Verify requests for money or codes through a previously known contact route. Do not rely only on a profile photo, display name, or voice note.",
   },
   {
+    governance: PREVIEW_GOVERNANCE,
     id: "incident-first-response",
     capability: "incident",
     title: "Incident first response",
@@ -80,6 +85,7 @@ const KNOWLEDGE: CoachKnowledgeEntry[] = [
     content: "Stop interacting with the suspicious source. Contact the affected bank or service through an independently verified official channel if money or account access is at risk. Preserve relevant messages, screenshots, dates, and transaction references. Do not promise or assume recovery.",
   },
   {
+    governance: PREVIEW_GOVERNANCE,
     id: "language-plain-communication",
     capability: "language",
     title: "Clear and respectful communication",
@@ -87,6 +93,7 @@ const KNOWLEDGE: CoachKnowledgeEntry[] = [
     content: "Explain digital-safety terms in plain, respectful language. Preserve the meaning of warnings and instructions when translating. If a local expression is uncertain, say so rather than inventing a translation.",
   },
   {
+    governance: PREVIEW_GOVERNANCE,
     id: "ask-evidence-limits",
     capability: "ask",
     title: "Evidence and certainty limits",
