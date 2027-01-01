@@ -88,8 +88,11 @@ const brandLogos: Record<string, { src: string; alt: string }> = {
 function ServiceMark({ id, fallback: Fallback }: { id: string; fallback: LucideIcon }) {
   const [failed, setFailed] = useState(false);
   const logo = brandLogos[id];
-  if (logo && !failed) {
-    return <img className="ct-sa-brand-logo" src={logo.src} alt={logo.alt} loading="lazy" onError={() => setFailed(true)} />;
+  if (logo) {
+    if (!failed) {
+      return <img className="ct-sa-brand-logo" src={logo.src} alt={logo.alt} loading="lazy" onError={() => setFailed(true)} />;
+    }
+    return <Fallback className="ct-sa-item-icon" size={19} aria-hidden="true" />;
   }
   if (Fallback === ShieldCheck) {
     const initial = id.replace(/[^a-z0-9]/gi, "").charAt(0).toUpperCase() || "?";
