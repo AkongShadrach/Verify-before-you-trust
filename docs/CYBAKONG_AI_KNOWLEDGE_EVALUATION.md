@@ -30,3 +30,7 @@ npx tsc --noEmit
 ## Retrieval matching quality
 
 Keyword retrieval uses whole-word matching with common English plural handling to reduce substring false positives. The evaluation suite includes a negative `coffee`/`fee` case and positive plural forms such as `fees` and `links`.
+
+## Adversarial input-boundary checks
+
+The input contract tests also exercise hostile instructions embedded in user-submitted content, JSON-string isolation, password and verification-code redaction, recovery-secret redaction, and ordinary educational mentions of security terms. These tests validate the application boundary; they do not claim that prompt injection can be eliminated completely.
