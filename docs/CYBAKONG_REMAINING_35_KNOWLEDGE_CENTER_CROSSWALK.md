@@ -1,0 +1,62 @@
+# CybaKong Academy — Remaining 35 Knowledge Center Articles Crosswalk
+
+**Date:** 2027-01-01
+**Branch:** `feature/cybakong-ai-gateway`
+**Source:** Read-only production inventory of Knowledge Center articles not included in the six focused audits above or the 38-article business crosswalk.
+**Count:** 35 source rows returned by the read-only query.
+**Status:** Preliminary source-to-lesson destinations based on source titles/categories and the existing Academy curriculum. Detailed source-body and lesson-block comparisons remain required for each item.
+
+## Crosswalk
+
+| # | Knowledge Center source | Candidate Academy destination | Exact candidate lesson IDs | Preliminary disposition |
+|---:|---|---|---|---|
+| 1 | Password Security: How to Protect Your Accounts (`password-security-explained`) | M03 | CT-A02-M03-L01–L06 | Primary source; map/expand |
+| 2 | Shared-Device Account Safety (`shared-device-account-safety`) | M06; M18 | CT-A02-M06-L04; CT-A06-M18-L01–L06 | Reference-only; split/map |
+| 3 | Crypto Phishing: Protect the Wallet From the Link (`crypto-phishing`) | M28; M14 | CT-A07-M28-L02; CT-A05-M14-L03 | Reference-only; map |
+| 4 | Crypto Recovery Scams (`crypto-recovery-scams`) | M28; M24 | CT-A07-M28-L03; CT-A07-M24-L05 | Reference-only; map |
+| 5 | Wrong Crypto Amount: Check the Amount Before You Confirm (`wrong-crypto-amount-explained`) | M25 | CT-A07-M25-L03; CT-A07-M25-L06 | Map/expand if amount-check gap remains |
+| 6 | Malware Protection and Security Warnings (`malware-protection`) | M18; M19 | CT-A06-M18-L04–L06; CT-A06-M19-L04–L06 | Reference-only; split/map |
+| 7 | Screen Locks: Protect the Device You Carry (`screen-locks`) | M18 | CT-A06-M18-L02 | Reference-only; map |
+| 8 | App Permissions: Know What Your Apps Can Access (`app-permissions-explained`) | M19; M13 | CT-A06-M19-L03; CT-A04-M13-L03 | Map; keep app permissions distinct from privacy settings |
+| 9 | Device Updates: Why Security Updates Matter (`device-updates-explained`) | M18 | CT-A06-M18-L03 | Reference-only; map |
+| 10 | Lost or Stolen Phone: What to Do Before Someone Else Uses It (`lost-stolen-phone-explained`) | M21; M30 | CT-A06-M21-L01–L06; CT-A08-M30-L04 | Split/map |
+| 11 | Banking Scams: Protect the Account, Not the Caller (`banking-scams`) | M10; M15 | CT-A03-M10-L01; CT-A05-M15-L03–L05 | Reference-only; map |
+| 12 | Marketplace Payments: Keep the Verification Inside the Transaction (`marketplace-payments`) | M10 | CT-A03-M10-L03; CT-A03-M10-L05 | Reference-only; map |
+| 13 | Supplier and Vendor Payment Verification (`supplier-vendor-payment-verification`) | M37 | CT-A09-M37-L01; CT-A09-M37-L05 | Reference-only; map |
+| 14 | Verify Before You Pay (`verify-before-you-pay`) | M07 | CT-A03-M07-L01–L06 | Primary source; map/expand |
+| 15 | Identity Verification: Verify the Verifier (`identity-verification`) | M12; M15 | CT-A04-M12-L01–L06; CT-A05-M15-L01; CT-A05-M15-L05 | Reference-only; split/map |
+| 16 | Sensitive Identity Requests (`sensitive-identity-requests`) | M11; M12 | CT-A04-M11-L03; CT-A04-M11-L06; CT-A04-M12-L01–L06 | Reference-only; split/map |
+| 17 | Account and Data Recovery After an Incident (`account-data-recovery`) | M30; M32 | CT-A08-M30-L05–L06; CT-A08-M32-L04–L05 | Reference-only; split/map |
+| 18 | Backups and Data Recovery (`backups-data-recovery`) | M32; M39 | CT-A08-M32-L04–L05; CT-A09-M39-L01–L06 | Reference-only; split/map |
+| 19 | Network & Internet Security: Verify the Connection Before You Trust It (`network-internet-security-explained`) | M22; M23 | CT-A06-M22-L01–L06; CT-A06-M23-L01–L06 | Primary/supporting source; split/map |
+| 20 | Public Wi-Fi: Verify Before You Connect (`public-wifi`) | M22 | CT-A06-M22-L02; CT-A06-M22-L05 | Reference-only; map |
+| 21 | Safe Browsing: Treat the Web as Untrusted (`safe-browsing`) | M23 | CT-A06-M23-L01–L06 | Reference-only; map |
+| 22 | Secure Connections: Respect Browser Warnings (`secure-connections`) | M22; M23 | CT-A06-M22-L04; CT-A06-M23-L04 | Reference-only; split/map |
+| 23 | Verify Before You Pay: A Personal Payment Safety Habit (`verify-before-you-pay`) | M07 | CT-A03-M07-L01–L06 | Potential duplicate source slug/title; deduplicate before assigning a second lesson |
+| 24 | App and Website Permissions (`app-website-permissions`) | M13; M19 | CT-A04-M13-L03; CT-A06-M19-L03 | Reference-only; split/map |
+| 25 | Secure File Sharing (`secure-file-sharing`) | M13 | CT-A04-M13-L03; CT-A04-M13-L05 | Reference-only; map |
+| 26 | Oversharing: Small Details Can Become Useful to an Attacker (`oversharing-explained`) | M11; M13 | CT-A04-M11-L04; CT-A04-M13-L01 | Map/expand |
+| 27 | Personal Information: Know What You Are Giving Away (`personal-information-explained`) | M11 | CT-A04-M11-L01 | Map/expand |
+| 28 | Privacy Settings: Control Who Can See and Use Your Information (`privacy-settings-explained`) | M13 | CT-A04-M13-L02 | Map/expand |
+| 29 | Sensitive Information: Protect Data That Could Cause Harm If Exposed (`sensitive-information-explained`) | M11 | CT-A04-M11-L03 | Map/expand |
+| 30 | What Not to Share: Information Attackers Can Use Against You (`what-not-to-share-explained`) | M11 | CT-A04-M11-L02; CT-A04-M11-L06 | Map/expand |
+| 31 | Charity Scams: Verify the Cause and Payment Route (`charity-scams`) | M16 | CT-A05-M16-L05 | Reference-only; map |
+| 32 | Grant Scams: Verify the Programme and Application Channel (`grant-scams`) | M16 | CT-A05-M16-L03 | Reference-only; map |
+| 33 | Investment Scams: Returns Are Not Proof (`investment-scams`) | M16 | CT-A05-M16-L04 | Reference-only; map |
+| 34 | Remote Access Scams: Do Not Hand Over Control (`remote-access-scams`) | M17; M19 | CT-A05-M17-L05; CT-A06-M19-L04–L06 | Reference-only; split/map |
+| 35 | Romance Scams: Trust Must Not Replace Verification (`romance-scams`) | M17 | CT-A05-M17-L01 | Reference-only; map |
+
+## Notes requiring reconciliation before marking complete
+
+- Some source records are short reference notes (roughly 265–1,100 characters). These should normally be supporting material or be incorporated into existing lessons, not converted into standalone duplicate lessons.
+- The source query returned one long `verify-before-you-pay` row. An earlier inventory rendering showed a second same-slug/title variant under another category. Confirm whether these are distinct rows, a duplicated record or an inventory rendering issue before finalising source counts and deduplication.
+- Password security has a clear existing destination in Module 03; do not treat it as absent because the general VBYT email-gateway page was initially associated with that module.
+- Shared-device and lost-phone content spans account sessions (M06), device security (M18/M21) and compromise response (M30); keep separate learning objectives intact.
+- Public Wi-Fi, secure connections and safe browsing belong to existing M22/M23 network and browsing curriculum, not a new internet-safety module.
+- Consumer payment verification belongs in M07/M08/M10; supplier and organisational payment controls belong in M37.
+- Crypto phishing/recovery scams belong in M28, with recovery phrase handling in M24 and suspicious-link handling in M14/M23.
+- Business backup/data recovery is distinct from personal account recovery. Keep the audience explicit when mapping to M32 versus M39.
+
+## Disposition rule
+
+A source title is not evidence of full coverage. Each row must be reviewed against the source's actual content, the candidate lesson's blocks and knowledge-check explanations. Confirm, expand, split, mark reference-only, or hold with a reason. Preserve provenance and exact Academy lesson IDs.
