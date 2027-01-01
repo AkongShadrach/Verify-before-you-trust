@@ -13,7 +13,7 @@ import {
 export type CoachEngineAdapter = {
   id: string;
   charged: boolean;
-  execute(input: CoachInput): Promise<CoachResponse> | CoachResponse;
+  execute(input: CoachInput, signal?: AbortSignal): Promise<CoachResponse> | CoachResponse;
 };
 
 export type CoachGatewayResult = {
@@ -37,6 +37,7 @@ export const offlineCoachAdapter: CoachEngineAdapter = {
 export async function runCoachGateway(
   input: CoachInput,
   adapter: CoachEngineAdapter = offlineCoachAdapter,
+  signal?: AbortSignal,
 ): Promise<CoachGatewayResult> {
   // Paid execution stays disabled until the user separately approves provider
   // funding and the release controls are implemented and reviewed.
@@ -44,8 +45,10 @@ export async function runCoachGateway(
     throw new Error("CYBAKONG_AI_PAID_EXECUTION_NOT_APPROVED");
   }
 
+  if (signal?.aborted) throw new Error("CYBAKONG_AI_EXECUTION_ABORTED");
   const safeInput = prepareCoachInput(input);
-  const result = validateCoachResponse(await adapter.execute(safeInput));
+  const result = validateCoachResponse(await adapter.execute(safeInput, signal));
+  if (signal?.aborted) throw new Error("CYBAKONG_AI_EXECUTION_ABORTED");
 
   return {
     result,
