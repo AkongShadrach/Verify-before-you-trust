@@ -124,8 +124,15 @@ export async function POST(request: NextRequest) {
 
     // The loader is opt-in and hard-pinned to the isolated development
     // Supabase project. Production and unconfigured environments fail closed.
-    const learningContext = await loadDevelopmentCoachLearningContext(user.id);
-    const learningJourney = buildCoachLearningJourney(route.capability, learningContext.context);
+    // Learner context is optional enrichment. A source outage must never
+    // prevent the core offline Coach from returning its guidance.
+    let learningJourney;
+    try {
+      const learningContext = await loadDevelopmentCoachLearningContext(user.id);
+      learningJourney = buildCoachLearningJourney(route.capability, learningContext.context);
+    } catch {
+      learningJourney = { status: "unavailable" as const, stages: [] };
+    }
     return json({
       ...execution,
       result: {
