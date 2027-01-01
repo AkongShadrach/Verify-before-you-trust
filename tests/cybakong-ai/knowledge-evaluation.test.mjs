@@ -57,3 +57,14 @@ test("prompt contract preserves uncertainty and prevents knowledge provenance ov
   assert.match(promptsSource, /Never claim external verification/);
   assert.match(promptsSource, /state uncertainty/);
 });
+
+test("keyword matching avoids substring false positives while recognising common plurals", () => {
+  const falsePositive = contextModule.retrieveCoachKnowledge({ capability: "threat", message: "I enjoy coffee and want general advice" }, "preview");
+  assert.ok(!falsePositive.entries.some((entry) => entry.id === "threat-payment-pressure"));
+
+  const pluralPayment = contextModule.retrieveCoachKnowledge({ capability: "threat", message: "They demand unexpected fees before releasing my prize" }, "preview");
+  assert.ok(pluralPayment.entries.some((entry) => entry.id === "threat-payment-pressure"));
+
+  const pluralLink = contextModule.retrieveCoachKnowledge({ capability: "threat", message: "I received suspicious links asking me to login" }, "preview");
+  assert.ok(pluralLink.entries.some((entry) => entry.id === "threat-link-safety"));
+});
