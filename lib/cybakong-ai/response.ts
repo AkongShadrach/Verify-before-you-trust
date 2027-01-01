@@ -13,53 +13,12 @@ function boundedText(value: unknown, maximum: number): string | null {
 
 /** Reject model output that appears to repeat a credential or recovery secret. */
 function containsSensitiveDisclosure(value: string): boolean {
-  const labels = [
-    "one-time password",
-    "one time password",
-    "verification code",
-    "security code",
-    "authentication code",
-    "recovery phrase",
-    "seed phrase",
-    "private key",
-    "secret key",
-    "passphrase",
-    "password",
-    "otp",
-    "pin",
-  ];
-
   const text = value.toLowerCase();
-  for (const label of labels) {
-    let fromIndex = 0;
-    while (fromIndex < text.length) {
-      const index = text.indexOf(label, fromIndex);
-      if (index === -1) break;
-      fromIndex = index + label.length;
-
-      const before = index === 0 ? "" : text[index - 1];
-      const afterLabel = text.slice(fromIndex);
-      if (/[a-z0-9]/.test(before) || /^[a-z0-9]/.test(afterLabel)) continue;
-
-      const separator = afterLabel.match(/^\s*(?:is\b|:|=)\s*/);
-      if (!separator) continue;
-
-      // Only reject a value that looks like an actual secret token. The old
-      // broad check treated ordinary teaching phrases ("An OTP is a temporary
-      // key") as leaked credentials and rejected safe Coach responses.
-      const valueText = afterLabel.slice(separator[0].length).trim();
-      const quoted = valueText.match(/^["']([^"']{4,128})["']/);
-      const token = valueText.match(/^([A-Za-z0-9!@#$%^&*_.-]{4,64})(?=\s|[.,;!?]|$)/);
-      const candidate = (quoted?.[1] ?? token?.[1] ?? "").replace(/[.,;!?]+$/, "");
-      const recoveryPhrase = (label === "recovery phrase" || label === "seed phrase")
-        && /^[a-z]+(?:\s+[a-z]+){3,}$/i.test(valueText.replace(/[.!?]+$/, "").trim());
-      const looksLikeSecret = /^\d{4,8}$/.test(candidate)
-        || (candidate.length >= 8 && /[a-z]/i.test(candidate) && /\d/.test(candidate))
-        || recoveryPhrase;
-      if (looksLikeSecret) return true;
-    }
-  }
-  return false;
+  // Reject explicit credential assignments with token-like values, not normal
+  // explanatory sentences such as "An OTP is a temporary key".
+  const assignedSecret = /\\b(?:one[- ]time password|verification code|security code|authentication code|otp|pin|password|passphrase|private key|secret key)\\s*(?:is\\b|:|=)\\s*(?:"[^"]{4,128}"|'[^']{4,128}'|\\d{4,8}\\b|[a-z0-9!@#$%^&*_.-]{8,64}\\b)/i;
+  const assignedRecoveryPhrase = /\\b(?:recovery phrase|seed phrase)\\s*(?:is\\b|:|=)\\s*(?:[a-z]+\\s+){3,}[a-z]+\\b/i;
+  return assignedSecret.test(text) || assignedRecoveryPhrase.test(text);
 }
 
 /**
