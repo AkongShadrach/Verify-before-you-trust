@@ -34,3 +34,7 @@ Keyword retrieval uses whole-word matching with common English plural handling t
 ## Adversarial input-boundary checks
 
 The input contract tests also exercise hostile instructions embedded in user-submitted content, JSON-string isolation, password and verification-code redaction, recovery-secret redaction, and ordinary educational mentions of security terms. These tests validate the application boundary; they do not claim that prompt injection can be eliminated completely.
+
+## Generated-response disclosure checks
+
+The response contract rejects output that appears to repeat labelled passwords, PINs, OTPs, verification codes, recovery phrases or private keys. Tests also ensure ordinary safety education can mention these credential types without triggering the disclosure guard, and that undocumented provider/debug fields are not returned to callers. This is a deterministic safeguard, not a guarantee that every possible secret format can be detected.
