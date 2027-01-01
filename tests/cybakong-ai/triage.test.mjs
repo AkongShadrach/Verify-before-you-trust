@@ -49,3 +49,93 @@ test("unknown descriptions receive cautious general guidance without an accusati
 test("triage source does not access databases, networks or account records", () => {
   assert.doesNotMatch(source, /fetch\s*\(|supabase|database|service_role/i);
 });
+
+
+test("Nigerian everyday-fraud scenario matrix selects proportionate next actions", () => {
+  const cases = [
+    {
+      name: "WhatsApp OTP disclosure",
+      message: "I gave my OTP to someone claiming to be WhatsApp support",
+      intent: "credential-exposure",
+      capability: "incident",
+      priority: "urgent",
+      action: /Secure the affected account.*official channel/i,
+    },
+    {
+      name: "bank transfer to impersonator",
+      message: "I transferred money to someone pretending to be my supplier",
+      intent: "financial-loss",
+      capability: "incident",
+      priority: "urgent",
+      action: /sending bank immediately/i,
+    },
+    {
+      name: "fake bank login page",
+      message: "The SMS contains an unexpected link to a fake website",
+      intent: "suspicious-link",
+      capability: "threat",
+      priority: "high",
+      action: /Do not open the link/i,
+    },
+    {
+      name: "relative using a new number",
+      message: "My brother is using a new number and asking for urgent money",
+      intent: "impersonation",
+      capability: "threat",
+      priority: "high",
+      action: /previously trusted contact channel/i,
+    },
+    {
+      name: "customer sends transfer screenshot",
+      message: "A customer sent a transfer screenshot as proof of payment",
+      intent: "payment-evidence",
+      capability: "ask",
+      priority: "high",
+      action: /own bank or payment-provider account/i,
+    },
+    {
+      name: "grant release fee",
+      message: "They demand an upfront fee before I receive the grant",
+      intent: "advance-fee",
+      capability: "threat",
+      priority: "high",
+      action: /Do not pay/i,
+    },
+    {
+      name: "routine account hardening",
+      message: "I want to secure my account with a strong password",
+      intent: "account-protection",
+      capability: "personal",
+      priority: "normal",
+      action: /unique password.*multi-factor/i,
+    },
+  ];
+
+  for (const scenario of cases) {
+    const result = triage.classifyCoachIntent(scenario.message);
+    assert.equal(result.intent, scenario.intent, scenario.name);
+    assert.equal(result.recommendedCapability, scenario.capability, scenario.name);
+    assert.equal(result.priority, scenario.priority, scenario.name);
+    assert.match(result.nextStep, scenario.action, scenario.name);
+  }
+});
+
+test("triage actions remain bounded to approved capability and priority values", () => {
+  const capabilities = new Set(["ask", "threat", "personal", "learn", "incident", "language"]);
+  const priorities = new Set(["urgent", "high", "normal"]);
+  for (const message of [
+    "I shared my password",
+    "I sent money",
+    "I got a suspicious link",
+    "Someone is impersonating my friend",
+    "Does this payment screenshot prove they paid",
+    "They want a recovery fee",
+    "How do I protect my account",
+    "Can you explain this message",
+  ]) {
+    const result = triage.classifyCoachIntent(message);
+    assert.ok(capabilities.has(result.recommendedCapability));
+    assert.ok(priorities.has(result.priority));
+    assert.ok(result.nextStep.length > 0 && result.nextStep.length <= 240);
+  }
+});
