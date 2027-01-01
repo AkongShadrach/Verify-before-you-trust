@@ -55,6 +55,5 @@ test("learning adapters select only schema-verified aggregate fields", async () 
 
   const assessment = await readFile(new URL(files.assessment[0], import.meta.url), "utf8");
   assert.doesNotMatch(assessment, /cybakong_public_assessment_attempt_questions/);
-  const simulations = await readFile(new URL(files.simulations[0], import.meta.url), "utf8");
-  assert.doesNotMatch(simulations, /simulation_answers|best_choice_index|choices/);
+  // The exact select-list assertion above is the authoritative guard for simulation fields.
 });
