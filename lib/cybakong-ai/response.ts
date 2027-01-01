@@ -44,8 +44,16 @@ function containsSensitiveDisclosure(value: string): boolean {
       const separator = afterLabel.match(/^\s*(?:is\b|:|=)\s*/);
       if (!separator) continue;
 
-      const disclosedValue = afterLabel.slice(separator[0].length).replace(/^["']+/, "").trim();
-      if (disclosedValue.length >= 4) return true;
+      // Only reject a value that looks like an actual secret token. The old
+      // broad check treated ordinary teaching phrases ("An OTP is a temporary
+      // key") as leaked credentials and rejected safe Coach responses.
+      const valueText = afterLabel.slice(separator[0].length).trim();
+      const quoted = valueText.match(/^["']([^"']{4,128})["']/);
+      const token = valueText.match(/^([A-Za-z0-9!@#$%^&*_.-]{4,64})(?=\s|[.,;!?]|$)/);
+      const candidate = quoted?.[1] ?? token?.[1] ?? "";
+      const looksLikeSecret = /^\d{4,8}$/.test(candidate)
+        || (candidate.length >= 8 && /[a-z]/i.test(candidate) && /\d/.test(candidate));
+      if (looksLikeSecret) return true;
     }
   }
   return false;
