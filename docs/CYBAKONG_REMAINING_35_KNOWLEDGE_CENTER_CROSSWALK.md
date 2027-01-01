@@ -60,3 +60,14 @@
 ## Disposition rule
 
 A source title is not evidence of full coverage. Each row must be reviewed against the source's actual content, the candidate lesson's blocks and knowledge-check explanations. Confirm, expand, split, mark reference-only, or hold with a reason. Preserve provenance and exact Academy lesson IDs.
+
+
+## Detailed audit update — charity, grant and investment scams
+
+The three rows below have now received source-body and lesson-level review (not merely title matching):
+
+- `charity-scams` — **Covered / map only** to `CT-A05-M16-L05`, supported by `CT-A05-M16-L06`.
+- `grant-scams` — **Covered / map only** to `CT-A05-M16-L03`, supported by `CT-A05-M16-L06`.
+- `investment-scams` — **Covered / map only** to `CT-A05-M16-L04`, supported by `CT-A05-M16-L06`.
+
+All six Module 16 lesson records, their scenarios and four knowledge-check questions per lesson were inspected. The relevant registry is exported/imported and present in the Academy resolver. The three concise source records add no distinct learning objective that warrants a new lesson or runtime expansion. Full findings: `docs/CYBAKONG_KNOWLEDGE_CENTER_AUDIT_CHARITY_GRANT_INVESTMENT.md`.
