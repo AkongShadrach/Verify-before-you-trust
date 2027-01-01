@@ -27,7 +27,7 @@ test("prompt builder applies requested language without accepting user-supplied 
 });
 
 test("metered provider uses the shared prompt builder and keeps user content untrusted", () => {
-  assert.match(provider, /buildCoachSystemPrompt\(safeInput, knowledgeContext\)/);
+  assert.match(provider, /buildCoachSystemPrompt\(safeInput, knowledgeContext, learningContext\)/);
   assert.match(provider, /retrieveCoachKnowledge\(safeInput\)/);
   assert.match(provider, /wrapAsUntrustedContent\(safeInput\.message\)/);
   assert.doesNotMatch(provider, /Selected capability: \${safeInput\.capability}/);
