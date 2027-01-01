@@ -73,3 +73,45 @@ The active `devices.ts` version has more extensive lesson content and scenarios.
 ## CI status at checkpoint
 
 The latest documentation commit checked was `e4b677dbad1e363adcebcb6000431d8bad64e1ab`. No GitHub Actions push workflow run was returned for that commit at the time of this checkpoint. Do not interpret the documentation commits as CI-verified or preview-deployed.
+
+
+## Additional content-level findings and changes
+
+### Consumer-facing source audits completed in this pass
+
+- Authentication and Nigerian payments: MFA, OTP/PIN handling, POS safety, payment confirmation, payment fraud and transfer scams.
+- Account recovery and access: recovery methods, active sessions, connected apps, security notifications, SIM/mobile security and fake support.
+- Phishing and impersonation: phishing messages, impersonation, social engineering, suspicious links, urgency and recruitment scams.
+- Identity, device and web safety: identity information, data exposure, identity documents, device security, app downloads and website verification.
+- Crypto and wallet safety: recovery phrases, transaction verification, networks/RPCs, token visibility, wallet troubleshooting and wrong addresses.
+- Incident response and recovery: first response, account compromise, financial scam response, evidence preservation, lost-device response and reporting/escalation.
+
+### Additional business-source audits
+
+- Business payment verification, approval controls, invoice fraud, executive impersonation, supplier bank-detail changes and payment incident response.
+- Business account security, administrator access, MFA, business recovery, roles/permissions and least privilege.
+
+The 38-article business crosswalk remains preliminary for the business sources not included in those focused audits.
+
+### Academy lesson expansions committed
+
+- `lib/academy/lesson-content/protect-personal-information.ts`: added BVN as a sensitive financial identity identifier, clearly distinguished from passwords and OTPs.
+- `lib/academy/lesson-content/password-security.ts`: expanded `CT-A02-M03-L03` to distinguish password spraying from credential stuffing and brute-force guessing; added a knowledge-check question.
+- `tests/cybakong-ai/academy-source-reconciliation.test.mjs`: regression assertions for both additions.
+
+**CI:** GitHub Actions run `53137585868` for commit `217e66df6a9ec716f775849761b90a025a335b6b` completed successfully. Automated tests passed and TypeScript validation passed.
+
+### Preview and production status
+
+- A fresh Vercel preview was requested for the tested code commit `217e66df6a9ec716f775849761b90a025a335b6b`: deployment `dpl_AzAgQgo1sSBPibxdPu6juKRVePMi`, URL `https://verify-before-you-trust-cybakong-27m84nrw7.vercel.app`.
+- Its latest reported state remains **QUEUED** with no build events yet. It is not preview-verified.
+- The existing production deployment remains `dpl_6A9unNb77SVsZQgKDtFLfh8JvpoT`, created from the earlier `fix/cybakong-public-intercommunity-flow` commit. No new production deployment was found for `main`.
+- The main branch tree was restored to exactly the same tree hash as its pre-reconciliation baseline. The reconciliation documents are now present on `feature/cybakong-ai-gateway`; no reconciliation document remains in the current main tree.
+
+## Immediate next actions
+
+1. Continue detailed content review for the remaining Knowledge Center and business sources, especially identity, telecom, financial and payment material.
+2. Complete the 24 general VBYT pages' full comparison against their candidate Academy lesson blocks and knowledge checks; the content-objective crosswalk is recorded, but adaptation is not complete.
+3. Compare the two Module 21 content versions and consolidate useful local scenarios into one canonical runtime source.
+4. Resolve the Vercel preview queue and verify the exact tested commit before calling it preview-ready.
+5. Continue to preserve preview-first and no-production-mutation boundaries.
