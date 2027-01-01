@@ -19,7 +19,7 @@ const available = (signals) => ({
 test("recommends targeted learning from high or critical historical clinic risk", () => {
   const result = buildCoachLearningRecommendations("personal", available({ personalClinicRiskBand: "high" }));
   assert.equal(result.length, 1);
-  assert.equal(result[0].destination, "/cybakong/security-clinic");
+  assert.equal(result[0].destination, "/cybakong/security-clinic/personal");
   assert.match(result[0].reason, /historical result is not a diagnosis/i);
 });
 
