@@ -61,6 +61,16 @@ const brandLogos: Record<string, { src: string; alt: string }> = {
   mexc: { src: "https://cdn.simpleicons.org/mexc", alt: "MEXC logo" },
   gate: { src: "https://cdn.simpleicons.org/gateio", alt: "Gate.io logo" },
   bybit: { src: "https://cdn.simpleicons.org/bybit", alt: "Bybit logo" },
+  apple: { src: "https://cdn.simpleicons.org/apple", alt: "Apple logo" },
+  samsung: { src: "https://cdn.simpleicons.org/samsung", alt: "Samsung logo" },
+  paypal: { src: "https://cdn.simpleicons.org/paypal", alt: "PayPal logo" },
+  wise: { src: "https://cdn.simpleicons.org/wise", alt: "Wise logo" },
+  payoneer: { src: "https://cdn.simpleicons.org/payoneer", alt: "Payoneer logo" },
+  paystack: { src: "https://cdn.simpleicons.org/paystack", alt: "Paystack logo" },
+  remitly: { src: "https://cdn.simpleicons.org/remitly", alt: "Remitly logo" },
+  chipper-cash: { src: "https://cdn.simpleicons.org/chippercash", alt: "Chipper Cash logo" },
+  kuda: { src: "https://cdn.simpleicons.org/kuda", alt: "Kuda logo" },
+  carbon: { src: "https://cdn.simpleicons.org/carbon", alt: "Carbon logo" },
 };
 
 function ServiceMark({ id, fallback: Fallback }: { id: string; fallback: LucideIcon }) {
@@ -291,7 +301,13 @@ export default function SecureAccountsExplorer({
                       {topic.recovery && <div className="ct-sa-recovery"><strong>If you lose access</strong><div>{topic.recovery}</div></div>}
                       <label className="ct-sa-progress">
                         <input type="checkbox" checked={completed}
-                          onChange={(event) => markTopicCompleted(topic.id, event.target.checked)}
+                          onChange={(event) => {
+                            const checked = event.target.checked;
+                            markTopicCompleted(topic.id, checked);
+                            if (checked) {
+                              setExpandedTopicIds((current) => current.filter((id) => id !== topic.id));
+                            }
+                          }}
                           disabled={progressSession !== "ready"} />
                         <span>I have reviewed these steps</span>
                       </label>
