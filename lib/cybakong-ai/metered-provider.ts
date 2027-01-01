@@ -6,6 +6,7 @@ import {
 } from "./usage";
 import { prepareCoachInput, wrapAsUntrustedContent } from "./input";
 import { runMeteredProviderLifecycle } from "./metered-lifecycle";
+import { validateCoachResponse } from "./response";
 import type { CybaKongAiReservation } from "./usage";
 import type { CoachInput, CoachResponse } from "./offline-coach";
 
@@ -30,29 +31,16 @@ function parseCoachResponse(content: string, language: CoachInput["language"]): 
   } catch {
     throw new Error("CYBAKONG_AI_PROVIDER_INVALID_RESPONSE");
   }
-  if (!value || typeof value !== "object") throw new Error("CYBAKONG_AI_PROVIDER_INVALID_RESPONSE");
+  if (!value || typeof value !== "object" || Array.isArray(value)) {
+    throw new Error("CYBAKONG_AI_PROVIDER_INVALID_RESPONSE");
+  }
   const row = value as Record<string, unknown>;
-  const risks = ["low", "caution", "high", "unknown"];
-  if (
-    typeof row.title !== "string" ||
-    typeof row.summary !== "string" ||
-    !Array.isArray(row.steps) ||
-    !row.steps.every((step) => typeof step === "string") ||
-    typeof row.lesson !== "string" ||
-    typeof row.risk !== "string" ||
-    !risks.includes(row.risk)
-  ) throw new Error("CYBAKONG_AI_PROVIDER_INVALID_RESPONSE");
-
-  return {
-    title: row.title.slice(0, 160),
-    summary: row.summary.slice(0, 2400),
-    steps: row.steps.slice(0, 8).map((step) => step.slice(0, 500)),
-    lesson: row.lesson.slice(0, 1000),
-    risk: row.risk as CoachResponse["risk"],
+  return validateCoachResponse({
+    ...row,
     mode: "live-ai",
     language: language ?? "english",
     disclaimer: "CybaKong provides educational guidance. It cannot confirm a sender's identity, inspect a live account, or guarantee that a link or transaction is safe.",
-  };
+  });
 }
 
 /** Metered live execution; intentionally not wired into the public Coach route. */
