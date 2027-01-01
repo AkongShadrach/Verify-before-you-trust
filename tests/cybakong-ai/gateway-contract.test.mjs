@@ -8,12 +8,12 @@ const capabilityRouter = await readFile(new URL("../../lib/cybakong-ai/capabilit
 const requestValidator = await readFile(new URL("../../lib/cybakong-ai/coach-request.ts", import.meta.url), "utf8");
 
 test("shared gateway sanitises input before executing the selected adapter", () => {
-  assert.ok(gateway.indexOf("prepareCoachInput(input)") < gateway.indexOf("adapter.execute(safeInput)"));
+  assert.ok(gateway.indexOf("prepareCoachInput(input)") < gateway.indexOf("adapter.execute(safeInput, signal)"));
 });
 
 test("paid adapters fail closed before execution", () => {
   const guard = gateway.indexOf("if (adapter.charged)");
-  const execute = gateway.indexOf("adapter.execute(safeInput)");
+  const execute = gateway.indexOf("adapter.execute(safeInput, signal)");
   assert.ok(guard >= 0 && guard < execute);
   assert.match(gateway, /CYBAKONG_AI_PAID_EXECUTION_NOT_APPROVED/);
 });
