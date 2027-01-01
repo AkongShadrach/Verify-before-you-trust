@@ -216,3 +216,19 @@ Completed the source-to-Academy objective comparison for `build-strong-authentic
 Audit: `docs/CYBAKONG_GENERAL_LEARNING_PAGE_AUDIT_05_STRONG_AUTHENTICATION.md`.
 
 **Detailed general Learning Center audits:** 5 of 24 completed. Nineteen pages remain.
+
+
+## General Learning Center page 06 audit — Secure the Recovery Route
+
+Completed the source-to-Academy objective comparison for `secure-account-recovery`.
+
+- Destination: Module 05 — Secure Account Recovery, all six existing lesson records.
+- Coverage includes recovery-route foundations, recovery email and phone security, backup/recovery codes, fake recovery and support scams, recovery incident response, SIM compromise and recovery planning.
+- Source scenarios `account-recovery-scam` and `email-password-reset` align with existing Academy objectives.
+- Disposition: **covered; no new lesson and no runtime code change**.
+- Editorial finding: all six M05 lessons are estimated at 22 minutes and contain approximately 26–29 blocks each. This module should receive a focused compression pass: remove repeated introductions and warnings, preserve critical recovery-code, SIM and incident-response decisions, and use concise practical scenarios. A 5–8 minute standard lesson is a guide, not a rigid limit.
+- General VBYT routes in the source must not be copied into the separate CybaKong app; any future CTA must be verified as CybaKong-native.
+
+Audit: `docs/CYBAKONG_GENERAL_LEARNING_PAGE_AUDIT_06_SECURE_RECOVERY_ROUTE.md`.
+
+**Detailed general Learning Center audits:** 6 of 24 completed. Eighteen pages remain.
