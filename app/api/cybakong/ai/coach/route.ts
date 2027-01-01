@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { createHash } from "node:crypto";
 import { requirePublicCybaKongUser } from "@/lib/cybakong-ai/auth";
 import { runCoachGateway } from "@/lib/cybakong-ai/coach-gateway";
+import { buildCoachFallbackResponse } from "@/lib/cybakong-ai/offline-coach";
 import { validateCoachRequest } from "@/lib/cybakong-ai/coach-request";
 import { resolveCoachCapability } from "@/lib/cybakong-ai/capability-router";
 import { buildCoachLearningJourney } from "@/lib/cybakong-ai/learning-journey";
@@ -202,7 +203,24 @@ export async function POST(request: NextRequest) {
       outcome = "cancelled";
       return json({ error: "The Coach request was cancelled." }, 408, requestContext.requestId);
     }
-    return json({ error: "CybaKong could not complete this request. Please try again." }, 500, requestContext.requestId);
+    // A safe offline answer is preferable to exposing an internal engine
+    // failure to the learner. Timeouts and explicit cancellations retain
+    // their dedicated responses above.
+    try {
+      const fallback = buildCoachFallbackResponse({ capability, message, language });
+      outcome = "completed";
+      return json({
+        result: {
+          ...fallback,
+          learningJourney: { status: "unavailable", stages: [] },
+          lessonRecommendation: resolveCoachLesson(message),
+        },
+        engine: "cybakong-offline-safe-fallback",
+        charged: false,
+      }, 200, requestContext.requestId);
+    } catch {
+      return json({ error: "The Coach is temporarily unavailable. Please try again shortly." }, 503, requestContext.requestId);
+    }
   } finally {
     requestContext.complete(outcome);
     releaseExecution();
