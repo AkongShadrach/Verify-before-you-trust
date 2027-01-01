@@ -182,3 +182,10 @@ The adapter remains unwired from the public Coach route pending the separate dat
 The third source-specific adapter counts completed public Simulation Lab attempts from `cybakong_public_simulation_attempts`. It selects only `id`, `status` and `completed_at`, and applies both the verified public CybaKong UID and completed status as query-level filters. It validates the completion records and enforces a 1,000-record summary bound before returning only `simulationCompletedCount`. It does not read scenario content, answer metadata, selected choices, correct choices or scores.
 
 The adapter remains unwired from the public Coach route pending separate data-access and release approval. Contract tests cover ownership/status filters, field minimisation, bounded validation and deliberate non-integration.
+
+
+## Personal Security Clinic learning-context source adapter
+
+The fourth source-specific adapter reads only the latest personal assessment from `cybakong_public_clinic_assessments`. It selects `assessment_type`, `risk_level` and `completed_at`, filters by the verified public CybaKong UID and `assessment_type = personal` at query level, orders newest first and limits the result to one row. It validates the allowed risk band and completion timestamp, then returns only `personalClinicRiskLevel`.
+
+Business assessments are excluded. Organisation and respondent details, answers, recommendations, strengths, improvement areas and domain details are not selected. The adapter remains unwired from the public Coach route pending separate data-access and release approval. Contract tests cover ownership/type filters, latest-record selection, field minimisation, validation and deliberate non-integration.
