@@ -4,7 +4,6 @@ export function CybaKongFooterContent() {
   return (
     <div className="cybakong-brand-footer-content" role="contentinfo" aria-label="CybaKong footer">
       <strong>CybaKong</strong>
-      <span>Developed by Verify Before You Trust Ltd</span>
       <span>Stop. Verify. Stay Safe.</span>
       <small>© 2026 Verify Before You Trust Ltd. All rights reserved.</small>
       <style>{`
