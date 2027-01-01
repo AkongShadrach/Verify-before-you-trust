@@ -112,3 +112,8 @@ The current public Coach route and metered gateway route are preview-only. Both 
 Both routes now cap streamed request bodies at 12 KiB before JSON parsing. The metered gateway rejects array payloads, and the offline Coach preview rate-limit map removes stale entries when its size grows beyond the cleanup threshold.
 
 Important release limitation: the current in-memory rate limits are per running application instance and are not a distributed abuse-control system. They are suitable only as an additional preview safeguard. Before wider public release, replace or supplement them with shared, persistent rate limiting and abuse monitoring, review the preview allowlist process, and complete the separate entitlement, privacy, retention and production-release reviews. The development usage ledger is not proof that commercial entitlements or production accounting are ready. No production schema or data is changed by these route checks.
+
+
+## Coach interface response validation
+
+The existing AI Coach page now validates the API response at the client boundary before rendering it. It checks the required text fields and their bounds, step count and step types, supported risk values, supported language identifiers, and the explicit offline-knowledge mode. A successful HTTP response with an unexpected or malformed payload produces a safe retry message instead of being cast and rendered as a trusted Coach result. This is an additional UI boundary; the server-side response validator remains authoritative.
