@@ -161,3 +161,10 @@ Inspected the public Academy lesson-progress, Assessment, Simulation Lab, and Se
 The four candidate signals map to the existing Step 79 allowlist: completed Academy modules, latest submitted assessment score percentage, completed simulation count, and latest personal-only Clinic risk level. Business Clinic records, raw answers, answer snapshots, simulation choices/metadata, identifiers, and Pi identity are excluded.
 
 Added `tests/cybakong-ai/learning-source-audit.test.mjs` to guard the observed ownership filters and privacy boundaries. This remains a source-code audit, not a production schema/data validation. The Step 80 provider remains unconnected and the Coach route unchanged. No production user records were read and no database or deployment changes were made.
+
+
+## Academy learning-context source adapter
+
+The first source-specific adapter is implemented for the public Academy progress table, `cybakong_public_lesson_progress`. It selects only `lesson_id`, `module_slug` and `status`, and applies the verified public CybaKong UID through a query-level `user_id` equality filter. It derives the count of fully completed six-lesson modules using the canonical Academy curriculum and returns only `learningCompletedCount`. Lesson identifiers, module slugs, scores, answers, timestamps and raw rows are not passed to the Coach.
+
+The adapter is dependency-injected and is not wired into the public Coach route. The production route remains disabled, and no production user records were queried. Before wiring, the source client and data-access permissions must be reviewed under the separate release approval gate. Automated source-contract tests check the selected columns, ownership filter, aggregation and deliberate non-integration.
