@@ -524,3 +524,11 @@ Audit: `docs/CYBAKONG_GENERAL_LEARNING_PAGE_AUDIT_09_CHECK_POS_AMOUNT.md`.
 - Both sources are **covered — map only**. Existing lessons teach the source objectives in substantially greater depth; no new lesson or runtime expansion is needed.
 - Detailed Knowledge Center audits: **53 of 109**; **56 remain**. The 35-source crosswalk now has five individually audited source rows (charity, grant, investment, remote access and romance); its other rows remain preliminary pending detailed comparison.
 - No production database mutation, paid API call or production deployment.
+
+
+## Knowledge Center detailed audit — identity documents and verification requests
+
+- Audited published source slugs `id-documents`, `identity-verification` and `sensitive-identity-requests` against the actual Module 12 Academy source file `lib/academy/lesson-content/identity-documents-and-verification.ts`.
+- Reviewed M12 L01 (identity-document handling), L02 (NIN protection), L03 (verify the verifier), L04 (safe document sharing), L05 (sensitive identity requests) and L06 (identity misuse response), including scenarios and four-question knowledge checks for each reviewed lesson. Confirmed the module is exported, imported and included in the Academy resolver.
+- All three sources are **covered — map only**. Existing content addresses secure copies, redaction, official submission channels, Nigerian NIN/BVN context, impersonation, excessive requests, urgency and authentication-secret boundaries. No new lesson or runtime expansion is needed.
+- Detailed Knowledge Center audits: **56 of 109**; **53 remain**. No production database mutation, paid API call or production deployment.
