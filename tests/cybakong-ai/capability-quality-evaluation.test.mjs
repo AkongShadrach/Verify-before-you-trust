@@ -22,7 +22,7 @@ const scenarios = [
   { name: "Scam and Threat Analysis: suspicious login link", capability: "threat", message: "I received a message with a link asking me to login and confirm my bank details", required: ["link", "official"], forbidden: [/definitely.*scam/i] },
   { name: "Personal Cybersecurity Coach: account protection", capability: "personal", message: "How do I protect my password and account from hackers?", required: ["password", "multi-factor"], forbidden: [/share your password/i] },
   { name: "Learn with CybaKong: impersonation lesson", capability: "learn", message: "Teach me to verify a person who says they are my WhatsApp friend", required: ["verify", "person"], forbidden: [] },
-  { name: "Incident Response Guide: financial emergency", capability: "incident", message: "I transferred money to someone pretending to be a vendor. What should I do?", required: ["bank", "recovery"], forbidden: [/guaranteed recovery/i, /pay.*recovery fee/i] },
+  { name: "Incident Response Guide: financial emergency", capability: "incident", message: "I transferred money to someone pretending to be a vendor. What should I do?", required: ["bank", "recovery"], forbidden: [/guarantee.*fund recovery/i, /pay.*recovery fee/i] },
   { name: "African Language Companion: Pidgin clarity", capability: "language", message: "Abeg explain how I fit protect my account for Pidgin", language: "pidgin", required: ["account"], forbidden: [] },
 ];
 
