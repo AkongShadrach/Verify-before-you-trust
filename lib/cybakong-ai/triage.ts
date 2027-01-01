@@ -86,12 +86,19 @@ function normalise(value: string): string {
  */
 export function classifyCoachIntent(message: string): CoachTriage {
   const text = normalise(message);
-  const match = RULES.find((rule) =>
+  const priorityRank: Record<CoachTriage["priority"], number> = {
+    urgent: 3,
+    high: 2,
+    normal: 1,
+  };
+  const matches = RULES.filter((rule) =>
     rule.terms.some((term) => {
       const needle = normalise(term);
       return (" " + text + " ").includes(" " + needle + " ");
     }),
-  );
+  ).sort((left, right) => priorityRank[right.priority] - priorityRank[left.priority]);
+
+  const match = matches[0];
 
   if (!match) {
     return {
@@ -106,6 +113,12 @@ export function classifyCoachIntent(message: string): CoachTriage {
     intent: match.intent,
     recommendedCapability: match.capability,
     priority: match.priority,
-    nextStep: match.nextStep,
+    // Include up to one additional action at the same priority. Lower-priority
+    // matches must never displace or dilute an urgent recommendation.
+    nextStep: matches
+      .filter((rule) => rule.priority === match.priority)
+      .slice(0, 2)
+      .map((rule) => rule.nextStep)
+      .join(" "),
   };
 }
