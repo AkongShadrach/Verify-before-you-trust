@@ -22,3 +22,14 @@ body.cybakong-public-host { background: #071521 !important; color: #e8f4f5 !impo
 body.cybakong-public-host .ct-ai-coach-app { min-height: 100svh; background: #071521; color: #e8f4f5; }
 body.cybakong-public-host .ct-ai-coach-app .ct-main-area { min-height: 100svh; background: #071521; }
 body.cybakong-public-host .ct-ai-coach-app .ct-ai-capability-copy strong { color: #7edbd1; }
+
+/* AI Coach connections to existing CybaKong learning and safety resources. */
+.ct-ai-resources{margin-top:16px;padding-top:13px;border-top:1px solid #244653}
+.ct-ai-resources>h4{font-size:12px;color:#7edbd1;margin:0 0 6px}
+.ct-ai-resources>p{font-size:10px;line-height:1.55;color:#91adb5;margin:0 0 10px}
+.ct-ai-resource-list{display:grid;gap:8px}
+.ct-ai-resource-link{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 11px;border:1px solid #294b59;border-radius:9px;background:#0d2634;color:#7edbd1;text-decoration:none}
+.ct-ai-resource-link:hover{border-color:#5bc7bd;background:#102f3a}
+.ct-ai-resource-link span{display:grid;gap:3px;min-width:0}
+.ct-ai-resource-link strong{font-size:11px;color:#e0f2f1}
+.ct-ai-resource-link small{font-size:10px;line-height:1.45;color:#9fb8c0}
