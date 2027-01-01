@@ -3,7 +3,7 @@ export type CoachScenarioRisk = "low" | "caution" | "high";
 export type CoachScenario = {
   id: string;
   title: string;
-  category: "messaging" | "sms" | "email" | "financial" | "device" | "crypto";
+  category: "messaging" | "sms" | "email" | "financial" | "device" | "crypto" | "privacy";
   platforms: string[];
   threat: string;
   risk: CoachScenarioRisk;
@@ -710,6 +710,191 @@ const CRYPTO_SCENARIOS: CoachScenario[] = [
 ];
 COACH_SCENARIOS.push(...CRYPTO_SCENARIOS);
 
+
+
+const PRIVACY_SCENARIOS: CoachScenario[] = [
+  {
+    id: "PRIV-001", title: "Limit personal information exposed on public profiles", category: "privacy",
+    platforms: ["Social media", "Public profiles"], threat: "personal information exposure", risk: "caution",
+    phrases: ["my public profile shows my phone number and home details", "strangers can see my personal information online", "how do I stop people finding my private details on social media"],
+    keywords: ["public profile", "personal information", "oversharing"],
+    summary: "Public posts and profiles can reveal contact details, routines, workplace and family connections that strangers may combine.",
+    immediateActions: ["Review what is visible to people who are not trusted contacts.", "Remove unnecessary phone numbers, addresses, identity details and routine information."],
+    steps: ["Check profile fields, old posts, tagged photos and public comments.", "Change audience settings and restrict who can find you by phone or email where supported.", "Ask trusted contacts not to publish your private details without permission."],
+    ifAffected: ["Remove exposed details where possible and report copied or abusive content to the platform.", "If the exposure includes account credentials or financial details, secure the affected accounts promptly."],
+    prevention: ["Share only details needed for the purpose of the account.", "Review public visibility after platform setting changes."],
+    lesson: "Small pieces of public information can be combined to build a detailed picture of a person."
+  },
+  {
+    id: "PRIV-002", title: "Respond safely when your home address is published", category: "privacy",
+    platforms: ["Social media", "Websites", "Messaging"], threat: "doxxing", risk: "high",
+    phrases: ["someone posted my home address online", "my location and phone number were exposed in a post", "a stranger shared my private address publicly"],
+    keywords: ["doxxing", "address exposed", "private details published"],
+    summary: "Publishing someone's private address or contact details can create harassment and physical safety risks.",
+    immediateActions: ["Do not confront the poster in person or escalate the exchange.", "Save evidence of the post, account, URL and time before reporting it."],
+    steps: ["Report the content and request removal from the platform or website.", "Tell trusted household members and consider practical safety precautions if threats are specific.", "If there is a credible immediate threat, contact local emergency or law-enforcement services."],
+    ifAffected: ["Preserve evidence and keep a record of reports and responses.", "Review exposed accounts and contact details for signs of targeted attempts."],
+    prevention: ["Avoid publishing live routines, home identifiers or travel patterns.", "Restrict audience access to family and location-related posts."],
+    lesson: "Doxxing is an exposure and safety issue; preserve evidence, reduce further exposure and prioritise personal safety."
+  },
+  {
+    id: "PRIV-003", title: "Control live location sharing", category: "privacy",
+    platforms: ["Messaging", "Maps", "Social media"], threat: "unwanted location disclosure", risk: "high",
+    phrases: ["someone I barely know can see my live location", "I accidentally shared my live location with a group", "how do I stop sharing my real time location"],
+    keywords: ["live location", "location sharing", "real time tracking"],
+    summary: "Live location sharing can reveal where you are and where you regularly go for longer than intended.",
+    immediateActions: ["Stop the active location share in the app or device settings.", "Review who received the location and whether the link can be forwarded."],
+    steps: ["Check location-sharing settings in messaging, maps and social apps.", "Remove people or sessions you no longer trust.", "Review app-level location permission and choose the least access needed."],
+    ifAffected: ["If someone is using location information to threaten or follow you, prioritise safety and seek trusted local assistance.", "Preserve threatening messages before blocking or reporting the account."],
+    prevention: ["Share live location only with a trusted person for a clear purpose and limited duration.", "Avoid posting real-time travel updates publicly."],
+    lesson: "Location sharing should be deliberate, limited and easy to stop."
+  },
+  {
+    id: "PRIV-004", title: "Check whether an account or device is tracking your location", category: "privacy",
+    platforms: ["Android", "iOS", "Maps", "Social media"], threat: "persistent location tracking", risk: "high",
+    phrases: ["someone seems to know everywhere I go", "my location is visible through an account I share", "I think an app or shared account is tracking my phone"],
+    keywords: ["location tracking", "shared account", "tracking phone"],
+    summary: "Shared accounts, family-location features, app permissions or an unknown tracker may expose location. A single symptom does not prove surveillance.",
+    immediateActions: ["Review location sharing and unfamiliar devices from a safe device if you suspect someone may react to changes.", "Do not confront a suspected tracker if doing so could put you at risk."],
+    steps: ["Check account sessions, trusted devices and location-sharing lists.", "Review apps with background or precise location access.", "Use the device maker's official guidance to check for unknown tracking accessories."],
+    ifAffected: ["If you feel physically unsafe, make a safety plan with someone you trust before changing settings.", "Preserve relevant evidence and seek local support if stalking or threats are involved."],
+    prevention: ["Avoid sharing passwords or accounts with people you do not fully trust.", "Periodically review location permissions and connected devices."],
+    lesson: "Investigate account sharing, app permissions and physical trackers without assuming one explanation."
+  },
+  {
+    id: "PRIV-005", title: "Respond to a notice that your data was breached", category: "privacy",
+    platforms: ["Email", "Web services"], threat: "personal data breach", risk: "high",
+    phrases: ["a company emailed me that my personal data was breached", "I received a data breach notification for an account I use", "a service says my information may have been exposed"],
+    keywords: ["data breach notice", "personal data leak", "breached account"],
+    summary: "A breach notice may mean some information was exposed, but the exact data and risk depend on the incident.",
+    immediateActions: ["Verify the notice through the organisation's official website or known support channel.", "Change the affected password if it was exposed or reused elsewhere."],
+    steps: ["Find out which data types and dates the organisation says were affected.", "Change reused passwords on other services, starting with email and financial accounts.", "Enable multi-factor authentication and review recent account activity."],
+    ifAffected: ["Watch for targeted phishing using details from the breach.", "Contact financial institutions if payment or identity data was involved and follow their advice."],
+    prevention: ["Use unique passwords and a password manager where practical.", "Keep recovery channels secure and minimise data shared with services."],
+    lesson: "A breach notice is a prompt to verify the incident and reduce follow-on account risks."
+  },
+  {
+    id: "PRIV-006", title: "Evaluate an alert that your credentials appeared in a leak", category: "privacy",
+    platforms: ["Email", "Password managers", "Web services"], threat: "exposed credentials", risk: "high",
+    phrases: ["a security alert says my email and password were leaked", "my login details appeared in a data leak warning", "I got a dark web alert about my email address"],
+    keywords: ["credentials leaked", "dark web alert", "password exposure"],
+    summary: "A breach-monitoring alert may identify exposed information, but it does not automatically prove that an account is currently accessed.",
+    immediateActions: ["Do not click links in an unsolicited alert; verify it through the security service directly.", "Change the affected password anywhere it was reused."],
+    steps: ["Prioritise the email account and other accounts that can reset passwords.", "Enable multi-factor authentication and review sign-in activity.", "Be alert for phishing that uses the exposed email address or personal details."],
+    ifAffected: ["Use official account recovery if you cannot sign in.", "Contact the service if you find unauthorised changes or sessions."],
+    prevention: ["Use a unique password for every service.", "Keep recovery email and phone access protected."],
+    lesson: "Treat exposure alerts seriously while verifying the source and checking the actual account."
+  },
+  {
+    id: "PRIV-007", title: "Use public Wi-Fi more safely", category: "privacy",
+    platforms: ["Public Wi-Fi", "Android", "iOS", "Laptops"], threat: "network interception and rogue hotspot", risk: "caution",
+    phrases: ["is it safe to use my bank app on public wifi", "a cafe wifi asks me to install a certificate", "I connected to an unknown free hotspot"],
+    keywords: ["public wifi", "rogue hotspot", "open network"],
+    summary: "An untrusted hotspot may monitor or manipulate some network activity. HTTPS helps protect data in transit but does not make every hotspot or login page trustworthy.",
+    immediateActions: ["Avoid installing certificates or profiles supplied by an unknown hotspot.", "Disconnect if the network behaves suspiciously or asks for unusual permissions."],
+    steps: ["Prefer your mobile data or a trusted network for sensitive transactions.", "Confirm the network name with venue staff rather than choosing a similar-looking hotspot.", "Keep device software updated and use the official app or site."],
+    ifAffected: ["If you entered credentials into a suspicious page, change them through the genuine service and review account activity.", "Contact your bank promptly if financial details or transactions may be affected."],
+    prevention: ["Turn off automatic connection to unknown Wi-Fi networks.", "Use a reputable VPN when appropriate, while remembering it does not make a fraudulent site safe."],
+    lesson: "Public Wi-Fi risk is reduced by verifying the network and protecting sensitive account activity."
+  },
+  {
+    id: "PRIV-008", title: "Review apps collecting more personal data than needed", category: "privacy",
+    platforms: ["Android", "iOS", "Apps"], threat: "excessive data collection", risk: "caution",
+    phrases: ["a simple app wants access to all my contacts and microphone", "why does this app need my location and photos", "an app is collecting personal data it does not need"],
+    keywords: ["app permissions", "data collection", "contacts access"],
+    summary: "Some apps request permissions that are not necessary for their main function. Permission approval can expose contacts, media, microphone or location.",
+    immediateActions: ["Decline permissions that are not needed for the feature you want.", "Do not install an app from an unknown source just to access a service."],
+    steps: ["Review the app's permissions in your device settings.", "Remove access that is unnecessary and check whether the app still works.", "Review the developer, privacy information and app-store listing."],
+    ifAffected: ["Revoke unnecessary permissions and uninstall the app if it is untrustworthy.", "If you entered passwords or payment information into a suspicious app, secure those accounts."],
+    prevention: ["Grant permissions only when a feature genuinely needs them.", "Recheck permissions after major app updates."],
+    lesson: "An app should receive only the data and device access required for the task."
+  },
+  {
+    id: "PRIV-009", title: "Remove location clues from photos before sharing", category: "privacy",
+    platforms: ["Android", "iOS", "Social media", "Photos"], threat: "image metadata and visual location exposure", risk: "caution",
+    phrases: ["can someone find my home from a photo I posted", "my pictures may contain GPS location metadata", "how do I remove location from photos before uploading"],
+    keywords: ["photo metadata", "geotag", "image location"],
+    summary: "Some photos contain location metadata, while visible landmarks, uniforms, signs or house details can also reveal where an image was taken.",
+    immediateActions: ["Avoid posting images that reveal a private address, routine or live location.", "Check whether the photo-sharing app retains or displays location information."],
+    steps: ["Review camera location-tag settings on your device.", "Remove metadata using trusted device or photo-app features when needed.", "Inspect the image itself for visible identifying clues before sharing."],
+    ifAffected: ["Remove or restrict the post if it exposes a sensitive location.", "If the image is being used to threaten or harass you, preserve evidence and report it."],
+    prevention: ["Disable geotagging when you do not need it.", "Delay posting travel and location-sensitive images until after leaving."],
+    lesson: "Privacy risks can come from both hidden file metadata and details visible in the picture."
+  },
+  {
+    id: "PRIV-010", title: "Handle online harassment involving private information", category: "privacy",
+    platforms: ["Social media", "Messaging", "Forums"], threat: "privacy-based harassment", risk: "high",
+    phrases: ["someone is threatening to expose my private information", "people are harassing me with my personal details online", "someone is threatening to publish my photos or address"],
+    keywords: ["online harassment", "threaten to expose", "private information"],
+    summary: "Threats to publish private information can be used to intimidate, extort or silence someone. You do not need to negotiate with the harasser.",
+    immediateActions: ["Do not send money, passwords or more private material to stop the threat.", "Save messages, account names, URLs and timestamps before blocking or reporting."],
+    steps: ["Use platform reporting tools for harassment, threats or non-consensual content.", "Tell a trusted person and review account privacy and security.", "If there is an immediate physical threat or extortion, seek appropriate local assistance."],
+    ifAffected: ["Preserve evidence and avoid reposting the exposed material yourself.", "Secure accounts that may have been accessed and seek specialist support where intimate images are involved."],
+    prevention: ["Use strong account security and limit access to private content.", "Be cautious about moving conversations to less protected channels under pressure."],
+    lesson: "Preserve evidence, reduce further exposure and put personal safety ahead of engaging with threats."
+  },
+  {
+    id: "PRIV-011", title: "Protect identity documents shared online", category: "privacy",
+    platforms: ["Email", "Messaging", "Cloud storage"], threat: "identity document exposure", risk: "high",
+    phrases: ["I sent a photo of my passport to an unknown person", "my identity document was uploaded to a public link", "someone has a copy of my national identity document"],
+    keywords: ["identity document exposed", "passport photo", "document leak"],
+    summary: "A leaked identity document may be misused for impersonation or fraudulent applications. The risk depends on the document and other information exposed.",
+    immediateActions: ["Remove public access to the document if you control the link.", "Do not send additional documents, selfies or verification codes to the requester."],
+    steps: ["Identify exactly which document and details were exposed and where.", "Contact the issuing authority for guidance if the document may be misused.", "Secure email and cloud accounts where copies were stored and review sharing permissions."],
+    ifAffected: ["Monitor for unexpected account or service applications and report suspected misuse to the relevant institution.", "Keep a record of the exposure and any official reports."],
+    prevention: ["Share documents only with verified organisations through secure channels.", "Use access-limited links and remove access when the purpose is complete."],
+    lesson: "Treat exposed identity documents as sensitive evidence and follow the issuing authority's advice."
+  },
+  {
+    id: "PRIV-012", title: "Tighten social profile discoverability and audience settings", category: "privacy",
+    platforms: ["Social media"], threat: "unwanted profile discovery", risk: "caution",
+    phrases: ["strangers can find my account using my phone number", "how do I make my social media profile private", "unknown people keep finding my profile and messaging me"],
+    keywords: ["profile discoverability", "private account", "audience settings"],
+    summary: "Searchability, contact syncing, public followers and open messaging can make a profile easier for strangers to find.",
+    immediateActions: ["Review who can view posts, send messages, tag you and find you by phone or email.", "Disable contact syncing or discovery features you do not need."],
+    steps: ["Check privacy controls inside each social platform.", "Review followers, connected apps and old public posts.", "Limit tags and mentions to people you trust where settings allow."],
+    ifAffected: ["Block and report abusive accounts and preserve evidence of threats.", "Change passwords and review sessions if the profile shows signs of unauthorised access."],
+    prevention: ["Review privacy settings periodically because platforms change their controls.", "Use separate contact details for public-facing accounts when practical."],
+    lesson: "A private account requires attention to discoverability, messaging, tagging and connected services—not just one toggle."
+  },
+  {
+    id: "PRIV-013", title: "Reduce exposure from cloud-file sharing links", category: "privacy",
+    platforms: ["Cloud storage", "Email", "Messaging"], threat: "overshared cloud documents", risk: "high",
+    phrases: ["anyone with the link can see my private document", "I accidentally shared a folder publicly", "my cloud drive link exposes personal files"],
+    keywords: ["public sharing link", "cloud folder exposed", "anyone with link"],
+    summary: "A public or forwarded sharing link can expose files beyond the intended recipient, sometimes without the owner noticing.",
+    immediateActions: ["Turn off public or link-based access if it is not required.", "Check whether the folder contains other sensitive files."],
+    steps: ["Review link settings, invited users and access logs where available.", "Replace broad access with named recipients and least-privilege permissions.", "Create a new link if the old one may have been widely shared."],
+    ifAffected: ["Identify which files were accessible and whether they contain credentials or identity information.", "Secure affected accounts and notify relevant people or organisations if their data was exposed."],
+    prevention: ["Use expiry dates and view-only access where supported.", "Review sharing settings before sending a link."],
+    lesson: "A share link is a form of access control; set it for the intended audience and review it later."
+  },
+  {
+    id: "PRIV-014", title: "Understand contact syncing and address-book exposure", category: "privacy",
+    platforms: ["Social media", "Messaging", "Mobile apps"], threat: "contact data disclosure", risk: "caution",
+    phrases: ["an app uploaded all my phone contacts", "I do not want social media to sync my address book", "my contacts received suggestions after I installed an app"],
+    keywords: ["contact syncing", "address book", "uploaded contacts"],
+    summary: "Contact syncing can upload names, phone numbers or email addresses to a service and may expose information about people in your address book.",
+    immediateActions: ["Disable contact syncing if you do not want the service to access your address book.", "Review the app's permission to access contacts."],
+    steps: ["Check the platform for an option to delete previously uploaded contacts.", "Revoke contact permission in device settings if it is unnecessary.", "Review privacy information to understand how the service uses synced data."],
+    ifAffected: ["Ask the service to remove uploaded contacts where it provides that control.", "Tell affected contacts if the exposure creates a concrete safety or fraud risk."],
+    prevention: ["Avoid granting contact access by default.", "Use manual contact entry when syncing is not necessary."],
+    lesson: "Your address book contains other people's personal information too; treat contact access carefully."
+  },
+  {
+    id: "PRIV-015", title: "Review third-party access to personal accounts", category: "privacy",
+    platforms: ["Email", "Social media", "Cloud services"], threat: "excessive third-party account access", risk: "high",
+    phrases: ["I connected a website to my Google account and forgot about it", "unknown apps have access to my email or social account", "how do I remove third party access to my account"],
+    keywords: ["third party access", "connected apps", "account permissions"],
+    summary: "A connected app may retain access to selected account data until permission is revoked. Old or unfamiliar integrations deserve review.",
+    immediateActions: ["Do not approve new access prompts you did not initiate.", "Open the account's official security settings directly."],
+    steps: ["Review connected apps, OAuth permissions and active sessions.", "Revoke access for services you no longer use or do not recognise.", "Change your password and investigate further if you find suspicious account activity."],
+    ifAffected: ["Contact the account provider if you cannot remove an unfamiliar integration.", "Review messages, files or account changes that the integration may have accessed."],
+    prevention: ["Grant only the permissions needed for a clear purpose.", "Review third-party access periodically and after using temporary services."],
+    lesson: "Removing an app from your phone may not revoke its separate permission to access an online account."
+  }
+];
+COACH_SCENARIOS.push(...PRIVACY_SCENARIOS);
 
 function normalise(value: string): string {
   return value.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
