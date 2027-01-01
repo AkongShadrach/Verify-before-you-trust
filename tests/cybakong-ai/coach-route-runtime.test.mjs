@@ -14,6 +14,7 @@ const stubs = {
   executionControl: `export class CoachExecutionTimeoutError extends Error {} export async function withCoachExecutionDeadline(operation, options = {}) { if (options.parentSignal?.aborted) throw new Error("CYBAKONG_AI_EXECUTION_ABORTED"); const controller = new AbortController(); return operation(controller.signal); }`,
   concurrency: `export let blocked = false; export function setBlocked(value) { blocked = value; } export function createCoachConcurrencyGuard() { return { acquire() { return blocked ? null : () => {}; } }; }`,
   idempotency: `export let duplicate = false; export function setDuplicate(value) { duplicate = value; } export function createCoachIdempotencyGuard() { return { acquire() { return duplicate ? null : () => {}; } }; }`,
+  telemetry: `export function createCoachRequestContext() { return { requestId: "11111111-2222-4333-8444-555555555555", complete() {} }; }`,
   rateLimit: `export let mode = "allow"; export function setMode(value) { mode = value; } export function createConfiguredCoachRateLimiter(env) { if (env.CYBAKONG_AI_DISTRIBUTED_RATE_LIMIT_ENABLED !== "true") return null; if (!env.CYBAKONG_AI_UPSTASH_REST_URL || !env.CYBAKONG_AI_UPSTASH_REST_TOKEN) throw new Error("missing config"); return async () => { if (mode === "fail") throw new Error("store unavailable"); return { allowed: mode !== "deny", remaining: mode === "deny" ? 0 : 11, retryAfterSeconds: 5 }; }; }`,
   learning: `export let shouldFail = false; export let receivedUid = null; export function setShouldFail(value) { shouldFail = value; } export function setReceivedUid(value) { receivedUid = value; } export async function loadDevelopmentCoachLearningContext(uid) { receivedUid = uid; if (shouldFail) throw new Error("source unavailable"); return { context: { status:"unavailable" } }; }`
 };
@@ -30,6 +31,7 @@ for (const [specifier, key] of [
   ['"@/lib/cybakong-ai/rate-limit"', "rateLimit"],
   ['"@/lib/cybakong-ai/concurrency"', "concurrency"],
   ['"@/lib/cybakong-ai/idempotency"', "idempotency"],
+  ['"@/lib/cybakong-ai/operational-telemetry"', "telemetry"],
   ['"@/lib/cybakong-ai/execution-control"', "executionControl"],
 ]) compiled = compiled.replaceAll(specifier, JSON.stringify(urls[key]));
 const routeUrl = `data:text/javascript;base64,${Buffer.from(compiled).toString("base64")}`;
