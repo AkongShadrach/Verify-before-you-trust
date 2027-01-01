@@ -170,3 +170,18 @@ Audit records:
 - A fresh Vercel preview was requested for feature branch commit `9fa13034c5d459b03a69e2cf5b097c262eccb785`: deployment `dpl_223qGkbRqZLBKXEodjUpGGnWJEdc`, URL `https://verify-before-you-trust-cybakong-2rqxkmcvd.vercel.app`. Its current state is **QUEUED**, with no build events returned. It is not ready or preview-verified.
 - The earlier preview deployment for `217e66df6a9ec716f775849761b90a025a335b6b` also remains queued. Do not use either URL as a verified test environment until Vercel reports READY and the expected commit is confirmed.
 - No production deployment or production database mutation was performed.
+
+
+## General Learning Center page 03 audit — Proof vs. Appearance
+
+Completed a lesson-by-lesson comparison of source page `recognize-proof-vs-appearance` against all six Module 01 lessons, their scenarios/callouts and knowledge-check prompts.
+
+- Destination: Module 01 — The Verification Mindset.
+- Direct coverage: L02 explicitly distinguishes appearance from evidence and teaches evaluation of logos, payment alerts, screenshots and authoritative records.
+- Supporting coverage: L01 (claim and evidence matching), L03 (claim decomposition), L04 (independent/authoritative sources), L05 (source, context and destination), L06 (repeatable proof checklist and safe evidence retention).
+- Local examples already present include supplier bank-detail changes, receiving-account checks, grant portals, bank-logo websites and urgent family payment requests.
+- Disposition: **covered by existing lessons; no new lesson required**. No content code change was justified by this audit.
+- Reminder: receiving-side account/provider records—not a sender's screenshot—confirm payment receipt. HTTPS and a familiar logo do not prove organisational identity.
+- Audit: `docs/CYBAKONG_GENERAL_LEARNING_PAGE_AUDIT_03_PROOF_VS_APPEARANCE.md`.
+
+**Detailed general Learning Center audits:** 3 of 24 completed. Pages 01 and 03 both map to Module 01; their overlap is intentional and no duplicate learner lesson is being added.
