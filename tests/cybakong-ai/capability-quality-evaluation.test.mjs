@@ -166,5 +166,6 @@ test("high-priority payment evidence receives caution without claiming payment v
     message: "A customer sent a payment screenshot as proof of payment",
   });
   assert.equal(response.risk, "caution");
-  assert.match([response.summary, ...response.steps].join(" "), /account|payment-provider/i);
+  assert.match(response.summary, /screenshot or forwarded payment alert/i);
+  assert.match([response.summary, ...response.steps].join(" "), /receiving account|payment-provider/i);
 });
