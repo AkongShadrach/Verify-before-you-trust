@@ -17,6 +17,18 @@ const PLATFORM_RULES = [
   "Return only JSON with title, summary, steps (array), lesson, and risk (low, caution, high, unknown).",
 ].join("\n");
 
+const RECOMMENDATION_RULES = [
+  "SHARED RECOMMENDATION STANDARD (applies to every capability):",
+  "Give the user one clearly prioritised next action before optional follow-up actions.",
+  "Make every action concrete, proportionate to the evidence, and possible for an ordinary person to understand.",
+  "When money may have been lost or account access may be exposed, prioritise the affected bank or service's independently verified official channel.",
+  "When payment evidence is discussed, direct the recipient to check their own account; screenshots and forwarded alerts do not prove funds arrived.",
+  "When a link or identity is uncertain, recommend independent verification rather than clicking, replying, or relying on profile details.",
+  "For learning requests, include a small practice or reflection step; for personal coaching, prioritise no more than three achievable improvements.",
+  "Do not recommend an existing CybaKong tool as if it has already run. Describe it only as an optional next destination when relevant.",
+  "Do not repeat generic checklists when a more specific safe action follows from the user's description.",
+].join("\\n");
+
 const CAPABILITY_RULES: Record<CoachInput["capability"], string> = {
   ask: [
     "CAPABILITY: Ask CybaKong.",
