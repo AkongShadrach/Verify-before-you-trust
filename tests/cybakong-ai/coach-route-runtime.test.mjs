@@ -13,6 +13,7 @@ const stubs = {
   journey: `export function buildCoachLearningJourney() { return { status:"available", stages:[] }; }`,
   executionControl: `export class CoachExecutionTimeoutError extends Error {} export async function withCoachExecutionDeadline(operation, options = {}) { if (options.parentSignal?.aborted) throw new Error("CYBAKONG_AI_EXECUTION_ABORTED"); const controller = new AbortController(); return operation(controller.signal); }`,
   concurrency: `export let blocked = false; export function setBlocked(value) { blocked = value; } export function createCoachConcurrencyGuard() { return { acquire() { return blocked ? null : () => {}; } }; }`,
+  idempotency: `export let duplicate = false; export function setDuplicate(value) { duplicate = value; } export function createCoachIdempotencyGuard() { return { acquire() { return duplicate ? null : () => {}; } }; }`,
   rateLimit: `export let mode = "allow"; export function setMode(value) { mode = value; } export function createConfiguredCoachRateLimiter(env) { if (env.CYBAKONG_AI_DISTRIBUTED_RATE_LIMIT_ENABLED !== "true") return null; if (!env.CYBAKONG_AI_UPSTASH_REST_URL || !env.CYBAKONG_AI_UPSTASH_REST_TOKEN) throw new Error("missing config"); return async () => { if (mode === "fail") throw new Error("store unavailable"); return { allowed: mode !== "deny", remaining: mode === "deny" ? 0 : 11, retryAfterSeconds: 5 }; }; }`,
   learning: `export let shouldFail = false; export let receivedUid = null; export function setShouldFail(value) { shouldFail = value; } export function setReceivedUid(value) { receivedUid = value; } export async function loadDevelopmentCoachLearningContext(uid) { receivedUid = uid; if (shouldFail) throw new Error("source unavailable"); return { context: { status:"unavailable" } }; }`
 };
@@ -28,6 +29,7 @@ for (const [specifier, key] of [
   ['"@/lib/cybakong-ai/server-learning-context"', "learning"],
   ['"@/lib/cybakong-ai/rate-limit"', "rateLimit"],
   ['"@/lib/cybakong-ai/concurrency"', "concurrency"],
+  ['"@/lib/cybakong-ai/idempotency"', "idempotency"],
   ['"@/lib/cybakong-ai/execution-control"', "executionControl"],
 ]) compiled = compiled.replaceAll(specifier, JSON.stringify(urls[key]));
 const routeUrl = `data:text/javascript;base64,${Buffer.from(compiled).toString("base64")}`;
@@ -37,6 +39,7 @@ const gateway = await import(urls.gateway);
 const learning = await import(urls.learning);
 const rateLimit = await import(urls.rateLimit);
 const concurrency = await import(urls.concurrency);
+const idempotency = await import(urls.idempotency);
 const originalEnv = { ...process.env };
 function makeRequest(body, headers = {}) {
   const request = new Request("https://preview.example/api/cybakong/ai/coach", {
@@ -56,6 +59,7 @@ function configure() {
   delete process.env.CYBAKONG_AI_UPSTASH_REST_TOKEN;
   rateLimit.setMode("allow");
   concurrency.setBlocked(false);
+  idempotency.setDuplicate(false);
   auth.setAuthError(false);
   auth.setUser({ id:"verified-user-123", email:"test@example.com" });
   gateway.resetCalls();
@@ -174,5 +178,14 @@ test("route rejects excess concurrent execution before invoking the gateway", as
   const response = await route.POST(makeRequest({ capability: "ask", language: "english", message: "Help me" }));
   assert.equal(response.status, 429);
   assert.equal(response.headers.get("retry-after"), "2");
+  assert.equal(gateway.calls.length, 0);
+});
+
+
+test("route rejects an identical request already in progress", async () => {
+  configure();
+  idempotency.setDuplicate(true);
+  const response = await route.POST(makeRequest({ capability: "ask", language: "english", message: "Is this suspicious?" }));
+  assert.equal(response.status, 409);
   assert.equal(gateway.calls.length, 0);
 });
