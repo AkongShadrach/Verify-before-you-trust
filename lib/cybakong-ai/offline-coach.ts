@@ -51,6 +51,7 @@ function findTopic(message: string) {
   const text = message.toLowerCase();
   const intent = classifyCoachIntent(message);
   const preferredTitle: Partial<Record<typeof intent.intent, string>> = {
+    "credential-request": "Protect your verification code",
     "credential-exposure": "Protect your verification code",
     "financial-loss": "Act quickly on a suspicious payment",
     "payment-evidence": "Verify payment in your own account",
@@ -87,7 +88,15 @@ export function runOfflineCoach(input: CoachInput): CoachResponse {
   let steps = ["Do not share passwords, OTPs, PINs, recovery phrases or private keys.", "Avoid clicking unexpected links or sending money while the request is unverified.", "Verify the person or organisation using a contact channel you already trust.", "Share the message wording with personal details and codes removed if you want more focused guidance."];
   let lesson = "A warning sign is not proof by itself. Combine several checks and verify independently.";
 
-  if (input.capability === "learn") {
+  if (topic) {
+    // Specialist incident/threat topics take precedence over the selected
+    // capability. The capability shapes the experience, never blocks the
+    // learner from receiving the right safety guidance.
+    title = topic.title;
+    summary = topic.summary;
+    steps = topic.steps;
+    lesson = "Remember: warning signs help you decide what to check; independent verification helps establish what is genuine.";
+  } else if (input.capability === "learn") {
     const item = LEARNING.find((entry) => entry.title.toLowerCase().split(" ").some((word) => word.length > 4 && message.toLowerCase().includes(word))) ?? LEARNING[0];
     title = item.title;
     summary = item.lesson;
@@ -103,11 +112,6 @@ export function runOfflineCoach(input: CoachInput): CoachResponse {
     summary = "Focus on limiting further harm. The right action depends on what happened, so start with these safe steps.";
     steps = ["Stop interacting with the suspicious person, link or app.", "If banking details or money may be involved, contact your bank immediately through its official channel.", "Change exposed passwords from a trusted device and sign out other sessions where available.", "Preserve screenshots, messages, transaction references and relevant dates; do not alter evidence.", "Report the incident to the affected platform and appropriate authorities."];
     lesson = "Do not pay anyone who promises guaranteed recovery of stolen money.";
-  } else if (topic) {
-    title = topic.title;
-    summary = topic.summary;
-    steps = topic.steps;
-    lesson = "Remember: warning signs help you decide what to check; independent verification helps establish what is genuine.";
   } else if (input.capability === "ask" || input.capability === "threat") {
     const knowledge = retrieveCoachKnowledge(input).entries.find((entry) => entry.id !== "shared-independent-verification");
     if (knowledge) {
@@ -153,4 +157,29 @@ export function runOfflineCoach(input: CoachInput): CoachResponse {
     disclaimer: SAFETY + languageDisclaimer,
   };
   return supportedOfflineLanguage === "pidgin" ? toPidgin(response) : response;
+}
+/** Deterministic safe response used if normal engine validation/execution fails. */
+export function buildCoachFallbackResponse(input: CoachInput): CoachResponse {
+  const triage = classifyCoachIntent(input.message);
+  const titleByIntent: Partial<Record<typeof triage.intent, string>> = {
+    "credential-request": "Protect your verification code",
+    "credential-exposure": "Secure your exposed account",
+    "account-compromise": "Recover and protect your account",
+    "financial-loss": "Respond to a suspicious payment",
+    "suspicious-link": "Avoid the suspicious link",
+    impersonation: "Verify the person's identity",
+    "payment-evidence": "Verify payment independently",
+    "advance-fee": "Pause before paying",
+  };
+  const response: CoachResponse = {
+    title: titleByIntent[triage.intent] ?? "Let's check this safely",
+    summary: triage.rationale,
+    steps: [triage.nextStep, "Do not share passwords, OTPs, PINs or recovery details.", "Use the service's official app or independently verified contact channel."].slice(0, 8),
+    lesson: "This is cautious first-step guidance based on your description, not confirmation that fraud has occurred.",
+    risk: triage.priority === "urgent" ? "high" : triage.priority === "high" ? "caution" : "unknown",
+    mode: "offline-knowledge",
+    language: input.language === "pidgin" ? "pidgin" : "english",
+    disclaimer: SAFETY,
+  };
+  return response.language === "pidgin" ? toPidgin(response) : response;
 }
