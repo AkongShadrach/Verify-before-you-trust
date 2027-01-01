@@ -1,6 +1,7 @@
 import type { CoachCapability } from "./offline-coach";
 
 export type CoachIntent =
+  | "credential-request"
   | "credential-exposure"
   | "financial-loss"
   | "suspicious-link"
@@ -28,6 +29,14 @@ const RULES: Array<{
   rationale: string;
   nextStep: string;
 }> = [
+  {
+    intent: "credential-request",
+    rationale: "The description suggests someone is asking for a one-time password or verification code. A legitimate support contact should not ask the learner to disclose a sign-in code in chat or over a call.",
+    capability: "threat",
+    priority: "high",
+    terms: ["asking for my otp", "asked for my otp", "asking me for my otp", "asked me for my otp", "wants my otp", "requesting my otp", "asking for my verification code", "asked for my verification code", "asking me to send the code", "asked me to share my code", "asked for my whatsapp code"],
+    nextStep: "Do not share the code. Stop engaging with the sender and verify any claimed support request through the service's official app or website.",
+  },
   {
     intent: "credential-exposure",
     rationale: "The description suggests a password, PIN or verification code may have been disclosed. Such details can enable account access or authorise actions, so account protection takes priority.",
