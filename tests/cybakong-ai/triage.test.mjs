@@ -178,3 +178,30 @@ test("single-signal triage preserves its original next-step wording", () => {
     "Do not open the link; reach the organisation through its official app or independently typed address.",
   );
 });
+
+
+test("every triage outcome explains its recommendation without claiming verification", () => {
+  const cases = [
+    "I shared my OTP with someone",
+    "I transferred money to a vendor",
+    "I received an unexpected link",
+    "Someone is pretending to be my brother",
+    "A customer sent a payment screenshot",
+    "They demand an upfront fee",
+    "I want to secure my account",
+    "Can you help me understand this?",
+  ];
+  for (const message of cases) {
+    const result = triage.classifyCoachIntent(message);
+    assert.ok(result.rationale.length >= 30 && result.rationale.length <= 500);
+    assert.match(result.rationale, /description|request|suggests|includes|not enough detail/i);
+    assert.doesNotMatch(result.rationale, /this person is a scammer|fraud is confirmed/i);
+  }
+});
+
+test("mixed urgent signals explain why urgent action is prioritised", () => {
+  const result = triage.classifyCoachIntent("I sent money and shared my OTP");
+  assert.match(result.rationale, /money may already have left/i);
+  assert.match(result.rationale, /verification code may have been disclosed/i);
+  assert.match(result.rationale, /cannot be guaranteed/i);
+});
