@@ -11,7 +11,7 @@ const stubs = {
   request: `export function validateCoachRequest(value) { if (!value || Array.isArray(value) || typeof value !== "object" || Object.keys(value).some(k => !["capability","language","message"].includes(k))) return { ok:false, error:"invalid" }; if (!["ask","threat","personal","learn","incident","language"].includes(value.capability) || !["english","pidgin","yoruba","igbo","hausa"].includes(value.language) || typeof value.message !== "string" || value.message.trim().length < 3 || value.message.length > 3000) return { ok:false,error:"invalid" }; return { ok:true,value }; }`,
   capability: `export function resolveCoachCapability(capability) { return ["ask","threat","personal","learn","incident","language"].includes(capability) ? { capability, adapter: { id:"offline", charged:false } } : null; }`,
   journey: `export function buildCoachLearningJourney() { return { status:"available", stages:[] }; }`,
-  learning: `export let shouldFail = false; export let receivedUid = null; export function setShouldFail(value) { shouldFail = value; } export async function loadDevelopmentCoachLearningContext(uid) { receivedUid = uid; if (shouldFail) throw new Error("source unavailable"); return { context: { status:"unavailable" } }; }`
+  learning: `export let shouldFail = false; export let receivedUid = null; export function setShouldFail(value) { shouldFail = value; } export function setReceivedUid(value) { receivedUid = value; } export async function loadDevelopmentCoachLearningContext(uid) { receivedUid = uid; if (shouldFail) throw new Error("source unavailable"); return { context: { status:"unavailable" } }; }`
 };
 const urls = Object.fromEntries(Object.entries(stubs).map(([key, value]) => [key, `data:text/javascript;base64,${Buffer.from(value).toString("base64")}`]));
 let compiled = ts.transpileModule(source, { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ES2022 } }).outputText;
@@ -47,7 +47,7 @@ function configure() {
   auth.setUser({ id:"verified-user-123", email:"test@example.com" });
   gateway.resetCalls();
   learning.setShouldFail(false);
-  learning.receivedUid = null;
+  learning.setReceivedUid(null);
 }
 test("route rejects unauthenticated callers before running the gateway", async () => {
   configure(); auth.setAuthError(true);
