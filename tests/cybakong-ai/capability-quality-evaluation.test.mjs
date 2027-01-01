@@ -15,7 +15,7 @@ const isolatedCoachSource = coachSource.replace(
 );
 const isolatedCoachWithTriage = isolatedCoachSource.replace(
   'import { classifyCoachIntent } from "./triage";',
-  triageSource.replace(/^import type .*;\\s*/m, ""),
+  triageSource.replace(/^import type .*;\s*/m, ""),
 );
 const compiledCoach = ts.transpileModule(isolatedCoachWithTriage, {
   compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ES2022 },
