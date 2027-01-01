@@ -59,3 +59,22 @@ test("request body is size-limited while streaming, including chunked requests",
   assert.match(route, /if \(totalBytes > maximumBytes\)/);
   assert.match(route, /reader\.cancel\(\)/);
 });
+
+
+test("learner context is optional enrichment and cannot block the core Coach response", () => {
+  const contextStart = route.indexOf("let learningJourney;");
+  const contextEnd = route.indexOf("return json({", contextStart);
+  assert.ok(contextStart >= 0 && contextEnd > contextStart);
+  const contextBlock = route.slice(contextStart, contextEnd);
+  assert.match(contextBlock, /try\s*\{/);
+  assert.match(contextBlock, /loadDevelopmentCoachLearningContext\(user\.id\)/);
+  assert.match(contextBlock, /catch\s*\{/);
+  assert.match(contextBlock, /status: "unavailable", stages: \[\]/);
+  assert.match(route, /result:\s*\{[\s\S]*learningJourney/);
+});
+
+test("unavailable learning journey is represented as an empty, explicit state", () => {
+  const page = route;
+  assert.match(page, /status: "unavailable" as const, stages: \[\]/);
+  assert.match(page, /status: "available" \| "unavailable"/);
+});
