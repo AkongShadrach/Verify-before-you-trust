@@ -91,6 +91,23 @@ test("production runtime automatically selects the production knowledge gate", (
   }
 });
 
+test("Vercel Preview remains a preview even when NODE_ENV is production", () => {
+  const previousVercel = process.env.VERCEL_ENV;
+  const previousNode = process.env.NODE_ENV;
+  process.env.VERCEL_ENV = "preview";
+  process.env.NODE_ENV = "production";
+  try {
+    assert.equal(contextModule.getCoachKnowledgeReleaseTarget(), "preview");
+    const result = contextModule.retrieveCoachKnowledge({ capability: "ask", message: "How do I verify this?" });
+    assert.ok(result.entries.length > 0);
+  } finally {
+    if (previousVercel === undefined) delete process.env.VERCEL_ENV;
+    else process.env.VERCEL_ENV = previousVercel;
+    if (previousNode === undefined) delete process.env.NODE_ENV;
+    else process.env.NODE_ENV = previousNode;
+  }
+});
+
 test("production approval requires a valid review date, reviewer, and source reference", () => {
   const sourceText = source;
   assert.match(sourceText, /Number\.isFinite\(Date\.parse\(entry\.governance\.reviewedAt\)\)/);
