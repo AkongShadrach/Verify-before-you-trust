@@ -111,7 +111,7 @@ function keywordMatches(message: string, keyword: string): boolean {
 function scoreEntry(entry: CoachKnowledgeEntry, capability: CoachCapability, message: string): number {
   if (entry.capability !== "shared" && entry.capability !== capability) return 0;
   const matches = entry.keywords.reduce((score, keyword) => {
-    return score + (message.includes(keyword) ? 1 : 0);
+    return score + (keywordMatches(message, keyword) ? 1 : 0);
   }, 0);
   return matches + (entry.capability === capability ? 1 : 0);
 }");
