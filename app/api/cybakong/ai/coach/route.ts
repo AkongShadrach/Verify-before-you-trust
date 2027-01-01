@@ -5,6 +5,7 @@ import { runCoachGateway } from "@/lib/cybakong-ai/coach-gateway";
 import { validateCoachRequest } from "@/lib/cybakong-ai/coach-request";
 import { resolveCoachCapability } from "@/lib/cybakong-ai/capability-router";
 import { buildCoachLearningJourney } from "@/lib/cybakong-ai/learning-journey";
+import { resolveCoachLesson } from "@/lib/cybakong-ai/lesson-resolver";
 import { loadDevelopmentCoachLearningContext } from "@/lib/cybakong-ai/server-learning-context";
 import { createConfiguredCoachRateLimiter } from "@/lib/cybakong-ai/rate-limit";
 import { createCoachConcurrencyGuard } from "@/lib/cybakong-ai/concurrency";
@@ -188,6 +189,8 @@ export async function POST(request: NextRequest) {
       result: {
         ...execution.result,
         learningJourney,
+        // Deterministic, registry-validated deep link; never accept model-generated URLs.
+        lessonRecommendation: resolveCoachLesson(message),
       },
     }, 200, requestContext.requestId);
   } catch (error) {
