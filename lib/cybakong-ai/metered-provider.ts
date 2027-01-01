@@ -64,7 +64,7 @@ export async function executeMeteredCoachProvider(
   if (!apiKey || !model) throw new Error("CYBAKONG_AI_PROVIDER_NOT_CONFIGURED");
 
   const safeInput = prepareCoachInput(input);\n  const reservation = await reserveCybaKongAiCoachUse(userId);
-  let providerInvoked = false;
+  let providerInvoked = false;\n  let confirmedUsage: { input: number; output: number; model: string; providerRequestId: string | null } | null = null;
 
   try {
     providerInvoked = true;
@@ -140,11 +140,20 @@ export async function executeMeteredCoachProvider(
       // A timeout, connection reset or local parse/finalization failure after
       // invocation is ambiguous. Preserve the reservation for reconciliation.
       try {
-        await recordCybaKongAiProviderOutcome(reservation, "unknown", {
-          providerRequestId: null,
-          errorCode: "PROVIDER_OUTCOME_UNCERTAIN",
-          model,
-        });
+        if (confirmedUsage) {
+          await recordCybaKongAiProviderOutcome(reservation, "succeeded", {
+            providerRequestId: confirmedUsage.providerRequestId,
+            inputTokens: confirmedUsage.input,
+            outputTokens: confirmedUsage.output,
+            model: confirmedUsage.model,
+          });
+        } else {
+          await recordCybaKongAiProviderOutcome(reservation, "unknown", {
+            providerRequestId: null,
+            errorCode: "PROVIDER_OUTCOME_UNCERTAIN",
+            model,
+          });
+        }
       } catch {
         // Never release quota if durable outcome recording itself fails.
       }
