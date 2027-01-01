@@ -544,3 +544,14 @@ Audit: `docs/CYBAKONG_GENERAL_LEARNING_PAGE_AUDIT_09_CHECK_POS_AMOUNT.md`.
 - Audit: `docs/CYBAKONG_KNOWLEDGE_CENTER_AUDIT_NETWORK_AND_WEBSITE_SAFETY.md`.
 - Detailed Knowledge Center audits: **61 of 109**; **48 remain**. This count reflects five additional source-body/lesson-level audits after the previous 56.
 - No production database mutation, paid API call or production deployment.
+
+
+## Knowledge Center detailed audit — consumer and business payments
+
+- Audited five published source slugs: `banking-scams`, `marketplace-payments`, `supplier-vendor-payment-verification`, `verify-before-paying` and `verify-before-you-pay`.
+- Compared the published source bodies with all six Module 07 payment-verification lessons and all six Module 10 banking/transfer/marketplace lessons, including their structured blocks, scenarios and 24 questions per module. Reviewed all six Module 37 business-payment lesson records and their 24 generated questions.
+- Confirmed the M07, M10 and M37 content registries are exported/imported and present in the Academy resolver.
+- All five sources are **covered — map only**. The two similar payment sources remain separate source records but share the existing M07 destination; no duplicate lessons are needed.
+- Full findings: `docs/CYBAKONG_KNOWLEDGE_CENTER_AUDIT_CONSUMER_AND_BUSINESS_PAYMENTS.md`.
+- Detailed Knowledge Center audits: **66 of 109**; **43 remain**.
+- No production database mutation, paid API call or production deployment.
