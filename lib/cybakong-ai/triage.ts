@@ -109,9 +109,10 @@ export function classifyCoachIntent(message: string): CoachTriage {
   ).sort((left, right) => priorityRank[right.priority] - priorityRank[left.priority]);
 
   const credentialExposure = matches.find((rule) => rule.intent === "credential-exposure");
+
   if (!credentialExposure) {
-    const transactionUncertain = /\\b(not sure|unsure|unclear|pending|may have|might have|cannot tell|can.t tell)\\b/.test(text)
-      && /\\b(payment|transfer|transaction|money|debit)\\b/.test(text);
+    const transactionUncertain = /\b(not sure|unsure|unclear|pending|may have|might have|cannot tell|can.t tell)\b/.test(text)
+      && /\b(payment|transfer|transaction|money|debit)\b/.test(text);
     if (transactionUncertain) {
       return {
         intent: "transaction-uncertain",
@@ -122,8 +123,8 @@ export function classifyCoachIntent(message: string): CoachTriage {
       };
     }
 
-    const linkWasOpened = /\\b(clicked|opened|visited|tapped)\\b/.test(text)
-      && /\\b(link|url|website|page)\\b/.test(text);
+    const linkWasOpened = /\b(clicked|opened|visited|tapped)\b/.test(text)
+      && /\b(link|url|website|page)\b/.test(text);
     if (linkWasOpened) {
       return {
         intent: "suspicious-link",
