@@ -92,3 +92,24 @@ test("Coach execution is deadline-bounded and propagates request cancellation", 
   assert.match(gateway, /execute\(input: CoachInput, signal\?: AbortSignal\)/);
   assert.match(gateway, /adapter\.execute\(safeInput, signal\)/);
 });
+
+
+test("duplicate request guard is scoped, bounded and releases idempotently", async () => {
+  const source = await readFile(new URL("../../lib/cybakong-ai/idempotency.ts", import.meta.url), "utf8");
+  const compiled = ts.transpileModule(source, { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ES2022 } }).outputText;
+  const moduleUrl = `data:text/javascript;base64,${Buffer.from(compiled).toString("base64")}`;
+  const { createCoachIdempotencyGuard } = await import(moduleUrl);
+  const guard = createCoachIdempotencyGuard({ maximumEntries: 2 });
+  const userA = "11111111-2222-4333-8444-555555555555";
+  const userB = "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee";
+  const fingerprint = "a".repeat(64);
+  const release = guard.acquire(userA, fingerprint);
+  assert.equal(typeof release, "function");
+  assert.equal(guard.acquire(userA, fingerprint), null);
+  assert.equal(typeof guard.acquire(userB, fingerprint), "function");
+  assert.equal(typeof guard.acquire(userA, "b".repeat(64)), "function");
+  release(); release();
+  assert.equal(typeof guard.acquire(userA, fingerprint), "function");
+  assert.throws(() => guard.acquire("not-a-uuid", fingerprint));
+  assert.throws(() => guard.acquire(userA, "not-a-hash"));
+});
