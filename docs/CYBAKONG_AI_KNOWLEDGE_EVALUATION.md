@@ -26,3 +26,7 @@ A passing suite demonstrates that these fixed retrieval and prompt contracts beh
 npm test
 npx tsc --noEmit
 ```
+
+## Retrieval matching quality
+
+Keyword retrieval uses whole-word matching with common English plural handling to reduce substring false positives. The evaluation suite includes a negative `coffee`/`fee` case and positive plural forms such as `fees` and `links`.
