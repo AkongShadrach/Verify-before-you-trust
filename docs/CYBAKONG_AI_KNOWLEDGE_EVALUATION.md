@@ -66,3 +66,7 @@ Triage is a routing aid only. It does not verify a report, inspect an account, d
 ## Shared recommendation standard
 
 All six Coach capabilities inherit a common recommendation standard in the system prompt. It requires one prioritised next action, concrete and proportionate steps, independent official-channel verification for suspected loss or compromise, account-level payment confirmation rather than screenshot trust, and capability-appropriate learning or personal-security actions. It also prevents the Coach from implying an existing CybaKong tool has already run. Contract tests verify that these rules are shared across all capability profiles.
+
+## Scenario-based recommendation evaluation
+
+The triage test suite includes a realistic everyday-fraud matrix covering WhatsApp support OTP disclosure, a transfer to an impersonator, a fake bank login page, a relative using a new number, customer payment screenshots, grant-release fees and routine account hardening. Each case asserts the selected intent, Coach capability, urgency and concrete next action. Additional contract checks constrain outputs to the six released capabilities and three approved priority levels. These are deterministic routing tests, not proof that a real-world event is genuine or fraudulent.
