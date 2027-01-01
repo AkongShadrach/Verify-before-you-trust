@@ -71,6 +71,11 @@ export async function POST(request: NextRequest) {
   if (recent.length >= 12) return json({ error: "Please wait a moment before sending another message." }, 429);
   recent.push(now);
   requests.set(user.id, recent);
+  if (requests.size > 2000) {
+    for (const [key, times] of requests) {
+      if (times.every((time) => now - time >= 60_000)) requests.delete(key);
+    }
+  }
 
   const declaredLength = Number(request.headers.get("content-length") || 0);
   if (Number.isFinite(declaredLength) && declaredLength > MAX_REQUEST_BODY_BYTES) {
