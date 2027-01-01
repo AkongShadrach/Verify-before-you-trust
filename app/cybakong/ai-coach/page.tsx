@@ -1,15 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import dynamic from "next/dynamic";
 import type { FormEvent } from "react";
 import Link from "next/link";
 import CyberTrustNavigation from "@/components/pi/CyberTrustNavigation";
-import type { SecureAccountCategory } from "@/lib/cybakong/secure-accounts/types";
-
-const SecureAccountsExplorer = dynamic(() => import("@/components/cybakong/SecureAccountsExplorer"), {
-  loading: () => <div className="ct-ai-secure-loading" role="status">Opening Secure Accounts…</div>,
-});
 import {
   ArrowRight, BookOpen, Bot, BrainCircuit, Languages, LifeBuoy,
   MessageCircle, RotateCcw, Send, ShieldAlert, ShieldCheck, Sparkles,
@@ -107,7 +101,7 @@ const resourcesByCapability: Record<Capability, CoachResource[]> = {
   personal: [
     { title: "Personal Security Clinic", description: "Review your personal security habits and improvement areas.", href: "/cybakong/dashboard/security/personal" },
     { title: "Simulation Lab", description: "Practise responding to realistic digital-safety scenarios.", href: "/cybakong/simulations" },
-    { title: "Secure Accounts", description: "Choose a service and follow practical, expandable protection steps.", href: "#cybakong-secure-accounts" },
+    { title: "Secure Accounts", description: "Choose a service and follow practical, expandable protection steps.", href: "/cybakong/ai-coach/secure-accounts" },
   ],
   learn: [
     { title: "Learning Academy", description: "Continue with structured cybersecurity lessons.", href: "/cybakong/academy" },
@@ -138,24 +132,9 @@ export default function CybaKongAiCoachPage() {
   const [result, setResult] = useState<CoachResult | null>(null);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
-  const [secureAccountCategories, setSecureAccountCategories] = useState<SecureAccountCategory[] | null>(null);
-  const [secureAccountsLoadError, setSecureAccountsLoadError] = useState(false);
   const [openToolsMenu, setOpenToolsMenu] = useState(false);
   const composerRef = useRef<HTMLFormElement | null>(null);
   const responseRegionRef = useRef<HTMLDivElement | null>(null);
-
-  useEffect(() => {
-    if (capability !== "personal" || secureAccountCategories || secureAccountsLoadError) return;
-    let cancelled = false;
-    import("@/lib/cybakong/secure-accounts")
-      .then((module) => {
-        if (!cancelled) setSecureAccountCategories(module.secureAccountCategories);
-      })
-      .catch(() => {
-        if (!cancelled) setSecureAccountsLoadError(true);
-      });
-    return () => { cancelled = true; };
-  }, [capability, secureAccountCategories, secureAccountsLoadError]);
 
   useEffect(() => {
     if (!sending && !result && !error) return;
@@ -339,20 +318,6 @@ export default function CybaKongAiCoachPage() {
                 <div className="ct-ai-preview-note"><strong>Development mode</strong><p>This first version uses curated rules and guidance, not a live AI model. It does not inspect links, messages, accounts or devices automatically.</p></div>
               </aside>
             </div>
-            {capability === "personal" && (
-              <section id="cybakong-secure-accounts" className="ct-ai-secure-accounts">
-                {secureAccountsLoadError ? (
-                  <div className="ct-ai-secure-loading" role="alert">
-                    Secure Accounts could not load. Please try again.
-                    <button type="button" onClick={() => setSecureAccountsLoadError(false)}>Retry</button>
-                  </div>
-                ) : secureAccountCategories ? (
-                  <SecureAccountsExplorer categories={secureAccountCategories} />
-                ) : (
-                  <div className="ct-ai-secure-loading" role="status">Loading account protection guides…</div>
-                )}
-              </section>
-            )}
             <p className="ct-ai-footer-note">CybaKong guidance is educational and may not identify every threat. For suspected financial fraud, contact your bank through its official channel immediately.</p>
           </div>
         </div>
