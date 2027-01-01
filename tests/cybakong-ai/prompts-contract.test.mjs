@@ -55,7 +55,13 @@ test("learner context is capability-scoped, bounded, and treated as non-authorit
   const compiled = ts.transpileModule(source, {
     compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ES2022 },
   }).outputText;
-  const moduleUrl = "data:text/javascript;base64," + Buffer.from(compiled).toString("base64");
+  const userContextSource = await readFile(new URL("../../lib/cybakong-ai/user-context.ts", import.meta.url), "utf8");
+  const userContextCompiled = ts.transpileModule(userContextSource, {
+    compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ES2022 },
+  }).outputText;
+  const userContextUrl = "data:text/javascript;base64," + Buffer.from(userContextCompiled).toString("base64");
+  const linked = compiled.replace('from "./user-context"', 'from "' + userContextUrl + '"');
+  const moduleUrl = "data:text/javascript;base64," + Buffer.from(linked).toString("base64");
   const { buildCoachSystemPrompt } = await import(moduleUrl);
   const learner = {
     version: "learning-summary-v1",
