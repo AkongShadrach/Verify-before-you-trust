@@ -321,3 +321,16 @@ Audit: `docs/CYBAKONG_GENERAL_LEARNING_PAGE_AUDIT_09_CHECK_POS_AMOUNT.md`.
 - Audit commit: `cf1fe29e5856b96818a1f8f76e13b52b0c406fb4`.
 - Detailed general Learning Center audits: **12 of 24 completed; 12 remain**.
 - No production database change or production deployment.
+
+
+## General Learning Center detailed audit — Page 13
+
+- Audited `spot-a-phishing-message` against all six M14 lesson records and their knowledge checks.
+- Confirmed coverage of phishing patterns, sender identity, domain/link inspection, HTTPS limitations, attachments, cross-channel attacks, reporting and post-interaction recovery.
+- Both source scenarios (`bank-alert-link`, `delivery-fee-phishing`) map to existing lessons. Disposition: covered; no new lesson or runtime change.
+- Preserved key distinctions: display name/caller ID is not identity proof; HTTPS is not organisation proof; verify changed supplier/payment details using an independent known channel; never forward suspicious clickable links.
+- M14 lessons estimate 22 minutes each; future editorial compression should reduce repeated introductions while retaining each distinct skill and Nigerian banking/delivery examples.
+- Audit: `docs/CYBAKONG_GENERAL_LEARNING_PAGE_AUDIT_13_SPOT_PHISHING_MESSAGE.md`.
+- Audit commit: `53c7b5a244c5d18d80da9da39a380780a2e5efbf`.
+- Detailed general Learning Center audits: **13 of 24 completed; 11 remain**.
+- No production database change or production deployment.
