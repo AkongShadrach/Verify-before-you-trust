@@ -1,11 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import { requirePublicCybaKongUser } from "@/lib/cybakong-ai/auth";
+import { offlineCoachAdapter, runCoachGateway } from "@/lib/cybakong-ai/coach-gateway";
 import {
-  runOfflineCoach,
   type CoachCapability,
   type CoachInput,
   type CoachLanguage,
-  type CoachResponse,
 } from "@/lib/cybakong-ai/offline-coach";
 
 export const runtime = "nodejs";
@@ -13,74 +12,6 @@ export const dynamic = "force-dynamic";
 
 const allowedLanguages: CoachLanguage[] = ["english", "pidgin", "yoruba", "igbo", "hausa"];
 const requests = new Map<string, number[]>();
-
-/**
- * Provider-independent execution contract.
- * Future live providers must implement this server-side interface; clients
- * cannot select an adapter or provider through request data.
- */
-type CoachEngineAdapter = {
-  id: string;
-  charged: boolean;
-  execute(input: CoachInput): Promise<CoachResponse> | CoachResponse;
-};
-
-type CoachGatewayResult = {
-  result: CoachResponse;
-  engine: string;
-  charged: boolean;
-};
-
-/** Existing rules-based Coach, now running behind the shared gateway contract. */
-const offlineCoachAdapter: CoachEngineAdapter = {
-  id: "cybakong-offline-knowledge",
-  charged: false,
-  execute: runOfflineCoach,
-};
-
-/**
- * Explicit capability registry. Each currently released Coach choice is
- * routed through the shared gateway. A specialist adapter can replace the
- * offline adapter when that workflow is implemented and reviewed.
- *
- * Image analysis is intentionally absent until secure attachment handling
- * and image-specific safeguards are available.
- */
-type CoachCapabilityRoute = {
-  adapter: CoachEngineAdapter;
-  mode: "explicit";
-};
-
-const capabilityRoutes: Record<CoachCapability, CoachCapabilityRoute> = {
-  ask: { adapter: offlineCoachAdapter, mode: "explicit" },
-  threat: { adapter: offlineCoachAdapter, mode: "explicit" },
-  personal: { adapter: offlineCoachAdapter, mode: "explicit" },
-  learn: { adapter: offlineCoachAdapter, mode: "explicit" },
-  incident: { adapter: offlineCoachAdapter, mode: "explicit" },
-  language: { adapter: offlineCoachAdapter, mode: "explicit" },
-};
-
-function resolveCoachCapability(value: unknown): { capability: CoachCapability; adapter: CoachEngineAdapter } | null {
-  if (typeof value !== "string" || !Object.prototype.hasOwnProperty.call(capabilityRoutes, value)) {
-    return null;
-  }
-
-  const capability = value as CoachCapability;
-  return { capability, adapter: capabilityRoutes[capability].adapter };
-}
-
-async function runCoachGateway(
-  input: CoachInput,
-  adapter: CoachEngineAdapter = offlineCoachAdapter,
-): Promise<CoachGatewayResult> {
-  const result = await adapter.execute(input);
-
-  return {
-    result,
-    engine: adapter.id,
-    charged: adapter.charged,
-  };
-}
 
 function json(body: unknown, status = 200) {
   return NextResponse.json(body, { status, headers: { "Cache-Control": "private, no-store" } });
