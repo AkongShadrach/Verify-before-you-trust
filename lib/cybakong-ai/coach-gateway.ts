@@ -1,4 +1,5 @@
 import { prepareCoachInput } from "./input";
+import { validateCoachResponse } from "./response";
 import {
   runOfflineCoach,
   type CoachInput,
@@ -44,7 +45,7 @@ export async function runCoachGateway(
   }
 
   const safeInput = prepareCoachInput(input);
-  const result = await adapter.execute(safeInput);
+  const result = validateCoachResponse(await adapter.execute(safeInput));
 
   return {
     result,
