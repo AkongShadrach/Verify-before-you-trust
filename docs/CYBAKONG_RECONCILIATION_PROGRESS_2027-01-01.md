@@ -417,3 +417,18 @@ Audit: `docs/CYBAKONG_GENERAL_LEARNING_PAGE_AUDIT_09_CHECK_POS_AMOUNT.md`.
 - Audit commit: `07e98f31a0016232b255c0f6955167ee3dd27846`.
 - Detailed general Learning Center audits: **19 of 24 completed; 5 remain**.
 - No production deployment or production database mutation.
+
+
+## General Learning Center detailed audit — Page 20
+
+- Audited `verify-a-crypto-transaction` (knowledge article `crypto-transaction-verification`) against all six Module 25 lesson records and their knowledge checks; checked supporting Module 26 network/RPC lessons.
+- Confirmed resolver visibility: `TRANSACTION_LESSON_CONTENT` is exported, imported and included in `getAcademyLessonContent` in `lib/academy/index.ts`. All six M25 records are distinct top-level records, each with four knowledge-check questions.
+- Coverage includes transaction purpose and lifecycle; signing and contract/token approvals; complete destination verification; address poisoning and clipboard substitution; QR-code risks; asset/token identity and decimals; amount/fee review; network and explorer selection; hashes, confirmation/finality, application credit and safe response to wrong or suspicious transfers.
+- The 20 source scenario slugs were recorded and their learning objectives mapped to M25/M26. This audit does not claim one-to-one published simulation database coverage for every slug.
+- Preserved critical distinctions: a valid address does not prove beneficiary identity; a genuine hash can describe an unrelated transaction; ticker symbols do not uniquely identify assets; a successful network record does not guarantee service credit; there is no universal confirmation count; never repeat a delayed payment before checking the original; signing does not certify a website or contract as honest.
+- Regional examples include an Abuja small-business supplier payment and a Calabar electronics seller facing a screenshot-based payment claim.
+- Disposition: existing M25/M26 coverage sufficient; no new lesson and no runtime code change. M25 lessons are estimated at 22–24 minutes and should receive a later compression pass to reduce repeated lifecycle/explorer explanations without losing distinct skills or knowledge checks.
+- Audit: `docs/CYBAKONG_GENERAL_LEARNING_PAGE_AUDIT_20_VERIFY_CRYPTO_TRANSACTION.md`.
+- Audit commit: `8f58c71adaf44d3d309e8108403510cfc886d6a8`.
+- Detailed general Learning Center audits: **20 of 24 completed; 4 remain**.
+- No production database mutation or production deployment.
