@@ -1,11 +1,15 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import type { FormEvent } from "react";
 import Link from "next/link";
 import CyberTrustNavigation from "@/components/pi/CyberTrustNavigation";
-import SecureAccountsExplorer from "@/components/cybakong/SecureAccountsExplorer";
-import { secureAccountCategories } from "@/lib/cybakong/secure-accounts";
+import type { SecureAccountCategory } from "@/lib/cybakong/secure-accounts/types";
+
+const SecureAccountsExplorer = dynamic(() => import("@/components/cybakong/SecureAccountsExplorer"), {
+  loading: () => <div className="ct-ai-secure-loading" role="status">Opening Secure Accounts…</div>,
+});
 import {
   ArrowRight, BookOpen, Bot, BrainCircuit, Languages, LifeBuoy,
   MessageCircle, RotateCcw, Send, ShieldAlert, ShieldCheck, Sparkles,
@@ -134,9 +138,23 @@ export default function CybaKongAiCoachPage() {
   const [result, setResult] = useState<CoachResult | null>(null);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
-  const [completedSecureTopics, setCompletedSecureTopics] = useState<string[]>([]);
+  const [secureAccountCategories, setSecureAccountCategories] = useState<SecureAccountCategory[] | null>(null);
+  const [secureAccountsLoadError, setSecureAccountsLoadError] = useState(false);
   const composerRef = useRef<HTMLFormElement | null>(null);
   const responseRegionRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (capability !== "personal" || secureAccountCategories || secureAccountsLoadError) return;
+    let cancelled = false;
+    import("@/lib/cybakong/secure-accounts")
+      .then((module) => {
+        if (!cancelled) setSecureAccountCategories(module.secureAccountCategories);
+      })
+      .catch(() => {
+        if (!cancelled) setSecureAccountsLoadError(true);
+      });
+    return () => { cancelled = true; };
+  }, [capability, secureAccountCategories, secureAccountsLoadError]);
 
   useEffect(() => {
     if (!sending && !result && !error) return;
@@ -313,15 +331,16 @@ export default function CybaKongAiCoachPage() {
             </div>
             {capability === "personal" && (
               <section id="cybakong-secure-accounts" className="ct-ai-secure-accounts">
-                <SecureAccountsExplorer
-                  categories={secureAccountCategories}
-                  completedTopicIds={completedSecureTopics}
-                  onTopicCompleted={(topicId, completed) => setCompletedSecureTopics((current) =>
-                    completed
-                      ? (current.includes(topicId) ? current : [...current, topicId])
-                      : current.filter((id) => id !== topicId)
-                  )}
-                />
+                {secureAccountsLoadError ? (
+                  <div className="ct-ai-secure-loading" role="alert">
+                    Secure Accounts could not load. Please try again.
+                    <button type="button" onClick={() => setSecureAccountsLoadError(false)}>Retry</button>
+                  </div>
+                ) : secureAccountCategories ? (
+                  <SecureAccountsExplorer categories={secureAccountCategories} />
+                ) : (
+                  <div className="ct-ai-secure-loading" role="status">Loading account protection guides…</div>
+                )}
               </section>
             )}
             <p className="ct-ai-footer-note">CybaKong guidance is educational and may not identify every threat. For suspected financial fraud, contact your bank through its official channel immediately.</p>
