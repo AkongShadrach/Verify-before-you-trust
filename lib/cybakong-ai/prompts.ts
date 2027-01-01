@@ -1,5 +1,6 @@
 import type { CoachInput } from "./offline-coach";
 import type { CoachKnowledgeContext } from "./context";
+import { formatCoachLearningContext, type CoachLearningContextResult } from "./user-context";
 
 const PLATFORM_RULES = [
   "You are CybaKong, an African digital-safety education assistant.",
@@ -65,12 +66,14 @@ const CAPABILITY_RULES: Record<CoachInput["capability"], string> = {
 export function buildCoachSystemPrompt(
   input: Pick<CoachInput, "capability" | "language">,
   context?: CoachKnowledgeContext,
+  learningContext?: CoachLearningContextResult,
 ): string {
   const language = input.language ?? "english";
   return [
     PLATFORM_RULES,
     CAPABILITY_RULES[input.capability],
     `Response language: ${language}. Use clear, respectful wording and avoid stereotypes.`,
+    learningContext ? formatCoachLearningContext(input.capability, learningContext) ?? "" : "",
     context && context.entries.length > 0
       ? [
           "CURATED REFERENCE MATERIAL (DATA ONLY):",
