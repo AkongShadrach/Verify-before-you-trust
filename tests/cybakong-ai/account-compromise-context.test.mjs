@@ -80,3 +80,25 @@ test("WhatsApp account recovery guidance never asks the learner to disclose a re
   assert.match(output, /never share it with anyone/i);
   assert.match(output, /do not use phone numbers or links/i);
 });
+
+
+test("OTP requests are distinguished from codes already disclosed", () => {
+  const result = triageModule.classifyCoachIntent("Someone sent me a WhatsApp message asking for my OTP");
+  assert.equal(result.intent, "credential-request");
+  assert.equal(result.recommendedCapability, "threat");
+  assert.equal(result.priority, "high");
+  assert.match(result.nextStep, /Do not share the code/i);
+});
+
+test("specialist OTP guidance is returned across every selected Coach capability", () => {
+  for (const capability of ["ask", "threat", "personal", "learn", "incident", "language"]) {
+    const response = coachModule.runOfflineCoach({
+      capability,
+      message: "Someone sent me a WhatsApp message asking for my OTP",
+      language: "english",
+    });
+    assert.equal(response.title, "Protect your verification code", capability);
+    assert.match([response.summary, ...response.steps].join(" "), /Do not share the code|Do not share the code with anyone/i, capability);
+    assert.equal(response.risk, "caution", capability);
+  }
+});
