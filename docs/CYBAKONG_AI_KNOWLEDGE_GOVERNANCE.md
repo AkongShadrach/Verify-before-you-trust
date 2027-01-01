@@ -2,7 +2,7 @@
 
 ## Purpose
 
-The curated AI Coach catalogue is version-controlled product content. It is not a live threat feed, a user-data store, or a substitute for independent verification.
+The curated AI Coach catalogue is version-controlled product content (context schema version `curated-v2`). It is not a live threat feed, a user-data store, or a substitute for independent verification.
 
 ## Required metadata
 
