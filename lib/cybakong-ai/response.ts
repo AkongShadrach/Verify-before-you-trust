@@ -16,8 +16,8 @@ function containsSensitiveDisclosure(value: string): boolean {
   const text = value.toLowerCase();
   // Reject explicit credential assignments with token-like values, not normal
   // explanatory sentences such as "An OTP is a temporary key".
-  const assignedSecret = /\\b(?:one[- ]time password|verification code|security code|authentication code|otp|pin|password|passphrase|private key|secret key)\\s*(?:is\\b|:|=)\\s*(?:"[^"]{4,128}"|'[^']{4,128}'|\\d{4,8}\\b|[a-z0-9!@#$%^&*_.-]{8,64}\\b)/i;
-  const assignedRecoveryPhrase = /\\b(?:recovery phrase|seed phrase)\\s*(?:is\\b|:|=)\\s*(?:[a-z]+\\s+){3,}[a-z]+\\b/i;
+  const assignedSecret = /\b(?:one[- ]time password|verification code|security code|authentication code|otp|pin|password|passphrase|private key|secret key)\s*(?:is\b|:|=)\s*(?:"[^"]{4,128}"|'[^']{4,128}'|\d{4,8}\b|[a-z0-9!@#$%^&*_.-]{8,64}\b)/i;
+  const assignedRecoveryPhrase = /\b(?:recovery phrase|seed phrase)\s*(?:is\b|:|=)\s*(?:[a-z]+\s+){3,}[a-z]+\b/i;
   return assignedSecret.test(text) || assignedRecoveryPhrase.test(text);
 }
 
