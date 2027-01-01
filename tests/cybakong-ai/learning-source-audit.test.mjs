@@ -26,10 +26,11 @@ test("Simulation attempts are user-scoped and completed status is available", as
   assert.match(code, /attempt\.status/);
 });
 
-test("Clinic history is user-scoped and supports personal-only risk filtering", async () => {
-  const code = await source("app/api/cybakong/security-clinic/route.ts");
-  assert.match(code, /from\("cybakong_public_clinic_assessments"\)[\s\S]*?\.select\("id,assessment_type,domain_id,domain_title,organisation_name,overall_score,risk_level,completed_at,recommendations,strengths,improvement_areas"\)[\s\S]*?\.eq\("user_id",user\.id\)/);
-  assert.match(code, /\.eq\("assessment_type","personal"\)/);
+test("Personal Clinic learning source is UID-scoped and exposes only a coarse personal risk summary", async () => {
+  const code = await source("lib/cybakong-ai/personal-clinic-learning-source.ts");
+  assert.match(code, /from\("cybakong_public_clinic_assessments"\)[\s\S]*?\.select\("assessment_type,risk_level,completed_at"\)[\s\S]*?\.eq\("user_id", authenticatedUserId\)/);
+  assert.match(code, /\.eq\("assessment_type", "personal"\)/);
+  assert.doesNotMatch(code, /business|recommendations|answers/i);
 });
 
 test("AI source audit explicitly excludes raw answers, business records, and Pi identity", async () => {
