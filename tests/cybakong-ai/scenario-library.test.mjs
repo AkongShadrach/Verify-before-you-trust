@@ -13,7 +13,7 @@ const scenarioModule = await import(`data:text/javascript;base64,${Buffer.from(c
 
 
 test("scenario library starts with a structured messaging, SMS and email collection", () => {
-  assert.ok(scenarioModule.COACH_SCENARIOS.length >= 140);
+  assert.ok(scenarioModule.COACH_SCENARIOS.length >= 152);
   assert.equal(new Set(scenarioModule.COACH_SCENARIOS.map((item) => item.id)).size, scenarioModule.COACH_SCENARIOS.length);
   for (const scenario of scenarioModule.COACH_SCENARIOS) {
     assert.ok(scenario.id);
@@ -34,6 +34,7 @@ test("scenario library starts with a structured messaging, SMS and email collect
   assert.ok(scenarioModule.COACH_SCENARIOS.some((item) => item.category === "crypto"));
   assert.ok(scenarioModule.COACH_SCENARIOS.some((item) => item.category === "privacy"));
   assert.ok(scenarioModule.COACH_SCENARIOS.some((item) => item.category === "opportunities"));
+  assert.ok(scenarioModule.COACH_SCENARIOS.some((item) => item.category === "ai-scams"));
 });
 
 test("alternative descriptions resolve to the same canonical scenario", () => {
@@ -129,4 +130,24 @@ test("employment, education, grants and online opportunity scams map to canonica
   assert.equal(scenarioModule.matchCoachScenario("A tender agent wants a fee to release contract documents")?.id, "OPP-010");
   assert.equal(scenarioModule.matchCoachScenario("An agent guarantees me a visa if I pay them")?.id, "OPP-012");
   assert.equal(scenarioModule.matchCoachScenario("HR emailed me to change my salary bank account")?.id, "OPP-014");
+});
+
+
+test("AI-enabled impersonation and synthetic media scenarios map to canonical guidance", () => {
+  const ids = new Set(scenarioModule.COACH_SCENARIOS.map((item) => item.id));
+  for (const id of ["AI-001", "AI-002", "AI-003", "AI-004", "AI-005", "AI-006", "AI-007", "AI-008", "AI-009", "AI-010", "AI-011", "AI-012"]) {
+    assert.ok(ids.has(id), "missing " + id);
+  }
+  assert.equal(scenarioModule.matchCoachScenario("A voice note sounds like my brother asking for emergency money")?.id, "AI-001");
+  assert.equal(scenarioModule.matchCoachScenario("A video call showed my boss asking me to send money")?.id, "AI-002");
+  assert.equal(scenarioModule.matchCoachScenario("A celebrity video guarantees returns on an investment")?.id, "AI-003");
+  assert.equal(scenarioModule.matchCoachScenario("The CEO called asking me to urgently pay a new supplier")?.id, "AI-004");
+  assert.equal(scenarioModule.matchCoachScenario("The person I met online only sends suspicious AI-looking photos")?.id, "AI-005");
+  assert.equal(scenarioModule.matchCoachScenario("The recruiter interview was a strange video avatar asking for my bank details")?.id, "AI-006");
+  assert.equal(scenarioModule.matchCoachScenario("Someone called using my daughter's voice saying she was kidnapped")?.id, "AI-007");
+  assert.equal(scenarioModule.matchCoachScenario("An AI support bot on social media wants my OTP")?.id, "AI-008");
+  assert.equal(scenarioModule.matchCoachScenario("A video of a politician saying something shocking is circulating")?.id, "AI-009");
+  assert.equal(scenarioModule.matchCoachScenario("An AI trading bot guarantees daily profit if I deposit")?.id, "AI-010");
+  assert.equal(scenarioModule.matchCoachScenario("A website asks me to record my face and ID for an unknown job")?.id, "AI-011");
+  assert.equal(scenarioModule.matchCoachScenario("Someone sent me an AI video of myself asking for money")?.id, "AI-012");
 });
