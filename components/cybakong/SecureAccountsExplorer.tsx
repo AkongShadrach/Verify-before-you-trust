@@ -71,6 +71,18 @@ const brandLogos: Record<string, { src: string; alt: string }> = {
   chipper-cash: { src: "https://cdn.simpleicons.org/chippercash", alt: "Chipper Cash logo" },
   kuda: { src: "https://cdn.simpleicons.org/kuda", alt: "Kuda logo" },
   carbon: { src: "https://cdn.simpleicons.org/carbon", alt: "Carbon logo" },
+  proton: { src: "https://cdn.simpleicons.org/proton", alt: "Proton logo" },
+  "trust-wallet": { src: "https://cdn.simpleicons.org/trustwallet", alt: "Trust Wallet logo" },
+  phantom: { src: "https://cdn.simpleicons.org/phantom", alt: "Phantom logo" },
+  "binance-wallet": { src: "https://cdn.simpleicons.org/binance", alt: "Binance Wallet logo" },
+  "bitget-wallet": { src: "https://cdn.simpleicons.org/bitget", alt: "Bitget Wallet logo" },
+  "okx-wallet": { src: "https://cdn.simpleicons.org/okx", alt: "OKX Wallet logo" },
+  "1password": { src: "https://cdn.simpleicons.org/1password", alt: "1Password logo" },
+  "proton-pass": { src: "https://cdn.simpleicons.org/proton", alt: "Proton Pass logo" },
+  "google-drive": { src: "https://cdn.simpleicons.org/googledrive", alt: "Google Drive logo" },
+  icloud: { src: "https://cdn.simpleicons.org/icloud", alt: "iCloud logo" },
+  onedrive: { src: "https://cdn.simpleicons.org/microsoftonedrive", alt: "OneDrive logo" },
+  dropbox: { src: "https://cdn.simpleicons.org/dropbox", alt: "Dropbox logo" },
 };
 
 function ServiceMark({ id, fallback: Fallback }: { id: string; fallback: LucideIcon }) {
