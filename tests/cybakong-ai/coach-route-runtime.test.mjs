@@ -11,9 +11,9 @@ const stubs = {
   request: `export function validateCoachRequest(value) { if (!value || Array.isArray(value) || typeof value !== "object" || Object.keys(value).some(k => !["capability","language","message"].includes(k))) return { ok:false, error:"invalid" }; if (!["ask","threat","personal","learn","incident","language"].includes(value.capability) || !["english","pidgin","yoruba","igbo","hausa"].includes(value.language) || typeof value.message !== "string" || value.message.trim().length < 3 || value.message.length > 3000) return { ok:false,error:"invalid" }; return { ok:true,value }; }`,
   capability: `export function resolveCoachCapability(capability) { return ["ask","threat","personal","learn","incident","language"].includes(capability) ? { capability, adapter: { id:"offline", charged:false } } : null; }`,
   journey: `export function buildCoachLearningJourney() { return { status:"available", stages:[] }; }`,
-  executionControl: `export class CoachExecutionTimeoutError extends Error {} export async function withCoachExecutionDeadline(operation, options = {}) { if (options.parentSignal?.aborted) throw new Error("CYBAKONG_AI_EXECUTION_ABORTED"); const controller = new AbortController(); return operation(controller.signal); }`,
-  concurrency: `export let blocked = false; export function setBlocked(value) { blocked = value; } export function createCoachConcurrencyGuard() { return { acquire() { return blocked ? null : () => {}; } }; }`,
-  idempotency: `export let duplicate = false; export function setDuplicate(value) { duplicate = value; } export function createCoachIdempotencyGuard() { return { acquire() { return duplicate ? null : () => {}; } }; }`,
+  executionControl: `export class CoachExecutionTimeoutError extends Error {} export let failureMode = "none"; export function setFailureMode(value) { failureMode = value; } export async function withCoachExecutionDeadline(operation, options = {}) { if (failureMode === "timeout") throw new CoachExecutionTimeoutError(); if (failureMode === "cancel") throw new Error("CYBAKONG_AI_EXECUTION_ABORTED"); if (options.parentSignal?.aborted) throw new Error("CYBAKONG_AI_EXECUTION_ABORTED"); const controller = new AbortController(); return operation(controller.signal); }`,
+  concurrency: `export let blocked = false; export let releases = 0; export function setBlocked(value) { blocked = value; } export function resetReleases() { releases = 0; } export function createCoachConcurrencyGuard() { return { acquire() { return blocked ? null : () => { releases += 1; }; } }; }`,
+  idempotency: `export let duplicate = false; export let releases = 0; export function setDuplicate(value) { duplicate = value; } export function resetReleases() { releases = 0; } export function createCoachIdempotencyGuard() { return { acquire() { return duplicate ? null : () => { releases += 1; }; } }; }`,
   telemetry: `export function createCoachRequestContext() { return { requestId: "11111111-2222-4333-8444-555555555555", complete() {} }; }`,
   rateLimit: `export let mode = "allow"; export function setMode(value) { mode = value; } export function createConfiguredCoachRateLimiter(env) { if (env.CYBAKONG_AI_DISTRIBUTED_RATE_LIMIT_ENABLED !== "true") return null; if (!env.CYBAKONG_AI_UPSTASH_REST_URL || !env.CYBAKONG_AI_UPSTASH_REST_TOKEN) throw new Error("missing config"); return async () => { if (mode === "fail") throw new Error("store unavailable"); return { allowed: mode !== "deny", remaining: mode === "deny" ? 0 : 11, retryAfterSeconds: 5 }; }; }`,
   learning: `export let shouldFail = false; export let receivedUid = null; export function setShouldFail(value) { shouldFail = value; } export function setReceivedUid(value) { receivedUid = value; } export async function loadDevelopmentCoachLearningContext(uid) { receivedUid = uid; if (shouldFail) throw new Error("source unavailable"); return { context: { status:"unavailable" } }; }`
@@ -42,6 +42,7 @@ const learning = await import(urls.learning);
 const rateLimit = await import(urls.rateLimit);
 const concurrency = await import(urls.concurrency);
 const idempotency = await import(urls.idempotency);
+const executionControl = await import(urls.executionControl);
 const originalEnv = { ...process.env };
 function makeRequest(body, headers = {}) {
   const request = new Request("https://preview.example/api/cybakong/ai/coach", {
@@ -62,6 +63,9 @@ function configure() {
   rateLimit.setMode("allow");
   concurrency.setBlocked(false);
   idempotency.setDuplicate(false);
+  idempotency.resetReleases();
+  concurrency.resetReleases();
+  executionControl.setFailureMode("none");
   auth.setAuthError(false);
   auth.setUser({ id:"verified-user-123", email:"test@example.com" });
   gateway.resetCalls();
@@ -191,4 +195,37 @@ test("route rejects an identical request already in progress", async () => {
   const response = await route.POST(makeRequest({ capability: "ask", language: "english", message: "Is this suspicious?" }));
   assert.equal(response.status, 409);
   assert.equal(gateway.calls.length, 0);
+});
+
+
+test("timeout releases both execution guards so a retry can proceed", async () => {
+  configure();
+  executionControl.setFailureMode("timeout");
+  const body = { capability: "ask", language: "english", message: "Help me verify this" };
+  const failed = await route.POST(makeRequest(body));
+  assert.equal(failed.status, 504);
+  assert.equal(concurrency.releases, 1);
+  assert.equal(idempotency.releases, 1);
+
+  executionControl.setFailureMode("none");
+  const retried = await route.POST(makeRequest(body));
+  assert.equal(retried.status, 200);
+  assert.equal(concurrency.releases, 2);
+  assert.equal(idempotency.releases, 2);
+});
+
+test("cancellation releases both execution guards so a retry can proceed", async () => {
+  configure();
+  executionControl.setFailureMode("cancel");
+  const body = { capability: "ask", language: "english", message: "Help me verify this" };
+  const cancelled = await route.POST(makeRequest(body));
+  assert.equal(cancelled.status, 408);
+  assert.equal(concurrency.releases, 1);
+  assert.equal(idempotency.releases, 1);
+
+  executionControl.setFailureMode("none");
+  const retried = await route.POST(makeRequest(body));
+  assert.equal(retried.status, 200);
+  assert.equal(concurrency.releases, 2);
+  assert.equal(idempotency.releases, 2);
 });
