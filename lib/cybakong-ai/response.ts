@@ -51,8 +51,11 @@ function containsSensitiveDisclosure(value: string): boolean {
       const quoted = valueText.match(/^["']([^"']{4,128})["']/);
       const token = valueText.match(/^([A-Za-z0-9!@#$%^&*_.-]{4,64})(?=\s|[.,;!?]|$)/);
       const candidate = quoted?.[1] ?? token?.[1] ?? "";
+      const recoveryPhrase = (label === "recovery phrase" || label === "seed phrase")
+        && /^[a-z]+(?:\s+[a-z]+){3,}$/i.test(valueText.replace(/[.!?]+$/, "").trim());
       const looksLikeSecret = /^\d{4,8}$/.test(candidate)
-        || (candidate.length >= 8 && /[a-z]/i.test(candidate) && /\d/.test(candidate));
+        || (candidate.length >= 8 && /[a-z]/i.test(candidate) && /\d/.test(candidate))
+        || recoveryPhrase;
       if (looksLikeSecret) return true;
     }
   }
