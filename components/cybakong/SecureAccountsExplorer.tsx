@@ -88,8 +88,14 @@ const brandLogos: Record<string, { src: string; alt: string }> = {
 function ServiceMark({ id, fallback: Fallback }: { id: string; fallback: LucideIcon }) {
   const [failed, setFailed] = useState(false);
   const logo = brandLogos[id];
-  if (!logo || failed) return <Fallback className="ct-sa-item-icon" size={19} aria-hidden="true" />;
-  return <img className="ct-sa-brand-logo" src={logo.src} alt={logo.alt} loading="lazy" onError={() => setFailed(true)} />;
+  if (logo && !failed) {
+    return <img className="ct-sa-brand-logo" src={logo.src} alt={logo.alt} loading="lazy" onError={() => setFailed(true)} />;
+  }
+  if (Fallback === ShieldCheck) {
+    const initial = id.replace(/[^a-z0-9]/gi, "").charAt(0).toUpperCase() || "?";
+    return <span className="ct-sa-brand-initial" aria-hidden="true">{initial}</span>;
+  }
+  return <Fallback className="ct-sa-item-icon" size={19} aria-hidden="true" />;
 }
 
 const PROGRESS_KEY_PREFIX = "cybakong:secure-accounts:v1:";
@@ -363,7 +369,7 @@ const styles = `
 .ct-sa-category strong,.ct-sa-service strong{font-size:.82rem;color:#eaf3f6!important}.ct-sa-category{color:#eaf3f6!important;text-align:left}.ct-sa-category.is-active{color:#fff!important}.ct-sa-category-copy{display:inline-flex!important;align-items:center;justify-content:flex-start;gap:9px;min-width:0;margin:0!important}.ct-sa-category-copy strong{display:inline;text-align:left}
 .ct-sa-category.is-active,.ct-sa-service.is-active{border-color:#55c7bc;background:rgba(85,199,188,.11);color:#fff}
 .ct-sa-category-description{margin-top:11px}
-.ct-sa-service{display:block;text-align:left}.ct-sa-service-title{display:flex!important;align-items:center;justify-content:flex-start;gap:9px;margin:0!important;text-align:left}.ct-sa-service-title strong{display:inline;text-align:left}.ct-sa-item-icon{flex:0 0 auto;color:#65d3c5}.ct-sa-brand-logo{display:block;flex:0 0 22px;width:22px;height:22px;object-fit:contain}.ct-sa-service>span:not(.ct-sa-service-title){text-align:left}.ct-sa-category.is-active .ct-sa-item-icon,.ct-sa-service.is-active .ct-sa-item-icon{color:#8ce5d9}
+.ct-sa-service{display:block;text-align:left}.ct-sa-service-title{display:flex!important;align-items:center;justify-content:flex-start;gap:9px;margin:0!important;text-align:left}.ct-sa-service-title strong{display:inline;text-align:left}.ct-sa-item-icon{flex:0 0 auto;color:#65d3c5}.ct-sa-brand-logo{display:block;flex:0 0 22px;width:22px;height:22px;object-fit:contain}.ct-sa-brand-initial{display:grid;place-items:center;flex:0 0 22px;width:22px;height:22px;border:1px solid rgba(101,211,197,.38);border-radius:7px;background:rgba(85,199,188,.12);color:#83e2d8;font-size:.78rem;font-weight:900;line-height:1}.ct-sa-service>span:not(.ct-sa-service-title){text-align:left}.ct-sa-category.is-active .ct-sa-item-icon,.ct-sa-service.is-active .ct-sa-item-icon{color:#8ce5d9}
 .ct-sa-service span{display:block;margin-top:5px;color:#a9c0ca;font-size:.73rem;line-height:1.45}
 .ct-sa-safety-note,.ct-sa-warning,.ct-sa-recovery{padding:11px 12px;border-radius:10px;background:rgba(243,183,83,.09);border:1px solid rgba(243,183,83,.24);color:#f0d7a9;font-size:.82rem;line-height:1.6;margin-bottom:12px}
 .ct-sa-search{display:flex;align-items:center;gap:8px;padding:10px 12px;border:1px solid rgba(150,190,205,.2);border-radius:10px;color:#9db8c3;margin-bottom:10px}
