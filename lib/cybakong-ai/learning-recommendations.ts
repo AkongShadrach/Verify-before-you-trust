@@ -74,5 +74,9 @@ export function buildCoachLearningRecommendations(
     });
   }
 
-  return recommendations.slice(0, 3);
+  const uniqueRecommendations = recommendations.filter((recommendation, index, all) =>
+    all.findIndex((candidate) => candidate.destination === recommendation.destination) === index
+  );
+
+  return uniqueRecommendations.slice(0, 3);
 }
