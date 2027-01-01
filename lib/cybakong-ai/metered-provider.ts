@@ -8,6 +8,7 @@ import { prepareCoachInput, wrapAsUntrustedContent } from "./input";
 import { runMeteredProviderLifecycle } from "./metered-lifecycle";
 import { validateCoachResponse } from "./response";
 import { buildCoachSystemPrompt } from "./prompts";
+import { retrieveCoachKnowledge } from "./context";
 import type { CybaKongAiReservation } from "./usage";
 import type { CoachInput, CoachResponse } from "./offline-coach";
 
@@ -58,6 +59,7 @@ export async function executeMeteredCoachProvider(
   if (!apiKey || !model) throw new Error("CYBAKONG_AI_PROVIDER_NOT_CONFIGURED");
 
   const safeInput = prepareCoachInput(input);
+  const knowledgeContext = retrieveCoachKnowledge(safeInput);
   const execution = await runMeteredProviderLifecycle<
     CybaKongAiReservation,
     ProviderTokens,
@@ -78,7 +80,7 @@ export async function executeMeteredCoachProvider(
           messages: [
             {
               role: "system",
-              content: buildCoachSystemPrompt(safeInput),
+              content: buildCoachSystemPrompt(safeInput, knowledgeContext),
             },
             { role: "user", content: wrapAsUntrustedContent(safeInput.message) },
           ],
