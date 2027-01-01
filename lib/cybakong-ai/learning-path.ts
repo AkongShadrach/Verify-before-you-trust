@@ -9,7 +9,7 @@ export type CoachLearningPathStage = {
 };
 
 const ACTIVITY_BY_DESTINATION: Record<CoachLearningRecommendation["destination"], CoachLearningPathStage["activity"]> = {
-  "/cybakong/security-clinic": "review",
+  "/cybakong/security-clinic/personal": "review",
   "/cybakong/academy": "learn",
   "/cybakong/assessment": "assess",
   "/cybakong/simulations": "practise",
