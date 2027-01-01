@@ -22,6 +22,7 @@ const requests = new Map<string, number[]>();
  */
 type CoachEngineAdapter = {
   id: string;
+  charged: boolean;
   execute(input: CoachInput): Promise<CoachResponse> | CoachResponse;
 };
 
@@ -34,6 +35,7 @@ type CoachGatewayResult = {
 /** Existing rules-based Coach, now running behind the shared gateway contract. */
 const offlineCoachAdapter: CoachEngineAdapter = {
   id: "cybakong-offline-knowledge",
+  charged: false,
   execute: runOfflineCoach,
 };
 
@@ -46,7 +48,7 @@ async function runCoachGateway(
   return {
     result,
     engine: adapter.id,
-    charged: adapter.id !== offlineCoachAdapter.id,
+    charged: adapter.charged,
   };
 }
 
