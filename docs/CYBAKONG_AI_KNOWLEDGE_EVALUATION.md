@@ -122,3 +122,10 @@ The existing AI Coach page now validates the API response at the client boundary
 ## Coach UI and API contract alignment
 
 A regression test now checks that the six capability choices displayed by the existing Coach page are all present in the server capability registry, and that the language identifiers exposed by the UI match the route's accepted identifiers. It also verifies that the browser sends only capability, language and message: provider and engine selection remain server-controlled.
+
+
+## Public Coach request schema boundary
+
+The public Coach API now accepts only three request properties: `capability`, `language`, and `message`. Unexpected properties are rejected, so callers cannot attach arbitrary profile, learning-history, assessment, simulation, or other context to the current endpoint. Unsupported or missing language values are rejected with a client error rather than silently converted to English.
+
+This is a deliberate prerequisite for future context integration. Any personal learning context must be sourced server-side from verified public CybaKong ownership, reduced to an explicitly approved minimum field set, and covered by privacy and access-control tests. The current endpoint does not fetch personal learning records or accept client-supplied context.
