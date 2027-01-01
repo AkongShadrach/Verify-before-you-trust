@@ -3,7 +3,6 @@ import { requirePublicCybaKongUser } from "@/lib/cybakong-ai/auth";
 import { offlineCoachAdapter, runCoachGateway } from "@/lib/cybakong-ai/coach-gateway";
 import {
   type CoachCapability,
-  type CoachInput,
   type CoachLanguage,
 } from "@/lib/cybakong-ai/offline-coach";
 
