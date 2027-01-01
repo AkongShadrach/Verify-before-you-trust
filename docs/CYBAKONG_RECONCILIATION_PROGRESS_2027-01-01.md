@@ -308,3 +308,16 @@ Audit: `docs/CYBAKONG_GENERAL_LEARNING_PAGE_AUDIT_09_CHECK_POS_AMOUNT.md`.
 - Audit commit: `7a6ab0299273aeaa4dc11ff18ee7b7233751cfca`.
 - Detailed general Learning Center audits: **11 of 24 completed; 13 remain**.
 - No production database change or production deployment.
+
+
+## General Learning Center detailed audit — Page 12
+
+- Audited `clean-up-your-digital-exposure` against all six Module 13 lesson records and their knowledge checks; checked Module 06 for session and connected-app cleanup.
+- Confirmed coverage of public exposure review, privacy settings, app permissions, location/metadata, removal requests, cloud-file access, old listings, forgotten accounts and safe account closure.
+- All eight source scenarios have relevant Academy destinations. Disposition: covered; no new lesson or runtime change.
+- Important safeguard: preserve potential incident evidence before requesting deletion; search de-indexing or removing a post does not guarantee all copies are gone. Check recovery dependencies before closing old accounts.
+- M13 lessons estimate 22 minutes each; future compression should preserve the six distinct practical skills and the find-assess-preserve-act-verify sequence.
+- Audit: `docs/CYBAKONG_GENERAL_LEARNING_PAGE_AUDIT_12_CLEAN_UP_DIGITAL_EXPOSURE.md`.
+- Audit commit: `cf1fe29e5856b96818a1f8f76e13b52b0c406fb4`.
+- Detailed general Learning Center audits: **12 of 24 completed; 12 remain**.
+- No production database change or production deployment.
