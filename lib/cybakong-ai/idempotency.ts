@@ -2,6 +2,7 @@ export type CoachIdempotencyRelease = () => void;
 
 /**
  * Process-local protection against overlapping identical Coach submissions.
+ * Saturation fails closed rather than evicting an active request fingerprint.
  * Stores only a caller-scoped fingerprint, never the learner's message.
  */
 export function createCoachIdempotencyGuard(options: { maximumEntries?: number } = {}) {
