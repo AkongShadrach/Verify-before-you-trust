@@ -88,3 +88,15 @@ All six Module 16 lesson records, their scenarios and four knowledge-check quest
 - `sensitive-identity-requests` — **Covered / map only** to `CT-A04-M12-L05`, supported by L02/L03.
 - Compared the published source bodies with the existing Module 12 lesson blocks, scenarios and four-question checks. Confirmed the registry export/import/resolver path. No new lesson or runtime expansion is justified.
 - Full findings: `docs/CYBAKONG_KNOWLEDGE_CENTER_AUDIT_IDENTITY_DOCUMENTS_VERIFICATION.md`.
+
+
+## Detailed audit update — network and website safety
+
+- `network-internet-security-explained` — **Covered / map only** across `CT-A06-M22-L01`–`L06`.
+- `public-wifi` — **Covered / map only** by M22 L02 and L05.
+- `safe-browsing` — **Covered / map only** across `CT-A06-M23-L01`–`L06`.
+- `secure-connections` — **Covered / map only** by M22 L04 and M23 L02/L04.
+- `website-verification` — **Covered / map only** by M23 L01/L03–L06.
+- Compared the five published source bodies with all 12 M22/M23 lesson records, their scenarios and knowledge checks. Confirmed 24 questions per module (48 total), six scenarios per module, and both registries' export/import/resolver paths.
+- Existing lessons distinguish network trust, public hotspot safety, connection encryption/certificates, destination verification, redirects, browser warnings and safe response. No distinct learning objective warrants another lesson or runtime expansion.
+- Full findings: `docs/CYBAKONG_KNOWLEDGE_CENTER_AUDIT_NETWORK_AND_WEBSITE_SAFETY.md`.
