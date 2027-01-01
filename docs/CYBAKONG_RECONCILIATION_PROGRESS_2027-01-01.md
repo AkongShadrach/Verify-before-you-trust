@@ -514,3 +514,13 @@ Audit: `docs/CYBAKONG_GENERAL_LEARNING_PAGE_AUDIT_09_CHECK_POS_AMOUNT.md`.
 - Audit: `docs/CYBAKONG_KNOWLEDGE_CENTER_AUDIT_CHARITY_GRANT_INVESTMENT.md`.
 - Detailed Knowledge Center audits: **51 of 109** (previous 48 plus these three); remaining **58** still require focused source-body/lesson comparison. Other preliminary crosswalk counts remain unchanged.
 - No production database mutation, paid API call or production deployment.
+
+
+## Knowledge Center detailed audit — remote access and romance scams
+
+- Read the published production Knowledge Center rows `remote-access-scams` and `romance-scams` using a read-only query; source lengths are 333 and 368 characters respectively.
+- Compared the source bodies against `CT-A05-M17-L05` (remote-access scams) and `CT-A05-M17-L01` (romance scams) in `lib/academy/lesson-content/specialised-social-engineering-scams.ts`, including structured lesson blocks, practical controls, scenarios and all four knowledge-check questions per lesson (8 total).
+- Confirmed the specialised module is exported, imported and included in the Academy lesson resolver.
+- Both sources are **covered — map only**. Existing lessons teach the source objectives in substantially greater depth; no new lesson or runtime expansion is needed.
+- Detailed Knowledge Center audits: **53 of 109**; **56 remain**. The 35-source crosswalk now has five individually audited source rows (charity, grant, investment, remote access and romance); its other rows remain preliminary pending detailed comparison.
+- No production database mutation, paid API call or production deployment.
