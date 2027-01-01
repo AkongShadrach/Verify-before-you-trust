@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Bitcoin, Building2, ChevronDown, ChevronRight, KeyRound, Landmark, Mail, MessageCircle, Search, ShieldCheck, Wallet, WalletCards, type LucideIcon } from "lucide-react";
+import { Bitcoin, Building2, ChevronDown, ChevronRight, Cloud, KeyRound, Landmark, Mail, MessageCircle, Search, ShieldCheck, Smartphone, Users, Wallet, WalletCards, type LucideIcon } from "lucide-react";
 import type { SecureAccountCategory, SecureAccountService } from "@/lib/cybakong/secure-accounts/types";
 
 type Props = {
@@ -15,10 +15,13 @@ type ProgressSession = "loading" | "ready" | "unavailable";
 const categoryIcons: Record<string, LucideIcon> = {
   financial: WalletCards,
   email: Mail,
+  "social-media": Users,
+  "phone-devices": Smartphone,
   messaging: MessageCircle,
   "crypto-exchanges": Bitcoin,
   "self-custody-wallets": Wallet,
   "password-managers": KeyRound,
+  "cloud-storage": Cloud,
 };
 
 const serviceIcons: Record<string, LucideIcon> = {
