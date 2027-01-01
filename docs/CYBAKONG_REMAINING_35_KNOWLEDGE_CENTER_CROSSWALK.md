@@ -155,3 +155,15 @@ All six Module 16 lesson records, their scenarios and four knowledge-check quest
 - `what-not-to-share-explained` — **Covered / map only** by M11 L02/L03, supported by M04 L04, M12 L02/L05 and M11 L06.
 - Reviewed all six M11 lesson records (12 scenarios, 24 questions) and all six M13 lesson records (6 scenarios, 24 questions), plus supporting M12/M04 content and registry/resolver inclusion. No new lesson or runtime expansion is justified.
 - Full findings: `docs/CYBAKONG_KNOWLEDGE_CENTER_AUDIT_IDENTITY_INFORMATION_AND_PRIVACY.md`.
+
+
+## Detailed audit update — crypto wallet recovery, troubleshooting and transaction verification
+
+- `crypto-recovery-phrase` — **Covered / map only** by M24 L02/L04/L05, supported by M24 L01/L03/L06, M27 L05/L06 and M28 L03/L04.
+- `wallet-troubleshooting-explained` — **Covered / map only** by M27 L04/L06, supported by M27 L01/L02/L03, M26 L04/L06 and M24 L05.
+- `network-rpc-explained` — **Covered / map only** by M26 L03/L05, supported by M26 L01/L04/L06 and M27 L04.
+- `token-visibility-explained` — **Covered / map only** by M27 L01/L02, supported by M27 L03/L04/L06 and M26 L06.
+- `crypto-transaction-verification` — **Covered / map only** across M25 L01–L06, supported by M26 L06, M27 L03 and M28 L05.
+- `wrong-wallet-address-explained` — **Covered / map only** by M25 L02, supported by M25 L04/L06, M26 L06 and M27 L03.
+- Reviewed M24, M25, M26 and M27 lesson records (24 four-question checks per module; 96 total) and confirmed all four registries are imported and present in the resolver. No new lesson or runtime expansion is justified.
+- Full findings: `docs/CYBAKONG_KNOWLEDGE_CENTER_AUDIT_CRYPTO_WALLET_AND_TRANSACTIONS.md`.
