@@ -1,6 +1,14 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { normaliseCoachLearningContext, formatCoachLearningContext } from "../../lib/cybakong-ai/user-context.ts";
+import { readFile } from "node:fs/promises";
+import ts from "typescript";
+
+const source = await readFile(new URL("../../lib/cybakong-ai/user-context.ts", import.meta.url), "utf8");
+const compiled = ts.transpileModule(source, {
+  compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ES2022 },
+}).outputText;
+const userContext = await import(`data:text/javascript;base64,${Buffer.from(compiled).toString("base64")}`);
+const { normaliseCoachLearningContext, formatCoachLearningContext } = userContext;
 
 test("normalises only aggregate learning signals into bounded bands", () => {
   const result = normaliseCoachLearningContext({
