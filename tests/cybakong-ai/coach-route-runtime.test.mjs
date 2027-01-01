@@ -26,6 +26,7 @@ for (const [specifier, key] of [
   ['"@/lib/cybakong-ai/auth"', "auth"],
   ['"@/lib/cybakong-ai/coach-gateway"', "gateway"],
   ['"@/lib/cybakong-ai/offline-coach"', "fallback"],
+  ['"@/lib/cybakong-ai/offline-coach"', "fallback"],
   ['"@/lib/cybakong-ai/coach-request"', "request"],
   ['"@/lib/cybakong-ai/capability-router"', "capability"],
   ['"@/lib/cybakong-ai/learning-journey"', "journey"],
