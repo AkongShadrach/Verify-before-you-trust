@@ -129,3 +129,17 @@ A regression test now checks that the six capability choices displayed by the ex
 The public Coach API now accepts only three request properties: `capability`, `language`, and `message`. Unexpected properties are rejected, so callers cannot attach arbitrary profile, learning-history, assessment, simulation, or other context to the current endpoint. Unsupported or missing language values are rejected with a client error rather than silently converted to English.
 
 This is a deliberate prerequisite for future context integration. Any personal learning context must be sourced server-side from verified public CybaKong ownership, reduced to an explicitly approved minimum field set, and covered by privacy and access-control tests. The current endpoint does not fetch personal learning records or accept client-supplied context.
+
+
+## Step 79 — Privacy-minimised learner context contract
+
+A future Coach context provider may use only these aggregate signals, and only after server-side retrieval with the authenticated public CybaKong Supabase UID and explicit ownership filters:
+
+- Count of completed Academy modules (bounded integer).
+- Latest assessment performance band derived server-side from a valid percentage; no answers, question IDs, or attempt IDs.
+- Count of completed simulations (bounded integer); no selected choices, active attempts, or scenario answers.
+- Personal Security Clinic risk band only; no business assessments, organisation names, respondent roles, raw answers, or recommendation text.
+
+The contract is implemented in `lib/cybakong-ai/user-context.ts`. It rejects unknown properties, identifiers, email addresses, raw answers, business/organisation fields, and secrets; invalid values fail closed. It formats a short context block only for Ask, Learn, and Personal Coach workflows. The values are aggregate context, not proof of current security status or a source of entitlement decisions.
+
+**This is a contract and test layer only.** It does not query Supabase, accept context from the browser, attach learner data to Coach prompts, or alter any database. The current public Coach request schema remains limited to capability, language, and message. A future server-side provider must independently prove authenticated ownership for every source query and must not use Pi-only Adventure endpoints. Production data access and any schema/policy changes remain separately gated.
