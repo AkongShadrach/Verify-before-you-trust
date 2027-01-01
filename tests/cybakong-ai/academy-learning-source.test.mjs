@@ -8,6 +8,8 @@ test("Academy adapter reads only the minimum progress columns with an ownership 
   assert.match(source, /from\("cybakong_public_lesson_progress"\)/);
   assert.match(source, /select\("lesson_id,module_slug,status"\)/);
   assert.match(source, /\.eq\("user_id", authenticatedUserId\)/);
+  assert.match(source, /\.eq\("status", "completed"\)/);
+  assert.match(source, /\.limit\(1001\)/);
   assert.doesNotMatch(source, /select\("\*"/);
 });
 
@@ -23,6 +25,7 @@ test("Academy adapter rejects invalid identities, query errors and malformed row
   assert.match(source, /if \(result\.error\)/);
   assert.match(source, /if \(!Array\.isArray\(result\.data\)\)/);
   assert.match(source, /Invalid Academy progress row/);
+  assert.match(source, /result\.data\.length > 1000/);
 });
 
 test("Academy source remains unwired pending release approval", async () => {
