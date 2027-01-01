@@ -13,8 +13,8 @@ function boundedText(value: unknown, maximum: number): string | null {
 
 /** Reject model output that appears to repeat a credential or recovery secret. */
 function containsSensitiveDisclosure(value: string): boolean {
-  return /\\b(?:otp|one[- ]time password|verification code|security code|authentication code|pin|password|passphrase)\\s*(?:is|:|=)\\s*["']?[A-Za-z0-9!@#$%^&*_.-]{4,}/i.test(value)
-    || /\\b(?:recovery phrase|seed phrase|private key|secret key)\\s*(?:is|:|=)\\s*["']?[^\\n"']{8,}/i.test(value);
+  return /\b(?:otp|one[- ]time password|verification code|security code|authentication code|pin|password|passphrase)\s*(?:is|:|=)\s*["']?[A-Za-z0-9!@#$%^&*_.-]{4,}/i.test(value)
+    || /\b(?:recovery phrase|seed phrase|private key|secret key)\s*(?:is|:|=)\s*["']?[^\n"']{8,}/i.test(value);
 }
 
 /**
