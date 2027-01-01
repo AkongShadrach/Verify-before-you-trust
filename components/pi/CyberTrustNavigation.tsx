@@ -45,7 +45,8 @@ export default function CyberTrustNavigation({ openToolsOnMount = false }: { ope
     pathname === "/pi/dashboard/assessment" ||
     pathname.startsWith("/pi/dashboard/assessment/");
   const [academyExpanded, setAcademyExpanded] = useState(academyActive);
-  const toolsActive = pathname === "/pi/dashboard/tools" || pathname.startsWith("/pi/dashboard/tools/");
+  const secureAccountsActive = isPublicHost && pathname === "/cybakong/ai-coach/secure-accounts";
+  const toolsActive = pathname === "/pi/dashboard/tools" || pathname.startsWith("/pi/dashboard/tools/") || secureAccountsActive;
   const [toolsExpanded, setToolsExpanded] = useState(toolsActive);
 
   useEffect(() => {
@@ -208,6 +209,7 @@ export default function CyberTrustNavigation({ openToolsOnMount = false }: { ope
             <a href={publicDashboardHref("/pi/dashboard/tools/message-email-analyzer")} className={pathname.startsWith(publicDashboardHref("/pi/dashboard/tools/message-email-analyzer")) ? "ct-tools-subnav-link active" : "ct-tools-subnav-link"} aria-current={pathname.startsWith(publicDashboardHref("/pi/dashboard/tools/message-email-analyzer")) ? "page" : undefined} onClick={() => setMobileOpen(false)}><Mail size={17}/><span>Message &amp; Email Analyzer</span></a>
             <a href={publicDashboardHref("/pi/dashboard/tools/crypto-pi-safety-checker")} className={pathname.startsWith(publicDashboardHref("/pi/dashboard/tools/crypto-pi-safety-checker")) ? "ct-tools-subnav-link active" : "ct-tools-subnav-link"} aria-current={pathname.startsWith(publicDashboardHref("/pi/dashboard/tools/crypto-pi-safety-checker")) ? "page" : undefined} onClick={() => setMobileOpen(false)}><Wallet size={17}/><span>{isPublicHost ? "Crypto Safety Checker" : "Crypto & Pi Safety Checker"}</span></a>
             <a href={publicDashboardHref("/pi/dashboard/tools/personal-security-checker")} className={pathname.startsWith(publicDashboardHref("/pi/dashboard/tools/personal-security-checker")) ? "ct-tools-subnav-link active" : "ct-tools-subnav-link"} aria-current={pathname.startsWith(publicDashboardHref("/pi/dashboard/tools/personal-security-checker")) ? "page" : undefined} onClick={() => setMobileOpen(false)}><ToolShieldCheck size={17}/><span>Personal Security Checker</span></a>
+            {isPublicHost && <a href="/cybakong/ai-coach/secure-accounts" className={secureAccountsActive ? "ct-tools-subnav-link active" : "ct-tools-subnav-link"} aria-current={secureAccountsActive ? "page" : undefined} onClick={() => setMobileOpen(false)}><ToolShieldCheck size={17}/><span>Secure My Accounts</span></a>}
           </div>}
         </div>
         {links(sections.slice(1).map((item) => isPublicHost && item.label === "Pioneer Community" ? { ...item, label: "Community" } : item))}
