@@ -77,6 +77,7 @@ function toPidgin(response: CoachResponse): CoachResponse {
 export function runOfflineCoach(input: CoachInput): CoachResponse {
   const message = input.message.trim();
   const language = input.language ?? "english";
+  const triage = classifyCoachIntent(message);
   const topic = findTopic(message);
   let title = "Let's check this safely";
   let summary = "I don't have enough detail to identify the specific risk. CybaKong can still help you take a cautious next step.";
@@ -122,6 +123,10 @@ export function runOfflineCoach(input: CoachInput): CoachResponse {
   const languageDisclaimer = ["yoruba", "igbo", "hausa"].includes(language)
     ? " This offline version does not yet provide reviewed " + language + " translations, so the guidance is returned in English."
     : "";
+  if (triage.intent !== "general") {
+    lesson += " Why this guidance: " + triage.rationale + " This is a cautious classification of the description, not confirmation that fraud occurred.";
+  }
+
   const response: CoachResponse = {
     title, summary, steps, lesson,
     risk: topic?.risk ?? (input.capability === "incident" ? "caution" : "unknown"),
