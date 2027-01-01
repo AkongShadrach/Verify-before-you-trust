@@ -83,6 +83,25 @@ test("development learner loader rejects any Supabase project other than the pin
   assert.equal(globalThis.__cybakongCreateClientCalls.length, 0);
 });
 
+test("development loader rejects URLs with credentials, paths, queries or fragments", async () => {
+  for (const url of [
+    "https://user:pass@thoewxsbkefcrrczqtua.supabase.co",
+    "https://thoewxsbkefcrrczqtua.supabase.co/unexpected",
+    "https://thoewxsbkefcrrczqtua.supabase.co?redirect=example",
+    "https://thoewxsbkefcrrczqtua.supabase.co#fragment",
+  ]) {
+    setEnv({
+      VERCEL_ENV: "preview",
+      CYBAKONG_AI_LEARNING_CONTEXT_ENABLED: "true",
+      CYBAKONG_AI_SUPABASE_URL: url,
+      CYBAKONG_AI_SUPABASE_SERVICE_ROLE_KEY: "test-only-key",
+    });
+    globalThis.__cybakongCreateClientCalls = [];
+    assert.deepEqual(await loadDevelopmentCoachLearningContext("verified-user-123"), unavailable);
+    assert.equal(globalThis.__cybakongCreateClientCalls.length, 0);
+  }
+});
+
 test("configured development loader uses only the verified UID and dedicated dev credentials", async () => {
   setEnv({
     VERCEL_ENV: "preview",
