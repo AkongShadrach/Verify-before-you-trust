@@ -13,7 +13,7 @@ export type SimulationProgressClient = {
 
 /**
  * Counts completed public Simulation Lab attempts for the verified UID.
- * Only attempt metadata required to establish completion is selected.
+ * Only the minimal completion fields required to establish completion are selected.
  * Scenario answers, selected choices, scoring details and scenario content
  * are never read by this adapter.
  *
