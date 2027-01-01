@@ -3,7 +3,7 @@ export type CoachScenarioRisk = "low" | "caution" | "high";
 export type CoachScenario = {
   id: string;
   title: string;
-  category: "messaging" | "sms" | "email" | "financial" | "device";
+  category: "messaging" | "sms" | "email" | "financial" | "device" | "crypto";
   platforms: string[];
   threat: string;
   risk: CoachScenarioRisk;
@@ -535,6 +535,180 @@ const DEVICE_SCENARIOS: CoachScenario[] = [
   }
 ];
 COACH_SCENARIOS.push(...DEVICE_SCENARIOS);
+
+
+
+const CRYPTO_SCENARIOS: CoachScenario[] = [
+  {
+    id: "CRYPTO-001", title: "Keep your wallet recovery phrase and private key secret", category: "crypto",
+    platforms: ["Crypto wallets", "Web3"], threat: "wallet credential theft", risk: "high",
+    phrases: ["someone asked me for my crypto seed phrase", "wallet support wants my private key", "I entered my recovery phrase on a website", "an agent says they need my wallet words to help"],
+    keywords: ["seed phrase", "recovery phrase", "private key"],
+    summary: "A recovery phrase or private key can give someone control of the wallet and its assets. Legitimate support should not need you to disclose it.",
+    immediateActions: ["Do not share or type the phrase into a website, chat or form.", "If it may have been exposed, treat the wallet as compromised and use a clean device to assess next steps."],
+    steps: ["Never enter the phrase into a link supplied by another person.", "If safe and appropriate, create a new wallet using a trusted wallet source and move remaining assets to it; verify every address and network carefully.", "Keep the new recovery phrase offline and separate from the device."],
+    ifAffected: ["Assume assets in the exposed wallet may be at risk; act promptly from a trusted device.", "Preserve messages and transaction records, and beware anyone offering guaranteed recovery."],
+    prevention: ["No support agent, moderator or giveaway organiser needs your recovery phrase.", "Store recovery words offline in a secure place; never photograph or cloud-share them."],
+    lesson: "The recovery phrase is effectively the master key to a self-custody wallet."
+  },
+  {
+    id: "CRYPTO-002", title: "Review a suspicious token approval or wallet permission", category: "crypto",
+    platforms: ["Ethereum", "EVM wallets", "Web3"], threat: "malicious token approval", risk: "high",
+    phrases: ["a website asks me to approve unlimited token spending", "I clicked approve on a crypto wallet popup", "my wallet says grant token allowance to this site", "I approved a transaction I did not understand"],
+    keywords: ["token approval", "unlimited allowance", "wallet permission"],
+    summary: "A wallet approval may authorise a contract to move certain tokens. An approval is different from simply connecting a wallet, and broad permissions can create risk.",
+    immediateActions: ["Do not approve a request you do not understand.", "Stop interacting with the site and verify the contract and requested permission independently."],
+    steps: ["Review the exact asset, spender address, network and allowance shown by the wallet.", "Use a reputable, independently located approval-management tool or wallet feature to review and revoke unwanted allowances.", "Be aware that revoking an on-chain approval may require a network transaction fee."],
+    ifAffected: ["From a trusted device, review approvals and recent transactions promptly.", "If the recovery phrase or private key was exposed, revoking an allowance alone is not enough; move remaining assets to a new secure wallet."],
+    prevention: ["Avoid unlimited approvals when a smaller allowance is practical.", "Read wallet prompts and verify the site before signing."],
+    lesson: "A signature or approval can grant authority even when no coins visibly leave the wallet at that moment."
+  },
+  {
+    id: "CRYPTO-003", title: "Recognise a wallet drainer or fake mint page", category: "crypto",
+    platforms: ["NFT", "Web3", "Crypto wallets"], threat: "wallet-draining website", risk: "high",
+    phrases: ["an nft mint page wants me to sign a strange message", "a crypto site says connect wallet to claim but asks for approvals", "my wallet showed a transaction after visiting a mint link", "a free token page asks me to sign a transaction"],
+    keywords: ["wallet drainer", "fake mint", "claim page"],
+    summary: "Fake mint, claim and airdrop pages may request signatures or approvals that transfer assets or grant permissions.",
+    immediateActions: ["Close the page and do not sign further requests.", "Do not connect a wallet containing valuable assets to an unverified promotion."],
+    steps: ["Find the project announcement through independently verified official channels.", "Read the wallet prompt and transaction details; reject unexplained transfers or broad approvals.", "Check the wallet's activity and approvals if you already interacted."],
+    ifAffected: ["Review and revoke risky approvals where possible, and move remaining assets if wallet credentials were exposed.", "Save the URL and transaction hashes for reporting."],
+    prevention: ["Bookmark genuine project sites and avoid links in unsolicited messages.", "Treat free claims with unexpected signing requests as untrusted until verified."],
+    lesson: "Connecting a wallet, signing a message and approving a token transfer are different actions; understand each prompt."
+  },
+  {
+    id: "CRYPTO-004", title: "Check a crypto address before sending funds", category: "crypto",
+    platforms: ["Crypto wallets", "Exchanges"], threat: "address poisoning and substitution", risk: "high",
+    phrases: ["my wallet history shows a similar address I did not use", "someone sent me a lookalike crypto address", "I copied a wallet address from transaction history", "the recipient address changed after I copied it"],
+    keywords: ["address poisoning", "lookalike address", "clipboard address"],
+    summary: "Scammers may create lookalike addresses or interfere with copied text so a user sends funds to the wrong destination. Blockchain transfers are often difficult or impossible to reverse.",
+    immediateActions: ["Do not send until the full destination address is independently verified.", "Do not rely on a shortened address or a recent transaction in wallet history."],
+    steps: ["Compare the complete address with the recipient's trusted original source.", "Check the network and any required memo or tag.", "For a substantial transfer, consider a small test transfer where fees and circumstances make sense."],
+    ifAffected: ["Contact the receiving platform immediately if it is an exchange or custodial service, but do not assume recovery is possible.", "Preserve the transaction hash, network and destination address."],
+    prevention: ["Use a verified address book or trusted QR code and check the full address before confirming.", "Recheck the address after pasting it into the wallet."],
+    lesson: "A familiar first and last few characters do not prove that a wallet address is correct."
+  },
+  {
+    id: "CRYPTO-005", title: "Avoid sending crypto on the wrong network", category: "crypto",
+    platforms: ["Crypto wallets", "Exchanges"], threat: "network or chain mismatch", risk: "high",
+    phrases: ["I sent usdt on the wrong network", "exchange says my deposit used an unsupported chain", "recipient gave me an address but not the network", "my crypto deposit is missing after transfer"],
+    keywords: ["wrong network", "chain mismatch", "missing deposit"],
+    summary: "The same asset may exist on several networks. Sending through an unsupported or mismatched network can delay access or cause permanent loss.",
+    immediateActions: ["Do not make another transfer to try to fix it.", "Record the asset, amount, network, destination and transaction hash."],
+    steps: ["Check the receiving service's official deposit instructions for the exact network and any memo or tag.", "Contact the receiving platform through its official support channel and provide the transaction details.", "Ask whether recovery is supported and whether any stated fee is published by the platform."],
+    ifAffected: ["Recovery depends on the receiving wallet or platform and is not guaranteed.", "Reject unsolicited recovery agents asking for seed phrases, private keys or advance payments."],
+    prevention: ["Confirm asset and network with the recipient before every transfer.", "Use a small test transfer when appropriate and retain the transaction hash."],
+    lesson: "A matching token name does not mean two networks are interchangeable."
+  },
+  {
+    id: "CRYPTO-006", title: "Verify a crypto airdrop or free token offer", category: "crypto",
+    platforms: ["Crypto", "Web3", "Social media"], threat: "fake airdrop", risk: "high",
+    phrases: ["a website says I have free crypto to claim", "airdrop asks me to connect wallet and pay gas", "I received unknown tokens with a claim link", "a message says claim free tokens before they expire"],
+    keywords: ["airdrop", "free token", "claim crypto"],
+    summary: "Fake airdrops use urgency, unknown tokens and imitation project pages to lure users into unsafe wallet connections, signatures or payments.",
+    immediateActions: ["Do not follow the token's embedded link or sign a claim transaction.", "Do not disclose wallet recovery details or send funds to unlock a free allocation."],
+    steps: ["Check the project's official channels independently and confirm the campaign exists.", "Treat unsolicited tokens as untrusted; viewing a token in a wallet does not require visiting its website.", "Inspect any transaction request before signing and reject unexplained approvals."],
+    ifAffected: ["Review wallet activity and approvals; revoke suspicious permissions using a trusted method.", "If the wallet phrase was exposed, treat the wallet as compromised."],
+    prevention: ["Ignore countdowns and direct messages promising guaranteed allocations.", "Use a separate low-value wallet for experimental Web3 interactions."],
+    lesson: "An unsolicited token is not proof that a genuine project has selected you for a reward."
+  },
+  {
+    id: "CRYPTO-007", title: "Handle an unexpected wallet-connect or signature request", category: "crypto",
+    platforms: ["Web3", "Crypto wallets"], threat: "malicious wallet connection or signature", risk: "high",
+    phrases: ["a website wants me to connect my wallet to verify my identity", "wallet asks me to sign a message I cannot understand", "someone sent a wallet connect request I did not start", "I signed a crypto message from an unknown site"],
+    keywords: ["wallet connect", "sign message", "unknown signature"],
+    summary: "A wallet connection may expose public wallet information, while signatures can authorise actions or prove control. The exact prompt matters.",
+    immediateActions: ["Reject unsolicited requests and close the site.", "Never sign a message you do not understand or that claims to require your seed phrase."],
+    steps: ["Verify the website independently before connecting.", "Read the wallet's full signing or transaction details and check what authority is being granted.", "Disconnect unfamiliar sites using the wallet's trusted connection controls."],
+    ifAffected: ["Review recent transactions and token approvals.", "If you signed a transaction or approval, assess and revoke risky permissions where possible; if credentials were exposed, secure a new wallet."],
+    prevention: ["Connect only when necessary and disconnect sites you no longer use.", "Do not confuse a harmless-looking signature prompt with a guarantee of safety."],
+    lesson: "A wallet prompt is a security decision; never approve it just to make a popup disappear."
+  },
+  {
+    id: "CRYPTO-008", title: "Spot fake exchange support and withdrawal-unlock fees", category: "crypto",
+    platforms: ["Crypto exchanges", "Telegram", "WhatsApp"], threat: "exchange support impersonation", risk: "high",
+    phrases: ["crypto exchange support says pay tax to unlock withdrawal", "an agent wants a fee before releasing my crypto", "someone claiming to be exchange support messaged me privately", "they say my withdrawal is frozen until I send more crypto"],
+    keywords: ["withdrawal unlock fee", "fake exchange support", "crypto tax fee"],
+    summary: "Impersonators may demand additional crypto to release a withdrawal, verify an account or recover funds. A private message does not establish official support.",
+    immediateActions: ["Do not send more funds or share passwords, codes or recovery phrases.", "Stop using the contact's links and open the exchange's official app or site independently."],
+    steps: ["Check the withdrawal status and any published fees inside your official exchange account.", "Contact support through the exchange's verified in-app channel.", "Check whether the platform and its operator are legitimate before depositing further funds."],
+    ifAffected: ["Contact the exchange and your bank or payment provider promptly, preserve transaction hashes and messages.", "Do not pay a second recovery or unlock fee to an unsolicited agent."],
+    prevention: ["Use only support channels reached from the official platform.", "Treat private support messages and demands for extra crypto with extreme caution."],
+    lesson: "A demand for another payment is not proof that a withdrawal or recovery process is genuine."
+  },
+  {
+    id: "CRYPTO-009", title: "Assess cloud-mining and crypto mining offers", category: "crypto",
+    platforms: ["Crypto", "Investment platforms"], threat: "fake mining investment", risk: "high",
+    phrases: ["a cloud mining company promises fixed daily bitcoin returns", "they want me to buy a mining package for guaranteed profit", "crypto mining app says pay to unlock my earnings", "online mining platform shows profits but blocks withdrawal"],
+    keywords: ["cloud mining", "mining package", "mining returns"],
+    summary: "Cloud-mining offers can hide unrealistic returns, fabricated dashboards or repeated withdrawal fees. A displayed balance does not prove that real mining or funds exist.",
+    immediateActions: ["Do not pay to unlock displayed earnings.", "Pause further deposits and independently verify the operator and business model."],
+    steps: ["Look for independently verifiable company details, operating evidence and clear contract terms.", "Check regulatory warnings and complaints through trusted sources.", "Test whether withdrawals work without additional deposits or referrals; do not risk more funds to test a suspicious service."],
+    ifAffected: ["Preserve account records, payment receipts, wallet addresses and transaction hashes.", "Contact your bank or exchange promptly and report suspected fraud through appropriate channels."],
+    prevention: ["Be sceptical of fixed or guaranteed returns from mining.", "Do not borrow or recruit others based on an unverified platform."],
+    lesson: "A dashboard balance and mining-themed branding are not evidence of real assets or revenue."
+  },
+  {
+    id: "CRYPTO-010", title: "Respond to a crypto wallet or exchange account takeover", category: "crypto",
+    platforms: ["Crypto exchanges", "Crypto wallets", "Email"], threat: "crypto account takeover", risk: "high",
+    phrases: ["someone logged into my crypto exchange account", "my exchange withdrawal address changed without me", "crypto account has a login I do not recognise", "my wallet or exchange email was hacked"],
+    keywords: ["exchange account hacked", "withdrawal address changed", "crypto login"],
+    summary: "Unauthorised exchange access can lead to withdrawals or changes to security settings. A compromised email account may also undermine recovery.",
+    immediateActions: ["Use the exchange's official app or website to freeze or secure the account if that option is available.", "Secure the linked email account from a trusted device and contact the exchange through official support."],
+    steps: ["Change unique passwords and enable strong multi-factor authentication.", "Review API keys, trusted devices, withdrawal addresses and active sessions; revoke anything unfamiliar.", "Contact the exchange promptly about pending withdrawals and account restrictions."],
+    ifAffected: ["Record transaction IDs, wallet addresses, timestamps and support case numbers.", "If self-custody wallet keys were exposed, secure remaining assets in a newly created wallet; do not reuse the exposed phrase."],
+    prevention: ["Use unique passwords, phishing-resistant authentication where supported and withdrawal allowlists.", "Protect the email account used for exchange recovery."],
+    lesson: "Secure the exchange account and its recovery email together; either may be the route into your assets."
+  },
+  {
+    id: "CRYPTO-011", title: "Evaluate an unknown token or NFT before interacting", category: "crypto",
+    platforms: ["Crypto wallets", "NFT", "Web3"], threat: "malicious or deceptive token", risk: "caution",
+    phrases: ["unknown tokens appeared in my wallet", "someone sent me a free nft with a website link", "a token has no clear project but promises huge returns", "I received an nft that tells me to visit a claim website"],
+    keywords: ["unknown token", "unsolicited nft", "fake token"],
+    summary: "Anyone can create a token or send an unsolicited NFT. Its appearance in a wallet does not prove value, legitimacy or safety.",
+    immediateActions: ["Do not visit embedded URLs or approve transactions to interact with the asset.", "Do not share wallet credentials or pay a fee to remove or claim it."],
+    steps: ["Check the token contract and project through independent reputable sources.", "Avoid relying on token names, logos, follower counts or promotional price claims.", "Use wallet features to hide or report spam assets where available."],
+    ifAffected: ["If you connected to a linked site, review connections, approvals and recent transactions.", "If you signed an unfamiliar approval, assess whether it can be revoked."],
+    prevention: ["Treat unsolicited wallet assets as spam until independently verified.", "Do not attempt to sell or transfer an unknown asset just because a message instructs you to."],
+    lesson: "A token can be created and distributed without a trustworthy issuer or meaningful value."
+  },
+  {
+    id: "CRYPTO-012", title: "Check a crypto payment QR code or invoice", category: "crypto",
+    platforms: ["Crypto wallets", "Merchant payments"], threat: "payment address substitution", risk: "high",
+    phrases: ["merchant crypto qr code sends payment to another wallet", "the wallet address on my crypto invoice looks different", "someone replaced the payment qr code", "crypto invoice recipient changed in the message"],
+    keywords: ["crypto qr code", "payment invoice", "address substitution"],
+    summary: "A substituted QR code or altered invoice can redirect an irreversible payment to an attacker-controlled address.",
+    immediateActions: ["Do not scan or pay until the recipient and amount are confirmed through a separate trusted channel.", "Do not trust a replacement invoice sent from an unexpected account."],
+    steps: ["Confirm the payment address and network with the merchant using previously verified contact details.", "Check the address displayed by the wallet after scanning; do not rely on the QR image alone.", "Confirm the amount, asset, network and any memo before signing."],
+    ifAffected: ["Contact the merchant and any custodial platform immediately, and preserve the transaction hash.", "Understand that a confirmed blockchain transfer may not be reversible."],
+    prevention: ["Use a verified merchant checkout and compare the displayed recipient details.", "Treat last-minute payment-detail changes as a reason to pause and verify."],
+    lesson: "The wallet's final transaction details—not the invoice design—determine where funds are sent."
+  },
+  {
+    id: "CRYPTO-013", title: "Understand a pending or failed crypto transaction", category: "crypto",
+    platforms: ["Crypto wallets", "Exchanges"], threat: "transaction confusion and recovery fraud", risk: "caution",
+    phrases: ["my crypto transfer is pending for hours", "wallet says transaction failed but funds are missing", "someone says they can reverse my blockchain transaction", "I sent crypto to the wrong person can it be reversed"],
+    keywords: ["pending transaction", "failed transfer", "reverse blockchain"],
+    summary: "Network congestion, fees, incorrect details or platform processing can affect transaction status. Confirmed blockchain transfers are generally not reversible by a support agent.",
+    immediateActions: ["Do not share wallet secrets or pay an unsolicited person to reverse the transaction.", "Check the transaction hash using the correct network's reputable block explorer."],
+    steps: ["Confirm whether the transaction is pending, failed or confirmed and check the destination address.", "If an exchange or custodial service is involved, contact its official support with the transaction hash.", "Avoid repeatedly resending funds until the original status is clear."],
+    ifAffected: ["If funds reached the wrong address, recovery may depend on the recipient or custodial service and may be impossible.", "Preserve transaction details and report impersonation or recovery scams."],
+    prevention: ["Verify recipient, asset, network and fee before confirming.", "Keep transaction hashes and use a small test transfer when appropriate."],
+    lesson: "A blockchain explorer can show transaction status, but it cannot promise that a recipient will return funds."
+  },
+  {
+    id: "CRYPTO-014", title: "Protect a hardware wallet and its recovery backup", category: "crypto",
+    platforms: ["Hardware wallets", "Crypto"], threat: "hardware wallet tampering or backup theft", risk: "high",
+    phrases: ["hardware wallet arrived with recovery words already written", "seller asked me to use a preconfigured crypto wallet", "my hardware wallet setup card has a seed phrase printed on it", "someone wants my hardware wallet to verify it"],
+    keywords: ["hardware wallet", "preconfigured wallet", "recovery backup"],
+    summary: "A hardware wallet is only as trustworthy as its setup and recovery process. A device supplied with prewritten recovery words may be compromised before it reaches you.",
+    immediateActions: ["Do not use a wallet with prewritten or seller-supplied recovery words.", "Do not give the device or recovery phrase to a stranger for verification."],
+    steps: ["Obtain the device through the manufacturer's official or authorised channel.", "Follow the manufacturer's instructions to initialise it yourself and generate a fresh recovery phrase.", "Verify the device authenticity and firmware using official guidance."],
+    ifAffected: ["If funds were placed in a wallet using a phrase supplied by someone else, treat that phrase as exposed and move assets to a securely generated wallet.", "Contact the manufacturer through its official support channel if tampering is suspected."],
+    prevention: ["Never accept a pre-generated recovery phrase from a seller.", "Keep the recovery backup offline and never enter it into a computer or support chat."],
+    lesson: "A hardware wallet does not protect funds if another person already knows its recovery phrase."
+  }
+];
+COACH_SCENARIOS.push(...CRYPTO_SCENARIOS);
 
 
 function normalise(value: string): string {
