@@ -4,7 +4,7 @@ import type { CoachLearningContextResult } from "./user-context";
 export type CoachLearningRecommendation = {
   title: string;
   reason: string;
-  destination: "/cybakong/academy" | "/cybakong/assessment" | "/cybakong/simulations" | "/cybakong/security-clinic";
+  destination: "/cybakong/academy" | "/cybakong/assessment" | "/cybakong/simulations" | "/cybakong/security-clinic/personal";
 };
 
 /**
