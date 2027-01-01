@@ -6,6 +6,7 @@ import ts from "typescript";
 const root = new URL("../../", import.meta.url);
 const triageSource = await readFile(new URL("lib/cybakong-ai/triage.ts", root), "utf8");
 const coachSource = await readFile(new URL("lib/cybakong-ai/offline-coach.ts", root), "utf8");
+const scenarioSource = await readFile(new URL("lib/cybakong-ai/scenario-library.ts", root), "utf8");
 
 const compiledTriage = ts.transpileModule(triageSource, {
   compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ES2022 },
@@ -14,7 +15,8 @@ const triageModule = await import(`data:text/javascript;base64,${Buffer.from(com
 
 const isolatedCoach = coachSource
   .replace('import { retrieveCoachKnowledge } from "./context";', 'const retrieveCoachKnowledge = () => ({ entries: [] });')
-  .replace('import { classifyCoachIntent } from "./triage";', triageSource.replace(/^import type .*;\\s*/m, ""));
+  .replace('import { classifyCoachIntent } from "./triage";', triageSource.replace(/^import type .*;\\s*/m, ""))
+  .replace('import { matchCoachScenario } from "./scenario-library";', scenarioSource);
 const compiledCoach = ts.transpileModule(isolatedCoach, {
   compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ES2022 },
 }).outputText;
