@@ -96,6 +96,11 @@ export async function POST(request: NextRequest) {
   const record = body && typeof body === "object" && !Array.isArray(body)
     ? body as Record<string, unknown>
     : {};
+  const acceptedFields = new Set(["capability", "language", "message"]);
+  if (Object.keys(record).some((key) => !acceptedFields.has(key))) {
+    return json({ error: "The request contains unsupported fields." }, 400);
+  }
+
   const route = resolveCoachCapability(record.capability);
   if (!route) return json({ error: "Choose a valid Coach capability." }, 400);
 
@@ -103,9 +108,10 @@ export async function POST(request: NextRequest) {
     return json({ error: "Enter a question or describe what happened (3–3,000 characters)." }, 400);
   }
 
-  const language = allowedLanguages.includes(record.language as CoachLanguage)
-    ? record.language as CoachLanguage
-    : "english";
+  if (!allowedLanguages.includes(record.language as CoachLanguage)) {
+    return json({ error: "Choose a supported Coach language." }, 400);
+  }
+  const language = record.language as CoachLanguage;
 
   try {
     const execution = await runCoachGateway({
