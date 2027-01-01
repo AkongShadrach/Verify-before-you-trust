@@ -11,7 +11,7 @@ const stubs = {
   request: `export function validateCoachRequest(value) { if (!value || Array.isArray(value) || typeof value !== "object" || Object.keys(value).some(k => !["capability","language","message"].includes(k))) return { ok:false, error:"invalid" }; if (!["ask","threat","personal","learn","incident","language"].includes(value.capability) || !["english","pidgin","yoruba","igbo","hausa"].includes(value.language) || typeof value.message !== "string" || value.message.trim().length < 3 || value.message.length > 3000) return { ok:false,error:"invalid" }; return { ok:true,value }; }`,
   capability: `export function resolveCoachCapability(capability) { return ["ask","threat","personal","learn","incident","language"].includes(capability) ? { capability, adapter: { id:"offline", charged:false } } : null; }`,
   journey: `export function buildCoachLearningJourney() { return { status:"available", stages:[] }; }`,
-  concurrency: `export function createCoachConcurrencyGuard() { return { acquire() { return () => {}; } }; }`,
+  concurrency: `export let blocked = false; export function setBlocked(value) { blocked = value; } export function createCoachConcurrencyGuard() { return { acquire() { return blocked ? null : () => {}; } }; }`,
   rateLimit: `export let mode = "allow"; export function setMode(value) { mode = value; } export function createConfiguredCoachRateLimiter(env) { if (env.CYBAKONG_AI_DISTRIBUTED_RATE_LIMIT_ENABLED !== "true") return null; if (!env.CYBAKONG_AI_UPSTASH_REST_URL || !env.CYBAKONG_AI_UPSTASH_REST_TOKEN) throw new Error("missing config"); return async () => { if (mode === "fail") throw new Error("store unavailable"); return { allowed: mode !== "deny", remaining: mode === "deny" ? 0 : 11, retryAfterSeconds: 5 }; }; }`,
   learning: `export let shouldFail = false; export let receivedUid = null; export function setShouldFail(value) { shouldFail = value; } export function setReceivedUid(value) { receivedUid = value; } export async function loadDevelopmentCoachLearningContext(uid) { receivedUid = uid; if (shouldFail) throw new Error("source unavailable"); return { context: { status:"unavailable" } }; }`
 };
@@ -34,6 +34,7 @@ const auth = await import(urls.auth);
 const gateway = await import(urls.gateway);
 const learning = await import(urls.learning);
 const rateLimit = await import(urls.rateLimit);
+const concurrency = await import(urls.concurrency);
 const originalEnv = { ...process.env };
 function makeRequest(body, headers = {}) {
   const request = new Request("https://preview.example/api/cybakong/ai/coach", {
@@ -52,6 +53,7 @@ function configure() {
   delete process.env.CYBAKONG_AI_UPSTASH_REST_URL;
   delete process.env.CYBAKONG_AI_UPSTASH_REST_TOKEN;
   rateLimit.setMode("allow");
+  concurrency.setBlocked(false);
   auth.setAuthError(false);
   auth.setUser({ id:"verified-user-123", email:"test@example.com" });
   gateway.resetCalls();
@@ -161,4 +163,14 @@ test("preview process-local limiter also returns a Retry-After header", async ()
   assert.equal(response.status, 429);
   assert.ok(Number(response.headers.get("retry-after")) >= 1);
   assert.equal(gateway.calls.length, 12);
+});
+
+
+test("route rejects excess concurrent execution before invoking the gateway", async () => {
+  configure();
+  concurrency.setBlocked(true);
+  const response = await route.POST(makeRequest({ capability: "ask", language: "english", message: "Help me" }));
+  assert.equal(response.status, 429);
+  assert.equal(response.headers.get("retry-after"), "2");
+  assert.equal(gateway.calls.length, 0);
 });
