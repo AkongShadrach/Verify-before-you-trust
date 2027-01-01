@@ -8,12 +8,12 @@ const validator = await readFile(new URL("../../lib/cybakong-ai/coach-request.ts
 test("Coach API accepts only the three documented request fields", () => {
   assert.ok(validator.includes('new Set(["capability", "language", "message"])'));
   assert.ok(validator.includes("Object.keys(record).some((key) => !acceptedFields.has(key))"));
-  assert.ok(route.includes("The request contains unsupported fields."));
+  assert.ok(validator.includes("The request contains unsupported fields."));
 });
 
 test("Coach API rejects unsupported or missing languages instead of silently defaulting", () => {
   assert.ok(validator.includes("if (!allowedLanguages.includes(record.language as CoachLanguage))"));
-  assert.ok(route.includes("Choose a supported Coach language."));
+  assert.ok(validator.includes("Choose a supported Coach language."));
   assert.ok(!route.includes(': "english";'));
 });
 
