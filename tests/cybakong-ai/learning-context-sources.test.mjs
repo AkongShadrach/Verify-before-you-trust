@@ -22,7 +22,7 @@ test("integration requires explicit server clients and a verified UID", () => {
 
 test("public Coach route uses the verified session UID and journey composer", () => {
   assert.match(route, /loadDevelopmentCoachLearningContext\(user\.id\)/);
-  assert.match(route, /buildCoachLearningJourney\(route\.capability, learningContext\.context\)/);
+  assert.match(route, /buildCoachLearningJourney\(capability, learningContext\.context\)/);
   assert.doesNotMatch(route, /record\.userId|record\.uid|record\.user_id/);
 });
 
