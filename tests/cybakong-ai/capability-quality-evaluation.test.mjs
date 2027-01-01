@@ -107,3 +107,11 @@ test("Pidgin remains the only non-English offline language mode", () => {
   });
   assert.equal(response.language, "pidgin");
 });
+
+test("offline Coach uses context-aware triage to prioritise overlapping risk signals", () => {
+  assert.match(coachSource, /classifyCoachIntent/);
+  assert.match(coachSource, /credential-exposure.*Protect your verification code/s);
+  assert.match(coachSource, /financial-loss.*Act quickly on a suspicious payment/s);
+  assert.match(coachSource, /payment-evidence.*Act quickly on a suspicious payment/s);
+  assert.match(coachSource, /suspicious-link.*Treat unexpected links with caution/s);
+});
