@@ -6,11 +6,13 @@ import { resolveCoachCapability } from "@/lib/cybakong-ai/capability-router";
 import { buildCoachLearningJourney } from "@/lib/cybakong-ai/learning-journey";
 import { loadDevelopmentCoachLearningContext } from "@/lib/cybakong-ai/server-learning-context";
 import { createConfiguredCoachRateLimiter } from "@/lib/cybakong-ai/rate-limit";
+import { createCoachConcurrencyGuard } from "@/lib/cybakong-ai/concurrency";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 const requests = new Map<string, number[]>();
+const coachConcurrency = createCoachConcurrencyGuard({ maximumPerUser: 2, maximumGlobal: 100 });
 const MAX_REQUEST_BODY_BYTES = 12_288;
 
 function json(body: unknown, status = 200) {
@@ -135,6 +137,9 @@ export async function POST(request: NextRequest) {
   const route = resolveCoachCapability(capability);
   if (!route) return json({ error: "Choose a valid Coach capability." }, 400);
 
+  const releaseExecution = coachConcurrency.acquire(user.id);
+  if (!releaseExecution) return rateLimitedResponse(2);
+
   try {
     const execution = await runCoachGateway({
       capability,
@@ -162,5 +167,7 @@ export async function POST(request: NextRequest) {
     });
   } catch {
     return json({ error: "CybaKong could not complete this request. Please try again." }, 500);
+  } finally {
+    releaseExecution();
   }
 }
