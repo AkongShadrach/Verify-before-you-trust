@@ -116,6 +116,7 @@ export default function SecureAccountsExplorer({
   const [progressSession, setProgressSession] = useState<ProgressSession>("loading");
   const servicesStageRef = useRef<HTMLDivElement | null>(null);
   const guideStageRef = useRef<HTMLDivElement | null>(null);
+  const completionCloseTimerRef = useRef<number | null>(null);
 
   const category = categories.find((item) => item.id === categoryId) ?? categories[0];
   const services = category?.services ?? [];
@@ -188,6 +189,14 @@ export default function SecureAccountsExplorer({
       active = false;
     };
   }, [knownTopicIds]);
+
+  useEffect(() => {
+    return () => {
+      if (completionCloseTimerRef.current !== null) {
+        window.clearTimeout(completionCloseTimerRef.current);
+      }
+    };
+  }, []);
 
   useEffect(() => {
     if (progressSession !== "ready" || !progressUid) return;
@@ -325,8 +334,16 @@ export default function SecureAccountsExplorer({
                           onChange={(event) => {
                             const checked = event.target.checked;
                             markTopicCompleted(topic.id, checked);
+                            if (completionCloseTimerRef.current !== null) {
+                              window.clearTimeout(completionCloseTimerRef.current);
+                              completionCloseTimerRef.current = null;
+                            }
                             if (checked) {
-                              setExpandedTopicIds((current) => current.filter((id) => id !== topic.id));
+                              // Let the checked state remain visible before the guide collapses.
+                              completionCloseTimerRef.current = window.setTimeout(() => {
+                                setExpandedTopicIds((current) => current.filter((id) => id !== topic.id));
+                                completionCloseTimerRef.current = null;
+                              }, 900);
                             }
                           }}
                           disabled={progressSession !== "ready"} />
