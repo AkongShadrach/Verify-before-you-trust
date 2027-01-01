@@ -3,7 +3,7 @@ export type CoachScenarioRisk = "low" | "caution" | "high";
 export type CoachScenario = {
   id: string;
   title: string;
-  category: "messaging" | "sms" | "email" | "financial" | "device" | "crypto" | "privacy" | "opportunities";
+  category: "messaging" | "sms" | "email" | "financial" | "device" | "crypto" | "privacy" | "opportunities" | "ai-scams";
   platforms: string[];
   threat: string;
   risk: CoachScenarioRisk;
@@ -1658,6 +1658,680 @@ const OPPORTUNITY_SCENARIOS: CoachScenario[] = [
   }
 ];
 COACH_SCENARIOS.push(...OPPORTUNITY_SCENARIOS);
+
+
+const AI_SCAM_SCENARIOS: CoachScenario[] = [
+  {
+    "id": "AI-001",
+    "title": "Verify an urgent voice note that sounds like a relative",
+    "category": "ai-scams",
+    "platforms": [
+      "Social media",
+      "Messaging",
+      "Email",
+      "Voice and video"
+    ],
+    "threat": "voice-cloning impersonation",
+    "risk": "high",
+    "phrases": [
+      "A voice note sounds like my brother asking for emergency money",
+      "Someone sent an audio message that sounds exactly like my mother asking for cash",
+      "I think a relative's voice was cloned to request a transfer"
+    ],
+    "keywords": [
+      "voice",
+      "note",
+      "sounds",
+      "like",
+      "brother",
+      "asking",
+      "emergency",
+      "money",
+      "someone",
+      "sent",
+      "audio",
+      "message",
+      "that",
+      "sounds",
+      "exactly",
+      "like",
+      "mother",
+      "asking",
+      "cash",
+      "think",
+      "relative",
+      "voice",
+      "cloned",
+      "request",
+      "transfer"
+    ],
+    "summary": "AI-generated or manipulated audio can imitate a familiar voice. A convincing voice note alone does not prove who sent it.",
+    "immediateActions": [
+      "Do not transfer money or disclose information based only on the recording."
+    ],
+    "steps": [
+      "Call the person using a number you already had saved or another trusted channel.",
+      "Ask a question or use a family verification phrase agreed in advance.",
+      "Confirm the request with another trusted relative if the person cannot be reached."
+    ],
+    "ifAffected": [
+      "If you paid, contact your bank or payment provider immediately and preserve the audio and chat."
+    ],
+    "prevention": [
+      "Agree on a family verification phrase and independently confirm urgent requests."
+    ],
+    "lesson": "A familiar-sounding voice is not sufficient identity verification."
+  },
+  {
+    "id": "AI-002",
+    "title": "Respond to a suspected deepfake video call",
+    "category": "ai-scams",
+    "platforms": [
+      "Social media",
+      "Messaging",
+      "Email",
+      "Voice and video"
+    ],
+    "threat": "deepfake video impersonation",
+    "risk": "high",
+    "phrases": [
+      "A video call showed my boss asking me to send money",
+      "I saw my friend on a video call but the request felt suspicious",
+      "Could someone use a deepfake video call to ask me for money"
+    ],
+    "keywords": [
+      "video",
+      "call",
+      "showed",
+      "boss",
+      "asking",
+      "send",
+      "money",
+      "friend",
+      "video",
+      "call",
+      "request",
+      "felt",
+      "suspicious",
+      "could",
+      "someone",
+      "deepfake",
+      "video",
+      "call",
+      "money"
+    ],
+    "summary": "Real-time face and voice manipulation can make a video call less reliable as proof of identity, especially when the request is unusual or urgent.",
+    "immediateActions": [
+      "Pause the transaction and do not reveal codes or passwords."
+    ],
+    "steps": [
+      "End the call and contact the person through a previously trusted channel.",
+      "Verify the purpose, amount and recipient independently.",
+      "Follow your organisation's approval process for payments or sensitive actions."
+    ],
+    "ifAffected": [
+      "If you transferred money, alert your bank and organisation promptly."
+    ],
+    "prevention": [
+      "Use independent confirmation and dual approval for high-risk requests."
+    ],
+    "lesson": "Video presence does not replace a separate identity check."
+  },
+  {
+    "id": "AI-003",
+    "title": "Check an AI-generated celebrity or public-figure investment endorsement",
+    "category": "ai-scams",
+    "platforms": [
+      "Social media",
+      "Messaging",
+      "Email",
+      "Voice and video"
+    ],
+    "threat": "synthetic celebrity endorsement",
+    "risk": "high",
+    "phrases": [
+      "A celebrity video guarantees returns on an investment",
+      "I saw a famous person promoting a crypto platform in a video",
+      "An AI-looking endorsement says I should invest quickly"
+    ],
+    "keywords": [
+      "celebrity",
+      "video",
+      "guarantees",
+      "returns",
+      "investment",
+      "famous",
+      "person",
+      "promoting",
+      "crypto",
+      "platform",
+      "video",
+      "looking",
+      "endorsement",
+      "says",
+      "should",
+      "invest",
+      "quickly"
+    ],
+    "summary": "A public figure's face or voice can be copied into fabricated endorsements. The video itself does not establish that the person supports the offer.",
+    "immediateActions": [
+      "Do not deposit money or connect a wallet based on the endorsement."
+    ],
+    "steps": [
+      "Find the person's verified channels independently and check for a genuine statement.",
+      "Verify the investment provider and regulatory status separately.",
+      "Be sceptical of guaranteed returns, urgency and private-message sales funnels."
+    ],
+    "ifAffected": [
+      "If you paid, contact your provider promptly and preserve the advert and payment records."
+    ],
+    "prevention": [
+      "Treat celebrity endorsements as claims to verify, not evidence of legitimacy."
+    ],
+    "lesson": "Synthetic media can make false endorsements look convincing."
+  },
+  {
+    "id": "AI-004",
+    "title": "Recognise a cloned voice used in a workplace payment request",
+    "category": "ai-scams",
+    "platforms": [
+      "Social media",
+      "Messaging",
+      "Email",
+      "Voice and video"
+    ],
+    "threat": "executive voice-cloning fraud",
+    "risk": "high",
+    "phrases": [
+      "The CEO called asking me to urgently pay a new supplier",
+      "A voice sounding like my manager asked me to bypass approval",
+      "Someone used my director's voice to request a confidential transfer"
+    ],
+    "keywords": [
+      "called",
+      "asking",
+      "urgently",
+      "supplier",
+      "voice",
+      "sounding",
+      "like",
+      "manager",
+      "asked",
+      "bypass",
+      "approval",
+      "someone",
+      "used",
+      "director",
+      "voice",
+      "request",
+      "confidential",
+      "transfer"
+    ],
+    "summary": "Attackers may imitate executives or colleagues to pressure staff into bypassing payment controls or secrecy rules.",
+    "immediateActions": [
+      "Do not send funds or change supplier details during the call."
+    ],
+    "steps": [
+      "Verify the request with the colleague through a known internal channel.",
+      "Confirm beneficiary changes using established finance controls.",
+      "Require a second authorised approver for unusual or high-value payments."
+    ],
+    "ifAffected": [
+      "Notify finance and security teams if the request appears fraudulent."
+    ],
+    "prevention": [
+      "Maintain callback and dual-approval procedures even when a voice sounds familiar."
+    ],
+    "lesson": "Urgency and authority should never override payment verification."
+  },
+  {
+    "id": "AI-005",
+    "title": "Identify a fake AI-generated profile or dating identity",
+    "category": "ai-scams",
+    "platforms": [
+      "Social media",
+      "Messaging",
+      "Email",
+      "Voice and video"
+    ],
+    "threat": "synthetic profile impersonation",
+    "risk": "high",
+    "phrases": [
+      "The person I met online only sends suspicious AI-looking photos",
+      "A dating profile uses pictures that appear generated",
+      "Someone's profile photos look real but reverse searches show other identities"
+    ],
+    "keywords": [
+      "person",
+      "online",
+      "only",
+      "sends",
+      "suspicious",
+      "looking",
+      "photos",
+      "dating",
+      "profile",
+      "uses",
+      "pictures",
+      "that",
+      "appear",
+      "generated",
+      "someone",
+      "profile",
+      "photos",
+      "look",
+      "real",
+      "reverse",
+      "searches",
+      "show",
+      "other",
+      "identities"
+    ],
+    "summary": "AI-generated or stolen images can support fake profiles used for romance fraud, investment pitches or identity harvesting. Image appearance alone cannot prove fraud.",
+    "immediateActions": [
+      "Do not send money, intimate material or identity documents."
+    ],
+    "steps": [
+      "Look for consistency across the person's history and independently verifiable details.",
+      "Use platform reporting tools if impersonation or fraud is evident.",
+      "Do not move to unfamiliar apps or accept investment offers under pressure."
+    ],
+    "ifAffected": [
+      "If you shared money or sensitive material, preserve evidence and seek appropriate support."
+    ],
+    "prevention": [
+      "Keep early conversations on-platform and verify identity before trust or financial commitments."
+    ],
+    "lesson": "A realistic-looking profile image is not proof of a real identity."
+  },
+  {
+    "id": "AI-006",
+    "title": "Check an AI-generated job interview or recruiter",
+    "category": "ai-scams",
+    "platforms": [
+      "Social media",
+      "Messaging",
+      "Email",
+      "Voice and video"
+    ],
+    "threat": "AI-assisted recruitment impersonation",
+    "risk": "high",
+    "phrases": [
+      "The recruiter interview was a strange video avatar asking for my bank details",
+      "A job interviewer used an AI face and asked me to pay for onboarding",
+      "The hiring team wants my OTP during a remote interview"
+    ],
+    "keywords": [
+      "recruiter",
+      "interview",
+      "strange",
+      "video",
+      "avatar",
+      "asking",
+      "bank",
+      "details",
+      "interviewer",
+      "used",
+      "face",
+      "asked",
+      "onboarding",
+      "hiring",
+      "team",
+      "wants",
+      "during",
+      "remote",
+      "interview"
+    ],
+    "summary": "Fraudulent recruiters may use generated personas or manipulated video to appear credible while collecting money or credentials.",
+    "immediateActions": [
+      "Do not provide OTPs, passwords or payment details."
+    ],
+    "steps": [
+      "Verify the employer and vacancy through its official careers site.",
+      "Contact HR through independently published details.",
+      "Share only necessary information through a verified hiring process."
+    ],
+    "ifAffected": [
+      "If credentials or money were exposed, secure accounts and contact the relevant provider."
+    ],
+    "prevention": [
+      "Confirm recruiters and roles independently before sharing sensitive data."
+    ],
+    "lesson": "A polished video interview does not prove an employer is genuine."
+  },
+  {
+    "id": "AI-007",
+    "title": "Respond to a fake emergency call using a cloned family voice",
+    "category": "ai-scams",
+    "platforms": [
+      "Social media",
+      "Messaging",
+      "Email",
+      "Voice and video"
+    ],
+    "threat": "voice-cloned family emergency scam",
+    "risk": "high",
+    "phrases": [
+      "Someone called using my daughter's voice saying she was kidnapped",
+      "A caller sounded like my son and urgently needed bail money",
+      "I received a panic call that sounded like a family member"
+    ],
+    "keywords": [
+      "someone",
+      "called",
+      "using",
+      "daughter",
+      "voice",
+      "saying",
+      "kidnapped",
+      "caller",
+      "sounded",
+      "like",
+      "urgently",
+      "needed",
+      "bail",
+      "money",
+      "received",
+      "panic",
+      "call",
+      "that",
+      "sounded",
+      "like",
+      "family",
+      "member"
+    ],
+    "summary": "A cloned or manipulated voice can be used to create panic and demand immediate payment. Scammers may deliberately discourage verification.",
+    "immediateActions": [
+      "Do not pay while under pressure or keep the call secret."
+    ],
+    "steps": [
+      "Try the family member on their saved number or another known channel.",
+      "Contact another trusted person who may know their whereabouts.",
+      "If there is a credible immediate danger, contact appropriate emergency services through known official channels."
+    ],
+    "ifAffected": [
+      "If money was sent, contact your bank immediately and preserve call details."
+    ],
+    "prevention": [
+      "Agree on family check-in procedures and a private verification phrase."
+    ],
+    "lesson": "Pause and independently verify emergencies before sending money."
+  },
+  {
+    "id": "AI-008",
+    "title": "Spot a fake customer-support chatbot or AI agent",
+    "category": "ai-scams",
+    "platforms": [
+      "Social media",
+      "Messaging",
+      "Email",
+      "Voice and video"
+    ],
+    "threat": "AI support impersonation",
+    "risk": "high",
+    "phrases": [
+      "An AI support bot on social media wants my OTP",
+      "A chatbot says it can recover my account if I share my password",
+      "A support agent uses AI chat and asks me to install remote access"
+    ],
+    "keywords": [
+      "support",
+      "social",
+      "media",
+      "wants",
+      "chatbot",
+      "says",
+      "recover",
+      "account",
+      "share",
+      "password",
+      "support",
+      "agent",
+      "uses",
+      "chat",
+      "asks",
+      "install",
+      "remote",
+      "access"
+    ],
+    "summary": "Scammers can use automated chatbots to impersonate support at scale. Automation, fluent language or instant replies do not make an account official.",
+    "immediateActions": [
+      "Do not share codes, passwords or install remote-access tools."
+    ],
+    "steps": [
+      "Open the service's official app or website yourself.",
+      "Check support options inside the verified service.",
+      "Block and report the impersonating account or bot."
+    ],
+    "ifAffected": [
+      "If credentials were shared, change them and review active sessions from a trusted device."
+    ],
+    "prevention": [
+      "Reach support through the service's own app or independently located website."
+    ],
+    "lesson": "A convincing chatbot is not proof of official support."
+  },
+  {
+    "id": "AI-009",
+    "title": "Evaluate a synthetic audio or video clip used as evidence",
+    "category": "ai-scams",
+    "platforms": [
+      "Social media",
+      "Messaging",
+      "Email",
+      "Voice and video"
+    ],
+    "threat": "manipulated media misinformation",
+    "risk": "high",
+    "phrases": [
+      "A video of a politician saying something shocking is circulating",
+      "A voice recording is being shared as proof someone made a threat",
+      "How can I know if a viral audio clip was generated by AI"
+    ],
+    "keywords": [
+      "video",
+      "politician",
+      "saying",
+      "something",
+      "shocking",
+      "circulating",
+      "voice",
+      "recording",
+      "being",
+      "shared",
+      "proof",
+      "someone",
+      "made",
+      "threat",
+      "know",
+      "viral",
+      "audio",
+      "clip",
+      "generated"
+    ],
+    "summary": "Audio and video can be edited, taken out of context or generated. A single clip rarely establishes authenticity without provenance and corroboration.",
+    "immediateActions": [
+      "Avoid forwarding the clip as confirmed fact."
+    ],
+    "steps": [
+      "Look for the original source, date and full context.",
+      "Check whether reputable independent sources have verified it.",
+      "Compare statements with official channels and reliable reporting."
+    ],
+    "ifAffected": [
+      "If the clip targets or threatens someone, preserve its source and report harmful content."
+    ],
+    "prevention": [
+      "Pause before sharing emotionally charged or sensational recordings."
+    ],
+    "lesson": "Do not treat AI detectors or visual clues alone as definitive proof."
+  },
+  {
+    "id": "AI-010",
+    "title": "Check a fake AI investment adviser or trading bot",
+    "category": "ai-scams",
+    "platforms": [
+      "Social media",
+      "Messaging",
+      "Email",
+      "Voice and video"
+    ],
+    "threat": "AI investment impersonation",
+    "risk": "high",
+    "phrases": [
+      "An AI trading bot guarantees daily profit if I deposit",
+      "A chatbot says it can double my crypto using an AI strategy",
+      "An AI investment adviser wants me to pay to unlock withdrawals"
+    ],
+    "keywords": [
+      "trading",
+      "guarantees",
+      "daily",
+      "profit",
+      "deposit",
+      "chatbot",
+      "says",
+      "double",
+      "crypto",
+      "using",
+      "strategy",
+      "investment",
+      "adviser",
+      "wants",
+      "unlock",
+      "withdrawals"
+    ],
+    "summary": "Fraudulent schemes may use AI branding, dashboards and chatbots to create a false impression of expertise or automated profits.",
+    "immediateActions": [
+      "Do not deposit more money or pay withdrawal-unlock fees."
+    ],
+    "steps": [
+      "Verify the company, operators and regulatory status independently.",
+      "Check whether returns and risks are transparently explained.",
+      "Avoid granting wallet access or sharing exchange credentials."
+    ],
+    "ifAffected": [
+      "If funds were sent, contact your bank or exchange promptly and preserve records."
+    ],
+    "prevention": [
+      "Be wary of guaranteed returns and opaque trading systems."
+    ],
+    "lesson": "AI branding does not validate an investment or guarantee performance."
+  },
+  {
+    "id": "AI-011",
+    "title": "Respond to a fake identity-verification video request",
+    "category": "ai-scams",
+    "platforms": [
+      "Social media",
+      "Messaging",
+      "Email",
+      "Voice and video"
+    ],
+    "threat": "synthetic identity and liveness fraud",
+    "risk": "high",
+    "phrases": [
+      "A website asks me to record my face and ID for an unknown job",
+      "Someone wants a selfie video holding my passport over WhatsApp",
+      "An online service asks for a face scan before I know who runs it"
+    ],
+    "keywords": [
+      "website",
+      "asks",
+      "record",
+      "face",
+      "unknown",
+      "someone",
+      "wants",
+      "selfie",
+      "video",
+      "holding",
+      "passport",
+      "over",
+      "whatsapp",
+      "online",
+      "service",
+      "asks",
+      "face",
+      "scan",
+      "before",
+      "know",
+      "runs"
+    ],
+    "summary": "Selfie video, identity documents and liveness recordings can be sensitive and may be misused if collected by an unverified service.",
+    "immediateActions": [
+      "Do not upload identity material until the organisation is verified."
+    ],
+    "steps": [
+      "Find the service's official website and privacy information independently.",
+      "Confirm why the data is needed, how it is protected and how long it is retained.",
+      "Use only the verified service's secure submission process."
+    ],
+    "ifAffected": [
+      "If exposed, contact the issuing authority or service provider for guidance and monitor for misuse."
+    ],
+    "prevention": [
+      "Minimise identity data sharing and avoid sending documents through unsolicited chats."
+    ],
+    "lesson": "A request for biometric or identity data deserves stronger verification."
+  },
+  {
+    "id": "AI-012",
+    "title": "Verify a message that appears to come from your own voice or image",
+    "category": "ai-scams",
+    "platforms": [
+      "Social media",
+      "Messaging",
+      "Email",
+      "Voice and video"
+    ],
+    "threat": "synthetic self-impersonation and extortion",
+    "risk": "high",
+    "phrases": [
+      "Someone sent me an AI video of myself asking for money",
+      "A fake voice recording using my voice is being used to threaten me",
+      "Someone created a deepfake of me and is demanding payment"
+    ],
+    "keywords": [
+      "someone",
+      "sent",
+      "video",
+      "myself",
+      "asking",
+      "money",
+      "fake",
+      "voice",
+      "recording",
+      "using",
+      "voice",
+      "being",
+      "used",
+      "threaten",
+      "someone",
+      "created",
+      "deepfake",
+      "demanding",
+      "payment"
+    ],
+    "summary": "Synthetic media can be used for impersonation, harassment or extortion. Paying does not guarantee the material will be deleted or the threats will stop.",
+    "immediateActions": [
+      "Do not pay or send more private material under pressure."
+    ],
+    "steps": [
+      "Preserve the message, account details, URLs and timestamps securely.",
+      "Report the content to the platform and restrict access to affected accounts.",
+      "Tell a trusted person and seek appropriate local support if threats are credible."
+    ],
+    "ifAffected": [
+      "If intimate imagery or immediate physical threats are involved, seek specialist and appropriate official assistance."
+    ],
+    "prevention": [
+      "Limit public access to source media and secure accounts used to impersonate you."
+    ],
+    "lesson": "Preserve evidence and prioritise safety rather than negotiating with extortionists."
+  }
+];
+COACH_SCENARIOS.push(...AI_SCAM_SCENARIOS);
 
 function normalise(value: string): string {
   return value.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
