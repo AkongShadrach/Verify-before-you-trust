@@ -115,3 +115,15 @@ The 38-article business crosswalk remains preliminary for the business sources n
 3. Compare the two Module 21 content versions and consolidate useful local scenarios into one canonical runtime source.
 4. Resolve the Vercel preview queue and verify the exact tested commit before calling it preview-ready.
 5. Continue to preserve preview-first and no-production-mutation boundaries.
+
+
+## Latest continuation — Module 21 duplicate-source review
+
+- Rechecked the six duplicate lesson IDs in `devices.ts` and `lost-devices.ts` against the runtime lookup.
+- Confirmed `devices.ts` remains the canonical runtime source; the second file is not selected by `getAcademyLessonContent`.
+- Recorded a targeted comparison in `CYBAKONG_ACADEMY_CONTENT_REGISTRY_CONFLICTS.md`. The active content is broader, while the unused version contributes useful response details that must be checked against the active blocks before any deletion.
+- The active file already includes Nigerian examples such as a Ugep phone-sharing scenario, a Calabar–Ugep missing-device journey and a Calabar cybercafé session. This avoids treating the local context as absent simply because the alternate file also contains it.
+- Consolidation is not yet complete: all six complete block arrays and knowledge checks still need a final comparison. No learner-facing lesson code was changed in this continuation.
+- Documentation update committed on `feature/cybakong-ai-gateway`: `675c8a70da673399635d8778b1395d85d992ccdd`.
+
+The next content pass should continue with source-body-to-lesson comparisons for the remaining identity, telecom, device and financial articles, then move into the detailed 24-page general Learning Center comparison. Existing 240 learner-visible Academy lessons remain in place; internal editorial labels must not be used to disable them.
