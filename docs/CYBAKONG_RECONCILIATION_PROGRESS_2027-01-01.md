@@ -232,3 +232,20 @@ Completed the source-to-Academy objective comparison for `secure-account-recover
 Audit: `docs/CYBAKONG_GENERAL_LEARNING_PAGE_AUDIT_06_SECURE_RECOVERY_ROUTE.md`.
 
 **Detailed general Learning Center audits:** 6 of 24 completed. Eighteen pages remain.
+
+
+## General Learning Center page 07 audit — Verify Before You Pay
+
+Completed the source-to-Academy objective comparison for `verify-before-you-pay`.
+
+- Destination: Module 07 — Verify Before You Pay, all six existing lesson records.
+- Coverage includes requester and purpose verification, recipient/beneficiary checks, changed account details, trusted channels, payment pressure and the final pay/pause/refuse decision.
+- Source scenarios `fake-payment-screenshot` and `pos-amount-change` are already represented in the wider payment curriculum, primarily M08 and M09; no duplicate M07 lesson is needed.
+- Disposition: **covered; no new lesson and no runtime code change**.
+- Boundary finding: M07 teaches whether to authorise a payment; M08 teaches whether funds actually arrived and what transaction evidence/status means; M09 teaches POS terminal amount approval and POS-specific disputes.
+- Editorial finding: M07 lessons are estimated at 22 minutes each and contain approximately 27–31 blocks. Condense repeated verification introductions while preserving the unique skill of each lesson and avoiding duplication with M08/M09. A 5–8 minute standard lesson is a guide, not a rigid limit.
+- Do not copy general VBYT practice, verification or assessment routes into CybaKong without confirming a native destination.
+
+Audit: `docs/CYBAKONG_GENERAL_LEARNING_PAGE_AUDIT_07_VERIFY_BEFORE_YOU_PAY.md`.
+
+**Detailed general Learning Center audits:** 7 of 24 completed. Seventeen pages remain.
