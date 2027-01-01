@@ -40,7 +40,7 @@ const TOPICS = [
 ];
 
 const LEARNING = [
-  { title: "Pause before you pay", lesson: "Scammers create urgency so people act before checking. A genuine request should withstand independent verification.", steps: ["Pause and avoid acting under pressure.", "Verify the request using a separate, trusted channel.", "Never pay a fee to release an unexpected prize or guaranteed return."] },
+  { title: "Pause before you pay", lesson: "Scammers create urgency so people act before checking. A genuine request should withstand independent verification.", steps: ["Pause and avoid acting under pressure.", "Verify the request using a separate, trusted channel.", "Quick check: what independent evidence would confirm this request is genuine?"] },
   { title: "Keep OTPs private", lesson: "An OTP is a temporary key. Sharing it can allow someone else to sign in, reset access or approve an action.", steps: ["Treat every OTP as private.", "Do not read it to callers or send it in chat.", "If shared, contact the service provider immediately."] },
   { title: "Verify the person, not the profile", lesson: "Names, photos and caller IDs can be copied or spoofed. A separate known channel is stronger evidence.", steps: ["Call a previously saved number.", "Ask the person to confirm the request outside the suspicious chat.", "Do not use contact details supplied by the suspicious sender."] },
 ];
@@ -93,7 +93,7 @@ export function runOfflineCoach(input: CoachInput): CoachResponse {
   } else if (input.capability === "personal") {
     title = "Your everyday safety check";
     summary = "Build a few habits that protect your accounts, money and personal information. You do not need technical expertise to start.";
-    steps = ["Use a unique password for important accounts and a password manager where possible.", "Turn on multi-factor authentication and never share its codes.", "Keep your phone, apps and browser updated; install apps only from trusted stores.", "Review account recovery options and transaction alerts.", "Pause and independently verify urgent requests for money or information."];
+    steps = ["Use a unique password for important accounts and a password manager where possible.", "Turn on multi-factor authentication, keep recovery options current, and never share its codes.", "Keep devices updated and independently verify urgent requests for money or information."];
     lesson = "Choose one habit to improve today, then repeat it consistently.";
   } else if (input.capability === "incident") {
     title = "First response: protect, record, report";
@@ -119,6 +119,10 @@ export function runOfflineCoach(input: CoachInput): CoachResponse {
     }
   }
 
+  if (input.capability === "incident" && triage.priority === "urgent") {
+    steps = [triage.nextStep, ...steps.filter((step) => step !== triage.nextStep)].slice(0, 8);
+  }
+
   const supportedOfflineLanguage: CoachLanguage = language === "pidgin" ? "pidgin" : "english";
   const languageDisclaimer = ["yoruba", "igbo", "hausa"].includes(language)
     ? " This offline version does not yet provide reviewed " + language + " translations, so the guidance is returned in English."
@@ -129,7 +133,11 @@ export function runOfflineCoach(input: CoachInput): CoachResponse {
 
   const response: CoachResponse = {
     title, summary, steps, lesson,
-    risk: topic?.risk ?? (input.capability === "incident" ? "caution" : "unknown"),
+    risk: triage.priority === "urgent"
+      ? "high"
+      : triage.priority === "high"
+        ? "caution"
+        : topic?.risk ?? (input.capability === "incident" ? "caution" : "unknown"),
     mode: "offline-knowledge",
     language: supportedOfflineLanguage,
     disclaimer: SAFETY + languageDisclaimer,
