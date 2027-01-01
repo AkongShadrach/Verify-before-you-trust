@@ -71,3 +71,11 @@ The three rows below have now received source-body and lesson-level review (not 
 - `investment-scams` — **Covered / map only** to `CT-A05-M16-L04`, supported by `CT-A05-M16-L06`.
 
 All six Module 16 lesson records, their scenarios and four knowledge-check questions per lesson were inspected. The relevant registry is exported/imported and present in the Academy resolver. The three concise source records add no distinct learning objective that warrants a new lesson or runtime expansion. Full findings: `docs/CYBAKONG_KNOWLEDGE_CENTER_AUDIT_CHARITY_GRANT_INVESTMENT.md`.
+
+
+## Detailed audit update — remote access and romance scams
+
+- `remote-access-scams` — **Covered / map only** to `CT-A05-M17-L05`; the existing lesson covers unexpected support contacts, remote-control permissions, session codes, banking exposure, independent verification and containment.
+- `romance-scams` — **Covered / map only** to `CT-A05-M17-L01`; the existing lesson covers emotional grooming, independent identity/payment verification, money-mule requests, sextortion, evidence and recovery.
+- Both lesson records, their scenarios and four knowledge-check questions each were inspected. The module export/import/resolver path is present. No new lesson or runtime expansion is justified.
+- Full findings: `docs/CYBAKONG_KNOWLEDGE_CENTER_AUDIT_REMOTE_ACCESS_ROMANCE.md`.
