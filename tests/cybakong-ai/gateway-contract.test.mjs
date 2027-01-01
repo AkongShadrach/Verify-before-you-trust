@@ -23,7 +23,7 @@ test("gateway reports engine and billing state from the selected adapter", () =>
 
 test("all six released capabilities explicitly use the offline adapter", () => {
   for (const capability of ["ask", "threat", "personal", "learn", "incident", "language"]) {
-    assert.match(route, new RegExp(`^${capability}: \\{ adapter: offlineCoachAdapter`, "m"));
+    assert.match(route, new RegExp(`^  ${capability}: \\{ adapter: offlineCoachAdapter, mode: "explicit" \\}`, "m"));
   }
   assert.doesNotMatch(route, /image:/);
 });
