@@ -14,6 +14,7 @@ export type CoachTriage = {
   intent: CoachIntent;
   recommendedCapability: CoachCapability;
   priority: "urgent" | "high" | "normal";
+  rationale: string;
   nextStep: string;
 };
 
@@ -22,10 +23,12 @@ const RULES: Array<{
   capability: CoachCapability;
   priority: CoachTriage["priority"];
   terms: string[];
+  rationale: string;
   nextStep: string;
 }> = [
   {
     intent: "credential-exposure",
+    rationale: "The description suggests a password, PIN or verification code may have been disclosed. Such details can enable account access or authorise actions, so account protection takes priority.",
     capability: "incident",
     priority: "urgent",
     terms: ["shared my otp", "gave my otp", "sent my password", "shared my password", "revealed my pin", "entered my password", "gave them my code"],
@@ -33,6 +36,7 @@ const RULES: Array<{
   },
   {
     intent: "financial-loss",
+    rationale: "The description suggests money may already have left an account. Contacting the sending bank promptly is time-sensitive, although a reversal cannot be guaranteed.",
     capability: "incident",
     priority: "urgent",
     terms: ["sent money", "transferred money", "money is gone", "paid the scammer", "debit alert", "unauthorised transaction", "unauthorized transaction"],
@@ -40,6 +44,7 @@ const RULES: Array<{
   },
   {
     intent: "suspicious-link",
+    rationale: "The description includes an unexpected or login-related link. Checking through the organisation's independently reached official channel avoids relying on the message itself.",
     capability: "threat",
     priority: "high",
     terms: ["unexpected link", "login link", "suspicious link", "click this link", "verify my account link", "fake website"],
@@ -47,6 +52,7 @@ const RULES: Array<{
   },
   {
     intent: "impersonation",
+    rationale: "The description suggests someone may be using an unfamiliar number or identity. A separate, previously trusted contact route is a stronger check than the incoming message.",
     capability: "threat",
     priority: "high",
     terms: ["pretending to be", "new number", "impersonating", "fake account", "whatsapp friend", "claiming to be my"],
@@ -54,6 +60,7 @@ const RULES: Array<{
   },
   {
     intent: "payment-evidence",
+    rationale: "The description relies on a screenshot or forwarded payment claim. Only the receiving account or payment provider can confirm that funds have arrived.",
     capability: "ask",
     priority: "high",
     terms: ["payment screenshot", "transfer screenshot", "proof of payment", "does this prove they paid", "showing a bank transfer", "payment alert screenshot"],
@@ -61,6 +68,7 @@ const RULES: Array<{
   },
   {
     intent: "advance-fee",
+    rationale: "The description includes a request for payment before a promised benefit or recovery. Upfront-fee pressure warrants pausing and independently verifying the request.",
     capability: "threat",
     priority: "high",
     terms: ["upfront fee", "release fee", "pay to receive", "registration fee", "guaranteed profit", "recovery fee"],
@@ -68,6 +76,7 @@ const RULES: Array<{
   },
   {
     intent: "account-protection",
+    rationale: "The request is about strengthening account security rather than responding to a reported loss. Basic account controls are an appropriate starting point.",
     capability: "personal",
     priority: "normal",
     terms: ["protect my account", "secure my account", "strong password", "account security", "enable two-factor"],
@@ -105,6 +114,7 @@ export function classifyCoachIntent(message: string): CoachTriage {
       intent: "general",
       recommendedCapability: "ask",
       priority: "normal",
+      rationale: "There is not enough detail to identify a specific risk pattern. A cautious pause and independent verification are sensible until more is known.",
       nextStep: "Pause, avoid sharing sensitive information, and verify the request independently.",
     };
   }
@@ -113,6 +123,11 @@ export function classifyCoachIntent(message: string): CoachTriage {
     intent: match.intent,
     recommendedCapability: match.capability,
     priority: match.priority,
+    rationale: matches
+      .filter((rule) => rule.priority === match.priority)
+      .slice(0, 2)
+      .map((rule) => rule.rationale)
+      .join(" "),
     // Include up to one additional action at the same priority. Lower-priority
     // matches must never displace or dilute an urgent recommendation.
     nextStep: matches
