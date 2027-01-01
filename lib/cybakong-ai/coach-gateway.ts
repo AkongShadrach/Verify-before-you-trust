@@ -1,3 +1,4 @@
+import { prepareCoachInput } from "./input";
 import {
   runOfflineCoach,
   type CoachInput,
@@ -36,7 +37,14 @@ export async function runCoachGateway(
   input: CoachInput,
   adapter: CoachEngineAdapter = offlineCoachAdapter,
 ): Promise<CoachGatewayResult> {
-  const result = await adapter.execute(input);
+  // Paid execution stays disabled until the user separately approves provider
+  // funding and the release controls are implemented and reviewed.
+  if (adapter.charged) {
+    throw new Error("CYBAKONG_AI_PAID_EXECUTION_NOT_APPROVED");
+  }
+
+  const safeInput = prepareCoachInput(input);
+  const result = await adapter.execute(safeInput);
 
   return {
     result,
