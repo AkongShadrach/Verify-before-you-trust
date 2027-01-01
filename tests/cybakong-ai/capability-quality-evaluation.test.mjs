@@ -18,7 +18,7 @@ const isolatedCoachWithTriage = isolatedCoachSource.replace(
   'import { classifyCoachIntent } from "./triage";',
   triageSource.replace(/^import type .*;\s*/m, ""),
 );
-const isolatedCoachWithScenarios = isolatedCoachWithTriage.replace('import { matchCoachScenario } from "./scenario-library";', scenarioSource);
+const isolatedCoachWithScenarios = isolatedCoachWithTriage.replace(/import\\s+\\{\\s*matchCoachScenario\\s*\\}\\s+from\\s+["\']\\.\\/scenario-library["\'];/, scenarioSource);
 const compiledCoach = ts.transpileModule(isolatedCoachWithScenarios, {
   compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ES2022 },
 }).outputText;
