@@ -185,3 +185,18 @@ Completed a lesson-by-lesson comparison of source page `recognize-proof-vs-appea
 - Audit: `docs/CYBAKONG_GENERAL_LEARNING_PAGE_AUDIT_03_PROOF_VS_APPEARANCE.md`.
 
 **Detailed general Learning Center audits:** 3 of 24 completed. Pages 01 and 03 both map to Module 01; their overlap is intentional and no duplicate learner lesson is being added.
+
+
+## General Learning Center page 04 audit — Protect the Email Gateway
+
+Completed the content-objective review for `protect-the-email-gateway`.
+
+- The legacy M03-only association was too narrow. The actual objective is covered across M03 Password Security, M04 Strong Authentication, M05 Secure Account Recovery and M06 Account Sessions and Connected Applications.
+- Existing lessons already explain why primary email is a high-value recovery account, how to protect it with unique credentials and MFA, how to secure recovery routes, and how to review unexpected sessions and connected-app access.
+- Disposition: **covered by existing Academy content; no new lesson and no runtime code change**.
+- The source's general VBYT `/secure-accounts#email-accounts` CTA must not be copied into the separate CybaKong public app. Any future CTA must use a verified native CybaKong route.
+- The audit also records the new editorial quality standard: concise, substantial lessons; one primary objective; minimal repetition; a strong practical example; actionable steps; and a focused knowledge check. A 5–8 minute standard lesson is a useful editorial target, not a rigid cap. Complex skills may need longer.
+
+Audit: `docs/CYBAKONG_GENERAL_LEARNING_PAGE_AUDIT_04_PROTECT_EMAIL_GATEWAY.md`.
+
+**Detailed general Learning Center audits:** 4 of 24 completed. The remaining 20 pages still require the same source-to-lesson comparison. Existing learner access remains unchanged.
