@@ -4,6 +4,7 @@ import { readFile } from "node:fs/promises";
 
 const gateway = await readFile(new URL("../../lib/cybakong-ai/coach-gateway.ts", import.meta.url), "utf8");
 const route = await readFile(new URL("../../app/api/cybakong/ai/coach/route.ts", import.meta.url), "utf8");
+const capabilityRouter = await readFile(new URL("../../lib/cybakong-ai/capability-router.ts", import.meta.url), "utf8");
 
 test("shared gateway sanitises input before executing the selected adapter", () => {
   assert.ok(gateway.indexOf("prepareCoachInput(input)") < gateway.indexOf("adapter.execute(safeInput)"));
@@ -23,9 +24,10 @@ test("gateway reports engine and billing state from the selected adapter", () =>
 
 test("all six released capabilities explicitly use the offline adapter", () => {
   for (const capability of ["ask", "threat", "personal", "learn", "incident", "language"]) {
-    assert.match(route, new RegExp(`^  ${capability}: \\{ adapter: offlineCoachAdapter, mode: "explicit" \\}`, "m"));
+    assert.match(capabilityRouter, new RegExp(`^  ${capability}: \\{ adapter: offlineCoachAdapter, execution: "explicit" \\}`, "m"));
   }
-  assert.doesNotMatch(route, /image:/);
+  assert.doesNotMatch(capabilityRouter, /image:/);
+  assert.match(route, /resolveCoachCapability\(record\.capability\)/);
 });
 
 test("public route remains production-disabled and preview-allowlisted", () => {
