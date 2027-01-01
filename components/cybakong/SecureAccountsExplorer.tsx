@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ChevronDown, ChevronRight, Search, ShieldCheck } from "lucide-react";
+import { Bitcoin, Building2, ChevronDown, ChevronRight, KeyRound, Landmark, Mail, MessageCircle, Search, ShieldCheck, Wallet, WalletCards, type LucideIcon } from "lucide-react";
 import type { SecureAccountCategory, SecureAccountService } from "@/lib/cybakong/secure-accounts/types";
 
 type Props = {
@@ -11,6 +11,30 @@ type Props = {
 };
 
 type ProgressSession = "loading" | "ready" | "unavailable";
+
+const categoryIcons: Record<string, LucideIcon> = {
+  financial: WalletCards,
+  email: Mail,
+  messaging: MessageCircle,
+  "crypto-exchanges": Bitcoin,
+  "self-custody-wallets": Wallet,
+  "password-managers": KeyRound,
+};
+
+const serviceIcons: Record<string, LucideIcon> = {
+  opay: Wallet,
+  kuda: Landmark,
+  palmpay: WalletCards,
+  moniepoint: Building2,
+  google: Mail,
+  outlook: Mail,
+  yahoo: Mail,
+  proton: Mail,
+  whatsapp: MessageCircle,
+  binance: Bitcoin,
+  metamask: Wallet,
+  bitwarden: KeyRound,
+};
 const PROGRESS_KEY_PREFIX = "cybakong:secure-accounts:v1:";
 
 export default function SecureAccountsExplorer({
@@ -152,7 +176,7 @@ export default function SecureAccountsExplorer({
       <style>{styles}</style>
       <header className="ct-sa-intro">
         <span className="ct-sa-eyebrow"><ShieldCheck size={14} /> PERSONAL CYBERSECURITY COACH</span>
-        <h2>Secure your accounts</h2>
+        <h2>Secure my accounts</h2>
         <p>Choose an account, follow the practical steps, then verify the protection is active.</p>
         <p className="ct-sa-storage-status" role="status">
           {progressSession === "loading"
@@ -174,7 +198,7 @@ export default function SecureAccountsExplorer({
               className={item.id === category?.id ? "ct-sa-category is-active" : "ct-sa-category"}
               aria-pressed={item.id === category?.id}
               onClick={() => chooseCategory(item.id)}>
-              <strong>{item.title}</strong><ChevronRight size={16} />
+              {(() => { const Icon = categoryIcons[item.id] ?? ShieldCheck; return <Icon className="ct-sa-item-icon" size={19} aria-hidden="true" />; })()}<strong>{item.title}</strong><ChevronRight size={16} />
             </button>
           ))}
         </div>
@@ -193,7 +217,7 @@ export default function SecureAccountsExplorer({
                 className={item.id === service?.id ? "ct-sa-service is-active" : "ct-sa-service"}
                 aria-pressed={item.id === service?.id}
                 onClick={() => chooseService(item.id)}>
-                <strong>{item.name}</strong><span>{item.description}</span>
+                <span className="ct-sa-service-title">{(() => { const Icon = serviceIcons[item.id] ?? ShieldCheck; return <Icon className="ct-sa-item-icon" size={19} aria-hidden="true" />; })()}<strong>{item.name}</strong></span><span>{item.description}</span>
               </button>
             ))}
           </div>
@@ -276,7 +300,7 @@ const styles = `
 .ct-sa-category strong,.ct-sa-service strong{font-size:.82rem;color:#eaf3f6!important}.ct-sa-category{color:#eaf3f6!important}.ct-sa-category.is-active{color:#fff!important}
 .ct-sa-category.is-active,.ct-sa-service.is-active{border-color:#55c7bc;background:rgba(85,199,188,.11);color:#fff}
 .ct-sa-category-description{margin-top:11px}
-.ct-sa-service{display:block}
+.ct-sa-service{display:block}.ct-sa-service-title{display:flex!important;align-items:center;gap:9px}.ct-sa-item-icon{flex:0 0 auto;color:#65d3c5}.ct-sa-category.is-active .ct-sa-item-icon,.ct-sa-service.is-active .ct-sa-item-icon{color:#8ce5d9}
 .ct-sa-service span{display:block;margin-top:5px;color:#a9c0ca;font-size:.73rem;line-height:1.45}
 .ct-sa-safety-note,.ct-sa-warning,.ct-sa-recovery{padding:11px 12px;border-radius:10px;background:rgba(243,183,83,.09);border:1px solid rgba(243,183,83,.24);color:#f0d7a9;font-size:.82rem;line-height:1.6;margin-bottom:12px}
 .ct-sa-search{display:flex;align-items:center;gap:8px;padding:10px 12px;border:1px solid rgba(150,190,205,.2);border-radius:10px;color:#9db8c3;margin-bottom:10px}
