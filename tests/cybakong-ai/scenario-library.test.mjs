@@ -13,7 +13,8 @@ const scenarioModule = await import(`data:text/javascript;base64,${Buffer.from(c
 
 
 test("scenario library starts with a structured messaging, SMS and email collection", () => {
-  assert.ok(scenarioModule.COACH_SCENARIOS.length >= 20);
+  assert.ok(scenarioModule.COACH_SCENARIOS.length >= 45);
+  assert.equal(new Set(scenarioModule.COACH_SCENARIOS.map((item) => item.id)).size, scenarioModule.COACH_SCENARIOS.length);
   for (const scenario of scenarioModule.COACH_SCENARIOS) {
     assert.ok(scenario.id);
     assert.ok(scenario.title);
@@ -37,3 +38,16 @@ test("alternative descriptions resolve to the same canonical scenario", () => {
   assert.equal(second?.id, "EMAIL-004");
 });
 
+
+test("expanded collection covers Telegram, impersonation, account recovery and suspicious links", () => {
+  const ids = new Set(scenarioModule.COACH_SCENARIOS.map((item) => item.id));
+  for (const id of ["MSG-TG-001", "MSG-TG-010", "MSG-IMP-001", "MSG-IMP-007", "MSG-REC-001", "MSG-REC-002", "MSG-LINK-001", "MSG-LINK-005"]) {
+    assert.ok(ids.has(id), "missing " + id);
+  }
+});
+
+test("Telegram and impersonation expressions map to their intended scenario", () => {
+  assert.equal(scenarioModule.matchCoachScenario("A Telegram admin wants my login code")?.id, "MSG-TG-001");
+  assert.equal(scenarioModule.matchCoachScenario("My boss texted from a new number asking for urgent payment")?.id, "MSG-IMP-003");
+  assert.equal(scenarioModule.matchCoachScenario("I sent my Telegram login code to someone")?.id, "MSG-REC-002");
+});
