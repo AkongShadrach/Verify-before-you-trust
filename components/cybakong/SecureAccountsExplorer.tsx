@@ -48,6 +48,19 @@ const brandLogos: Record<string, { src: string; alt: string }> = {
   binance: { src: "https://cdn.simpleicons.org/binance", alt: "Binance logo" },
   metamask: { src: "https://cdn.simpleicons.org/metamask", alt: "MetaMask logo" },
   bitwarden: { src: "https://cdn.simpleicons.org/bitwarden", alt: "Bitwarden logo" },
+  facebook: { src: "https://cdn.simpleicons.org/facebook", alt: "Facebook logo" },
+  instagram: { src: "https://cdn.simpleicons.org/instagram", alt: "Instagram logo" },
+  linkedin: { src: "https://cdn.simpleicons.org/linkedin", alt: "LinkedIn logo" },
+  tiktok: { src: "https://cdn.simpleicons.org/tiktok", alt: "TikTok logo" },
+  x: { src: "https://cdn.simpleicons.org/x", alt: "X logo" },
+  telegram: { src: "https://cdn.simpleicons.org/telegram", alt: "Telegram logo" },
+  signal: { src: "https://cdn.simpleicons.org/signal", alt: "Signal logo" },
+  coinbase: { src: "https://cdn.simpleicons.org/coinbase", alt: "Coinbase logo" },
+  okx: { src: "https://cdn.simpleicons.org/okx", alt: "OKX logo" },
+  bitget: { src: "https://cdn.simpleicons.org/bitget", alt: "Bitget logo" },
+  mexc: { src: "https://cdn.simpleicons.org/mexc", alt: "MEXC logo" },
+  gate: { src: "https://cdn.simpleicons.org/gateio", alt: "Gate.io logo" },
+  bybit: { src: "https://cdn.simpleicons.org/bybit", alt: "Bybit logo" },
 };
 
 function ServiceMark({ id, fallback: Fallback }: { id: string; fallback: LucideIcon }) {
