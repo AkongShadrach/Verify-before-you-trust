@@ -80,3 +80,15 @@ test("unavailable learning journey is represented as an empty, explicit state", 
   assert.match(route, /status: "unavailable" as const, stages: \[\]/);
   assert.match(page, /status: "available" \| "unavailable"/);
 });
+
+
+test("Coach execution is deadline-bounded and propagates request cancellation", async () => {
+  const executionControl = await readFile(new URL("../../lib/cybakong-ai/execution-control.ts", import.meta.url), "utf8");
+  assert.match(route, /withCoachExecutionDeadline\(/);
+  assert.match(route, /parentSignal: request\.signal/);
+  assert.match(route, /CoachExecutionTimeoutError/);
+  assert.match(executionControl, /COACH_EXECUTION_TIMEOUT_MS = 15_000/);
+  assert.match(executionControl, /controller\.abort\(new CoachExecutionTimeoutError\(\)\)/);
+  assert.match(gateway, /execute\(input: CoachInput, signal\?: AbortSignal\)/);
+  assert.match(gateway, /adapter\.execute\(safeInput, signal\)/);
+});
