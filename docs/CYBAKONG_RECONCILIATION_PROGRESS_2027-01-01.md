@@ -447,3 +447,17 @@ Audit: `docs/CYBAKONG_GENERAL_LEARNING_PAGE_AUDIT_09_CHECK_POS_AMOUNT.md`.
 - Audit commit: `bc05fae28a1cb5ffa680296a346caa30d73e878a`.
 - Detailed general Learning Center audits: **21 of 24 completed; 3 remain**.
 - No production database mutation or production deployment.
+
+## General Learning Center detailed audit — Page 22
+
+- Audited `preserve-evidence-and-report` (Knowledge Center article `evidence-preservation-explained`) against all six Module 32 lesson records in `lib/academy/lesson-content/evidence-reporting-recovery.ts`; checked supporting M29 incident containment, M30 account/device compromise, M31 financial incident response and M21 lost-device boundaries.
+- Confirmed `EVIDENCE_REPORTING_RECOVERY_LESSON_CONTENT` is exported, imported and included in the `getAcademyLessonContent` resolver. All six M32 records are distinct top-level records, each with four knowledge-check questions (24 total).
+- M32 L01–L03 directly cover evidence types and provenance, preservation of original messages/screenshots/transaction records, privacy and redaction, factual incident reports, verified reporting channels, case references, follow-up and secondary reporting scams. M32 L04–L05 provide supporting backup/restoration content; L06 covers evidence-led review and corrective action.
+- Recorded all 12 source scenario slugs in the audit. Their objectives map to existing Academy content; this does not claim one-to-one published simulation database coverage for every slug.
+- Preserved critical distinctions: a payment screenshot is not proof of receipt; check the actual bank/payment account and retain transaction references; redact a separate sharing copy while protecting the original; never disclose OTPs, PINs, passwords or recovery secrets; use independently verified provider channels; do not treat a phone number, display name or IP address as proof of identity; do not delay urgent containment to collect evidence or continue engaging an attacker.
+- Nigerian payment relevance is present in M32 L02 through bank, card, mobile-money and POS records and a trader scenario where a transfer screenshot is supplied but no account credit appears.
+- Disposition: existing M32 plus M29–M31/M21 coverage is sufficient; no new lesson or runtime code change. M32 lessons are estimated at about 24 minutes and contain roughly 9–10 sections each; later editorial compression should reduce repetition while preserving distinct evidence, privacy and reporting decisions.
+- Audit: `docs/CYBAKONG_GENERAL_LEARNING_PAGE_AUDIT_22_PRESERVE_EVIDENCE_REPORT.md`.
+- Audit commit: `c55bf59c3e7690c5a34936dbb447ea3aa4a18d72`.
+- Detailed general Learning Center audits: **22 of 24 completed; 2 remain**.
+- No production deployment or production database mutation.
