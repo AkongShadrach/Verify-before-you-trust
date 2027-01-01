@@ -12,13 +12,10 @@ async function moduleUrl(path, replacements = {}) {
     compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ES2022 },
   }).outputText;
   for (const [specifier, url] of Object.entries(replacements)) {
-    source = source.replaceAll(new RegExp('from\\s+["\\']' + specifier.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\$&") + '["\\']', "g"), 'from "' + url + '"');
+    source = source.replaceAll('from "' + specifier + '"', 'from "' + url + '"');
+    source = source.replaceAll("from '" + specifier + "'", 'from "' + url + '"');
   }
   return 'data:text/javascript;base64,' + Buffer.from(source).toString("base64");
-}
-
-async function load(path, replacements = {}) {
-  return import(await moduleUrl(path, replacements));
 }
 
 function fakeClient(tableRows) {
