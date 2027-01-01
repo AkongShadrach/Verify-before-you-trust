@@ -34,3 +34,31 @@ export function wrapAsUntrustedContent(value: string): string {
     JSON.stringify(value),
   ].join("\n");
 }
+
+/**
+ * Validate and redact Coach input at the shared execution boundary.
+ * Keep the Coach's established 3–3,000 character contract; the stricter
+ * provider-test validator above remains separate.
+ */
+export function prepareCoachInput(input: {
+  capability: "ask" | "threat" | "personal" | "learn" | "incident" | "language";
+  message: string;
+  language?: "english" | "pidgin" | "yoruba" | "igbo" | "hausa";
+}) {
+  if (typeof input.message !== "string") {
+    throw new Error("CYBAKONG_AI_INVALID_INPUT");
+  }
+
+  const message = input.message.trim();
+  if (message.length < 3) {
+    throw new Error("CYBAKONG_AI_INPUT_TOO_SHORT");
+  }
+  if (message.length > 3000) {
+    throw new Error("CYBAKONG_AI_INPUT_TOO_LONG");
+  }
+
+  return {
+    ...input,
+    message: redactSubmittedSecrets(message),
+  };
+}
