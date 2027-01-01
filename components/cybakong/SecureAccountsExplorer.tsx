@@ -123,7 +123,7 @@ export default function SecureAccountsExplorer({
                 <article className="ct-sa-topic" key={topic.id}>
                   <button type="button" className="ct-sa-topic-trigger" aria-expanded={expanded}
                     onClick={() => toggleTopic(topic.id)}>
-                    <span className="ct-sa-topic-copy"><strong>{topic.title}</strong><small>{topic.summary}</small></span>
+                    <span className="ct-sa-topic-copy"><strong>{topic.title}</strong><small>{topic.summary}</small><small className="ct-sa-topic-hint">Click to see protection steps</small></span>
                     {completed && <span className="ct-sa-complete">Reviewed</span>}
                     {expanded ? <ChevronDown size={18} /> : <ChevronRight size={18} />}
                   </button>
@@ -187,7 +187,7 @@ const styles = `
 .ct-sa-topic-copy{flex:1;min-width:0}
 .ct-sa-topic-copy strong,.ct-sa-topic-copy small{display:block}
 .ct-sa-topic-copy strong{font-size:.86rem}
-.ct-sa-topic-copy small{margin-top:5px;color:#a9c0ca;font-size:.75rem;line-height:1.5}
+.ct-sa-topic-copy small{display:block;margin-top:5px;color:#a9c0ca;font-size:.75rem;line-height:1.5}.ct-sa-topic-copy .ct-sa-topic-hint{color:#65d3c5;font-size:.68rem;font-weight:800;letter-spacing:.02em}
 .ct-sa-complete{font-size:.68rem;font-weight:800;color:#65d3c5;white-space:nowrap}
 .ct-sa-topic-body{padding:0 15px 15px;color:#d4e2e7;font-size:.82rem;line-height:1.65}
 .ct-sa-steps-heading{font-weight:900;color:#65d3c5;margin:3px 0 8px}
