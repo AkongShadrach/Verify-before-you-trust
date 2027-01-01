@@ -168,3 +168,10 @@ Added `tests/cybakong-ai/learning-source-audit.test.mjs` to guard the observed o
 The first source-specific adapter is implemented for the public Academy progress table, `cybakong_public_lesson_progress`. It selects only `lesson_id`, `module_slug` and `status`, and applies the verified public CybaKong UID through a query-level `user_id` equality filter. It derives the count of fully completed six-lesson modules using the canonical Academy curriculum and returns only `learningCompletedCount`. Lesson identifiers, module slugs, scores, answers, timestamps and raw rows are not passed to the Coach.
 
 The adapter is dependency-injected and is not wired into the public Coach route. The production route remains disabled, and no production user records were queried. Before wiring, the source client and data-access permissions must be reviewed under the separate release approval gate. Automated source-contract tests check the selected columns, ownership filter, aggregation and deliberate non-integration.
+
+
+## Assessment learning-context source adapter
+
+The second source-specific adapter reads only the latest submitted attempt from `cybakong_public_assessment_attempts`. It selects `status`, `score_percent` and `submitted_at`, filters by the verified public CybaKong UID and submitted status at query level, orders by submission time descending, and limits the result to one row. The adapter validates the score range and timestamp, then returns only the percentage for the existing context normaliser to convert into a coarse performance band. It does not query the assessment answer-detail table, question snapshots, correct options or raw answers. No submitted attempt produces no assessment signal.
+
+The adapter remains unwired from the public Coach route pending the separate data-access and release approval gates. Contract tests cover the ownership filter, latest-submission selection, field minimisation, validation and non-integration.
