@@ -144,3 +144,14 @@ All six Module 16 lesson records, their scenarios and four knowledge-check quest
 - `crypto-recovery-scams` — **Covered / map only** by M28 L03, supported by M28 L04/L06 and M24 L05/L06.
 - Compared the published source bodies with the actual primary lesson blocks, scenarios and four knowledge-check questions per primary lesson; confirmed M16/M25/M28 registry export/import and resolver inclusion. No new lesson or runtime expansion is justified.
 - Full findings: `docs/CYBAKONG_KNOWLEDGE_CENTER_AUDIT_RECRUITMENT_AND_CRYPTO_CHECKS.md`.
+
+
+## Detailed audit update — identity information, oversharing and privacy controls
+
+- `identity-information` — **Covered / map only** by M11 L01/L03/L06, supported by M12 L01–L05, M04 L04 and M13 L03/L05.
+- `oversharing-explained` — **Covered / map only** by M11 L02/L04, supported by M13 L01/L04 and M11 L05.
+- `privacy-settings-explained` — **Covered / map only** by M13 L02, supported by M13 L01/L03/L04 and M06 L02.
+- `sensitive-information-explained` — **Covered / map only** by M11 L03, supported by M04 L04, M12 L01/L02/L05 and M13 L05.
+- `what-not-to-share-explained` — **Covered / map only** by M11 L02/L03, supported by M04 L04, M12 L02/L05 and M11 L06.
+- Reviewed all six M11 lesson records (12 scenarios, 24 questions) and all six M13 lesson records (6 scenarios, 24 questions), plus supporting M12/M04 content and registry/resolver inclusion. No new lesson or runtime expansion is justified.
+- Full findings: `docs/CYBAKONG_KNOWLEDGE_CENTER_AUDIT_IDENTITY_INFORMATION_AND_PRIVACY.md`.
