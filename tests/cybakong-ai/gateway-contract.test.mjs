@@ -37,7 +37,7 @@ test("public route remains production-disabled and preview-allowlisted", () => {
 test("public route bounds request bodies before parsing JSON", () => {
   assert.match(route, /MAX_REQUEST_BODY_BYTES = 12_288/);
   assert.match(route, /request\.headers\.get\("content-length"\)/);
-  assert.match(route, /new TextEncoder\(\)\.encode\(rawBody\)\.byteLength/);
+  assert.match(route, /readBoundedRequestText\(request, MAX_REQUEST_BODY_BYTES\)/);
   assert.match(route, /return json\(\{ error: "The request is too large/);
 });
 
