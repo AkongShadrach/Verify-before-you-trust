@@ -565,3 +565,13 @@ Audit: `docs/CYBAKONG_GENERAL_LEARNING_PAGE_AUDIT_09_CHECK_POS_AMOUNT.md`.
 - Full findings: `docs/CYBAKONG_KNOWLEDGE_CENTER_AUDIT_DEVICE_APP_AND_SHARED_DEVICE_SAFETY.md`.
 - Detailed Knowledge Center audits: **73 of 109**; **36 remain**.
 - No production database mutation, paid API call or production deployment.
+
+
+## Knowledge Center detailed audit — account sessions, connected applications, MFA and security notifications
+
+- Audited four published source slugs: `active-sessions-explained`, `connected-apps-explained`, `mfa-explained` and `security-notifications-explained`.
+- Compared source bodies with M06 L01–L05, all six M04 authentication lessons, all six M05 recovery lessons and relevant M30 post-compromise recovery content. Reviewed structured lesson blocks, scenarios and knowledge checks; confirmed registry exports/imports and resolver inclusion.
+- All four sources are **covered — map only**. No new lesson or runtime expansion is justified.
+- Full findings: `docs/CYBAKONG_KNOWLEDGE_CENTER_AUDIT_ACCOUNT_SESSIONS_MFA_NOTIFICATIONS.md`.
+- Detailed Knowledge Center audits: **77 of 109**; **32 remain**.
+- No production database mutation, paid API call or production deployment.
