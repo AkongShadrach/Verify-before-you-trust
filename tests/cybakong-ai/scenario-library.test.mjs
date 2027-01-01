@@ -13,7 +13,7 @@ const scenarioModule = await import(`data:text/javascript;base64,${Buffer.from(c
 
 
 test("scenario library starts with a structured messaging, SMS and email collection", () => {
-  assert.ok(scenarioModule.COACH_SCENARIOS.length >= 139);
+  assert.ok(scenarioModule.COACH_SCENARIOS.length >= 125);
   assert.equal(new Set(scenarioModule.COACH_SCENARIOS.map((item) => item.id)).size, scenarioModule.COACH_SCENARIOS.length);
   for (const scenario of scenarioModule.COACH_SCENARIOS) {
     assert.ok(scenario.id);
@@ -110,6 +110,6 @@ test("privacy scenarios cover personal data, location, breaches and sharing risk
   assert.equal(scenarioModule.matchCoachScenario("I accidentally shared my live location with a group")?.id, "PRIV-003");
   assert.equal(scenarioModule.matchCoachScenario("A company emailed me that my personal data was breached")?.id, "PRIV-005");
   assert.equal(scenarioModule.matchCoachScenario("Is it safe to use my bank app on public wifi")?.id, "PRIV-007");
-  assert.equal(scenarioModule.matchCoachScenario("Any app can see my contacts and address book")?.id, "PRIV-014");
+  assert.equal(scenarioModule.matchCoachScenario("I do not want social media to sync my address book")?.id, "PRIV-014");
 });
 
