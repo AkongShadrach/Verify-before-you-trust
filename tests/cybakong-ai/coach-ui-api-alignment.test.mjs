@@ -29,7 +29,8 @@ test("UI and server accept the same language identifiers", () => {
 
 test("client requests only capability, language and message; it cannot choose a provider", () => {
   assert.ok(page.includes("JSON.stringify({ capability, language, message })"));
-  assert.ok(route.includes("resolveCoachCapability(record.capability)"));
+  assert.ok(route.includes("validateCoachRequest(body)"));
+  assert.ok(validator.includes("resolveCoachCapability(record.capability)"));
   assert.ok(route.includes("runCoachGateway("));
   assert.ok(!route.includes("record.provider"));
   assert.ok(!route.includes("record.engine"));
