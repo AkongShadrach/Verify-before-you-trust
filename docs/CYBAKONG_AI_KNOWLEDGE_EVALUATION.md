@@ -82,3 +82,19 @@ Each deterministic triage result now includes a fixed, plain-language rationale 
 ## Response quality and consistency controls
 
 The offline Coach applies capability-specific quality constraints: personal coaching is limited to three focused improvements, learning guidance includes a practical reflection, and urgent incident triage places its time-sensitive action first. Risk labels are aligned with deterministic triage priority (urgent becomes high, high becomes caution) without representing the label as verification. Regression tests cover these behaviours alongside the existing six-capability safety corpus. These controls improve consistency but do not replace human review or guarantee suitability for every individual situation.
+
+
+## Ambiguous and difficult scenario evaluation
+
+The triage evaluation now distinguishes several situations that should not receive identical advice:
+
+- Opening or clicking a suspicious link, without known credential entry, is not treated as proof of compromise. Guidance starts by closing the page and checks whether credentials, payment details or downloads were involved.
+- Entering a password after opening a link remains an urgent credential-exposure case.
+- Sharing an OTP is treated as urgent account-protection work even when the user reports no known financial loss; the Coach does not imply that money was taken.
+- An uncertain or pending transfer is routed to direct account and transaction-status checks, not labelled as confirmed financial loss.
+- A payment screenshot remains insufficient evidence that funds arrived.
+- An unfamiliar number claiming to be a relative receives separate-channel identity verification, not a definitive fraud accusation.
+- An upfront grant or prize release fee receives a clear pause/do-not-pay recommendation.
+- Vague descriptions remain in the general guidance path rather than being forced into a threat category.
+
+These are fixed deterministic test cases. They validate proportionate routing and wording, not the truth of a real-world report or the safety of a particular link, account or transaction.
