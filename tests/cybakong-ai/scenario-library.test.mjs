@@ -29,6 +29,7 @@ test("scenario library starts with a structured messaging, SMS and email collect
   assert.ok(scenarioModule.COACH_SCENARIOS.some((item) => item.category === "messaging"));
   assert.ok(scenarioModule.COACH_SCENARIOS.some((item) => item.category === "sms"));
   assert.ok(scenarioModule.COACH_SCENARIOS.some((item) => item.category === "email"));
+  assert.ok(scenarioModule.COACH_SCENARIOS.some((item) => item.category === "financial"));
 });
 
 test("alternative descriptions resolve to the same canonical scenario", () => {
@@ -41,12 +42,12 @@ test("alternative descriptions resolve to the same canonical scenario", () => {
 
 test("expanded collection covers Telegram, impersonation, account recovery and suspicious links", () => {
   const ids = new Set(scenarioModule.COACH_SCENARIOS.map((item) => item.id));
-  for (const id of ["MSG-TG-001", "MSG-TG-010", "MSG-IMP-001", "MSG-IMP-007", "MSG-REC-001", "MSG-REC-002", "MSG-LINK-001", "MSG-LINK-005"]) {
+  for (const id of ["MSG-TG-001", "MSG-TG-010", "MSG-IMP-001", "MSG-IMP-007", "MSG-REC-001", "MSG-REC-002", "MSG-LINK-001", "MSG-LINK-005", "FIN-BANK-001", "FIN-BANK-020"]) {
     assert.ok(ids.has(id), "missing " + id);
   }
 });
 
-test("Telegram and impersonation expressions map to their intended scenario", () => {
+test("financial fraud expressions map to their intended scenario", () => {\n  assert.equal(scenarioModule.matchCoachScenario("Buyer sent fake transfer receipt but no money entered my account")?.id, "FIN-BANK-001");\n  assert.equal(scenarioModule.matchCoachScenario("Caller says they are from my bank and asks for OTP")?.id, "FIN-BANK-002");\n  assert.equal(scenarioModule.matchCoachScenario("Investment group guarantees daily returns")?.id, "FIN-BANK-010");\n});\n\ntest("Telegram and impersonation expressions map to their intended scenario", () => {
   assert.equal(scenarioModule.matchCoachScenario("A Telegram admin wants my login code")?.id, "MSG-TG-001");
   assert.equal(scenarioModule.matchCoachScenario("My boss texted from a new number asking for urgent payment")?.id, "MSG-IMP-003");
   assert.equal(scenarioModule.matchCoachScenario("I sent my Telegram login code to someone")?.id, "MSG-REC-002");
