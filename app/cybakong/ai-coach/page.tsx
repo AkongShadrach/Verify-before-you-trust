@@ -23,7 +23,7 @@ type LearningJourneyStage = {
   activity: "review" | "learn" | "assess" | "practise";
   title: string;
   reason: string;
-  destination: "/cybakong/security-clinic/personal" | "/cybakong/academy" | "/cybakong/assessment" | "/cybakong/simulations";
+  destination: "/cybakong/dashboard/security/personal" | "/cybakong/academy" | "/cybakong/assessment" | "/cybakong/simulations";
 };
 type LearningJourney = { status: "available" | "unavailable"; stages: LearningJourneyStage[] };
 type CoachResult = {
@@ -71,7 +71,7 @@ function isLearningJourney(value: unknown): value is LearningJourney {
   const journey = value as Record<string, unknown>;
   if (journey.status === "unavailable") return Array.isArray(journey.stages) && journey.stages.length === 0;
   if (journey.status !== "available" || !Array.isArray(journey.stages) || journey.stages.length < 1 || journey.stages.length > 3) return false;
-  const destinations = ["/cybakong/security-clinic/personal", "/cybakong/academy", "/cybakong/assessment", "/cybakong/simulations"];
+  const destinations = ["/cybakong/dashboard/security/personal", "/cybakong/academy", "/cybakong/assessment", "/cybakong/simulations"];
   const activities = ["review", "learn", "assess", "practise"];
   return journey.stages.every((stage, index) => {
     if (!stage || typeof stage !== "object" || Array.isArray(stage)) return false;
@@ -105,7 +105,7 @@ const resourcesByCapability: Record<Capability, CoachResource[]> = {
     { title: "Safety tools", description: "Open the existing Tools menu to choose from CybaKong's protection tools.", href: "#open-cybakong-tools" },
   ],
   personal: [
-    { title: "Personal Security Clinic", description: "Review your personal security habits and improvement areas.", href: "/cybakong/security-clinic/personal" },
+    { title: "Personal Security Clinic", description: "Review your personal security habits and improvement areas.", href: "/cybakong/dashboard/security/personal" },
     { title: "Simulation Lab", description: "Practise responding to realistic digital-safety scenarios.", href: "/cybakong/simulations" },
     { title: "Secure Accounts", description: "Choose a service and follow practical, expandable protection steps.", href: "#cybakong-secure-accounts" },
   ],
@@ -114,7 +114,7 @@ const resourcesByCapability: Record<Capability, CoachResource[]> = {
     { title: "Learning Assessment", description: "Test your knowledge with an assessment.", href: "/cybakong/assessment" },
   ],
   incident: [
-    { title: "Security Clinic", description: "Review relevant security practices and recommendations.", href: "/cybakong/security-clinic" },
+    { title: "Security Clinic", description: "Review relevant security practices and recommendations.", href: "/cybakong/dashboard/security/personal" },
     { title: "Scam Analyzer", description: "Open the existing Tools menu and choose the tool you need.", href: "#open-cybakong-tools" },
   ],
   language: [
