@@ -39,8 +39,8 @@ const brandLogos: Record<string, { src: string; alt: string }> = {
   opay: { src: "https://gstatic.opayweb.com/website-ng/img/opay-logo.684aa98.svg", alt: "OPay logo" },
   moniepoint: { src: "https://moniepoint.com/icon.svg", alt: "Moniepoint logo" },
   google: { src: "https://cdn.simpleicons.org/google", alt: "Google logo" },
-  outlook: { src: "https://cdn.simpleicons.org/microsoftoutlook", alt: "Outlook logo" },
-  yahoo: { src: "https://cdn.simpleicons.org/yahoo", alt: "Yahoo logo" },
+  outlook: { src: "https://cdn.jsdelivr.net/npm/simple-icons@v15/icons/microsoftoutlook.svg", alt: "Outlook logo" },
+  yahoo: { src: "https://cdn.jsdelivr.net/npm/simple-icons@v15/icons/yahoo.svg", alt: "Yahoo logo" },
   whatsapp: { src: "https://cdn.simpleicons.org/whatsapp", alt: "WhatsApp logo" },
   binance: { src: "https://cdn.simpleicons.org/binance", alt: "Binance logo" },
   metamask: { src: "https://cdn.simpleicons.org/metamask", alt: "MetaMask logo" },
@@ -48,9 +48,10 @@ const brandLogos: Record<string, { src: string; alt: string }> = {
 };
 
 function ServiceMark({ id, fallback: Fallback }: { id: string; fallback: LucideIcon }) {
+  const [failed, setFailed] = useState(false);
   const logo = brandLogos[id];
-  if (!logo) return <Fallback className="ct-sa-item-icon" size={19} aria-hidden="true" />;
-  return <img className="ct-sa-brand-logo" src={logo.src} alt="" aria-label={logo.alt} loading="lazy" />;
+  if (!logo || failed) return <Fallback className="ct-sa-item-icon" size={19} aria-hidden="true" />;
+  return <img className="ct-sa-brand-logo" src={logo.src} alt={logo.alt} loading="lazy" onError={() => setFailed(true)} />;
 }
 
 const PROGRESS_KEY_PREFIX = "cybakong:secure-accounts:v1:";
