@@ -144,3 +144,19 @@ test("enabled distributed limiter fails closed when credentials are missing", as
   assert.equal(response.status, 503);
   assert.equal(gateway.calls.length, 0);
 });
+
+
+test("preview process-local limiter also returns a Retry-After header", async () => {
+  configure();
+  const userId = "11111111-2222-4333-8444-555555555555";
+  auth.setUser({ id: userId, email: "preview-limit@example.com" });
+  process.env.CYBAKONG_AI_PREVIEW_USER_IDS = userId;
+  const body = { capability: "ask", language: "english", message: "Help me" };
+  let response;
+  for (let attempt = 0; attempt < 13; attempt += 1) {
+    response = await route.POST(makeRequest(body));
+  }
+  assert.equal(response.status, 429);
+  assert.ok(Number(response.headers.get("retry-after")) >= 1);
+  assert.equal(gateway.calls.length, 12);
+});
