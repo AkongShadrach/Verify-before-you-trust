@@ -17,6 +17,19 @@ function json(body: unknown, status = 200) {
   return NextResponse.json(body, { status, headers: { "Cache-Control": "private, no-store" } });
 }
 
+function rateLimitedResponse(retryAfterSeconds: number) {
+  return NextResponse.json(
+    { error: "Please wait a moment before sending another message." },
+    {
+      status: 429,
+      headers: {
+        "Cache-Control": "private, no-store",
+        "Retry-After": String(Math.max(1, Math.ceil(retryAfterSeconds))),
+      },
+    },
+  );
+}
+
 async function readBoundedRequestText(request: Request, maximumBytes: number): Promise<string> {
   const reader = request.body?.getReader();
   if (!reader) throw new Error("CYBAKONG_AI_INVALID_REQUEST_BODY");
@@ -80,19 +93,17 @@ export async function POST(request: NextRequest) {
   if (distributedLimiter) {
     try {
       const decision = await distributedLimiter({ verifiedUserId: user.id });
-      if (!decision.allowed) {
-        return NextResponse.json(
-          { error: "Please wait a moment before sending another message." },
-          { status: 429, headers: { "Cache-Control": "private, no-store", "Retry-After": String(decision.retryAfterSeconds) } },
-        );
-      }
+      if (!decision.allowed) return rateLimitedResponse(decision.retryAfterSeconds);
     } catch {
       return json({ error: "The Coach is temporarily unavailable. Please try again shortly." }, 503);
     }
   } else {
     const now = Date.now();
     const recent = (requests.get(user.id) ?? []).filter((time) => now - time < 60_000);
-    if (recent.length >= 12) return json({ error: "Please wait a moment before sending another message." }, 429);
+    if (recent.length >= 12) {
+      const retryAfterSeconds = Math.max(1, Math.ceil((recent[0] + 60_000 - now) / 1000));
+      return rateLimitedResponse(retryAfterSeconds);
+    }
     recent.push(now);
     requests.set(user.id, recent);
     if (requests.size > 2000) {
