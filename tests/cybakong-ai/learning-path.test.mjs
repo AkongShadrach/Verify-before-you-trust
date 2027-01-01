@@ -18,7 +18,7 @@ const recommendation = (destination, title = "Next step") => ({
 
 test("creates an ordered pathway with known activity types and fixed public destinations", () => {
   const path = buildCoachLearningPath([
-    recommendation("/cybakong/security-clinic", "Review safety guidance"),
+    recommendation("/cybakong/security-clinic/personal", "Review safety guidance"),
     recommendation("/cybakong/academy", "Strengthen fundamentals"),
     recommendation("/cybakong/simulations", "Practise safely"),
   ]);
