@@ -360,3 +360,16 @@ Audit: `docs/CYBAKONG_GENERAL_LEARNING_PAGE_AUDIT_09_CHECK_POS_AMOUNT.md`.
 - Audit commit: `d88a188d6c85d11344ccb603b588e682caa07d66`.
 - Detailed general Learning Center audits: **15 of 24 completed; 9 remain**.
 - No production database mutation or production deployment.
+
+
+## General Learning Center detailed audit — Page 16
+
+- Audited source `secure-your-phone` against the three direct Module 18 records present in `lib/academy/lesson-content/devices.ts` and checked supporting lost-device response material in `lib/academy/lesson-content/lost-devices.ts` (Module 21).
+- Confirmed direct coverage of device exposure and connected controls, screen-lock strength and lock-screen privacy, and safe operating-system/application updates through official channels.
+- Confirmed supporting lost-device actions include protecting priority accounts, using official device-finding services safely, avoiding fake tracking/recovery offers, distinguishing location/lock/erase, preserving evidence, protecting the SIM/eSIM and revoking sessions.
+- The source maps nine scenario slugs: `fake-bank-app`, `sim-swap-warning`, `fake-bank-support`, `lost-phone-recovery-scam`, `phone-permission`, `browser-security-warning`, `screen-share-support`, `old-device-session` and `malware-after-install`. This page audit does not claim each slug has been individually matched; remaining themes are to be reconciled against the relevant dedicated device/application/network/incident-response destinations in subsequent audits.
+- Disposition: core objective covered by existing lessons; no new lesson or runtime code change. Three inspected Module 18 lessons are estimated at 22 minutes and should receive a later compression pass while retaining distinct controls and practical checks.
+- Audit: `docs/CYBAKONG_GENERAL_LEARNING_PAGE_AUDIT_16_SECURE_YOUR_PHONE.md`.
+- Audit commit: `ccafb981d44f1fd7f8e3f48d95233fb1e53e9679`.
+- Detailed general Learning Center audits: **16 of 24 completed; 8 remain**.
+- No production database mutation or production deployment.
