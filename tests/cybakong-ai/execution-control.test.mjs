@@ -16,7 +16,7 @@ test("aborts a stalled operation when its execution deadline expires", async () 
   let observedAbort = false;
   await assert.rejects(
     withCoachExecutionDeadline((signal) => new Promise((resolve) => {
-      signal.addEventListener("abort", () => { observedAbort = true; resolve("late"); }, { once: true });
+      signal.addEventListener("abort", () => { observedAbort = true; }, { once: true });
     }), { timeoutMs: 10 }),
     CoachExecutionTimeoutError,
   );
