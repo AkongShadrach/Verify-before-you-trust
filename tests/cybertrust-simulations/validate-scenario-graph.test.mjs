@@ -75,16 +75,16 @@ test("rejects unreachable stages", () => {
 test("enforces a decision-depth limit only when explicitly configured", () => {
   const graph = {
     stages: [
-      { id: "a", type: "decision", isEntry: true },
-      { id: "b", type: "decision" },
-      { id: "c", type: "outcome" },
-      { id: "d", type: "outcome" },
+      { id: "a", type: "decision", isEntry: true, stageKey: "a", prompt: "Choose at A" },
+      { id: "b", type: "decision", stageKey: "b", prompt: "Choose at B" },
+      { id: "c", type: "outcome", stageKey: "c", prompt: "Outcome C" },
+      { id: "d", type: "outcome", stageKey: "d", prompt: "Outcome D" },
     ],
     options: [
-      { id: "a-b", stageId: "a", nextStageId: "b" },
-      { id: "a-d", stageId: "a", nextStageId: "d" },
-      { id: "b-c", stageId: "b", nextStageId: "c" },
-      { id: "b-d", stageId: "b", nextStageId: "d" },
+      { id: "a-b", stageId: "a", nextStageId: "b", text: "Go to B", feedback: "Continue." },
+      { id: "a-d", stageId: "a", nextStageId: "d", text: "Go to D", feedback: "Finish." },
+      { id: "b-c", stageId: "b", nextStageId: "c", text: "Go to C", feedback: "Finish." },
+      { id: "b-d", stageId: "b", nextStageId: "d", text: "Go to D instead", feedback: "Finish." },
     ],
   };
   assert.equal(validateScenarioGraph(graph).valid, true);
