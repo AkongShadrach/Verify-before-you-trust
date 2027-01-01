@@ -585,3 +585,13 @@ Audit: `docs/CYBAKONG_GENERAL_LEARNING_PAGE_AUDIT_09_CHECK_POS_AMOUNT.md`.
 - Full findings: `docs/CYBAKONG_KNOWLEDGE_CENTER_AUDIT_ACCOUNT_RECOVERY_AUTH_SECRETS_SIM.md`.
 - Detailed Knowledge Center audits: **80 of 109**; **29 remain**.
 - No production database mutation, paid API call or production deployment.
+
+
+## Knowledge Center detailed audit — recruitment scams and crypto transaction/anti-recovery scams
+
+- Audited four published source slugs: `recruitment-scams`, `wrong-crypto-amount-explained`, `crypto-phishing` and `crypto-recovery-scams`.
+- Compared source bodies against primary Academy lessons M16 L02, M25 L03, M28 L02 and M28 L03, including lesson blocks, scenarios and four knowledge-check questions per primary lesson (16 questions). Confirmed registry export/import and resolver inclusion.
+- All four sources are **covered — map only**. No new lesson or runtime expansion is justified. The long recruitment source contains many repeated examples of the same verification objective; retain it as reference rather than copying it into the concise Academy lesson.
+- Full findings: `docs/CYBAKONG_KNOWLEDGE_CENTER_AUDIT_RECRUITMENT_AND_CRYPTO_CHECKS.md`.
+- Detailed Knowledge Center audits: **84 of 109**; **25 remain**.
+- No production database mutation, paid API call or production deployment.
