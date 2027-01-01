@@ -30,6 +30,7 @@ type CoachResult = {
   language: Language;
   disclaimer: string;
   learningJourney?: LearningJourney;
+  lessonRecommendation?: { title: string; reason: string; lessonId: string; moduleSlug: string; href: string } | null;
 };
 
 function isCoachResult(value: unknown): value is CoachResult {
@@ -46,7 +47,18 @@ function isCoachResult(value: unknown): value is CoachResult {
     && typeof result.risk === "string" && validRisks.includes(result.risk)
     && result.mode === "offline-knowledge"
     && typeof result.language === "string" && validLanguages.includes(result.language as Language)
-    && (result.learningJourney === undefined || isLearningJourney(result.learningJourney));
+    && (result.learningJourney === undefined || isLearningJourney(result.learningJourney))
+    && (result.lessonRecommendation === undefined || result.lessonRecommendation === null || isLessonRecommendation(result.lessonRecommendation));
+}
+function isLessonRecommendation(value: unknown): value is NonNullable<CoachResult["lessonRecommendation"]> {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return false;
+  const item = value as Record<string, unknown>;
+  return typeof item.title === "string" && item.title.length > 0 && item.title.length <= 160
+    && typeof item.reason === "string" && item.reason.length > 0 && item.reason.length <= 400
+    && typeof item.lessonId === "string" && /^CT-[A-Z0-9-]+$/.test(item.lessonId)
+    && typeof item.moduleSlug === "string" && /^[a-z0-9-]+$/.test(item.moduleSlug)
+    && typeof item.href === "string"
+    && item.href === `/cybakong/academy/${item.moduleSlug}/lessons/${item.lessonId}`;
 }
 function isLearningJourney(value: unknown): value is LearningJourney {
   if (!value || typeof value !== "object" || Array.isArray(value)) return false;
@@ -223,6 +235,18 @@ export default function CybaKongAiCoachPage() {
                     <ol>{result.steps.map((step, index) => <li key={index}>{step}</li>)}</ol>
                     <div className="ct-ai-lesson"><strong>Remember</strong><p>{result.lesson}</p></div>
                     <p className="ct-ai-disclaimer">{result.disclaimer}</p>
+                    {result.lessonRecommendation && (
+                      <section className="ct-ai-resources" aria-label="Recommended Academy lesson">
+                        <h4>Continue learning this exact topic</h4>
+                        <p>{result.lessonRecommendation.reason}</p>
+                        <div className="ct-ai-resource-list">
+                          <Link href={result.lessonRecommendation.href} className="ct-ai-resource-link">
+                            <span><strong>{result.lessonRecommendation.title}</strong><small>Open lesson · {result.lessonRecommendation.lessonId}</small></span>
+                            <ArrowRight size={15}/>
+                          </Link>
+                        </div>
+                      </section>
+                    )}
                     {result.learningJourney?.status === "available" && result.learningJourney.stages.length > 0 && (
                       <section className="ct-ai-resources" aria-label="Your suggested learning journey">
                         <h4>Your suggested learning journey</h4>
