@@ -36,7 +36,7 @@ test("Module 21 has one canonical lesson record per lesson ID and retains lost-d
     assert.equal(deviceLessons.split('"' + id + '": {').length - 1, 1, id + " must have exactly one canonical record");
     for (let question = 1; question <= 4; question += 1) {
       const questionId = id + "-Q0" + question;
-      assert.equal(deviceLessons.split('"id": "' + questionId + '"').length - 1, 1, questionId + " must exist exactly once");
+      assert.equal(deviceLessons.split('id: "' + questionId + '"').length - 1, 1, questionId + " must exist exactly once");
     }
   }
 
