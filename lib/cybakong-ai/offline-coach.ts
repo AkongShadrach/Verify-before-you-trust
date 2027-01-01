@@ -1,5 +1,6 @@
 import { retrieveCoachKnowledge } from "./context";
 import { classifyCoachIntent } from "./triage";
+import { matchCoachScenario } from "./scenario-library";
 
 export type CoachCapability =
   | "ask"
@@ -48,6 +49,21 @@ const LEARNING = [
 ];
 
 function findTopic(message: string) {
+  const scenario = matchCoachScenario(message);
+  if (scenario) {
+    return {
+      title: scenario.title,
+      risk: scenario.risk,
+      summary: scenario.summary,
+      steps: [
+        ...scenario.immediateActions,
+        ...scenario.steps,
+        ...scenario.ifAffected.map((step) => "If this has already happened: " + step),
+        ...scenario.prevention.map((step) => "Prevention: " + step),
+      ],
+    };
+  }
+
   const text = message.toLowerCase();
   const intent = classifyCoachIntent(message);
   const preferredTitle: Partial<Record<typeof intent.intent, string>> = {
