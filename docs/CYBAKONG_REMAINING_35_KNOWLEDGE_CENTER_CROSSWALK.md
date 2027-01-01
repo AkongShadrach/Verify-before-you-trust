@@ -134,3 +134,13 @@ All six Module 16 lesson records, their scenarios and four knowledge-check quest
 - `security-notifications-explained` — **Covered / map only** by M06 L05, M04 L05/L06 and M30 L05/L06.
 - Compared all four published source bodies with the actual Academy lesson blocks, scenarios and knowledge checks. Confirmed M04, M05 and M06 registry export/import/resolver paths and M30 resolver inclusion.
 - No distinct learning objective is missing; no new lesson or runtime expansion is justified. Full findings: `docs/CYBAKONG_KNOWLEDGE_CENTER_AUDIT_ACCOUNT_SESSIONS_MFA_NOTIFICATIONS.md`.
+
+
+## Detailed audit update — recruitment scams and crypto transaction/anti-recovery scams
+
+- `recruitment-scams` — **Covered / map only** by M16 L02, supported by M16 L01/L06, M12, M04, payment-verification, device/software-safety and evidence lessons.
+- `wrong-crypto-amount-explained` — **Covered / map only** by M25 L03, supported by M25 L01/L02/L06 and M28 L05.
+- `crypto-phishing` — **Covered / map only** by M28 L02, supported by M28 L04/L05 and M24.
+- `crypto-recovery-scams` — **Covered / map only** by M28 L03, supported by M28 L04/L06 and M24 L05/L06.
+- Compared the published source bodies with the actual primary lesson blocks, scenarios and four knowledge-check questions per primary lesson; confirmed M16/M25/M28 registry export/import and resolver inclusion. No new lesson or runtime expansion is justified.
+- Full findings: `docs/CYBAKONG_KNOWLEDGE_CENTER_AUDIT_RECRUITMENT_AND_CRYPTO_CHECKS.md`.
