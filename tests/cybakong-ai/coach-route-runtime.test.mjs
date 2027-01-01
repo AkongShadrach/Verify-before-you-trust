@@ -11,6 +11,7 @@ const stubs = {
   request: `export function validateCoachRequest(value) { if (!value || Array.isArray(value) || typeof value !== "object" || Object.keys(value).some(k => !["capability","language","message"].includes(k))) return { ok:false, error:"invalid" }; if (!["ask","threat","personal","learn","incident","language"].includes(value.capability) || !["english","pidgin","yoruba","igbo","hausa"].includes(value.language) || typeof value.message !== "string" || value.message.trim().length < 3 || value.message.length > 3000) return { ok:false,error:"invalid" }; return { ok:true,value }; }`,
   capability: `export function resolveCoachCapability(capability) { return ["ask","threat","personal","learn","incident","language"].includes(capability) ? { capability, adapter: { id:"offline", charged:false } } : null; }`,
   journey: `export function buildCoachLearningJourney() { return { status:"available", stages:[] }; }`,
+  executionControl: `export class CoachExecutionTimeoutError extends Error {} export async function withCoachExecutionDeadline(operation, options = {}) { if (options.parentSignal?.aborted) throw new Error("CYBAKONG_AI_EXECUTION_ABORTED"); const controller = new AbortController(); return operation(controller.signal); }`,
   concurrency: `export let blocked = false; export function setBlocked(value) { blocked = value; } export function createCoachConcurrencyGuard() { return { acquire() { return blocked ? null : () => {}; } }; }`,
   rateLimit: `export let mode = "allow"; export function setMode(value) { mode = value; } export function createConfiguredCoachRateLimiter(env) { if (env.CYBAKONG_AI_DISTRIBUTED_RATE_LIMIT_ENABLED !== "true") return null; if (!env.CYBAKONG_AI_UPSTASH_REST_URL || !env.CYBAKONG_AI_UPSTASH_REST_TOKEN) throw new Error("missing config"); return async () => { if (mode === "fail") throw new Error("store unavailable"); return { allowed: mode !== "deny", remaining: mode === "deny" ? 0 : 11, retryAfterSeconds: 5 }; }; }`,
   learning: `export let shouldFail = false; export let receivedUid = null; export function setShouldFail(value) { shouldFail = value; } export function setReceivedUid(value) { receivedUid = value; } export async function loadDevelopmentCoachLearningContext(uid) { receivedUid = uid; if (shouldFail) throw new Error("source unavailable"); return { context: { status:"unavailable" } }; }`
@@ -27,6 +28,7 @@ for (const [specifier, key] of [
   ['"@/lib/cybakong-ai/server-learning-context"', "learning"],
   ['"@/lib/cybakong-ai/rate-limit"', "rateLimit"],
   ['"@/lib/cybakong-ai/concurrency"', "concurrency"],
+  ['"@/lib/cybakong-ai/execution-control"', "executionControl"],
 ]) compiled = compiled.replaceAll(specifier, JSON.stringify(urls[key]));
 const routeUrl = `data:text/javascript;base64,${Buffer.from(compiled).toString("base64")}`;
 const route = await import(routeUrl);
