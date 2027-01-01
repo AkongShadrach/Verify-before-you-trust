@@ -100,3 +100,14 @@ All six Module 16 lesson records, their scenarios and four knowledge-check quest
 - Compared the five published source bodies with all 12 M22/M23 lesson records, their scenarios and knowledge checks. Confirmed 24 questions per module (48 total), six scenarios per module, and both registries' export/import/resolver paths.
 - Existing lessons distinguish network trust, public hotspot safety, connection encryption/certificates, destination verification, redirects, browser warnings and safe response. No distinct learning objective warrants another lesson or runtime expansion.
 - Full findings: `docs/CYBAKONG_KNOWLEDGE_CENTER_AUDIT_NETWORK_AND_WEBSITE_SAFETY.md`.
+
+
+## Detailed audit update — consumer and business payments
+
+- `banking-scams` — **Covered / map only** to M10 L01, supported by M04 L04 and M15.
+- `marketplace-payments` — **Covered / map only** to M10 L03, L05 and L06.
+- `supplier-vendor-payment-verification` — **Covered / map only** to M37 L01, L05 and L06.
+- `verify-before-paying` and `verify-before-you-pay` — both **Covered / map only** to the existing M07 L01–L06 sequence. They remain distinct source records, but do not warrant duplicate Academy lessons.
+- Compared the five published source bodies with all six M07 lessons and all six M10 lessons, including their structured blocks, practical scenarios and 24 knowledge-check questions per module. Reviewed all six M37 lesson records, their scenario-led content and 24 generated knowledge-check questions.
+- Confirmed the three content registries are exported/imported and included in the Academy resolver.
+- No new lesson or runtime expansion is justified. Full findings: `docs/CYBAKONG_KNOWLEDGE_CENTER_AUDIT_CONSUMER_AND_BUSINESS_PAYMENTS.md`.
