@@ -30,6 +30,14 @@ export default function SecureAccountsExplorer({
   const service: SecureAccountService | undefined =
     services.find((item) => item.id === serviceId) ?? services[0];
 
+  const visibleTopics = useMemo(() => {
+    const query = search.trim().toLowerCase();
+    if (!query) return service?.topics ?? [];
+    return (service?.topics ?? []).filter((topic) =>
+      [topic.title, topic.summary].some((value) => value.toLowerCase().includes(query)),
+    );
+  }, [search, service]);
+
   const knownTopicIds = useMemo(
     () => new Set(categories.flatMap((item) => item.services.flatMap((entry) => entry.topics.map((topic) => topic.id)))),
     [categories],
