@@ -490,3 +490,13 @@ Audit: `docs/CYBAKONG_GENERAL_LEARNING_PAGE_AUDIT_09_CHECK_POS_AMOUNT.md`.
 - Audit: `docs/CYBAKONG_GENERAL_LEARNING_PAGE_AUDIT_24_VERIFY_BUSINESS_PAYMENTS.md`.
 - Detailed general Learning Center audits: **24 of 24 completed**.
 - No production database mutation or production deployment.
+
+
+## Module 21 duplicate registry — completed consolidation
+
+- Completed a six-lesson comparison of `CT-A06-M21-L01` through `CT-A06-M21-L06` across `devices.ts` and the shadowed `lost-devices.ts`, including all lesson blocks, scenario content and four knowledge-check questions per lesson.
+- Kept `devices.ts` as the sole canonical source. Its lessons already retain the useful safety points and local scenarios from the shorter duplicate: do not confront a suspected thief; use official operator and bank channels; protect sessions, email and SIM recovery; preserve evidence before remote erasure; beware recovery-help OTP/password scams; and do not assume loss proves compromise.
+- Removed the shadowed registry's export/import and lookup entry from `lib/academy/index.ts`, then removed `lib/academy/lesson-content/lost-devices.ts`. No lesson IDs or learner-facing canonical lesson content were changed.
+- Added regression checks for exactly one canonical record for each of the six IDs, retained safety controls, and absence of the shadow registry from the resolver.
+- Detailed comparison and cleanup: `docs/CYBAKONG_ACADEMY_CONTENT_REGISTRY_CONFLICTS.md`.
+- Automated test execution and CI status are to be verified separately. No production deployment or production database mutation.
