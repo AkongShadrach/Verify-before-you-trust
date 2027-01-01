@@ -124,3 +124,13 @@ All six Module 16 lesson records, their scenarios and four knowledge-check quest
 - `app-website-permissions` — **Covered / map only** by M13 L03 and M19 L03.
 - Compared all seven published source bodies with existing lesson content, scenarios and knowledge checks; confirmed relevant registries and resolver inclusion. No new lesson or runtime change is justified.
 - Full findings: `docs/CYBAKONG_KNOWLEDGE_CENTER_AUDIT_DEVICE_APP_AND_SHARED_DEVICE_SAFETY.md`.
+
+
+## Detailed audit update — account sessions, connected applications, MFA and security notifications
+
+- `active-sessions-explained` — **Covered / map only** by M06 L01, supported by M06 L03/L05 and M30 L06.
+- `connected-apps-explained` — **Covered / map only** by M06 L02/L03/L05 and M30 L06.
+- `mfa-explained` — **Covered / map only** by M04 L01–L06, supported by M05 L03.
+- `security-notifications-explained` — **Covered / map only** by M06 L05, M04 L05/L06 and M30 L05/L06.
+- Compared all four published source bodies with the actual Academy lesson blocks, scenarios and knowledge checks. Confirmed M04, M05 and M06 registry export/import/resolver paths and M30 resolver inclusion.
+- No distinct learning objective is missing; no new lesson or runtime expansion is justified. Full findings: `docs/CYBAKONG_KNOWLEDGE_CENTER_AUDIT_ACCOUNT_SESSIONS_MFA_NOTIFICATIONS.md`.
