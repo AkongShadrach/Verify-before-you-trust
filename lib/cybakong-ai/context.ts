@@ -103,7 +103,12 @@ const KNOWLEDGE: CoachKnowledgeEntry[] = [
 ];
 
 function keywordMatches(message: string, keyword: string): boolean {
-  const escaped = keyword.replace(/[.*+?^${}()|[\]\\]/g, "\\function scoreEntry(entry: CoachKnowledgeEntry, capability: CoachCapability, message: string): number {
+  // Catalogue keywords are controlled, plain-text terms. Match whole words and
+  // common English plurals without treating substrings as evidence.
+  return new RegExp("(^|[^a-z0-9])" + keyword + "(s|es)?($|[^a-z0-9])", "i").test(message);
+}
+
+function scoreEntry(entry: CoachKnowledgeEntry, capability: CoachCapability, message: string): number {
   if (entry.capability !== "shared" && entry.capability !== capability) return 0;
   const matches = entry.keywords.reduce((score, keyword) => {
     return score + (message.includes(keyword) ? 1 : 0);
