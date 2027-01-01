@@ -11,12 +11,18 @@ async function loadModule(path) {
   return import(`data:text/javascript;base64,${Buffer.from(compiled).toString("base64")}`);
 }
 
-const recommendations = await loadModule("../../lib/cybakong-ai/learning-recommendations.ts");
-const paths = await loadModule("../../lib/cybakong-ai/learning-path.ts");
+const recommendationsSource = await readFile(new URL("../../lib/cybakong-ai/learning-recommendations.ts", import.meta.url), "utf8");
+const pathsSource = await readFile(new URL("../../lib/cybakong-ai/learning-path.ts", import.meta.url), "utf8");
+const recommendationsJs = ts.transpileModule(recommendationsSource, { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ES2022 } }).outputText;
+const pathsJs = ts.transpileModule(pathsSource, { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ES2022 } }).outputText;
+const recommendationsUrl = `data:text/javascript;base64,${Buffer.from(recommendationsJs).toString("base64")}`;
+const pathsUrl = `data:text/javascript;base64,${Buffer.from(pathsJs).toString("base64")}`;
 const journeySource = await readFile(new URL("../../lib/cybakong-ai/learning-journey.ts", import.meta.url), "utf8");
 const compiledJourney = ts.transpileModule(journeySource, {
   compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ES2022 },
-}).outputText;
+}).outputText
+  .replace('from "./learning-recommendations"', `from "${recommendationsUrl}"`)
+  .replace('from "./learning-path"', `from "${pathsUrl}"`);
 const journeyModule = await import(`data:text/javascript;base64,${Buffer.from(compiledJourney).toString("base64")}`);
 const { buildCoachLearningJourney } = journeyModule;
 
