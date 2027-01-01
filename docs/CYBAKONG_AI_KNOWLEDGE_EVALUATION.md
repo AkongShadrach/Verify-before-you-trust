@@ -143,3 +143,12 @@ A future Coach context provider may use only these aggregate signals, and only a
 The contract is implemented in `lib/cybakong-ai/user-context.ts`. It rejects unknown properties, identifiers, email addresses, raw answers, business/organisation fields, and secrets; invalid values fail closed. It formats a short context block only for Ask, Learn, and Personal Coach workflows. The values are aggregate context, not proof of current security status or a source of entitlement decisions.
 
 **This is a contract and test layer only.** It does not query Supabase, accept context from the browser, attach learner data to Coach prompts, or alter any database. The current public Coach request schema remains limited to capability, language, and message. A future server-side provider must independently prove authenticated ownership for every source query and must not use Pi-only Adventure endpoints. Production data access and any schema/policy changes remain separately gated.
+
+
+## Step 80 — Server-side learning context provider boundary
+
+Added `lib/cybakong-ai/learning-context-provider.ts` as an injectable server-side orchestration boundary. It accepts the verified public CybaKong UID supplied by the caller, passes that UID to each source adapter, limits the number of configured sources, rejects conflicting summary fields, normalises through the Step 79 allowlist, and fails closed if any source fails.
+
+The provider intentionally creates no Supabase client and performs no database queries. A source adapter is not eligible for connection until its exact table/schema, access model, and query-level `.eq("user_id", authenticatedUserId)` ownership filter have been inspected. The provider must never be given a browser-supplied UID. It is not invoked by the public Coach route; the route continues to accept only capability, language, and message.
+
+This milestone is infrastructure and contract coverage, not a live learner-data integration. The Academy schema/path still requires exact source inspection, and public API responses must not be blindly reused because they may contain raw attempts, correct answers, or business assessment details. No production data was read, no database was changed, and no deployment was triggered.
