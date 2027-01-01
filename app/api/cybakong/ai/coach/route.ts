@@ -120,7 +120,12 @@ export async function POST(request: NextRequest) {
       language,
     }, route.adapter);
 
-    return json(execution);
+    // Learner context is not connected to this route yet. Return an explicit
+    // unavailable state so the UI never implies that personal progress was read.
+    return json({
+      ...execution,
+      learningJourney: { status: "unavailable", stages: [] },
+    });
   } catch {
     return json({ error: "CybaKong could not complete this request. Please try again." }, 500);
   }
