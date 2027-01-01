@@ -134,6 +134,7 @@ export default function CybaKongAiCoachPage() {
   const [error, setError] = useState("");
   const [openToolsMenu, setOpenToolsMenu] = useState(false);
   const composerRef = useRef<HTMLFormElement | null>(null);
+  const personalPanelRef = useRef<HTMLElement | null>(null);
   const responseRegionRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -141,12 +142,19 @@ export default function CybaKongAiCoachPage() {
     responseRegionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   }, [sending, result, error]);
 
+  useEffect(() => {
+    if (capability !== "personal") return;
+    personalPanelRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, [capability]);
+
   function chooseCapability(item: (typeof capabilities)[number]) {
     setCapability(item.id);
     setResult(null);
     setError("");
     setDraft(item.prompt);
-    window.setTimeout(() => composerRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 0);
+    if (item.id !== "personal") {
+      window.setTimeout(() => composerRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 0);
+    }
   }
 
   async function submit(event?: FormEvent, preset?: string) {
@@ -224,7 +232,7 @@ export default function CybaKongAiCoachPage() {
             </section>
 
             <div className="ct-ai-workspace">
-              <section className="ct-ai-main-panel">
+              <section className="ct-ai-main-panel" ref={personalPanelRef} style={{ scrollMarginTop: "104px" }}>
                 <div className="ct-ai-panel-heading">
                   <span className="ct-ai-orb"><Bot size={25}/></span>
                   <div><span className="ct-ai-eyebrow">YOUR COACH</span><h2>{selected.title}</h2><p>{selected.description}</p></div>
