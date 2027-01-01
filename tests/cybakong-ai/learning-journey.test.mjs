@@ -21,8 +21,8 @@ const journeySource = await readFile(new URL("../../lib/cybakong-ai/learning-jou
 const compiledJourney = ts.transpileModule(journeySource, {
   compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ES2022 },
 }).outputText
-  .replace(/from\\s+["']\\.\\/learning-recommendations["']/, `from "${recommendationsUrl}"`)
-  .replace(/from\\s+["']\\.\\/learning-path["']/, `from "${pathsUrl}"`);
+  .replace(/from\s+["']\.\/learning-recommendations["']/, `from "${recommendationsUrl}"`)
+  .replace(/from\s+["']\.\/learning-path["']/, `from "${pathsUrl}"`);
 const journeyModule = await import(`data:text/javascript;base64,${Buffer.from(compiledJourney).toString("base64")}`);
 const { buildCoachLearningJourney } = journeyModule;
 
