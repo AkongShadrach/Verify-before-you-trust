@@ -18,7 +18,7 @@ async function moduleUrl(path, replacements = {}) {
   return 'data:text/javascript;base64,' + Buffer.from(source).toString("base64");
 }
 
-function fakeClient(tableRows) {
+function fakeClient(tableRows, errors = {}) {
   const calls = [];
   return {
     calls,
@@ -29,7 +29,7 @@ function fakeClient(tableRows) {
         eq(column, value) { (calls.at(-1).filters ??= []).push([column, value]); return query; },
         order(column, options) { calls.at(-1).order = [column, options]; return query; },
         limit(value) { calls.at(-1).limit = value; return query; },
-        then(resolve, reject) { return Promise.resolve({ data: tableRows[table] ?? [], error: null }).then(resolve, reject); },
+        then(resolve, reject) { return Promise.resolve({ data: tableRows[table] ?? [], error: errors[table] ?? null }).then(resolve, reject); },
       };
       return query;
     },
@@ -125,4 +125,36 @@ test("synthetic fixtures fail closed when one source returns an error", async ()
   ]);
   assert.equal(result.status, "unavailable");
   assert.equal(result.context.signals, null);
+});
+
+
+test("four-source loader fails closed when any concrete source query fails", async () => {
+  const academyUrl = 'data:text/javascript;base64,' + Buffer.from(academyMock).toString("base64");
+  const assessmentUrl = await moduleUrl(root + "assessment-learning-source.ts");
+  const simulationUrl = await moduleUrl(root + "simulation-learning-source.ts");
+  const clinicUrl = await moduleUrl(root + "personal-clinic-learning-source.ts");
+  const providerUrl = await moduleUrl(root + "learning-context-provider.ts", {
+    "./user-context": await moduleUrl(root + "user-context.ts"),
+  });
+  const academySourceUrl = await moduleUrl(root + "academy-learning-source.ts", {
+    "@/lib/academy": academyUrl,
+  });
+  const loaderUrl = await moduleUrl(root + "learning-context-sources.ts", {
+    "./academy-learning-source": academySourceUrl,
+    "./assessment-learning-source": assessmentUrl,
+    "./simulation-learning-source": simulationUrl,
+    "./personal-clinic-learning-source": clinicUrl,
+    "./learning-context-provider": providerUrl,
+  });
+  const clients = {
+    academy: fakeClient({}),
+    assessment: fakeClient({}, { cybakong_public_assessment_attempts: { message: "synthetic failure" } }),
+    simulation: fakeClient({}),
+    personalClinic: fakeClient({}),
+  };
+  const { createCybaKongLearningContextLoader } = await import(loaderUrl);
+  const result = await createCybaKongLearningContextLoader(clients)("verified-public-user-123");
+  assert.equal(result.status, "unavailable");
+  assert.equal(result.context.signals, null);
+  assert.ok(Object.values(clients).every(client => client.calls.length === 1));
 });
