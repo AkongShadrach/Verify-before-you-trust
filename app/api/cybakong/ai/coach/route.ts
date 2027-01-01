@@ -45,6 +45,36 @@ function json(body: unknown, status = 200) {
   return NextResponse.json(body, { status, headers: { "Cache-Control": "private, no-store" } });
 }
 
+async function readBoundedRequestText(request: Request, maximumBytes: number): Promise<string> {
+  const reader = request.body?.getReader();
+  if (!reader) throw new Error("CYBAKONG_AI_INVALID_REQUEST_BODY");
+
+  const chunks: Uint8Array[] = [];
+  let totalBytes = 0;
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      totalBytes += value.byteLength;
+      if (totalBytes > maximumBytes) {
+        await reader.cancel();
+        throw new Error("CYBAKONG_AI_REQUEST_TOO_LARGE");
+      }
+      chunks.push(value);
+    }
+  } finally {
+    reader.releaseLock();
+  }
+
+  const body = new Uint8Array(totalBytes);
+  let offset = 0;
+  for (const chunk of chunks) {
+    body.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  return new TextDecoder().decode(body);
+}
+
 export async function POST(request: NextRequest) {
   // Keep AI unavailable in production until the separate release gates pass.
   if (process.env.VERCEL_ENV === "production") {
@@ -77,12 +107,12 @@ export async function POST(request: NextRequest) {
 
   let body: unknown;
   try {
-    const rawBody = await request.text();
-    if (new TextEncoder().encode(rawBody).byteLength > MAX_REQUEST_BODY_BYTES) {
+    const rawBody = await readBoundedRequestText(request, MAX_REQUEST_BODY_BYTES);
+    body = JSON.parse(rawBody);
+  } catch (error) {
+    if (error instanceof Error && error.message === "CYBAKONG_AI_REQUEST_TOO_LARGE") {
       return json({ error: "The request is too large. Shorten the message and try again." }, 413);
     }
-    body = JSON.parse(rawBody);
-  } catch {
     return json({ error: "The request could not be read." }, 400);
   }
 
