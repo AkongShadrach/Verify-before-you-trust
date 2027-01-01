@@ -24,22 +24,38 @@ In `lib/academy/index.ts`:
 
 Therefore, the content returned at runtime for the six Module 21 IDs is the version in `devices.ts`. The separate `lost-devices.ts` version is not selected by this lookup function.
 
+## Targeted content comparison
+
+A targeted comparison of all six lesson IDs, their opening content and representative scenarios confirms that the files are not interchangeable copies:
+
+- The active `devices.ts` records are substantially longer (about 22 minutes per lesson) and provide broader explanations, additional controls and more extensive scenario/assessment material.
+- The unused `lost-devices.ts` records are shorter (roughly 12–14 minutes) and use a more compact, action-oriented teaching sequence.
+- Both versions include Nigerian context. The active source already contains local examples including a Ugep business owner lending a phone, a Calabar–Ugep missing-device journey, and a Calabar cybercafé session.
+- The unused source's missing-phone scenario adds practical response emphasis: distinguish loss from confirmed theft, do not confront a suspected thief, contact the mobile operator through an official route to suspend/replace a SIM when appropriate, contact banks/payment providers promptly if exposed, and weigh evidence/recovery needs before remote erasure.
+- The active source already covers the core concepts of connected accounts, SIM/recovery dependency, device-finding limits, IMEI limitations and account recovery. The unused source should therefore be treated as a source of candidate refinements, not as a second lesson sequence.
+
+## Consolidation decision
+
+Keep `devices.ts` as the canonical runtime source for Module 21. Do not add a second set of learner-facing lessons or change the runtime lookup chain merely to activate the duplicate file.
+
+Before removing `lost-devices.ts`, compare all six complete block arrays and knowledge checks. Transfer only genuinely useful omissions into the corresponding active lesson. In particular, verify that the active lost-device response lesson explicitly preserves these safety points:
+
+1. A missing device is not automatically proof of compromise; assess what is known.
+2. Do not confront a suspected thief or travel to an unsafe location to recover a device.
+3. Contact the mobile operator and financial providers through independently verified official channels when relevant.
+4. Protect the primary email, financial accounts, sessions, recovery methods and SIM/number.
+5. Preserve useful evidence and consider the consequences before remotely erasing a device.
+6. Treat unexpected recovery-help messages and requests for OTPs, PINs or passwords as suspicious.
+
+After the complete comparison, remove the orphaned duplicate only if repository-wide import/reference checks confirm it is unused. Add a regression test that proves every Academy lesson ID resolves to one canonical content record and flags duplicate IDs across lesson-content files.
+
 ## Why this matters
 
 - There are two competing content sources for the same six learner-facing lesson IDs.
 - Future edits made only to `lost-devices.ts` would not change the content returned by `getAcademyLessonContent`.
-- The unused file may contain useful alternative or earlier content that should be reviewed before it is discarded.
+- The duplicate file may contain useful alternative or earlier content that should be reviewed before it is discarded.
 - This is a content-source/maintainability issue, not evidence that learners lack a Module 21 lesson.
-
-## Recommended resolution
-
-1. Treat the `devices.ts` Module 21 records as the currently active runtime source until a deliberate consolidation is approved.
-2. Compare the six `lost-devices.ts` records with the six active `devices.ts` records, block by block and knowledge-check by knowledge-check.
-3. Retain the strongest and most accurate content in one canonical source.
-4. If `devices.ts` remains canonical, remove the unused export and archive/delete the duplicate file only after confirming no other direct imports depend on it.
-5. If `lost-devices.ts` is chosen as canonical, update the lookup chain deliberately and remove the duplicate records from `devices.ts`.
-6. Add a regression test proving each Academy lesson ID resolves to exactly one canonical content record and that no duplicate IDs exist across lesson-content files.
 
 ## Scope boundary
 
-No source file was changed by this audit. The duplicate is recorded for resolution during the content reconciliation and registry cleanup. Do not make an automatic merge or delete either file without comparing the full lesson blocks and knowledge checks.
+This is a targeted content comparison, not yet a signed-off block-by-block and question-by-question consolidation. No source lesson file was changed in this pass. The canonical-source decision is documented; do not delete the duplicate or alter learner access until the complete comparison and regression checks are finished.
