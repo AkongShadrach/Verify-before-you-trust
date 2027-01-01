@@ -74,3 +74,7 @@ The triage test suite includes a realistic everyday-fraud matrix covering WhatsA
 ## Mixed-signal priority and conflict handling
 
 When one description contains multiple recognised risk signals, triage now evaluates all matches and orders them by priority (urgent, high, normal) rather than accepting the first catalogue match. It returns the highest-priority workflow and combines at most two next actions from that same priority tier. Lower-priority actions cannot displace or dilute an urgent response. Tests cover simultaneous financial loss and OTP disclosure, urgent-versus-high/normal conflicts, multiple high-priority signals and unchanged single-signal wording. This remains deterministic routing, not event verification.
+
+## Recommendation explainability
+
+Each deterministic triage result now includes a fixed, plain-language rationale explaining the risk pattern and why the next action is prioritised. The offline Coach appends that rationale to its existing lesson field for recognised patterns, followed by an explicit reminder that classification is not confirmation that fraud occurred. When several signals overlap, the explanation includes up to two rationales from the highest-priority tier only. The rationale does not quote the submitted message, expose hidden model reasoning, inspect external records or claim verification. Tests cover all triage outcomes, mixed urgent signals and the user-facing offline explanation.
