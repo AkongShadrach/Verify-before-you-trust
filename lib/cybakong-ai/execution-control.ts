@@ -26,8 +26,8 @@ export async function withCoachExecutionDeadline<T>(
   let rejectAbort: ((reason: Error) => void) | undefined;
   const aborted = new Promise<never>((_, reject) => { rejectAbort = reject; });
   const abortFromParent = () => {
-    controller.abort(options.parentSignal?.reason);
     rejectAbort?.(new Error("CYBAKONG_AI_EXECUTION_ABORTED"));
+    controller.abort(options.parentSignal?.reason);
   };
 
   if (options.parentSignal?.aborted) abortFromParent();
@@ -35,8 +35,9 @@ export async function withCoachExecutionDeadline<T>(
 
   const deadline = new Promise<never>((_, reject) => {
     timer = setTimeout(() => {
-      controller.abort(new CoachExecutionTimeoutError());
-      reject(new CoachExecutionTimeoutError());
+      const timeoutError = new CoachExecutionTimeoutError();
+      reject(timeoutError);
+      controller.abort(timeoutError);
     }, timeoutMs);
   });
 
