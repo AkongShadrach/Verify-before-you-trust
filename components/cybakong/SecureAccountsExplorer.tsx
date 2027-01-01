@@ -68,7 +68,7 @@ const brandLogos: Record<string, { src: string; alt: string }> = {
   payoneer: { src: "https://cdn.simpleicons.org/payoneer", alt: "Payoneer logo" },
   paystack: { src: "https://cdn.simpleicons.org/paystack", alt: "Paystack logo" },
   remitly: { src: "https://cdn.simpleicons.org/remitly", alt: "Remitly logo" },
-  chipper-cash: { src: "https://cdn.simpleicons.org/chippercash", alt: "Chipper Cash logo" },
+  "chipper-cash": { src: "https://cdn.simpleicons.org/chippercash", alt: "Chipper Cash logo" },
   kuda: { src: "https://cdn.simpleicons.org/kuda", alt: "Kuda logo" },
   carbon: { src: "https://cdn.simpleicons.org/carbon", alt: "Carbon logo" },
   proton: { src: "https://cdn.simpleicons.org/proton", alt: "Proton logo" },
