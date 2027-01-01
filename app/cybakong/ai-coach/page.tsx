@@ -101,8 +101,8 @@ const resourcesByCapability: Record<Capability, CoachResource[]> = {
     { title: "Learning Assessment", description: "Check what you have understood.", href: "/cybakong/assessment" },
   ],
   threat: [
-    { title: "Scam Analyzer", description: "Use the dedicated tool to examine suspicious text or claims.", href: "/analyzer" },
-    { title: "Safety tools", description: "Explore CybaKong's specialist protection tools.", href: "/tools" },
+    { title: "Scam Analyzer", description: "Open the existing Tools menu and choose the tool you need.", href: "#open-cybakong-tools" },
+    { title: "Safety tools", description: "Open the existing Tools menu to choose from CybaKong's protection tools.", href: "#open-cybakong-tools" },
   ],
   personal: [
     { title: "Personal Security Clinic", description: "Review your personal security habits and improvement areas.", href: "/cybakong/security-clinic/personal" },
@@ -115,7 +115,7 @@ const resourcesByCapability: Record<Capability, CoachResource[]> = {
   ],
   incident: [
     { title: "Security Clinic", description: "Review relevant security practices and recommendations.", href: "/cybakong/security-clinic" },
-    { title: "Scam Analyzer", description: "Examine suspicious message wording with the dedicated tool.", href: "/analyzer" },
+    { title: "Scam Analyzer", description: "Open the existing Tools menu and choose the tool you need.", href: "#open-cybakong-tools" },
   ],
   language: [
     { title: "Learning Academy", description: "Explore practical lessons in the existing learning programme.", href: "/cybakong/academy" },
@@ -140,6 +140,7 @@ export default function CybaKongAiCoachPage() {
   const [error, setError] = useState("");
   const [secureAccountCategories, setSecureAccountCategories] = useState<SecureAccountCategory[] | null>(null);
   const [secureAccountsLoadError, setSecureAccountsLoadError] = useState(false);
+  const [openToolsMenu, setOpenToolsMenu] = useState(false);
   const composerRef = useRef<HTMLFormElement | null>(null);
   const responseRegionRef = useRef<HTMLDivElement | null>(null);
 
@@ -214,7 +215,7 @@ export default function CybaKongAiCoachPage() {
 
   return (
     <main className="ct-dashboard-app ct-ai-coach-app">
-      <CyberTrustNavigation />
+      <CyberTrustNavigation openToolsOnMount={openToolsMenu} />
       <section className="ct-main-area">
         <header className="ct-dashboard-topbar">
           <div className="ct-ai-breadcrumb"><Link href="/cybakong/dashboard">Command Centre</Link><span>/</span><strong>AI Coach</strong></div>
@@ -304,7 +305,16 @@ export default function CybaKongAiCoachPage() {
                       <p>These existing tools and learning areas can help you take the next step. The Coach has not run them or checked your account.</p>
                       <div className="ct-ai-resource-list">
                         {resourcesByCapability[capability].map((resource) => (
-                          <Link href={resource.href} key={resource.href} className="ct-ai-resource-link">
+                          <Link
+                            href={resource.href}
+                            key={resource.title}
+                            className="ct-ai-resource-link"
+                            onClick={(event) => {
+                              if (resource.href !== "#open-cybakong-tools") return;
+                              event.preventDefault();
+                              setOpenToolsMenu(true);
+                            }}
+                          >
                             <span><strong>{resource.title}</strong><small>{resource.description}</small></span>
                             <ArrowRight size={15}/>
                           </Link>
