@@ -17,7 +17,7 @@ test("both AI routes enforce public CybaKong authentication and preview allowlis
   }
   assert.match(auth, /supabase\.auth\.getUser\(\)/);
   assert.match(auth, /user\.app_metadata\?\.app_origin !== "cybakong"/);
-  assert.doesNotMatch(auth, /PI_SESSION_COOKIE|PI_SESSION_SECRET|cybertrust_pi_session/);
+  assert.doesNotMatch(auth, /cookies?\\s*\\(/i);\n  assert.doesNotMatch(auth, /getUser\\s*\\(\\s*[^)]/);
 });
 
 test("public Coach route bounds actual streamed request bytes before JSON parsing", () => {
