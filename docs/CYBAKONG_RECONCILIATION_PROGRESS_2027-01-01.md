@@ -595,3 +595,13 @@ Audit: `docs/CYBAKONG_GENERAL_LEARNING_PAGE_AUDIT_09_CHECK_POS_AMOUNT.md`.
 - Full findings: `docs/CYBAKONG_KNOWLEDGE_CENTER_AUDIT_RECRUITMENT_AND_CRYPTO_CHECKS.md`.
 - Detailed Knowledge Center audits: **84 of 109**; **25 remain**.
 - No production database mutation, paid API call or production deployment.
+
+
+## Knowledge Center detailed audit — identity information, oversharing and privacy controls
+
+- Audited five published source slugs: `identity-information`, `oversharing-explained`, `privacy-settings-explained`, `sensitive-information-explained` and `what-not-to-share-explained`.
+- Compared source bodies with M11 L01–L06 and M13 L01–L06, plus supporting M12 identity-document/request lessons and M04 authentication-secret coverage. Reviewed lesson structures, 18 practical scenarios across M11/M13 and 48 knowledge-check questions; confirmed registry imports and resolver inclusion.
+- All five sources are **covered — map only**. No new lesson or runtime expansion is justified. Identity information is deliberately distributed across focused M11/M12/M04 lessons; copying the long source into one Academy lesson would create duplication.
+- Full findings: `docs/CYBAKONG_KNOWLEDGE_CENTER_AUDIT_IDENTITY_INFORMATION_AND_PRIVACY.md`.
+- Detailed Knowledge Center audits: **89 of 109**; **20 remain**.
+- No production database mutation, paid API call or production deployment.
