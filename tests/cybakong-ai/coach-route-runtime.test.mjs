@@ -1,0 +1,108 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import ts from "typescript";
+
+const source = await readFile(new URL("../../app/api/cybakong/ai/coach/route.ts", import.meta.url), "utf8");
+const stubs = {
+  next: `export const NextResponse = { json(body, init = {}) { return new Response(JSON.stringify(body), { status: init.status ?? 200, headers: init.headers }); } };`,
+  auth: `export let user = { id: "verified-user-123", email: "test@example.com" }; export let authError = false; export async function requirePublicCybaKongUser() { if (authError) throw new Error("unauthenticated"); return user; }`,
+  gateway: `export let calls = []; export async function runCoachGateway(input, adapter) { calls.push({ input, adapter }); return { engine: "cybakong-offline-knowledge", charged: false, result: { title: "Guidance", summary: "Stay cautious.", steps: ["Verify independently."], lesson: "Check the source.", risk: "caution", mode: "offline-knowledge", language: input.language, disclaimer: "Not a forensic determination." } }; }`,
+  request: `export function validateCoachRequest(value) { if (!value || Array.isArray(value) || typeof value !== "object" || Object.keys(value).some(k => !["capability","language","message"].includes(k))) return { ok:false, error:"invalid" }; if (!["ask","threat","personal","learn","incident","language"].includes(value.capability) || !["english","pidgin","yoruba","igbo","hausa"].includes(value.language) || typeof value.message !== "string" || value.message.trim().length < 3 || value.message.length > 3000) return { ok:false,error:"invalid" }; return { ok:true,value }; }`,
+  capability: `export function resolveCoachCapability(capability) { return ["ask","threat","personal","learn","incident","language"].includes(capability) ? { capability, adapter: { id:"offline", charged:false } } : null; }`,
+  journey: `export function buildCoachLearningJourney() { return { status:"available", stages:[] }; }`,
+  learning: `export let shouldFail = false; export let receivedUid = null; export async function loadDevelopmentCoachLearningContext(uid) { receivedUid = uid; if (shouldFail) throw new Error("source unavailable"); return { context: { status:"unavailable" } }; }`
+};
+const urls = Object.fromEntries(Object.entries(stubs).map(([key, value]) => [key, `data:text/javascript;base64,${Buffer.from(value).toString("base64")}`]));
+let compiled = ts.transpileModule(source, { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ES2022 } }).outputText;
+for (const [specifier, key] of [
+  ['"next/server"', "next"],
+  ['"@/lib/cybakong-ai/auth"', "auth"],
+  ['"@/lib/cybakong-ai/coach-gateway"', "gateway"],
+  ['"@/lib/cybakong-ai/coach-request"', "request"],
+  ['"@/lib/cybakong-ai/capability-router"', "capability"],
+  ['"@/lib/cybakong-ai/learning-journey"', "journey"],
+  ['"@/lib/cybakong-ai/server-learning-context"', "learning"],
+]) compiled = compiled.replaceAll(specifier, JSON.stringify(urls[key]));
+const routeUrl = `data:text/javascript;base64,${Buffer.from(compiled).toString("base64")}`;
+const route = await import(routeUrl);
+const auth = await import(urls.auth);
+const gateway = await import(urls.gateway);
+const learning = await import(urls.learning);
+const originalEnv = { ...process.env };
+function makeRequest(body, headers = {}) {
+  const request = new Request("https://preview.example/api/cybakong/ai/coach", {
+    method: "POST",
+    headers: { "content-type":"application/json", origin:"https://preview.example", ...headers },
+    body: typeof body === "string" ? body : JSON.stringify(body),
+  });
+  Object.defineProperty(request, "nextUrl", { value: new URL("https://preview.example/api/cybakong/ai/coach") });
+  return request;
+}
+function configure() {
+  process.env.VERCEL_ENV = "preview";
+  process.env.CYBAKONG_AI_PREVIEW_USER_IDS = "verified-user-123";
+  process.env.CYBAKONG_AI_LEARNING_CONTEXT_ENABLED = "false";
+  auth.authError = false;
+  auth.user = { id:"verified-user-123", email:"test@example.com" };
+  gateway.calls = [];
+  learning.shouldFail = false;
+  learning.receivedUid = null;
+}
+test("route rejects unauthenticated callers before running the gateway", async () => {
+  configure(); auth.authError = true;
+  const response = await route.POST(makeRequest({ capability:"ask", language:"english", message:"Help me" }));
+  assert.equal(response.status, 401);
+  assert.equal(gateway.calls.length, 0);
+});
+test("route rejects an origin mismatch and unapproved authenticated users", async () => {
+  configure();
+  let response = await route.POST(makeRequest({ capability:"ask", language:"english", message:"Help me" }, { origin:"https://attacker.example" }));
+  assert.equal(response.status, 403);
+  configure(); auth.user = { id:"different-user-456", email:null };
+  response = await route.POST(makeRequest({ capability:"ask", language:"english", message:"Help me" }));
+  assert.equal(response.status, 403);
+  assert.equal(gateway.calls.length, 0);
+});
+test("route validates JSON request fields before gateway execution", async () => {
+  configure();
+  const response = await route.POST(makeRequest({ capability:"ask", language:"english", message:"Help me", engine:"paid" }));
+  assert.equal(response.status, 400);
+  assert.equal(gateway.calls.length, 0);
+});
+test("route executes only the offline adapter and returns a safe Coach envelope", async () => {
+  configure();
+  const response = await route.POST(makeRequest({ capability:"ask", language:"english", message:"Is this suspicious?" }));
+  const payload = await response.json();
+  assert.equal(response.status, 200);
+  assert.equal(payload.engine, "cybakong-offline-knowledge");
+  assert.equal(payload.charged, false);
+  assert.equal(payload.result.learningJourney.status, "available");
+  assert.equal(gateway.calls.length, 1);
+  assert.equal(gateway.calls[0].adapter.id, "offline");
+});
+test("learner-context failure does not block the Coach response and uses verified UID", async () => {
+  configure(); learning.shouldFail = true;
+  const response = await route.POST(makeRequest({ capability:"personal", language:"english", message:"Help secure my account" }));
+  const payload = await response.json();
+  assert.equal(response.status, 200);
+  assert.equal(payload.result.learningJourney.status, "unavailable");
+  assert.deepEqual(payload.result.learningJourney.stages, []);
+  assert.equal(learning.receivedUid, "verified-user-123");
+});
+test("production remains disabled before authentication or gateway execution", async () => {
+  configure(); process.env.VERCEL_ENV = "production";
+  const response = await route.POST(makeRequest({ capability:"ask", language:"english", message:"Help me" }));
+  assert.equal(response.status, 503);
+  assert.equal(gateway.calls.length, 0);
+});
+test("oversized declared request bodies are rejected", async () => {
+  configure();
+  const response = await route.POST(makeRequest({ capability:"ask", language:"english", message:"Help me" }, { "content-length":"13000" }));
+  assert.equal(response.status, 413);
+  assert.equal(gateway.calls.length, 0);
+});
+test("restore process environment", () => {
+  for (const key of Object.keys(process.env)) if (!(key in originalEnv)) delete process.env[key];
+  Object.assign(process.env, originalEnv);
+});
