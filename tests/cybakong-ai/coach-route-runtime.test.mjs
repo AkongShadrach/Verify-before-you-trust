@@ -7,7 +7,7 @@ const source = await readFile(new URL("../../app/api/cybakong/ai/coach/route.ts"
 const stubs = {
   next: `export const NextResponse = { json(body, init = {}) { return new Response(JSON.stringify(body), { status: init.status ?? 200, headers: init.headers }); } };`,
   auth: `export let user = { id: "verified-user-123", email: "test@example.com" }; export let authError = false; export function setAuthError(value) { authError = value; } export function setUser(value) { user = value; } export async function requirePublicCybaKongUser() { if (authError) throw new Error("unauthenticated"); return user; }`,
-  gateway: `export let calls = []; export function resetCalls() { calls = []; } export async function runCoachGateway(input, adapter) { calls.push({ input, adapter }); return { engine: "cybakong-offline-knowledge", charged: false, result: { title: "Guidance", summary: "Stay cautious.", steps: ["Verify independently."], lesson: "Check the source.", risk: "caution", mode: "offline-knowledge", language: input.language, disclaimer: "Not a forensic determination." } }; }`,
+  gateway: `export let calls = []; export let shouldFail = false; export function setShouldFail(value) { shouldFail = value; } export function resetCalls() { calls = []; shouldFail = false; } export async function runCoachGateway(input, adapter) { calls.push({ input, adapter }); if (shouldFail) throw new Error("internal validation failure"); return { engine: "cybakong-offline-knowledge", charged: false, result: { title: "Guidance", summary: "Stay cautious.", steps: ["Verify independently."], lesson: "Check the source.", risk: "caution", mode: "offline-knowledge", language: input.language, disclaimer: "Not a forensic determination." } }; }`,
   request: `export function validateCoachRequest(value) { if (!value || Array.isArray(value) || typeof value !== "object" || Object.keys(value).some(k => !["capability","language","message"].includes(k))) return { ok:false, error:"invalid" }; if (!["ask","threat","personal","learn","incident","language"].includes(value.capability) || !["english","pidgin","yoruba","igbo","hausa"].includes(value.language) || typeof value.message !== "string" || value.message.trim().length < 3 || value.message.length > 3000) return { ok:false,error:"invalid" }; return { ok:true,value }; }`,
   capability: `export function resolveCoachCapability(capability) { return ["ask","threat","personal","learn","incident","language"].includes(capability) ? { capability, adapter: { id:"offline", charged:false } } : null; }`,
   journey: `export function buildCoachLearningJourney() { return { status:"available", stages:[] }; }`,
@@ -25,6 +25,7 @@ for (const [specifier, key] of [
   ['"next/server"', "next"],
   ['"@/lib/cybakong-ai/auth"', "auth"],
   ['"@/lib/cybakong-ai/coach-gateway"', "gateway"],
+  ['"@/lib/cybakong-ai/offline-coach"', "fallback"],
   ['"@/lib/cybakong-ai/coach-request"', "request"],
   ['"@/lib/cybakong-ai/capability-router"', "capability"],
   ['"@/lib/cybakong-ai/learning-journey"', "journey"],
@@ -231,4 +232,14 @@ test("cancellation releases both execution guards so a retry can proceed", async
   assert.equal(retried.status, 200);
   assert.equal(concurrency.releases, 2);
   assert.equal(idempotency.releases, 2);
+});
+
+test("unexpected offline engine failure returns safe guidance instead of a generic failure", async () => {
+  configure(); gateway.setShouldFail(true);
+  const response = await route.POST(makeRequest({ capability:"threat", language:"english", message:"Someone asked for my OTP" }));
+  const payload = await response.json();
+  assert.equal(response.status, 200);
+  assert.equal(payload.engine, "cybakong-offline-safe-fallback");
+  assert.equal(payload.result.title, "Safe fallback");
+  assert.equal(payload.result.steps[0], "Do not share the code.");
 });
