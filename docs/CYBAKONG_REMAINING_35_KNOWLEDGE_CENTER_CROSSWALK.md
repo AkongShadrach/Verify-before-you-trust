@@ -79,3 +79,12 @@ All six Module 16 lesson records, their scenarios and four knowledge-check quest
 - `romance-scams` — **Covered / map only** to `CT-A05-M17-L01`; the existing lesson covers emotional grooming, independent identity/payment verification, money-mule requests, sextortion, evidence and recovery.
 - Both lesson records, their scenarios and four knowledge-check questions each were inspected. The module export/import/resolver path is present. No new lesson or runtime expansion is justified.
 - Full findings: `docs/CYBAKONG_KNOWLEDGE_CENTER_AUDIT_REMOTE_ACCESS_ROMANCE.md`.
+
+
+## Detailed audit update — identity documents and verification requests
+
+- `id-documents` — **Covered / map only** to `CT-A04-M12-L01`.
+- `identity-verification` — **Covered / map only** to `CT-A04-M12-L03`, supported by L05.
+- `sensitive-identity-requests` — **Covered / map only** to `CT-A04-M12-L05`, supported by L02/L03.
+- Compared the published source bodies with the existing Module 12 lesson blocks, scenarios and four-question checks. Confirmed the registry export/import/resolver path. No new lesson or runtime expansion is justified.
+- Full findings: `docs/CYBAKONG_KNOWLEDGE_CENTER_AUDIT_IDENTITY_DOCUMENTS_VERIFICATION.md`.
