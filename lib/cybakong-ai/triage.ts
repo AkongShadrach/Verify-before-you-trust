@@ -146,8 +146,8 @@ export function classifyCoachIntent(message: string): CoachTriage {
   }
 
   const describesWhatsAppTakeover = text.includes("whatsapp")
-    && (/\\b(hijack(?:ed|ing)?|hack(?:ed|ing)?|take(?:n)? over|stolen|compromis(?:ed|e))\\b/.test(text)
-      || /\\b(lost access|cannot access|can t access|no longer access|logged out)\\b/.test(text));
+    && (/\b(hijack(?:ed|ing)?|hack(?:ed|ing)?|take(?:n)? over|stolen|compromis(?:ed|e))\b/.test(text)
+      || /\b(lost access|cannot access|can t access|no longer access|logged out)\b/.test(text));
   if (!credentialExposure && describesWhatsAppTakeover) {
     return {
       intent: "account-compromise",
