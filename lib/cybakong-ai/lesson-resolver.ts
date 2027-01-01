@@ -20,7 +20,7 @@ type LessonMatch = {
 // Explicit, reviewed intent-to-lesson map. IDs are checked against the real
 // Academy curriculum and content registry before a URL is returned.
 const LESSON_MATCHES: LessonMatch[] = [
-  { keys: ["whatsapp hijack", "whatsapp hacked", "whatsapp account taken", "whatsapp takeover", "account hijacked", "account hacked", "account takeover"], lessonId: "CT-A08-M30-L01", reason: "Explains how account access is compromised and what to check after suspected takeover." },
+  { keys: ["whatsapp is hijacked", "whatsapp was hijacked", "whatsapp hijacked", "whatsapp is hacked", "whatsapp was hacked", "whatsapp hacked", "whatsapp hijack", "whatsapp account taken", "whatsapp takeover", "account hijacked", "account hacked", "account takeover"], lessonId: "CT-A08-M30-L01", reason: "Explains how account access is compromised and what to check after suspected takeover." },
   { keys: ["whatsapp linked device", "linked devices", "unknown device", "someone linked", "unfamiliar session", "active session"], lessonId: "CT-A02-M06-L01", reason: "Shows how to review active sessions and identify unfamiliar access." },
   { keys: ["otp", "verification code", "six digit code", "authentication code", "pin stolen"], lessonId: "CT-A02-M04-L04", reason: "Explains how to protect OTPs, PINs and authentication secrets." },
   { keys: ["sim swap", "sim swapped", "phone number stolen", "number porting", "sim hijack"], lessonId: "CT-A06-M20-L02", reason: "Covers SIM-swap and mobile-number takeover risks." },
