@@ -387,3 +387,18 @@ Audit: `docs/CYBAKONG_GENERAL_LEARNING_PAGE_AUDIT_09_CHECK_POS_AMOUNT.md`.
 - Audit commit: `38fd91a483535857dfc89a679c02c5d67e24d8a7`.
 - Detailed general Learning Center audits: **17 of 24 completed; 7 remain**.
 - No production database mutation or production deployment.
+
+
+## General Learning Center detailed audit — Page 18
+
+- Audited `verify-the-website` against six distinct Module 23 Academy records (`CT-A06-M23-L01`–`L06`) in `lib/academy/lesson-content/browsing.ts`.
+- Confirmed resolver visibility: `BROWSING_LESSON_CONTENT` is exported and included in the `getAcademyLessonContent` lookup chain in `lib/academy/index.ts`. This is different from the unusual Module 19 content placement flagged in Page 17.
+- Coverage: exact domains and misleading subdomains; HTTPS/TLS/certificate limits; lookalike pages; browser warnings; downloads and permissions; redirects and shortened links; safe URL reputation checking; privacy risks of submitting secret-bearing URLs to public scanners; safe browsing on shared devices; incident response.
+- Source scenario slugs include lookalike/misleading domains, HTTP login, padlock misconception, browser warning, shortened link, search ad, QR login, malicious download, domain expiry, bank alert/KYC, grant and delivery-fee links. Academy scenarios include fake delivery fee, fake investment portal with valid certificate, cloned mobile banking login, browser-blocked bank page, wallet destination change and community grant link.
+- Important distinctions preserved: HTTPS does not prove business legitimacy; redirects can be legitimate; a clean URL reputation result is not a guarantee; private reset/invitation URLs should not be submitted to public scanners; do not enter PINs, OTPs or wallet recovery phrases into unsolicited pages.
+- Source curriculum recommends the VBYT `/link-checker` route. The audit does not claim current runtime availability or successful end-to-end operation; that needs a separate route/product test.
+- Disposition: existing M23 coverage is sufficient; no new lesson or runtime change.
+- Audit: `docs/CYBAKONG_GENERAL_LEARNING_PAGE_AUDIT_18_VERIFY_THE_WEBSITE.md`.
+- Audit commit: `b3dd4bffe119f241ea4b95af5ded8de0c129e2be`.
+- Detailed general Learning Center audits: **18 of 24 completed; 6 remain**.
+- No production deployment or production database mutation.
