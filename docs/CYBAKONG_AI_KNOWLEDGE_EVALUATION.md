@@ -117,3 +117,8 @@ Important release limitation: the current in-memory rate limits are per running 
 ## Coach interface response validation
 
 The existing AI Coach page now validates the API response at the client boundary before rendering it. It checks the required text fields and their bounds, step count and step types, supported risk values, supported language identifiers, and the explicit offline-knowledge mode. A successful HTTP response with an unexpected or malformed payload produces a safe retry message instead of being cast and rendered as a trusted Coach result. This is an additional UI boundary; the server-side response validator remains authoritative.
+
+
+## Coach UI and API contract alignment
+
+A regression test now checks that the six capability choices displayed by the existing Coach page are all present in the server capability registry, and that the language identifiers exposed by the UI match the route's accepted identifiers. It also verifies that the browser sends only capability, language and message: provider and engine selection remain server-controlled.
