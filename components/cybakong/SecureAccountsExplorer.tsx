@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { ChevronDown, ChevronRight, Search, ShieldCheck } from "lucide-react";
 import type { SecureAccountCategory, SecureAccountService } from "@/lib/cybakong/secure-accounts/types";
 
@@ -24,6 +24,8 @@ export default function SecureAccountsExplorer({
   const [completedTopicIds, setCompletedTopicIds] = useState<string[]>([]);
   const [progressUid, setProgressUid] = useState<string | null>(null);
   const [progressSession, setProgressSession] = useState<ProgressSession>("loading");
+  const servicesStageRef = useRef<HTMLDivElement | null>(null);
+  const guideStageRef = useRef<HTMLDivElement | null>(null);
 
   const category = categories.find((item) => item.id === categoryId) ?? categories[0];
   const services = category?.services ?? [];
@@ -114,12 +116,14 @@ export default function SecureAccountsExplorer({
     setServiceId("");
     setSearch("");
     setExpandedTopicIds([]);
+    window.setTimeout(() => servicesStageRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 80);
   }
 
   function chooseService(nextId: string) {
     setServiceId(nextId);
     setSearch("");
     setExpandedTopicIds([]);
+    window.setTimeout(() => guideStageRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 80);
   }
 
   function toggleTopic(topicId: string) {
@@ -178,7 +182,7 @@ export default function SecureAccountsExplorer({
       </div>
 
       {category && (
-        <div className="ct-sa-stage">
+        <div className="ct-sa-stage" ref={servicesStageRef} style={{ scrollMarginTop: "104px" }}>
           <div className="ct-sa-stage-heading">
             <span>02</span>
             <div><strong>Choose a service</strong><small>Select the specific account you want to protect.</small></div>
@@ -197,7 +201,7 @@ export default function SecureAccountsExplorer({
       )}
 
       {service && (
-        <div className="ct-sa-stage">
+        <div className="ct-sa-stage" ref={guideStageRef} style={{ scrollMarginTop: "104px" }}>
           <div className="ct-sa-stage-heading">
             <span>03</span>
             <div><strong>{service.name} protection guide</strong><small>Open a topic when you are ready to work through it.</small></div>
@@ -269,7 +273,7 @@ const styles = `
 .ct-sa-stage-heading small{margin-top:3px;color:#a9c0ca;font-size:.76rem;line-height:1.45}
 .ct-sa-category-list,.ct-sa-service-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px}
 .ct-sa-category,.ct-sa-service{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;border:1px solid rgba(150,190,205,.18);border-radius:11px;background:rgba(255,255,255,.035);color:#dce9ed;padding:12px;cursor:pointer}
-.ct-sa-category strong,.ct-sa-service strong{font-size:.82rem}
+.ct-sa-category strong,.ct-sa-service strong{font-size:.82rem;color:#eaf3f6!important}.ct-sa-category{color:#eaf3f6!important}.ct-sa-category.is-active{color:#fff!important}
 .ct-sa-category.is-active,.ct-sa-service.is-active{border-color:#55c7bc;background:rgba(85,199,188,.11);color:#fff}
 .ct-sa-category-description{margin-top:11px}
 .ct-sa-service{display:block}
