@@ -12,6 +12,14 @@ import {
 
 type Capability = "ask" | "threat" | "personal" | "learn" | "incident" | "language";
 type Language = "english" | "pidgin" | "yoruba" | "igbo" | "hausa";
+type LearningJourneyStage = {
+  order: number;
+  activity: "review" | "learn" | "assess" | "practise";
+  title: string;
+  reason: string;
+  destination: "/cybakong/security-clinic/personal" | "/cybakong/academy" | "/cybakong/assessment" | "/cybakong/simulations";
+};
+type LearningJourney = { status: "available" | "unavailable"; stages: LearningJourneyStage[] };
 type CoachResult = {
   title: string;
   summary: string;
@@ -21,6 +29,7 @@ type CoachResult = {
   mode: "offline-knowledge";
   language: Language;
   disclaimer: string;
+  learningJourney?: LearningJourney;
 };
 
 function isCoachResult(value: unknown): value is CoachResult {
@@ -36,7 +45,25 @@ function isCoachResult(value: unknown): value is CoachResult {
     && typeof result.disclaimer === "string" && result.disclaimer.length > 0 && result.disclaimer.length <= 500
     && typeof result.risk === "string" && validRisks.includes(result.risk)
     && result.mode === "offline-knowledge"
-    && typeof result.language === "string" && validLanguages.includes(result.language as Language);
+    && typeof result.language === "string" && validLanguages.includes(result.language as Language)
+    && (result.learningJourney === undefined || isLearningJourney(result.learningJourney));
+}
+function isLearningJourney(value: unknown): value is LearningJourney {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return false;
+  const journey = value as Record<string, unknown>;
+  if (journey.status === "unavailable") return Array.isArray(journey.stages) && journey.stages.length === 0;
+  if (journey.status !== "available" || !Array.isArray(journey.stages) || journey.stages.length < 1 || journey.stages.length > 3) return false;
+  const destinations = ["/cybakong/security-clinic/personal", "/cybakong/academy", "/cybakong/assessment", "/cybakong/simulations"];
+  const activities = ["review", "learn", "assess", "practise"];
+  return journey.stages.every((stage, index) => {
+    if (!stage || typeof stage !== "object" || Array.isArray(stage)) return false;
+    const item = stage as Record<string, unknown>;
+    return item.order === index + 1
+      && typeof item.activity === "string" && activities.includes(item.activity)
+      && typeof item.title === "string" && item.title.length > 0 && item.title.length <= 120
+      && typeof item.reason === "string" && item.reason.length > 0 && item.reason.length <= 400
+      && typeof item.destination === "string" && destinations.includes(item.destination);
+  });
 }
 
 const capabilities: { id: Capability; title: string; description: string; icon: typeof MessageCircle; prompt: string }[] = [
@@ -196,6 +223,20 @@ export default function CybaKongAiCoachPage() {
                     <ol>{result.steps.map((step, index) => <li key={index}>{step}</li>)}</ol>
                     <div className="ct-ai-lesson"><strong>Remember</strong><p>{result.lesson}</p></div>
                     <p className="ct-ai-disclaimer">{result.disclaimer}</p>
+                    {result.learningJourney?.status === "available" && result.learningJourney.stages.length > 0 && (
+                      <section className="ct-ai-resources" aria-label="Your suggested learning journey">
+                        <h4>Your suggested learning journey</h4>
+                        <p>Based on your available CybaKong learning progress. These suggestions do not replace urgent safety steps.</p>
+                        <div className="ct-ai-resource-list">
+                          {result.learningJourney.stages.map((stage) => (
+                            <Link href={stage.destination} key={stage.order} className="ct-ai-resource-link">
+                              <span><strong>{stage.order}. {stage.title}</strong><small>{stage.reason}</small></span>
+                              <ArrowRight size={15}/>
+                            </Link>
+                          ))}
+                        </div>
+                      </section>
+                    )}
                     <section className="ct-ai-resources" aria-label="Related CybaKong resources">
                       <h4>Continue with CybaKong</h4>
                       <p>These existing tools and learning areas can help you take the next step. The Coach has not run them or checked your account.</p>
