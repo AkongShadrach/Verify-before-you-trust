@@ -7,6 +7,7 @@ const coachSource = await readFile(new URL("../../lib/cybakong-ai/offline-coach.
 const routerSource = await readFile(new URL("../../lib/cybakong-ai/capability-router.ts", import.meta.url), "utf8");
 const promptsSource = await readFile(new URL("../../lib/cybakong-ai/prompts.ts", import.meta.url), "utf8");
 const triageSource = await readFile(new URL("../../lib/cybakong-ai/triage.ts", import.meta.url), "utf8");
+const scenarioSource = await readFile(new URL("../../lib/cybakong-ai/scenario-library.ts", import.meta.url), "utf8");
 
 // Keep this evaluation isolated from network, providers, databases and user records.
 const isolatedCoachSource = coachSource.replace(
@@ -17,7 +18,8 @@ const isolatedCoachWithTriage = isolatedCoachSource.replace(
   'import { classifyCoachIntent } from "./triage";',
   triageSource.replace(/^import type .*;\s*/m, ""),
 );
-const compiledCoach = ts.transpileModule(isolatedCoachWithTriage, {
+const isolatedCoachWithScenarios = isolatedCoachWithTriage.replace('import { matchCoachScenario } from "./scenario-library";', scenarioSource);
+const compiledCoach = ts.transpileModule(isolatedCoachWithScenarios, {
   compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ES2022 },
 }).outputText;
 const coachModule = await import(`data:text/javascript;base64,${Buffer.from(compiledCoach).toString("base64")}`);
