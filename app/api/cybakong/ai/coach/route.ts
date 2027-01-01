@@ -11,6 +11,7 @@ export const dynamic = "force-dynamic";
 
 const allowedLanguages: CoachLanguage[] = ["english", "pidgin", "yoruba", "igbo", "hausa"];
 const requests = new Map<string, number[]>();
+const MAX_REQUEST_BODY_BYTES = 12_288;
 
 /**
  * Capability routing remains explicit: the user-selected capability determines
@@ -69,14 +70,25 @@ export async function POST(request: NextRequest) {
   recent.push(now);
   requests.set(user.id, recent);
 
+  const declaredLength = Number(request.headers.get("content-length") || 0);
+  if (Number.isFinite(declaredLength) && declaredLength > MAX_REQUEST_BODY_BYTES) {
+    return json({ error: "The request is too large. Shorten the message and try again." }, 413);
+  }
+
   let body: unknown;
   try {
-    body = await request.json();
+    const rawBody = await request.text();
+    if (new TextEncoder().encode(rawBody).byteLength > MAX_REQUEST_BODY_BYTES) {
+      return json({ error: "The request is too large. Shorten the message and try again." }, 413);
+    }
+    body = JSON.parse(rawBody);
   } catch {
     return json({ error: "The request could not be read." }, 400);
   }
 
-  const record = body && typeof body === "object" ? body as Record<string, unknown> : {};
+  const record = body && typeof body === "object" && !Array.isArray(body)
+    ? body as Record<string, unknown>
+    : {};
   const route = resolveCoachCapability(record.capability);
   if (!route) return json({ error: "Choose a valid Coach capability." }, 400);
 
