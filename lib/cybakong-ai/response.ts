@@ -50,7 +50,7 @@ function containsSensitiveDisclosure(value: string): boolean {
       const valueText = afterLabel.slice(separator[0].length).trim();
       const quoted = valueText.match(/^["']([^"']{4,128})["']/);
       const token = valueText.match(/^([A-Za-z0-9!@#$%^&*_.-]{4,64})(?=\s|[.,;!?]|$)/);
-      const candidate = quoted?.[1] ?? token?.[1] ?? "";
+      const candidate = (quoted?.[1] ?? token?.[1] ?? "").replace(/[.,;!?]+$/, "");
       const recoveryPhrase = (label === "recovery phrase" || label === "seed phrase")
         && /^[a-z]+(?:\s+[a-z]+){3,}$/i.test(valueText.replace(/[.!?]+$/, "").trim());
       const looksLikeSecret = /^\d{4,8}$/.test(candidate)
