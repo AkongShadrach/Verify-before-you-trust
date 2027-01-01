@@ -22,6 +22,12 @@ The configured limit is 12 requests per verified user in a rolling 60-second win
 
 When the flag is not exactly `true`, the distributed adapter is not constructed and the existing preview limiter remains in effect.
 
+## Concurrent execution guard
+
+The Coach route also caps simultaneous gateway executions at two per verified user and 100 per application instance. Excess concurrent work is rejected with HTTP 429 and a short `Retry-After` value. The guard releases its slot in a `finally` block on success or failure.
+
+This concurrency guard is process-local and is an additional preview safeguard, not a distributed quota. A multi-instance production release still requires a shared concurrency control or equivalent platform-level protection. The Coach route remains production-disabled.
+
 ## Release gates
 
 1. Provision and secure a dedicated Upstash database; confirm its retention, region, access controls and cost.
