@@ -37,5 +37,7 @@ test("provider merges only normalised allowlisted summaries and rejects collisio
 test("public Coach route does not yet invoke the provider or accept client context", () => {
   assert.doesNotMatch(route, /loadCoachLearningContext/);
   assert.doesNotMatch(route, /record\.context|record\.learningHistory|record\.profile/);
-  assert.match(route, /new Set\(\["capability", "language", "message"\]\)/);
+  assert.match(route, /validateCoachRequest\(body\)/);
+  const requestValidator = await readFile(new URL("../../lib/cybakong-ai/coach-request.ts", import.meta.url), "utf8");
+  assert.match(requestValidator, /new Set\(\["capability", "language", "message"\]\)/);
 });
