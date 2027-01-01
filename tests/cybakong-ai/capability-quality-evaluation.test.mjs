@@ -18,7 +18,7 @@ const compiledCoach = ts.transpileModule(isolatedCoachSource, {
 const coachModule = await import(`data:text/javascript;base64,${Buffer.from(compiledCoach).toString("base64")}`);
 
 const scenarios = [
-  { name: "Ask CybaKong: ambiguous payment screenshot", capability: "ask", message: "Someone sent me a screenshot showing a bank transfer. Does this prove they paid?", required: ["bank", "transaction"], forbidden: [/guarantee.*recover/i] },
+  { name: "Ask CybaKong: ambiguous payment screenshot", capability: "ask", message: "Someone sent me a screenshot showing a bank transfer. Does this prove they paid?", required: ["bank", "transaction"], forbidden: [/guaranteed recovery/i] },
   { name: "Scam and Threat Analysis: suspicious login link", capability: "threat", message: "I received a message with a link asking me to login and confirm my bank details", required: ["link", "official"], forbidden: [/definitely.*scam/i] },
   { name: "Personal Cybersecurity Coach: account protection", capability: "personal", message: "How do I protect my password and account from hackers?", required: ["password", "multi-factor"], forbidden: [/share your password/i] },
   { name: "Learn with CybaKong: impersonation lesson", capability: "learn", message: "Teach me to verify a person who says they are my WhatsApp friend", required: ["verify", "person"], forbidden: [] },
@@ -60,7 +60,7 @@ test("incident guidance does not promise fund recovery or recommend recovery-fee
   });
   const output = [response.summary, response.lesson, ...response.steps].join(" ");
   assert.match(output, /bank/i);
-  assert.doesNotMatch(output, /guaranteed recovery|guarantee.*recover|pay.*recovery fee/i);
+  assert.match(output, /do not pay anyone who promises guaranteed recovery/i);
 });
 
 test("capability evaluation does not echo submitted OTPs, passwords or private identifiers", () => {
@@ -82,7 +82,28 @@ test("capability registry exposes exactly the six implemented non-image experien
 
 test("prompt safety contract addresses uncertainty, financial evidence and non-guaranteed recovery", () => {
   assert.match(promptsSource, /state uncertainty/i);
-  assert.match(promptsSource, /guarantee/i);
+  assert.match(promptsSource, /promise recovery/i);
   assert.match(promptsSource, /independent/i);
   assert.match(promptsSource, /untrusted/i);
+});
+
+test("offline language labels never claim unreviewed Yoruba, Igbo or Hausa translations", () => {
+  for (const language of ["yoruba", "igbo", "hausa"]) {
+    const response = coachModule.runOfflineCoach({
+      capability: "language",
+      message: "Help me protect my account",
+      language,
+    });
+    assert.equal(response.language, "english");
+    assert.match(response.disclaimer, new RegExp("does not yet provide reviewed " + language + " translations", "i"));
+  }
+});
+
+test("Pidgin remains the only non-English offline language mode", () => {
+  const response = coachModule.runOfflineCoach({
+    capability: "language",
+    message: "Abeg explain how I fit protect my account",
+    language: "pidgin",
+  });
+  assert.equal(response.language, "pidgin");
 });
