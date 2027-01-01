@@ -149,3 +149,21 @@ export function createUpstashCoachRateLimitStore(options: {
     },
   };
 }
+
+
+export function createConfiguredCoachRateLimiter(
+  environment: Record<string, string | undefined>,
+  fetchImpl?: typeof fetch,
+): ((input: { verifiedUserId: string }) => Promise<CoachRateLimitDecision>) | null {
+  if (environment.CYBAKONG_AI_DISTRIBUTED_RATE_LIMIT_ENABLED !== "true") return null;
+
+  const url = environment.CYBAKONG_AI_UPSTASH_REST_URL;
+  const token = environment.CYBAKONG_AI_UPSTASH_REST_TOKEN;
+  if (!url || !token) {
+    throw new Error("CYBAKONG_AI_RATE_LIMIT_CONFIGURATION_MISSING");
+  }
+
+  const store = createUpstashCoachRateLimitStore({ url, token, fetchImpl });
+  const check = createCoachRateLimiter(store);
+  return ({ verifiedUserId }) => check({ verifiedUserId, windowMs: 60_000, maximum: 12 });
+}
