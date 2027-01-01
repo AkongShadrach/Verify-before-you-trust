@@ -402,3 +402,18 @@ Audit: `docs/CYBAKONG_GENERAL_LEARNING_PAGE_AUDIT_09_CHECK_POS_AMOUNT.md`.
 - Audit commit: `b3dd4bffe119f241ea4b95af5ded8de0c129e2be`.
 - Detailed general Learning Center audits: **18 of 24 completed; 6 remain**.
 - No production deployment or production database mutation.
+
+
+## General Learning Center detailed audit — Page 19
+
+- Audited `protect-your-recovery-phrase` against six distinct Module 24 records (`CT-A07-M24-L01`–`L06`) in `lib/academy/lesson-content/wallet-recovery.ts`.
+- Confirmed resolver registration: `WALLET_RECOVERY_LESSON_CONTENT` is exported, imported and included in `getAcademyLessonContent` in `lib/academy/index.ts`.
+- Coverage: wallet/key fundamentals; custodial vs self-custody; phrase purpose and optional wallet passphrase; safe setup and offline backup; screenshot/cloud exposure; fake support, sync/migration and airdrop phishing; hardware-wallet setup context; phrase disclosure response and evidence preservation.
+- Academy examples include a replacement-phone wallet, support screenshot request, fake migration notice, phone-gallery phrase storage, fake administrator and phrase entered into a fake migration form.
+- Nine source scenario slugs were recorded in the audit. The audit maps their learning objectives to M24 but does not claim a one-to-one database scenario mapping for every slug.
+- Critical distinctions: legitimate restoration in a verified wallet app differs from unsolicited web forms; a disclosed phrase must be treated as compromised even before funds move; uninstalling a fake site/app does not revoke an exposed phrase; recovery services cannot guarantee stolen asset recovery.
+- Disposition: existing M24 coverage sufficient; no new lesson or runtime change. Concise editorial pass may consolidate repeated warnings while retaining distinct backup, recovery and incident-response skills.
+- Audit: `docs/CYBAKONG_GENERAL_LEARNING_PAGE_AUDIT_19_PROTECT_RECOVERY_PHRASE.md`.
+- Audit commit: `07e98f31a0016232b255c0f6955167ee3dd27846`.
+- Detailed general Learning Center audits: **19 of 24 completed; 5 remain**.
+- No production deployment or production database mutation.
