@@ -127,3 +127,15 @@ The 38-article business crosswalk remains preliminary for the business sources n
 - Documentation update committed on `feature/cybakong-ai-gateway`: `675c8a70da673399635d8778b1395d85d992ccdd`.
 
 The next content pass should continue with source-body-to-lesson comparisons for the remaining identity, telecom, device and financial articles, then move into the detailed 24-page general Learning Center comparison. Existing 240 learner-visible Academy lessons remain in place; internal editorial labels must not be used to disable them.
+
+
+## Additional identity and privacy audit checkpoint
+
+- Rechecked the VBYT sources `sensitive-identity-requests`, `identity-verification`, `lost-stolen-phone-explained`, `shared-device-account-safety`, `app-permissions-explained`, `device-updates-explained`, `screen-locks`, `oversharing-explained`, `sensitive-information-explained`, `what-not-to-share-explained`, `banking-scams`, `marketplace-payments`, `public-wifi`, `secure-connections`, and `remote-access-scams` against the native Academy lesson files.
+- Confirmed M12 already contains a dedicated NIN lesson with Nigeria-specific examples, independent-verification steps, OTP separation, and a knowledge check. The M12 identity-verification lesson was nevertheless missing an explicit BVN/NIN example in its practical explanation.
+- Added a Nigeria-specific paragraph to the existing M12 identity-verification lesson explaining how to verify requests for BVN, NIN, identity-document images and bank details, and explicitly distinguishing identity identifiers from authentication secrets. No new duplicate lesson was created.
+- Confirmed the active M18 device content includes lost/stolen-device response and remote-lock guidance. The separate `lost-devices.ts` content includes additional local examples; preserve the active `devices.ts` runtime source and merge only unique useful examples after a complete block-level comparison.
+- Confirmed M13 privacy content includes app-permission concepts, including microphone, camera and location, but the remaining work is to compare exact operational steps and knowledge checks against the source article rather than treating keyword presence as complete coverage.
+- Code change commit: `3711b6cf150fa66e2b600b1db1bd998762d32079` on `feature/cybakong-ai-gateway`.
+- GitHub Actions run `53140324712` was queued at checkpoint time; no test result is claimed yet.
+- Production branch and production database remain untouched. No production deployment was requested or performed.
