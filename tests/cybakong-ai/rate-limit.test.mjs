@@ -105,3 +105,33 @@ test("Upstash adapter rejects unsafe endpoints and malformed responses", async (
   });
   await assert.rejects(() => malformed.consume({ key:"safe-key", now:1, windowMs:60000, maximum:12 }), /INVALID_UPSTASH_RESPONSE/);
 });
+
+
+test("configured limiter stays disabled unless the explicit flag is true", async () => {
+  const { createConfiguredCoachRateLimiter } = await import(url);
+  assert.equal(createConfiguredCoachRateLimiter({}), null);
+  assert.equal(createConfiguredCoachRateLimiter({
+    CYBAKONG_AI_DISTRIBUTED_RATE_LIMIT_ENABLED:"false",
+  }), null);
+});
+
+test("configured limiter requires dedicated server credentials and uses the verified identity", async () => {
+  const { createConfiguredCoachRateLimiter } = await import(url);
+  assert.throws(() => createConfiguredCoachRateLimiter({
+    CYBAKONG_AI_DISTRIBUTED_RATE_LIMIT_ENABLED:"true",
+  }), /CONFIGURATION_MISSING/);
+
+  let request;
+  const check = createConfiguredCoachRateLimiter({
+    CYBAKONG_AI_DISTRIBUTED_RATE_LIMIT_ENABLED:"true",
+    CYBAKONG_AI_UPSTASH_REST_URL:"https://example-123.upstash.io",
+    CYBAKONG_AI_UPSTASH_REST_TOKEN:"server-side-test-token-123456",
+  }, async (url, init) => {
+    request = { url, init };
+    return new Response(JSON.stringify({ result:[1,0] }), { status:200 });
+  });
+  assert.ok(check);
+  const decision = await check({ verifiedUserId:uid });
+  assert.equal(decision.allowed, true);
+  assert.equal(JSON.parse(request.init.body)[3], `cybakong-ai:rate:cybakong-ai:user:${uid}`);
+});
