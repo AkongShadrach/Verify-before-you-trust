@@ -44,3 +44,9 @@ No Upstash resource or environment variable is provisioned by this code change. 
 The Coach route now applies a 15-second execution deadline and propagates the incoming request's abort signal through the gateway adapter contract. A deadline returns HTTP 504; caller cancellation is propagated as an aborted request. Adapters that perform asynchronous or external work must observe the supplied `AbortSignal` and stop their underlying operation promptly. The current offline adapter is synchronous.
 
 The deadline bounds how long the route waits; it cannot forcibly terminate an adapter that ignores cancellation. This is why any future live provider adapter must implement signal-aware cancellation and provider-side timeout controls before activation. The route remains production-disabled.
+
+## Duplicate request protection
+
+The preview route computes a SHA-256 fingerprint from the validated capability, language and message, scoped to the verified Supabase user ID. It stores only that fingerprint while an identical request is executing; raw learner text is not retained by the guard or logged. A matching overlapping request receives HTTP 409. The fingerprint is released in the route's `finally` block after success, timeout or failure, so a later intentional repeat is allowed.
+
+This guard is process-local and protects only overlapping requests handled by the same application instance. It does not provide cross-instance idempotency or replay protection after a response has completed. A shared idempotency store and explicit client request-key contract are required before relying on this for live provider billing or production traffic. The route remains production-disabled.
