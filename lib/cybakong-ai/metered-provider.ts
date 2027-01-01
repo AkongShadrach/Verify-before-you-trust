@@ -123,6 +123,7 @@ export async function executeMeteredCoachProvider(
       model: payload.model ?? model,
       providerRequestId: payload.id ?? response.headers.get("x-request-id"),
     };
+    confirmedUsage = tokens;
     // Record known provider cost before parsing/display transformation.
     await finalizeCybaKongAiCoachUse(reservation, tokens);
     const result = parseCoachResponse(content, safeInput.language);
