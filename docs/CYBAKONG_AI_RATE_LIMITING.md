@@ -37,3 +37,10 @@ This concurrency guard is process-local and is an additional preview safeguard, 
 5. Keep production disabled until the wider AI Coach release review explicitly approves production access and its environment configuration.
 
 No Upstash resource or environment variable is provisioned by this code change. No production deployment is authorised by this document.
+
+
+## Execution deadlines and cancellation
+
+The Coach route now applies a 15-second execution deadline and propagates the incoming request's abort signal through the gateway adapter contract. A deadline returns HTTP 504; caller cancellation is propagated as an aborted request. Adapters that perform asynchronous or external work must observe the supplied `AbortSignal` and stop their underlying operation promptly. The current offline adapter is synchronous.
+
+The deadline bounds how long the route waits; it cannot forcibly terminate an adapter that ignores cancellation. This is why any future live provider adapter must implement signal-aware cancellation and provider-side timeout controls before activation. The route remains production-disabled.
