@@ -11,7 +11,6 @@ import {
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const allowedCapabilities: CoachCapability[] = ["ask", "threat", "personal", "learn", "incident", "language"];
 const allowedLanguages: CoachLanguage[] = ["english", "pidgin", "yoruba", "igbo", "hausa"];
 const requests = new Map<string, number[]>();
 
@@ -38,6 +37,37 @@ const offlineCoachAdapter: CoachEngineAdapter = {
   charged: false,
   execute: runOfflineCoach,
 };
+
+/**
+ * Explicit capability registry. Each currently released Coach choice is
+ * routed through the shared gateway. A specialist adapter can replace the
+ * offline adapter when that workflow is implemented and reviewed.
+ *
+ * Image analysis is intentionally absent until secure attachment handling
+ * and image-specific safeguards are available.
+ */
+type CoachCapabilityRoute = {
+  adapter: CoachEngineAdapter;
+  mode: "explicit";
+};
+
+const capabilityRoutes: Record<CoachCapability, CoachCapabilityRoute> = {
+  ask: { adapter: offlineCoachAdapter, mode: "explicit" },
+  threat: { adapter: offlineCoachAdapter, mode: "explicit" },
+  personal: { adapter: offlineCoachAdapter, mode: "explicit" },
+  learn: { adapter: offlineCoachAdapter, mode: "explicit" },
+  incident: { adapter: offlineCoachAdapter, mode: "explicit" },
+  language: { adapter: offlineCoachAdapter, mode: "explicit" },
+};
+
+function resolveCoachCapability(value: unknown): { capability: CoachCapability; adapter: CoachEngineAdapter } | null {
+  if (typeof value !== "string" || !Object.prototype.hasOwnProperty.call(capabilityRoutes, value)) {
+    return null;
+  }
+
+  const capability = value as CoachCapability;
+  return { capability, adapter: capabilityRoutes[capability].adapter };
+}
 
 async function runCoachGateway(
   input: CoachInput,
@@ -89,9 +119,9 @@ export async function POST(request: NextRequest) {
   }
 
   const record = body && typeof body === "object" ? body as Record<string, unknown> : {};
-  if (!allowedCapabilities.includes(record.capability as CoachCapability)) {
-    return json({ error: "Choose a valid Coach capability." }, 400);
-  }
+  const route = resolveCoachCapability(record.capability);
+  if (!route) return json({ error: "Choose a valid Coach capability." }, 400);
+
   if (typeof record.message !== "string" || record.message.trim().length < 3 || record.message.length > 3000) {
     return json({ error: "Enter a question or describe what happened (3–3,000 characters)." }, 400);
   }
@@ -102,10 +132,10 @@ export async function POST(request: NextRequest) {
 
   try {
     const execution = await runCoachGateway({
-      capability: record.capability as CoachCapability,
+      capability: route.capability,
       message: record.message.slice(0, 3000),
       language,
-    });
+    }, route.adapter);
 
     return json(execution);
   } catch {
