@@ -13,7 +13,7 @@ const scenarioModule = await import(`data:text/javascript;base64,${Buffer.from(c
 
 
 test("scenario library starts with a structured messaging, SMS and email collection", () => {
-  assert.ok(scenarioModule.COACH_SCENARIOS.length >= 125);
+  assert.ok(scenarioModule.COACH_SCENARIOS.length >= 140);
   assert.equal(new Set(scenarioModule.COACH_SCENARIOS.map((item) => item.id)).size, scenarioModule.COACH_SCENARIOS.length);
   for (const scenario of scenarioModule.COACH_SCENARIOS) {
     assert.ok(scenario.id);
@@ -33,6 +33,7 @@ test("scenario library starts with a structured messaging, SMS and email collect
   assert.ok(scenarioModule.COACH_SCENARIOS.some((item) => item.category === "device"));
   assert.ok(scenarioModule.COACH_SCENARIOS.some((item) => item.category === "crypto"));
   assert.ok(scenarioModule.COACH_SCENARIOS.some((item) => item.category === "privacy"));
+  assert.ok(scenarioModule.COACH_SCENARIOS.some((item) => item.category === "opportunities"));
 });
 
 test("alternative descriptions resolve to the same canonical scenario", () => {
@@ -113,3 +114,19 @@ test("privacy scenarios cover personal data, location, breaches and sharing risk
   assert.equal(scenarioModule.matchCoachScenario("I do not want social media to sync my address book")?.id, "PRIV-014");
 });
 
+
+
+test("employment, education, grants and online opportunity scams map to canonical guidance", () => {
+  const ids = new Set(scenarioModule.COACH_SCENARIOS.map((item) => item.id));
+  for (const id of ["OPP-001", "OPP-002", "OPP-003", "OPP-004", "OPP-005", "OPP-006", "OPP-007", "OPP-008", "OPP-009", "OPP-010", "OPP-011", "OPP-012", "OPP-013", "OPP-014", "OPP-015"]) {
+    assert.ok(ids.has(id), "missing " + id);
+  }
+  assert.equal(scenarioModule.matchCoachScenario("They want an application fee before an interview")?.id, "OPP-001");
+  assert.equal(scenarioModule.matchCoachScenario("Online task job says deposit money to unlock earnings")?.id, "OPP-004");
+  assert.equal(scenarioModule.matchCoachScenario("I must pay to access a government bursary")?.id, "OPP-005");
+  assert.equal(scenarioModule.matchCoachScenario("A government grant link asks me to register and pay")?.id, "OPP-007");
+  assert.equal(scenarioModule.matchCoachScenario("An internship asks for my BVN before interview")?.id, "OPP-009");
+  assert.equal(scenarioModule.matchCoachScenario("A tender agent wants a fee to release contract documents")?.id, "OPP-010");
+  assert.equal(scenarioModule.matchCoachScenario("An agent guarantees me a visa if I pay them")?.id, "OPP-012");
+  assert.equal(scenarioModule.matchCoachScenario("HR emailed me to change my salary bank account")?.id, "OPP-014");
+});
