@@ -347,3 +347,16 @@ Audit: `docs/CYBAKONG_GENERAL_LEARNING_PAGE_AUDIT_09_CHECK_POS_AMOUNT.md`.
 - Audit commit: `76ded74c78d850056f256a93e9f687fa453efb51`.
 - Detailed general Learning Center audits: **14 of 24 completed; 10 remain**.
 - No production database change or production deployment.
+
+
+## General Learning Center detailed audit — Page 15
+
+- Audited source `recognize-fake-offers` against all six Module 16 lesson records and their scenario/knowledge-check content; checked supporting boundaries with Modules 02, 14, 15 and 17.
+- Confirmed coverage of suspicious opportunity patterns, independent organisation and programme verification, recruitment fraud, grant/beneficiary-fee fraud, investment promises and authorisation, charity appeals, fake prizes/giveaways, group data protection and incident response.
+- Source practice scenarios `social-media-dm`, `job-interview-fee` and `fake-recruitment-fee` align with the existing M16 scope. Regional examples include Port Harcourt recruitment/NIN exposure, Calabar's purported ₦5 million grant and ₦35,000 validation demand, and scenarios from Ghana and Kenya.
+- Preserved key distinctions: a genuine vacancy does not authenticate a recruiter or payment route; not every disclosed application fee is fraudulent; company registration does not establish investment authorisation; charity registration does not authorise every fundraiser; verify the specific opportunity and destination.
+- Disposition: covered by existing M16 lessons; no new lesson or runtime code change. M16 lessons are estimated at 22 minutes each and should receive a later compression pass that removes repeated generic checklists while retaining the distinct opportunity-specific decisions and incident-response actions.
+- Audit: `docs/CYBAKONG_GENERAL_LEARNING_PAGE_AUDIT_15_RECOGNIZE_FAKE_OFFERS.md`.
+- Audit commit: `d88a188d6c85d11344ccb603b588e682caa07d66`.
+- Detailed general Learning Center audits: **15 of 24 completed; 9 remain**.
+- No production database mutation or production deployment.
