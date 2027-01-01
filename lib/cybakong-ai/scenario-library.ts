@@ -182,7 +182,7 @@ export const COACH_SCENARIOS: CoachScenario[] = [
     summary: "A fraudster may impersonate a supplier or compromise an email account to redirect a legitimate payment to a different bank account.",
     immediateActions: ["Pause the payment and do not use the new details yet.", "Verify the change by calling a previously known number, not a number in the email."],
     steps: ["Use an established supplier contact and confirm the account change verbally.", "Follow your organisation's independent payment-change approval process.", "Record who verified the change and when."],
-    ifAffected: ["Contact your bank immediately and request urgent fraud reporting and tracing.", "Notify your finance lead and preserve the email headers and payment records."],
+    ifAffected: ["Contact your bank immediately for urgent fraud reporting and tracing; notify your finance lead and preserve the email headers and payment records."],
     prevention: ["Require out-of-band verification for all beneficiary changes.", "Use dual approval for high-value or changed payment instructions."],
     lesson: "A genuine-looking email thread is not enough to authenticate changed payment instructions."
   },
