@@ -334,3 +334,16 @@ Audit: `docs/CYBAKONG_GENERAL_LEARNING_PAGE_AUDIT_09_CHECK_POS_AMOUNT.md`.
 - Audit commit: `53c7b5a244c5d18d80da9da39a380780a2e5efbf`.
 - Detailed general Learning Center audits: **13 of 24 completed; 11 remain**.
 - No production database change or production deployment.
+
+
+## General Learning Center detailed audit — Page 14
+
+- Audited `verify-a-person-separately` against all six M15 lesson records and their knowledge checks; checked M14 as supporting sender/channel context.
+- Confirmed coverage of familiar-person and organisation impersonation, cloned profiles, fake support, caller-ID manipulation, independent-channel verification, incident response and secondary recovery scams.
+- All four source scenarios (`fake-support-whatsapp`, `family-emergency`, `scam-call-recording`, `personal-details-impersonation`) map to existing Academy lessons. Disposition: covered; no new lesson or runtime change.
+- Preserved the central decision rule: verify the person and request separately using a previously trusted or independently obtained contact route; do not use contact details supplied by the suspicious request. Never disclose OTP/PIN/password or install remote-access software at an unexpected caller's direction.
+- M15 lessons estimate 22 minutes each; future compression should reduce repeated identity-verification explanations while preserving the distinct family, compromised-account, fake-support, institutional and business contexts.
+- Audit: `docs/CYBAKONG_GENERAL_LEARNING_PAGE_AUDIT_14_VERIFY_PERSON_SEPARATELY.md`.
+- Audit commit: `76ded74c78d850056f256a93e9f687fa453efb51`.
+- Detailed general Learning Center audits: **14 of 24 completed; 10 remain**.
+- No production database change or production deployment.
