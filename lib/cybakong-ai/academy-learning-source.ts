@@ -14,6 +14,7 @@ type AcademyProgressQueryResult = {
 
 type AcademyProgressQuery = PromiseLike<AcademyProgressQueryResult> & {
   eq(column: string, value: string): AcademyProgressQuery;
+  limit(count: number): AcademyProgressQuery;
 };
 
 export type AcademyProgressClient = {
@@ -49,10 +50,13 @@ export function createAcademyLearningSource(
       const result = await client
         .from("cybakong_public_lesson_progress")
         .select("lesson_id,module_slug,status")
-        .eq("user_id", authenticatedUserId);
+        .eq("user_id", authenticatedUserId)
+        .eq("status", "completed")
+        .limit(1001);
 
       if (result.error) throw new Error("Academy progress is unavailable");
       if (!Array.isArray(result.data)) throw new Error("Invalid Academy progress response");
+      if (result.data.length > 1000) throw new Error("Academy progress exceeds the supported summary limit");
 
       const rows = result.data as unknown[];
       const completed = new Set<string>();
