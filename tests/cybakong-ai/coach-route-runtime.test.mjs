@@ -11,6 +11,7 @@ const stubs = {
   request: `export function validateCoachRequest(value) { if (!value || Array.isArray(value) || typeof value !== "object" || Object.keys(value).some(k => !["capability","language","message"].includes(k))) return { ok:false, error:"invalid" }; if (!["ask","threat","personal","learn","incident","language"].includes(value.capability) || !["english","pidgin","yoruba","igbo","hausa"].includes(value.language) || typeof value.message !== "string" || value.message.trim().length < 3 || value.message.length > 3000) return { ok:false,error:"invalid" }; return { ok:true,value }; }`,
   capability: `export function resolveCoachCapability(capability) { return ["ask","threat","personal","learn","incident","language"].includes(capability) ? { capability, adapter: { id:"offline", charged:false } } : null; }`,
   journey: `export function buildCoachLearningJourney() { return { status:"available", stages:[] }; }`,
+  lessonResolver: `export function resolveCoachLesson() { return null; }`,
   executionControl: `export class CoachExecutionTimeoutError extends Error {} export let failureMode = "none"; export function setFailureMode(value) { failureMode = value; } export async function withCoachExecutionDeadline(operation, options = {}) { if (failureMode === "timeout") throw new CoachExecutionTimeoutError(); if (failureMode === "cancel") throw new Error("CYBAKONG_AI_EXECUTION_ABORTED"); if (options.parentSignal?.aborted) throw new Error("CYBAKONG_AI_EXECUTION_ABORTED"); const controller = new AbortController(); return operation(controller.signal); }`,
   concurrency: `export let blocked = false; export let releases = 0; export function setBlocked(value) { blocked = value; } export function resetReleases() { releases = 0; } export function createCoachConcurrencyGuard() { return { acquire() { return blocked ? null : () => { releases += 1; }; } }; }`,
   idempotency: `export let duplicate = false; export let releases = 0; export function setDuplicate(value) { duplicate = value; } export function resetReleases() { releases = 0; } export function createCoachIdempotencyGuard() { return { acquire() { return duplicate ? null : () => { releases += 1; }; } }; }`,
@@ -27,6 +28,7 @@ for (const [specifier, key] of [
   ['"@/lib/cybakong-ai/coach-request"', "request"],
   ['"@/lib/cybakong-ai/capability-router"', "capability"],
   ['"@/lib/cybakong-ai/learning-journey"', "journey"],
+  ['"@/lib/cybakong-ai/lesson-resolver"', "lessonResolver"],
   ['"@/lib/cybakong-ai/server-learning-context"', "learning"],
   ['"@/lib/cybakong-ai/rate-limit"', "rateLimit"],
   ['"@/lib/cybakong-ai/concurrency"', "concurrency"],
@@ -102,6 +104,7 @@ test("route executes only the offline adapter and returns a safe Coach envelope"
   assert.equal(payload.engine, "cybakong-offline-knowledge");
   assert.equal(payload.charged, false);
   assert.equal(payload.result.learningJourney.status, "available");
+  assert.equal(payload.result.lessonRecommendation, null);
   assert.equal(gateway.calls.length, 1);
   assert.equal(gateway.calls[0].adapter.id, "offline");
 });
