@@ -189,3 +189,10 @@ The adapter remains unwired from the public Coach route pending separate data-ac
 The fourth source-specific adapter reads only the latest personal assessment from `cybakong_public_clinic_assessments`. It selects `assessment_type`, `risk_level` and `completed_at`, filters by the verified public CybaKong UID and `assessment_type = personal` at query level, orders newest first and limits the result to one row. It validates the allowed risk band and completion timestamp, then returns only `personalClinicRiskLevel`.
 
 Business assessments are excluded. Organisation and respondent details, answers, recommendations, strengths, improvement areas and domain details are not selected. The adapter remains unwired from the public Coach route pending separate data-access and release approval. Contract tests cover ownership/type filters, latest-record selection, field minimisation, validation and deliberate non-integration.
+
+
+## Four-source learning-context assembly
+
+The four reviewed source adapters can now be assembled through `createCybaKongLearningContextLoader` in `lib/cybakong-ai/learning-context-sources.ts`. It requires explicit server-side clients for Academy, Assessment, Simulation and Personal Security Clinic, then delegates the verified UID and the four ownership-scoped sources to the existing fail-closed provider. The result is normalised to the allowlisted aggregate context contract.
+
+This is an integration factory only: it does not create a database client, authenticate a user, query implicitly, or connect itself to the public Coach route. The caller must obtain the UID from the verified public CybaKong authentication boundary. Route integration remains gated on separate data-access approval, shared rate limiting/abuse controls and release review.
