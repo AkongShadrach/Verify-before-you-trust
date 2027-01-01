@@ -29,7 +29,7 @@ export function buildCoachLearningRecommendations(
     recommendations.push({
       title: "Review your Personal Security Clinic guidance",
       reason: "Your latest recorded personal check identified areas worth reviewing. This historical result is not a diagnosis of your current security.",
-      destination: "/cybakong/security-clinic",
+      destination: "/cybakong/security-clinic/personal",
     });
   }
 
