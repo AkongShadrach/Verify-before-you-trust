@@ -32,6 +32,35 @@ const capabilities: { id: Capability; title: string; description: string; icon: 
   { id: "language", title: "African Language Companion", description: "Get cybersecurity guidance in accessible local language.", icon: Languages, prompt: "Explain how to avoid WhatsApp scams in simple language." },
 ];
 
+type CoachResource = { title: string; description: string; href: string };
+
+const resourcesByCapability: Record<Capability, CoachResource[]> = {
+  ask: [
+    { title: "Learning Academy", description: "Build foundational digital-safety knowledge.", href: "/cybakong/academy" },
+    { title: "Learning Assessment", description: "Check what you have understood.", href: "/cybakong/assessment" },
+  ],
+  threat: [
+    { title: "Scam Analyzer", description: "Use the dedicated tool to examine suspicious text or claims.", href: "/analyzer" },
+    { title: "Safety tools", description: "Explore CybaKong's specialist protection tools.", href: "/tools" },
+  ],
+  personal: [
+    { title: "Personal Security Clinic", description: "Review your personal security habits and improvement areas.", href: "/cybakong/security-clinic/personal" },
+    { title: "Simulation Lab", description: "Practise responding to realistic digital-safety scenarios.", href: "/cybakong/simulations" },
+  ],
+  learn: [
+    { title: "Learning Academy", description: "Continue with structured cybersecurity lessons.", href: "/cybakong/academy" },
+    { title: "Learning Assessment", description: "Test your knowledge with an assessment.", href: "/cybakong/assessment" },
+  ],
+  incident: [
+    { title: "Security Clinic", description: "Review relevant security practices and recommendations.", href: "/cybakong/security-clinic" },
+    { title: "Scam Analyzer", description: "Examine suspicious message wording with the dedicated tool.", href: "/analyzer" },
+  ],
+  language: [
+    { title: "Learning Academy", description: "Explore practical lessons in the existing learning programme.", href: "/cybakong/academy" },
+    { title: "Simulation Lab", description: "Practise recognising risks in guided scenarios.", href: "/cybakong/simulations" },
+  ],
+};
+
 const languageOptions: { value: Language; label: string; available: boolean }[] = [
   { value: "english", label: "English", available: true },
   { value: "pidgin", label: "Nigerian Pidgin · basic", available: true },
@@ -143,6 +172,18 @@ export default function CybaKongAiCoachPage() {
                     <ol>{result.steps.map((step, index) => <li key={index}>{step}</li>)}</ol>
                     <div className="ct-ai-lesson"><strong>Remember</strong><p>{result.lesson}</p></div>
                     <p className="ct-ai-disclaimer">{result.disclaimer}</p>
+                    <section className="ct-ai-resources" aria-label="Related CybaKong resources">
+                      <h4>Continue with CybaKong</h4>
+                      <p>These existing tools and learning areas can help you take the next step. The Coach has not run them or checked your account.</p>
+                      <div className="ct-ai-resource-list">
+                        {resourcesByCapability[capability].map((resource) => (
+                          <Link href={resource.href} key={resource.href} className="ct-ai-resource-link">
+                            <span><strong>{resource.title}</strong><small>{resource.description}</small></span>
+                            <ArrowRight size={15}/>
+                          </Link>
+                        ))}
+                      </div>
+                    </section>
                     <span className="ct-ai-source-note"><ShieldCheck size={13}/> Offline CybaKong knowledge · No OpenAI request or paid API usage</span>
                   </article>
                 )}
