@@ -13,7 +13,7 @@ const scenarioModule = await import(`data:text/javascript;base64,${Buffer.from(c
 
 
 test("scenario library starts with a structured messaging, SMS and email collection", () => {
-  assert.ok(scenarioModule.COACH_SCENARIOS.length >= 110);
+  assert.ok(scenarioModule.COACH_SCENARIOS.length >= 139);
   assert.equal(new Set(scenarioModule.COACH_SCENARIOS.map((item) => item.id)).size, scenarioModule.COACH_SCENARIOS.length);
   for (const scenario of scenarioModule.COACH_SCENARIOS) {
     assert.ok(scenario.id);
@@ -32,6 +32,7 @@ test("scenario library starts with a structured messaging, SMS and email collect
   assert.ok(scenarioModule.COACH_SCENARIOS.some((item) => item.category === "financial"));
   assert.ok(scenarioModule.COACH_SCENARIOS.some((item) => item.category === "device"));
   assert.ok(scenarioModule.COACH_SCENARIOS.some((item) => item.category === "crypto"));
+  assert.ok(scenarioModule.COACH_SCENARIOS.some((item) => item.category === "privacy"));
 });
 
 test("alternative descriptions resolve to the same canonical scenario", () => {
@@ -98,3 +99,17 @@ test("crypto and digital asset scenarios cover wallet, transaction and exchange 
   assert.equal(scenarioModule.matchCoachScenario("Crypto exchange support says pay tax to unlock withdrawal")?.id, "CRYPTO-008");
   assert.equal(scenarioModule.matchCoachScenario("Someone logged into my crypto exchange account")?.id, "CRYPTO-010");
 });
+
+
+test("privacy scenarios cover personal data, location, breaches and sharing risks", () => {
+  const ids = new Set(scenarioModule.COACH_SCENARIOS.map((item) => item.id));
+  for (const id of ["PRIV-001", "PRIV-002", "PRIV-003", "PRIV-004", "PRIV-005", "PRIV-006", "PRIV-007", "PRIV-008", "PRIV-009", "PRIV-010", "PRIV-011", "PRIV-012", "PRIV-013", "PRIV-014", "PRIV-015"]) {
+    assert.ok(ids.has(id), "missing " + id);
+  }
+  assert.equal(scenarioModule.matchCoachScenario("Someone posted my home address online")?.id, "PRIV-002");
+  assert.equal(scenarioModule.matchCoachScenario("I accidentally shared my live location with a group")?.id, "PRIV-003");
+  assert.equal(scenarioModule.matchCoachScenario("A company emailed me that my personal data was breached")?.id, "PRIV-005");
+  assert.equal(scenarioModule.matchCoachScenario("Is it safe to use my bank app on public wifi")?.id, "PRIV-007");
+  assert.equal(scenarioModule.matchCoachScenario("Any app can see my contacts and address book")?.id, "PRIV-014");
+});
+
