@@ -9,6 +9,7 @@ import { loadDevelopmentCoachLearningContext } from "@/lib/cybakong-ai/server-le
 import { createConfiguredCoachRateLimiter } from "@/lib/cybakong-ai/rate-limit";
 import { createCoachConcurrencyGuard } from "@/lib/cybakong-ai/concurrency";
 import { createCoachIdempotencyGuard } from "@/lib/cybakong-ai/idempotency";
+import { createCoachRequestContext, type CoachOperationalOutcome } from "@/lib/cybakong-ai/operational-telemetry";
 import { withCoachExecutionDeadline, CoachExecutionTimeoutError } from "@/lib/cybakong-ai/execution-control";
 
 export const runtime = "nodejs";
@@ -19,8 +20,14 @@ const coachConcurrency = createCoachConcurrencyGuard({ maximumPerUser: 2, maximu
 const coachIdempotency = createCoachIdempotencyGuard();
 const MAX_REQUEST_BODY_BYTES = 12_288;
 
-function json(body: unknown, status = 200) {
-  return NextResponse.json(body, { status, headers: { "Cache-Control": "private, no-store" } });
+function json(body: unknown, status = 200, requestId?: string) {
+  return NextResponse.json(body, {
+    status,
+    headers: {
+      "Cache-Control": "private, no-store",
+      ...(requestId ? { "X-CybaKong-Request-Id": requestId } : {}),
+    },
+  });
 }
 
 function rateLimitedResponse(retryAfterSeconds: number) {
@@ -156,6 +163,8 @@ export async function POST(request: NextRequest) {
     return rateLimitedResponse(2);
   }
 
+  const requestContext = createCoachRequestContext();
+  let outcome: CoachOperationalOutcome = "failed";
   try {
     const execution = await withCoachExecutionDeadline(
       (signal) => runCoachGateway({ capability, message, language }, route.adapter, signal),
@@ -173,22 +182,26 @@ export async function POST(request: NextRequest) {
     } catch {
       learningJourney = { status: "unavailable" as const, stages: [] };
     }
+    outcome = "completed";
     return json({
       ...execution,
       result: {
         ...execution.result,
         learningJourney,
       },
-    });
+    }, 200, requestContext.requestId);
   } catch (error) {
     if (error instanceof CoachExecutionTimeoutError) {
-      return json({ error: "The Coach took too long to respond. Please try again." }, 504);
+      outcome = "timed_out";
+      return json({ error: "The Coach took too long to respond. Please try again." }, 504, requestContext.requestId);
     }
     if (error instanceof Error && error.message === "CYBAKONG_AI_EXECUTION_ABORTED") {
-      return json({ error: "The Coach request was cancelled." }, 408);
+      outcome = "cancelled";
+      return json({ error: "The Coach request was cancelled." }, 408, requestContext.requestId);
     }
-    return json({ error: "CybaKong could not complete this request. Please try again." }, 500);
+    return json({ error: "CybaKong could not complete this request. Please try again." }, 500, requestContext.requestId);
   } finally {
+    requestContext.complete(outcome);
     releaseExecution();
     releaseDuplicateGuard();
   }
