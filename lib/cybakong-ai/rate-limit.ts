@@ -61,3 +61,91 @@ export function createCoachRateLimiter(store: CoachRateLimitStore) {
     };
   };
 }
+
+
+import { randomUUID } from "node:crypto";
+
+const UPSTASH_RATE_LIMIT_SCRIPT = `
+local now = tonumber(ARGV[1])
+local windowMs = tonumber(ARGV[2])
+local maximum = tonumber(ARGV[3])
+local member = ARGV[4]
+
+redis.call("ZREMRANGEBYSCORE", KEYS[1], "-inf", now - windowMs)
+local count = redis.call("ZCARD", KEYS[1])
+
+if count >= maximum then
+  local oldest = redis.call("ZRANGE", KEYS[1], 0, 0, "WITHSCORES")
+  local retryAfterMs = 0
+  if oldest[2] then
+    retryAfterMs = math.max(0, tonumber(oldest[2]) + windowMs - now)
+  end
+  return { count, retryAfterMs }
+end
+
+redis.call("ZADD", KEYS[1], now, member)
+redis.call("PEXPIRE", KEYS[1], windowMs)
+return { count + 1, 0 }
+`;
+
+export function createUpstashCoachRateLimitStore(options: {
+  url: string;
+  token: string;
+  fetchImpl?: typeof fetch;
+}): CoachRateLimitStore {
+  let endpoint: URL;
+  try {
+    endpoint = new URL(options.url);
+  } catch {
+    throw new Error("CYBAKONG_AI_RATE_LIMIT_INVALID_UPSTASH_URL");
+  }
+
+  if (endpoint.protocol !== "https:" ||
+      !endpoint.hostname.endsWith(".upstash.io") ||
+      endpoint.pathname !== "/" || endpoint.search || endpoint.hash ||
+      endpoint.username || endpoint.password ||
+      typeof options.token !== "string" || options.token.trim().length < 16) {
+    throw new Error("CYBAKONG_AI_RATE_LIMIT_INVALID_UPSTASH_CONFIG");
+  }
+
+  const fetchImpl = options.fetchImpl ?? fetch;
+  return {
+    async consume(input) {
+      const key = `cybakong-ai:rate:${input.key}`;
+      const command = [
+        "EVAL",
+        UPSTASH_RATE_LIMIT_SCRIPT,
+        "1",
+        key,
+        String(input.now),
+        String(input.windowMs),
+        String(input.maximum),
+        randomUUID(),
+      ];
+
+      const response = await fetchImpl(endpoint.toString(), {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${options.token}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(command),
+        cache: "no-store",
+      });
+      if (!response.ok) throw new Error("CYBAKONG_AI_RATE_LIMIT_STORE_UNAVAILABLE");
+
+      const payload: unknown = await response.json();
+      if (!payload || typeof payload !== "object" || !("result" in payload) ||
+          !Array.isArray(payload.result) || payload.result.length !== 2) {
+        throw new Error("CYBAKONG_AI_RATE_LIMIT_INVALID_UPSTASH_RESPONSE");
+      }
+
+      const [count, retryAfterMs] = payload.result;
+      if (!Number.isSafeInteger(count) || count < 0 ||
+          !Number.isFinite(retryAfterMs) || retryAfterMs < 0) {
+        throw new Error("CYBAKONG_AI_RATE_LIMIT_INVALID_UPSTASH_RESPONSE");
+      }
+      return { count, retryAfterMs };
+    },
+  };
+}
