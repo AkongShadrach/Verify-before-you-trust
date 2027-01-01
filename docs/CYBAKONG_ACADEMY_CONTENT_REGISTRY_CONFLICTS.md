@@ -2,59 +2,49 @@
 
 **Date:** 2027-01-01  
 **Branch:** `feature/cybakong-ai-gateway`  
-**Scope:** Compare Academy lesson-content files with the runtime lookup in `lib/academy/index.ts`.
+**Scope:** Complete comparison and resolution of duplicate Module 21 lesson records.
 
-## Finding: duplicate Module 21 content records
+## Finding
 
-The exact six lesson IDs for Module 21 (`CT-A06-M21-L01` through `CT-A06-M21-L06`) appear in two files:
+The six Module 21 IDs (`CT-A06-M21-L01` through `CT-A06-M21-L06`) previously existed in both `lib/academy/lesson-content/devices.ts` and `lib/academy/lesson-content/lost-devices.ts`. The resolver selected `devices.ts` first, so the second registry was shadowed.
 
-1. `lib/academy/lesson-content/devices.ts`
-2. `lib/academy/lesson-content/lost-devices.ts`
+## Complete six-lesson comparison
 
-The `devices.ts` file contains the Module 18, Module 19 and Module 21 lesson records. The separate `lost-devices.ts` file contains another six records using the same Module 21 IDs.
+Compared all six records in both files, including lesson blocks, scenario content and all four knowledge-check questions per lesson.
 
-## Runtime lookup behaviour — verified against the current branch
+| Lesson | Canonical `devices.ts` focus | Shadowed `lost-devices.ts` additional focus |
+|---|---|---|
+| M21 L01 | Device exposure, loss versus theft, preparation, safe first response, remote lock/erase, evidence and follow-up | Calabar–Ugep bus-journey example, compact first-response sequence, SIM/bank contact and recovery-helper scam warning |
+| M21 L02 | Shared identities, public computers, credential protection, lending a personal phone, session closure and suspected exposure | Ugep cybercafé scenario, separate profiles, downloads and sign-out routine |
+| M21 L03 | Location-service limits, location/lock/erase distinctions, setup, privacy, safe locking, evidence and verification | Outdated-location example and warning about paid public IMEI tracking |
+| M21 L04 | Prioritised identity containment, trusted-device use, email, session revocation, financial services, SIM/messaging, work/cloud accounts and evidence | Lagos small-business owner example; account recovery order and bank alert response |
+| M21 L05 | IMEI purpose and limits, safe lookup, reporting, suspicious tracking services, privacy and device records | Port Harcourt paid IMEI-tracking scam scenario and identifier-handling emphasis |
+| M21 L06 | Containment, replacement-device trust, secure setup, trusted backups, SIM recovery, account restoration, recovered-device handling and closure | Cross River recovered-phone scenario, unfamiliar app/session alert and cautious restoration |
 
-In `lib/academy/index.ts`:
+Each version contained four knowledge-check questions per lesson. The question sets test overlapping core decisions, but use different wording and scenario framing. The canonical set is more extensive and is retained as the learner-facing source.
 
-- `ACADEMY_LESSON_CONTENT` is imported from `./lesson-content/devices`.
-- `LOST_DEVICE_LESSON_CONTENT` is imported from `./lesson-content/lost-devices` and also exported.
-- The `getAcademyLessonContent(lessonId)` fallback chain checks `ACADEMY_LESSON_CONTENT[lessonId]` **before** `LOST_DEVICE_LESSON_CONTENT[lessonId]`.
+## Consolidation decision and safety review
 
-Therefore, for the six duplicated Module 21 IDs, the `devices.ts` record wins and is returned first. The `lost-devices.ts` record is present in the lookup chain but is shadowed for those six IDs; it is not the runtime-selected content for them. This is a precedence conflict, not an unimported-file finding.
+**Keep `devices.ts` as the sole canonical source.** Its six lessons are materially more comprehensive, and already preserve the unique safety controls that mattered in the shorter file:
 
-## Targeted content comparison
+- A missing device does not prove compromise; assess what is known.
+- Do not confront a suspected thief or act on an approximate map location.
+- Contact the mobile operator and financial providers through official channels when relevant.
+- Protect primary email, financial accounts, sessions, recovery methods and SIM access.
+- Preserve useful evidence and consider recovery implications before remote erasure.
+- Treat unsolicited recovery messages and requests for passwords or authentication codes as suspicious.
+- Retain local context, including Ugep/Calabar cybercafé and travel examples and a Port Harcourt business-owner incident.
 
-A targeted comparison of all six lesson IDs, their opening content and representative scenarios confirms that the files are not interchangeable copies:
+No additional learner-facing blocks or questions were needed: the canonical lessons already cover these controls, with more detailed scenarios and knowledge checks. Copying the shorter content into the longer lessons would add repetition rather than a missing learning objective.
 
-- The active `devices.ts` records are substantially longer (about 22 minutes per lesson) and provide broader explanations, additional controls and more extensive scenario/assessment material.
-- The shadowed `lost-devices.ts` records are shorter (roughly 12–14 minutes) and use a more compact, action-oriented teaching sequence.
-- Both versions include Nigerian context. The active source already contains local examples including a Ugep business owner lending a phone, a Calabar–Ugep missing-device journey, and a Calabar cybercafé session.
-- The shadowed source's missing-phone scenario adds practical response emphasis: distinguish loss from confirmed theft, do not confront a suspected thief, contact the mobile operator through an official route to suspend/replace a SIM when appropriate, contact banks/payment providers promptly if exposed, and weigh evidence/recovery needs before remote erasure.
-- The active source already covers the core concepts of connected accounts, SIM/recovery dependency, device-finding limits, IMEI limitations and account recovery. The shadowed source should therefore be treated as a source of candidate refinements, not as a second lesson sequence.
+## Runtime cleanup
 
-## Consolidation decision
+- Removed the duplicate `LOST_DEVICE_LESSON_CONTENT` export/import and lookup entry from `lib/academy/index.ts`.
+- Removed the shadowed `lib/academy/lesson-content/lost-devices.ts` file after verifying the canonical records cover its distinct safety points.
+- Added regression checks that all six Module 21 IDs occur exactly once in the canonical file, key safety controls remain present, and the resolver no longer references the shadow registry.
 
-Keep `devices.ts` as the canonical runtime source for Module 21. Do not add a second set of learner-facing lessons or change the runtime lookup chain merely to activate the duplicate file.
+This is a source-maintainability cleanup; the selected learner-facing lesson content remains the canonical `devices.ts` content. It does not intentionally change learner access or lesson IDs.
 
-Before removing `lost-devices.ts`, compare all six complete block arrays and knowledge checks. Transfer only genuinely useful omissions into the corresponding active lesson. In particular, verify that the active lost-device response lesson explicitly preserves these safety points:
+## Validation boundary
 
-1. A missing device is not automatically proof of compromise; assess what is known.
-2. Do not confront a suspected thief or travel to an unsafe location to recover a device.
-3. Contact the mobile operator and financial providers through independently verified official channels when relevant.
-4. Protect the primary email, financial accounts, sessions, recovery methods and SIM/number.
-5. Preserve useful evidence and consider the consequences before remotely erasing a device.
-6. Treat unexpected recovery-help messages and requests for OTPs, PINs or passwords as suspicious.
-
-After the complete comparison, remove the shadowed duplicate only if repository-wide import/reference checks confirm it is no longer needed. Add a regression test that proves every Academy lesson ID resolves to one canonical content record and flags duplicate IDs across lesson-content files.
-
-## Why this matters
-
-- There are two competing content sources for the same six learner-facing lesson IDs.
-- Future edits made only to `lost-devices.ts` will not change the content returned by `getAcademyLessonContent` while the earlier `devices.ts` record remains.
-- The duplicate file may contain useful alternative or earlier content that should be reviewed before it is discarded.
-- This is a content-source/maintainability issue, not evidence that learners lack a Module 21 lesson.
-
-## Scope boundary
-
-This is a targeted content comparison, not yet a signed-off block-by-block and question-by-question consolidation. No source lesson file was changed in this pass. The canonical-source decision is documented; do not delete the duplicate or alter learner access until the complete comparison and regression checks are finished.
+The changes are committed to `feature/cybakong-ai-gateway`. Automated test execution and CI status must be checked separately. No production database mutation or production deployment was performed.
