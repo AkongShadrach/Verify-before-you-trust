@@ -29,7 +29,12 @@ export function createCoachRequestContext(now = Date.now()) {
         outcome,
         durationMs: Math.max(0, Math.min(60_000, Math.floor(finishedAt - now))),
       };
-      console.info(JSON.stringify(event));
+      // Observability must never interrupt response delivery or resource cleanup.
+      try {
+        console.info(JSON.stringify(event));
+      } catch {
+        // Logging is best-effort; the allowlisted event remains available to callers.
+      }
       return event;
     },
   };
