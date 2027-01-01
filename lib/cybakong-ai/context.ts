@@ -16,7 +16,7 @@ export type CoachKnowledgeEntry = {
 };
 
 export type CoachKnowledgeContext = {
-  version: "curated-v1";
+  version: "curated-v2";
   entries: Array<Pick<CoachKnowledgeEntry, "id" | "title" | "content" | "governance">>;
 };
 
@@ -103,19 +103,41 @@ function scoreEntry(entry: CoachKnowledgeEntry, capability: CoachCapability, mes
   return matches + (entry.capability === capability ? 1 : 0);
 }
 
+export type CoachKnowledgeReleaseTarget = "preview" | "production";
+
+/** Production is the default release boundary in a production runtime. */
+export function getCoachKnowledgeReleaseTarget(): CoachKnowledgeReleaseTarget {
+  const environment = typeof process !== "undefined" ? process.env : {};
+  return environment.VERCEL_ENV === "production" || environment.NODE_ENV === "production"
+    ? "production"
+    : "preview";
+}
+
+function isProductionApproved(entry: CoachKnowledgeEntry): boolean {
+  return entry.governance.reviewStatus === "production-approved"
+    && typeof entry.governance.reviewedAt === "string"
+    && Number.isFinite(Date.parse(entry.governance.reviewedAt))
+    && typeof entry.governance.reviewedBy === "string"
+    && entry.governance.reviewedBy.trim().length > 0
+    && typeof entry.governance.sourceReference === "string"
+    && entry.governance.sourceReference.trim().length > 0;
+}
+
+function isAvailableForTarget(entry: CoachKnowledgeEntry, target: CoachKnowledgeReleaseTarget): boolean {
+  if (entry.governance.reviewStatus === "retired") return false;
+  if (target === "production") return isProductionApproved(entry);
+  return entry.governance.reviewStatus === "preview-only" || isProductionApproved(entry);
+}
+
 /** Selects a small, capability-scoped set from the curated local catalogue. */
-export function retrieveCoachKnowledge(input: {
-  capability: CoachCapability;
-  message: string;
-  releaseTarget?: "preview" | "production";
-}): CoachKnowledgeContext {
+export function retrieveCoachKnowledge(
+  input: { capability: CoachCapability; message: string; releaseTarget?: CoachKnowledgeReleaseTarget },
+  releaseTarget: CoachKnowledgeReleaseTarget = input.releaseTarget ?? getCoachKnowledgeReleaseTarget(),
+): CoachKnowledgeContext {
+  const eligible = KNOWLEDGE.filter((entry) => isAvailableForTarget(entry, releaseTarget));
   const message = input.message.toLowerCase();
-  const eligible = KNOWLEDGE.filter((entry) =>
-    entry.governance.reviewStatus !== "retired" &&
-    (input.releaseTarget !== "production" || entry.governance.reviewStatus === "production-approved")
-  );
   const shared = eligible.find((entry) => entry.id === "shared-independent-verification");
-  if (!shared) return { version: "curated-v1", entries: [] };
+  if (!shared) return { version: "curated-v2", entries: [] };
   const ranked = eligible
     .filter((entry) => entry.id !== shared.id)
     .map((entry) => ({ entry, score: scoreEntry(entry, input.capability, message) }))
@@ -134,5 +156,5 @@ export function retrieveCoachKnowledge(input: {
     used += size;
   }
 
-  return { version: "curated-v1", entries };
+  return { version: "curated-v2", entries };
 }
