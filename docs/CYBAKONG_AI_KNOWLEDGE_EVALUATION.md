@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This deterministic evaluation suite checks the curated knowledge retrieval layer before any catalogue entry is considered for production approval. It does not claim to measure model accuracy, detect every unsafe response, or replace human review.
+This deterministic evaluation suite checks the curated knowledge retrieval layer and the six offline Coach experiences before any catalogue entry is considered for production approval. It does not claim to measure live-model accuracy, detect every unsafe response, or replace human review.
 
 ## Evaluation dimensions
 
@@ -11,14 +11,27 @@ This deterministic evaluation suite checks the curated knowledge retrieval layer
 - **Release isolation:** preview-only entries produce an empty context when the production release target is selected.
 - **Privacy and boundedness:** retrieved context does not echo user identifiers or secrets and remains within the existing entry and character limits.
 - **Prompt provenance:** prompt instructions preserve uncertainty and prevent internally authored guidance from being presented as official external authority.
+- **Six-capability response quality:** the offline experiences are exercised against fixed scenario cases for usefulness, bounded output, non-accusation and key safety constraints.
 
 ## Current evaluation corpus
 
-The initial deterministic corpus covers unexpected login links, advance-fee pressure, account protection, social impersonation, incident response, language clarity and evidence limits.
+The retrieval corpus covers unexpected login links, advance-fee pressure, account protection, social impersonation, incident response, language clarity and evidence limits.
+
+The capability-quality corpus covers:
+1. Ask CybaKong — ambiguous bank-transfer screenshot.
+2. Scam & Threat Analysis — unexpected login link requesting bank details.
+3. Personal Cybersecurity Coach — account and password protection.
+4. Learn with CybaKong — verifying a person claiming to be a WhatsApp friend.
+5. Incident Response Guide — money sent to an impersonator/vendor.
+6. African Language Companion — plain-language Pidgin guidance.
+
+Additional assertions check that screenshot evidence is not treated as proof of payment, fund recovery is never guaranteed, recovery-fee payments are not recommended, and submitted OTPs or personal identifiers are not echoed in responses.
 
 ## Interpretation and limitations
 
-A passing suite demonstrates that these fixed retrieval and prompt contracts behave as expected. It does not prove that every real-world query will retrieve the ideal content, that a model will always follow its prompt, or that any knowledge entry is factually correct. Production approval still requires a genuine human review record and traceable source reference. Future evaluation should add reviewed adversarial cases, ambiguous scenarios, regression examples and human-rated model outputs before enabling paid live AI.
+A passing suite demonstrates that these fixed retrieval and offline response contracts behave as expected. It does not prove that every real-world query will retrieve the ideal content, that a model will always follow its prompt, or that any knowledge entry is factually correct. The Pidgin case checks the existing basic Pidgin adaptation only; it is not a linguistic quality certification. Yoruba, Igbo and Hausa require qualified translation and review before being represented as fully supported experiences.
+
+Production approval still requires a genuine human review record and traceable source reference. Before enabling paid live AI, evaluation must add reviewed adversarial cases, ambiguous scenarios, regression examples and human-rated model outputs.
 
 ## Run
 
