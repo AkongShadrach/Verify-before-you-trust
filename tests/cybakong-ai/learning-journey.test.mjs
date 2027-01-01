@@ -43,7 +43,7 @@ test("composes clinic, Academy and simulation signals into an ordered journey", 
   assert.deepEqual(journey.stages.map((stage) => stage.order), [1, 2, 3]);
   assert.deepEqual(journey.stages.map((stage) => stage.activity), ["review", "learn", "practise"]);
   assert.deepEqual(journey.stages.map((stage) => stage.destination), [
-    "/cybakong/security-clinic",
+    "/cybakong/security-clinic/personal",
     "/cybakong/academy",
     "/cybakong/simulations",
   ]);
