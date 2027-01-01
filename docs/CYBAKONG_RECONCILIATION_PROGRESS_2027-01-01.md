@@ -625,3 +625,14 @@ Audit: `docs/CYBAKONG_GENERAL_LEARNING_PAGE_AUDIT_09_CHECK_POS_AMOUNT.md`.
 - Full findings: `docs/CYBAKONG_KNOWLEDGE_CENTER_AUDIT_BUSINESS_INCIDENT_RESPONSE.md`.
 - Detailed Knowledge Center audits: **104 of 109**; **5 remain**.
 - No production database mutation, paid API call or production deployment.
+
+
+## Knowledge Center detailed audit — business access reviews
+
+- Audited published source `business-access-reviews` against the complete Module 35 Business Access Management lesson sequence.
+- Compared the source with all six M35 lesson records, with direct coverage in `CT-A09-M35-L03`; inspected the lesson's structured content, practical scenario and four knowledge-check questions.
+- Confirmed Module 35 registry export/import and central resolver inclusion.
+- Disposition: **Covered — map only**. No lesson duplication, runtime change or new lesson is justified.
+- Full findings: `docs/CYBAKONG_KNOWLEDGE_CENTER_AUDIT_BUSINESS_ACCESS_REVIEWS.md`.
+- Detailed Knowledge Center audits: **105 of 109**; **4 remain**.
+- No production database mutation, paid API call or production deployment.
