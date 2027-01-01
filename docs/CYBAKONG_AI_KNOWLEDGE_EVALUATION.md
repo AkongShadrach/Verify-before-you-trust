@@ -56,3 +56,9 @@ The response contract rejects output that appears to repeat labelled passwords, 
 ## Offline language support honesty
 
 The offline Coach currently offers English and a basic Pidgin adaptation. Yoruba, Igbo and Hausa are not yet reviewed translations. When one of those languages is requested in offline mode, the response is explicitly returned as English and its disclaimer states that reviewed translation is not yet available. This avoids presenting English text as a completed African-language experience. Qualified translation and review remain required before those languages are advertised as supported.
+
+## Context-aware Coach triage
+
+A deterministic triage layer classifies a small set of high-signal descriptions into a recommended next workflow: credential exposure, financial loss, suspicious links, impersonation, payment evidence, advance-fee pressure, account protection or general guidance. The offline Coach uses this classification to prioritise the matching existing safety guidance when multiple risk signals overlap.
+
+Triage is a routing aid only. It does not verify a report, inspect an account, determine whether a person is fraudulent, or initiate an external action. Unknown descriptions receive cautious general guidance. The tests cover urgent credential and financial incidents, payment-evidence limits, distinct link/impersonation paths, and the no-network/no-database boundary.
