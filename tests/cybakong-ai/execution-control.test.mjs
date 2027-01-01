@@ -37,3 +37,23 @@ test("propagates caller cancellation and does not start already-cancelled work",
 test("rejects invalid execution deadlines", async () => {
   await assert.rejects(withCoachExecutionDeadline(async () => "x", { timeoutMs: 0 }), /INVALID_CONFIG/);
 });
+
+
+test("propagates cancellation that arrives after Coach execution has started", async () => {
+  const controller = new AbortController();
+  let started = false;
+  let observedAbort = false;
+  const execution = withCoachExecutionDeadline((signal) => new Promise((resolve) => {
+    started = true;
+    signal.addEventListener("abort", () => {
+      observedAbort = true;
+      resolve("aborted");
+    }, { once: true });
+  }), { timeoutMs: 1_000, parentSignal: controller.signal });
+
+  await new Promise((resolve) => setTimeout(resolve, 5));
+  assert.equal(started, true);
+  controller.abort();
+  await assert.rejects(execution, /CYBAKONG_AI_EXECUTION_ABORTED/);
+  assert.equal(observedAbort, true);
+});
