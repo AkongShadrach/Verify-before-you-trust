@@ -3,7 +3,7 @@ export type CoachScenarioRisk = "low" | "caution" | "high";
 export type CoachScenario = {
   id: string;
   title: string;
-  category: "messaging" | "sms" | "email" | "financial" | "device" | "crypto" | "privacy";
+  category: "messaging" | "sms" | "email" | "financial" | "device" | "crypto" | "privacy" | "opportunities";
   platforms: string[];
   threat: string;
   risk: CoachScenarioRisk;
@@ -895,6 +895,769 @@ const PRIVACY_SCENARIOS: CoachScenario[] = [
   }
 ];
 COACH_SCENARIOS.push(...PRIVACY_SCENARIOS);
+
+
+const OPPORTUNITY_SCENARIOS: CoachScenario[] = [
+  {
+    "id": "OPP-001",
+    "title": "Fake job offer requiring an application or processing fee",
+    "category": "opportunities",
+    "platforms": [
+      "job",
+      "recruitment"
+    ],
+    "threat": "advance-fee recruitment fraud",
+    "risk": "high",
+    "phrases": [
+      "A recruiter says I must pay to secure a job",
+      "They want an application fee before an interview",
+      "I got a job offer but must pay a processing fee"
+    ],
+    "keywords": [
+      "recruiter",
+      "says",
+      "must",
+      "secure",
+      "they",
+      "want",
+      "application",
+      "before",
+      "interview",
+      "offer",
+      "must",
+      "processing"
+    ],
+    "summary": "A demand for payment before a genuine hiring process is a major warning sign. Scammers may invent registration, verification or placement fees.",
+    "immediateActions": [
+      "Do not pay or send identity documents yet."
+    ],
+    "steps": [
+      "Find the employer's official careers page independently.",
+      "Contact its HR team using published contact details.",
+      "Verify the recruiter and role before sharing information."
+    ],
+    "ifAffected": [
+      "If you paid, contact your bank or payment provider promptly and preserve the messages."
+    ],
+    "prevention": [
+      "Legitimate recruitment should be independently verifiable; be wary of payment to a personal account."
+    ],
+    "lesson": "Employment scams"
+  },
+  {
+    "id": "OPP-002",
+    "title": "Fake recruitment agent selling guaranteed placement",
+    "category": "opportunities",
+    "platforms": [
+      "job",
+      "recruitment"
+    ],
+    "threat": "recruitment impersonation",
+    "risk": "high",
+    "phrases": [
+      "An agent guarantees me a government job for money",
+      "Recruiter says they can influence selection if I pay",
+      "Someone promises guaranteed employment through connections"
+    ],
+    "keywords": [
+      "agent",
+      "guarantees",
+      "government",
+      "money",
+      "recruiter",
+      "says",
+      "they",
+      "influence",
+      "selection",
+      "someone",
+      "promises",
+      "guaranteed",
+      "employment",
+      "through",
+      "connections"
+    ],
+    "summary": "Claims of guaranteed placement through personal influence can exploit job seekers and may involve impersonation or bribery.",
+    "immediateActions": [
+      "Pause and do not transfer money."
+    ],
+    "steps": [
+      "Check the vacancy on the organisation's official website.",
+      "Contact the employer's recruitment office directly.",
+      "Check whether the agent is formally authorised."
+    ],
+    "ifAffected": [
+      "If you paid, report the transaction to your provider and preserve evidence."
+    ],
+    "prevention": [
+      "Apply through official recruitment channels and distrust guaranteed outcomes."
+    ],
+    "lesson": "Employment scams"
+  },
+  {
+    "id": "OPP-003",
+    "title": "Fake remote-work onboarding and equipment purchase",
+    "category": "opportunities",
+    "platforms": [
+      "remote work",
+      "employment"
+    ],
+    "threat": "remote-work onboarding fraud",
+    "risk": "high",
+    "phrases": [
+      "Remote job says I must buy equipment from their vendor",
+      "They sent me a cheque to buy work equipment",
+      "Employer wants me to pay for a laptop before starting"
+    ],
+    "keywords": [
+      "remote",
+      "says",
+      "must",
+      "equipment",
+      "from",
+      "their",
+      "vendor",
+      "they",
+      "sent",
+      "cheque",
+      "work",
+      "equipment",
+      "employer",
+      "wants",
+      "laptop",
+      "before",
+      "starting"
+    ],
+    "summary": "Fake employers may use counterfeit cheques, reimbursement promises or designated vendors to extract money.",
+    "immediateActions": [
+      "Do not pay or deposit suspicious cheques."
+    ],
+    "steps": [
+      "Verify the role and hiring contact independently.",
+      "Confirm equipment policy with the employer through official channels.",
+      "Do not forward funds or buy gift cards for a supposed employer."
+    ],
+    "ifAffected": [
+      "If funds or banking details were shared, contact your bank promptly."
+    ],
+    "prevention": [
+      "Be cautious of unusual payment flows before employment begins."
+    ],
+    "lesson": "Employment scams"
+  },
+  {
+    "id": "OPP-004",
+    "title": "Task or like-and-earn scam",
+    "category": "opportunities",
+    "platforms": [
+      "online tasks",
+      "side hustle"
+    ],
+    "threat": "task scam",
+    "risk": "high",
+    "phrases": [
+      "They pay me to like videos then ask me to recharge",
+      "Online task job says deposit money to unlock earnings",
+      "I must complete prepaid tasks to withdraw my commission"
+    ],
+    "keywords": [
+      "they",
+      "like",
+      "videos",
+      "then",
+      "recharge",
+      "online",
+      "task",
+      "says",
+      "deposit",
+      "money",
+      "unlock",
+      "earnings",
+      "must",
+      "complete",
+      "prepaid",
+      "tasks",
+      "withdraw",
+      "commission"
+    ],
+    "summary": "Task scams may show small initial rewards before demanding deposits to unlock larger fictional earnings.",
+    "immediateActions": [
+      "Stop depositing money and do not borrow to continue."
+    ],
+    "steps": [
+      "Do not share wallet credentials or verification codes.",
+      "Save chats, payment instructions and transaction references.",
+      "Contact your bank or payment provider if you deposited funds."
+    ],
+    "ifAffected": [
+      "Do not pay a fee to release supposed earnings."
+    ],
+    "prevention": [
+      "Treat pay-to-work and escalating deposits as warning signs."
+    ],
+    "lesson": "Online task scams"
+  },
+  {
+    "id": "OPP-005",
+    "title": "Fake scholarship or bursary application fee",
+    "category": "opportunities",
+    "platforms": [
+      "education",
+      "scholarship"
+    ],
+    "threat": "scholarship advance-fee fraud",
+    "risk": "high",
+    "phrases": [
+      "Scholarship agent wants a fee to release my award",
+      "I must pay to access a government bursary",
+      "A scholarship message asks for processing money"
+    ],
+    "keywords": [
+      "scholarship",
+      "agent",
+      "wants",
+      "release",
+      "award",
+      "must",
+      "access",
+      "government",
+      "bursary",
+      "scholarship",
+      "message",
+      "asks",
+      "processing",
+      "money"
+    ],
+    "summary": "Fraudsters may imitate scholarship programmes and demand fees or identity documents before an award is verified.",
+    "immediateActions": [
+      "Do not pay or submit sensitive documents yet."
+    ],
+    "steps": [
+      "Find the scholarship sponsor's official website independently.",
+      "Check eligibility, deadlines and application steps there.",
+      "Contact the institution using published details."
+    ],
+    "ifAffected": [
+      "If you paid, contact your payment provider promptly."
+    ],
+    "prevention": [
+      "Verify awards with the named school, foundation or agency—not an unsolicited agent."
+    ],
+    "lesson": "Education opportunity scams"
+  },
+  {
+    "id": "OPP-006",
+    "title": "Fake university admission or clearance agent",
+    "category": "opportunities",
+    "platforms": [
+      "education",
+      "admission"
+    ],
+    "threat": "admission impersonation",
+    "risk": "high",
+    "phrases": [
+      "An agent says they can secure admission for a fee",
+      "Someone wants payment to change my admission status",
+      "A person asks for my school portal password to process admission"
+    ],
+    "keywords": [
+      "agent",
+      "says",
+      "they",
+      "secure",
+      "admission",
+      "someone",
+      "wants",
+      "payment",
+      "change",
+      "admission",
+      "status",
+      "person",
+      "asks",
+      "school",
+      "portal",
+      "password",
+      "process",
+      "admission"
+    ],
+    "summary": "Unofficial admission agents may exploit applicants with false promises, fake portals or requests for account credentials.",
+    "immediateActions": [
+      "Do not share portal passwords or OTPs."
+    ],
+    "steps": [
+      "Check admission status on the institution's official portal.",
+      "Contact admissions through published university channels.",
+      "Pay only through the institution's verified payment process."
+    ],
+    "ifAffected": [
+      "If credentials were shared, change them and contact the school."
+    ],
+    "prevention": [
+      "Keep admission and payment processes within official institutional channels."
+    ],
+    "lesson": "Education opportunity scams"
+  },
+  {
+    "id": "OPP-007",
+    "title": "Fake grant or government relief disbursement",
+    "category": "opportunities",
+    "platforms": [
+      "grant",
+      "government"
+    ],
+    "threat": "grant impersonation",
+    "risk": "high",
+    "phrases": [
+      "A government grant link asks me to register and pay",
+      "I received a relief fund message with a claim fee",
+      "They say I qualify for a grant if I share my BVN and OTP"
+    ],
+    "keywords": [
+      "government",
+      "grant",
+      "link",
+      "asks",
+      "register",
+      "received",
+      "relief",
+      "fund",
+      "message",
+      "with",
+      "claim",
+      "they",
+      "qualify",
+      "grant",
+      "share"
+    ],
+    "summary": "Fraudulent grant messages may imitate public agencies and collect fees, identity details or banking credentials.",
+    "immediateActions": [
+      "Do not pay a registration or release fee through the message."
+    ],
+    "steps": [
+      "Find the relevant agency's official website independently.",
+      "Check whether the programme and application window are real.",
+      "Never disclose an OTP, PIN or password."
+    ],
+    "ifAffected": [
+      "If banking details were exposed, contact your bank immediately."
+    ],
+    "prevention": [
+      "Verify public programmes through official agency announcements."
+    ],
+    "lesson": "Government benefit scams"
+  },
+  {
+    "id": "OPP-008",
+    "title": "Fake government registration, tax or benefit portal",
+    "category": "opportunities",
+    "platforms": [
+      "government",
+      "tax",
+      "benefits"
+    ],
+    "threat": "government-service phishing",
+    "risk": "high",
+    "phrases": [
+      "A message says pay a fine through this government link",
+      "I must update my tax details on a link sent by SMS",
+      "A benefit portal asks for my bank login"
+    ],
+    "keywords": [
+      "message",
+      "says",
+      "fine",
+      "through",
+      "this",
+      "government",
+      "link",
+      "must",
+      "update",
+      "details",
+      "link",
+      "sent",
+      "benefit",
+      "portal",
+      "asks",
+      "bank",
+      "login"
+    ],
+    "summary": "Lookalike government portals can steal identity and payment information or collect fees for services that do not exist.",
+    "immediateActions": [
+      "Do not use the supplied link or enter credentials."
+    ],
+    "steps": [
+      "Navigate to the agency website independently.",
+      "Check the domain and service instructions against official sources.",
+      "Contact the agency through its published channels."
+    ],
+    "ifAffected": [
+      "Change exposed passwords and contact your bank if payment details were entered."
+    ],
+    "prevention": [
+      "Bookmark genuine government portals and verify fees before paying."
+    ],
+    "lesson": "Government benefit scams"
+  },
+  {
+    "id": "OPP-009",
+    "title": "Fake internship or volunteer placement collecting data",
+    "category": "opportunities",
+    "platforms": [
+      "internship",
+      "volunteer"
+    ],
+    "threat": "internship identity harvesting",
+    "risk": "high",
+    "phrases": [
+      "An internship asks for my BVN before interview",
+      "Volunteer programme wants my passport and bank details immediately",
+      "They ask me to pay a placement fee for an internship"
+    ],
+    "keywords": [
+      "internship",
+      "asks",
+      "before",
+      "interview",
+      "volunteer",
+      "programme",
+      "wants",
+      "passport",
+      "bank",
+      "details",
+      "immediately",
+      "they",
+      "placement",
+      "internship"
+    ],
+    "summary": "Fake placement schemes may collect identity documents, banking information or fees under the cover of recruitment.",
+    "immediateActions": [
+      "Do not send sensitive documents or payment yet."
+    ],
+    "steps": [
+      "Verify the organisation and role through its official site.",
+      "Ask why each requested data item is necessary and how it will be protected.",
+      "Confirm any placement fee directly with the institution."
+    ],
+    "ifAffected": [
+      "If documents were exposed, monitor for misuse and contact the issuing authority if needed."
+    ],
+    "prevention": [
+      "Share only necessary information after verifying the organisation."
+    ],
+    "lesson": "Employment scams"
+  },
+  {
+    "id": "OPP-010",
+    "title": "Fake business grant or tender opportunity",
+    "category": "opportunities",
+    "platforms": [
+      "business",
+      "tender",
+      "procurement"
+    ],
+    "threat": "business opportunity impersonation",
+    "risk": "high",
+    "phrases": [
+      "A tender agent wants a fee to release contract documents",
+      "Someone promises a business grant after I pay an activation fee",
+      "A procurement officer asks me to pay into a personal account"
+    ],
+    "keywords": [
+      "tender",
+      "agent",
+      "wants",
+      "release",
+      "contract",
+      "documents",
+      "someone",
+      "promises",
+      "business",
+      "grant",
+      "after",
+      "activation",
+      "procurement",
+      "officer",
+      "asks",
+      "into",
+      "personal",
+      "account"
+    ],
+    "summary": "Fraudsters may impersonate procurement officers or grant administrators to collect fees from businesses.",
+    "immediateActions": [
+      "Do not pay the personal account or supplied link."
+    ],
+    "steps": [
+      "Locate the tender or grant notice on the official organisation website.",
+      "Verify the officer using the organisation's published switchboard or procurement contact.",
+      "Review official tender conditions and payment instructions."
+    ],
+    "ifAffected": [
+      "If paid, contact your bank promptly and preserve documents."
+    ],
+    "prevention": [
+      "Use official procurement portals and independently verify every payment destination."
+    ],
+    "lesson": "Business opportunity scams"
+  },
+  {
+    "id": "OPP-011",
+    "title": "Fake professional certification or course accreditation",
+    "category": "opportunities",
+    "platforms": [
+      "training",
+      "certification"
+    ],
+    "threat": "credential and course fraud",
+    "risk": "high",
+    "phrases": [
+      "They sell a guaranteed certificate without an exam",
+      "Training provider claims accreditation I cannot verify",
+      "I paid for a professional certificate that the issuer does not recognise"
+    ],
+    "keywords": [
+      "they",
+      "sell",
+      "guaranteed",
+      "certificate",
+      "without",
+      "exam",
+      "training",
+      "provider",
+      "claims",
+      "accreditation",
+      "cannot",
+      "verify",
+      "paid",
+      "professional",
+      "certificate",
+      "that",
+      "issuer",
+      "does",
+      "recognise"
+    ],
+    "summary": "Some operators sell unrecognised certificates or falsely claim approval by professional bodies.",
+    "immediateActions": [
+      "Pause further payment until the claim is checked."
+    ],
+    "steps": [
+      "Find the accrediting body's official directory independently.",
+      "Confirm the exact course, provider and certificate status.",
+      "Ask the employer or regulator whether the credential is recognised."
+    ],
+    "ifAffected": [
+      "If misled, request a refund through the provider and payment channel."
+    ],
+    "prevention": [
+      "Verify accreditation with the accrediting organisation, not the seller's logo."
+    ],
+    "lesson": "Education opportunity scams"
+  },
+  {
+    "id": "OPP-012",
+    "title": "Fake visa or immigration agent",
+    "category": "opportunities",
+    "platforms": [
+      "visa",
+      "immigration",
+      "travel"
+    ],
+    "threat": "immigration service fraud",
+    "risk": "high",
+    "phrases": [
+      "An agent guarantees me a visa if I pay them",
+      "They ask me to pay for an embassy appointment through WhatsApp",
+      "Visa agent wants my passport and login details"
+    ],
+    "keywords": [
+      "agent",
+      "guarantees",
+      "visa",
+      "them",
+      "they",
+      "embassy",
+      "appointment",
+      "through",
+      "whatsapp",
+      "visa",
+      "agent",
+      "wants",
+      "passport",
+      "login",
+      "details"
+    ],
+    "summary": "Visa scams exploit complex processes with guaranteed outcomes, fake appointment links and requests for documents or money.",
+    "immediateActions": [
+      "Do not pay or send original documents yet."
+    ],
+    "steps": [
+      "Check the destination government's official immigration website.",
+      "Verify appointment and fee instructions with the official visa centre.",
+      "Never share portal passwords or one-time codes with an agent."
+    ],
+    "ifAffected": [
+      "Contact your bank if you paid a suspicious fee and monitor identity documents."
+    ],
+    "prevention": [
+      "Use official government and authorised visa-centre information."
+    ],
+    "lesson": "Travel and immigration scams"
+  },
+  {
+    "id": "OPP-013",
+    "title": "Fake work permit or overseas recruitment offer",
+    "category": "opportunities",
+    "platforms": [
+      "overseas job",
+      "work permit"
+    ],
+    "threat": "overseas recruitment fraud",
+    "risk": "high",
+    "phrases": [
+      "Overseas employer says pay a large fee for work permit",
+      "Recruiter promises guaranteed foreign employment and travel",
+      "They want my passport before giving a verifiable contract"
+    ],
+    "keywords": [
+      "overseas",
+      "employer",
+      "says",
+      "large",
+      "work",
+      "permit",
+      "recruiter",
+      "promises",
+      "guaranteed",
+      "foreign",
+      "employment",
+      "travel",
+      "they",
+      "want",
+      "passport",
+      "before",
+      "giving",
+      "verifiable",
+      "contract"
+    ],
+    "summary": "Fraudulent overseas recruitment can involve advance fees, document theft and unsafe travel arrangements.",
+    "immediateActions": [
+      "Do not pay or surrender original documents."
+    ],
+    "steps": [
+      "Verify the employer and recruiter independently.",
+      "Check work-permit rules on the destination government's official site.",
+      "Review the written contract and recruitment terms before travel."
+    ],
+    "ifAffected": [
+      "If documents or money were taken, contact relevant authorities and your payment provider."
+    ],
+    "prevention": [
+      "Confirm immigration requirements and recruiter authorisation independently."
+    ],
+    "lesson": "Overseas recruitment scams"
+  },
+  {
+    "id": "OPP-014",
+    "title": "Fake payroll or salary account change request",
+    "category": "opportunities",
+    "platforms": [
+      "payroll",
+      "salary"
+    ],
+    "threat": "payroll diversion fraud",
+    "risk": "high",
+    "phrases": [
+      "HR emailed me to change my salary bank account",
+      "My manager sent new payroll details from a different email",
+      "Someone asks me to confirm salary details through a link"
+    ],
+    "keywords": [
+      "emailed",
+      "change",
+      "salary",
+      "bank",
+      "account",
+      "manager",
+      "sent",
+      "payroll",
+      "details",
+      "from",
+      "different",
+      "email",
+      "someone",
+      "asks",
+      "confirm",
+      "salary",
+      "details",
+      "through",
+      "link"
+    ],
+    "summary": "Attackers may impersonate staff or compromise email to redirect salaries to an account they control.",
+    "immediateActions": [
+      "Do not change payroll details based only on the message."
+    ],
+    "steps": [
+      "Contact HR or payroll using a known internal number or system.",
+      "Verify the request with the employee through a separate channel.",
+      "Ask payroll to confirm any change before the next payment run."
+    ],
+    "ifAffected": [
+      "Notify your employer and bank immediately if a salary was diverted."
+    ],
+    "prevention": [
+      "Use approved payroll workflows and dual verification for account changes."
+    ],
+    "lesson": "Workplace payment fraud"
+  },
+  {
+    "id": "OPP-015",
+    "title": "Fake online work requiring identity or bank verification",
+    "category": "opportunities",
+    "platforms": [
+      "online work",
+      "freelance"
+    ],
+    "threat": "fake employer data harvesting",
+    "risk": "high",
+    "phrases": [
+      "Freelance client wants my bank OTP to pay me",
+      "Online employer asks for my card PIN for salary setup",
+      "A client wants my BVN and selfie before explaining the job"
+    ],
+    "keywords": [
+      "freelance",
+      "client",
+      "wants",
+      "bank",
+      "online",
+      "employer",
+      "asks",
+      "card",
+      "salary",
+      "setup",
+      "client",
+      "wants",
+      "selfie",
+      "before",
+      "explaining"
+    ],
+    "summary": "A payer does not need your card PIN, password or OTP to send you money. Excessive early data requests may signal identity harvesting.",
+    "immediateActions": [
+      "Do not share OTPs, PINs, passwords or full card security details."
+    ],
+    "steps": [
+      "Verify the client and platform independently.",
+      "Use the platform's official payment and dispute process.",
+      "Ask why identity data is needed and confirm secure handling."
+    ],
+    "ifAffected": [
+      "If details were shared, contact your bank and secure affected accounts."
+    ],
+    "prevention": [
+      "Keep payment within reputable platform workflows and disclose only necessary verified information."
+    ],
+    "lesson": "Freelance and remote-work scams"
+  }
+];
+COACH_SCENARIOS.push(...OPPORTUNITY_SCENARIOS);
 
 function normalise(value: string): string {
   return value.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
