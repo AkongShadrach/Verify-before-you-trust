@@ -12,7 +12,11 @@ const isolatedCoachSource = coachSource.replace(
   'import { retrieveCoachKnowledge } from "./context";',
   'const retrieveCoachKnowledge = () => ({ entries: [] });',
 );
-const compiledCoach = ts.transpileModule(isolatedCoachSource, {
+const isolatedCoachWithTriage = isolatedCoachSource.replace(
+  'import { classifyCoachIntent } from "./triage";',
+  'const classifyCoachIntent = () => ({ intent: "general" });',
+);
+const compiledCoach = ts.transpileModule(isolatedCoachWithTriage, {
   compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ES2022 },
 }).outputText;
 const coachModule = await import(`data:text/javascript;base64,${Buffer.from(compiledCoach).toString("base64")}`);
