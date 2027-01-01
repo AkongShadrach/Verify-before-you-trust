@@ -3,7 +3,7 @@ export type CoachScenarioRisk = "low" | "caution" | "high";
 export type CoachScenario = {
   id: string;
   title: string;
-  category: "messaging" | "sms" | "email" | "financial";
+  category: "messaging" | "sms" | "email" | "financial" | "device";
   platforms: string[];
   threat: string;
   risk: CoachScenarioRisk;
@@ -351,6 +351,191 @@ const EXTRA_SCENARIO_ROWS: ExtraScenarioRow[] = [
  ];
 const EXTRA_SCENARIOS: CoachScenario[] = EXTRA_SCENARIO_ROWS.filter((row): row is ExtraScenarioRow => Array.isArray(row) && row.length === 13).map((row) => { const [id, title, category, platforms, threat, risk, phrases, summary, immediateActions, steps, ifAffected, prevention, lesson] = row; const asList = (value: string[] | string): string[] => Array.isArray(value) ? value : [value]; return { id, title, category, platforms: asList(platforms), threat, risk, phrases: asList(phrases), keywords: asList(phrases).flatMap((phrase) => phrase.toLowerCase().split(/\\s+/).filter((word) => word.length > 3)), summary, immediateActions: asList(immediateActions), steps: asList(steps), ifAffected: asList(ifAffected), prevention: asList(prevention), lesson }; });
 COACH_SCENARIOS.push(...EXTRA_SCENARIOS);
+
+const DEVICE_SCENARIOS: CoachScenario[] = [
+  {
+    id: "DEV-001", title: "Suspicious Android app installed outside the app store", category: "device",
+    platforms: ["Android"], threat: "sideloaded malware", risk: "high",
+    phrases: ["I installed an apk sent to me on whatsapp", "someone told me to install an app outside play store", "my phone installed an unknown apk file"],
+    keywords: ["apk", "sideloaded app", "unknown app"],
+    summary: "An APK from an unknown source may contain spyware or credential-stealing software. Installation alone does not prove compromise, but it deserves careful review.",
+    immediateActions: ["Do not open the app again or enter passwords into it.", "Do not grant additional permissions or disable device protections."],
+    steps: ["Record the app name and where it came from.", "Review Settings → Apps and check its permissions; use trusted technical help if it resists removal.", "Run the device's built-in security scan and install Android updates."],
+    ifAffected: ["Use a separate trusted device to secure important accounts and review active sessions.", "Contact your bank promptly if financial apps or credentials may have been exposed."],
+    prevention: ["Install apps from trusted stores and verify the developer.", "Treat unsolicited APK files and instructions to disable protections as high risk."],
+    lesson: "An APK shared by a contact is not safe merely because the contact appears familiar."
+  },
+  {
+    id: "DEV-002", title: "App requests excessive accessibility permissions", category: "device",
+    platforms: ["Android"], threat: "accessibility abuse", risk: "high",
+    phrases: ["an app wants accessibility permission for no reason", "unknown app can read my screen and click buttons", "phone app asks me to enable accessibility service"],
+    keywords: ["accessibility permission", "screen control", "android service"],
+    summary: "Accessibility access is powerful. A malicious app may use it to observe screen content or interact with other apps.",
+    immediateActions: ["Do not enable the permission for an app whose purpose does not require it.", "If already enabled, stop using sensitive apps on the device while you review it."],
+    steps: ["Open Android Accessibility settings and review enabled services.", "Turn off access for apps you do not recognise or cannot justify.", "Uninstall suspicious apps and update Android."],
+    ifAffected: ["Change exposed passwords from a separate trusted device.", "Contact your bank if banking screens or approvals may have been observed."],
+    prevention: ["Grant accessibility access only to trusted apps with a clear need.", "Review powerful permissions after installing or updating apps."],
+    lesson: "Accessibility access can allow an app to observe or operate parts of your device; grant it sparingly."
+  },
+  {
+    id: "DEV-003", title: "Unknown device administrator app", category: "device",
+    platforms: ["Android"], threat: "device administrator abuse", risk: "high",
+    phrases: ["an app has device administrator access that I did not allow", "I cannot uninstall an app on my android phone", "unknown app controls my phone settings"],
+    keywords: ["device administrator", "cannot uninstall", "device control"],
+    summary: "A suspicious app with device-administrator privileges may resist removal or enforce unwanted settings.",
+    immediateActions: ["Do not enter banking credentials while the device is under suspicion.", "Avoid granting further permissions to the app."],
+    steps: ["Review device-admin apps in Android security settings.", "Disable administrator access only for an app you have identified as untrusted, then remove it.", "Seek trusted technical support if controls are locked or the app returns."],
+    ifAffected: ["Secure key accounts from a separate trusted device and review account sessions.", "Contact your mobile provider or bank if sensitive information may have been exposed."],
+    prevention: ["Check an app's identity and purpose before granting administrator privileges.", "Do not follow unsolicited instructions to activate device management."],
+    lesson: "Device administrator access gives an app elevated control and should be granted only when necessary."
+  },
+  {
+    id: "DEV-004", title: "Possible spyware or stalkerware on a phone", category: "device",
+    platforms: ["Android", "iPhone"], threat: "spyware and privacy invasion", risk: "high",
+    phrases: ["I think someone installed spyware on my phone", "someone may be monitoring my calls and messages", "my partner knows private things from my phone"],
+    keywords: ["spyware", "stalkerware", "monitoring"],
+    summary: "Unusual access to private information can have many causes; spyware is one possibility. If a person may be monitoring you, sudden changes to the device could alert them.",
+    immediateActions: ["If you may be in danger, use a safer device to contact someone you trust or local support.", "Do not confront a suspected installer or abruptly change settings if that could increase personal risk."],
+    steps: ["Use a trusted device to review important account sessions and recovery methods.", "Seek help from a reputable digital-safety professional before removing suspected monitoring software.", "Preserve relevant evidence if it is safe to do so."],
+    ifAffected: ["Prioritise personal safety and secure accounts from a device the suspected person cannot access.", "Contact relevant support services if threats, coercion or stalking are involved."],
+    prevention: ["Use a strong device passcode and keep physical access limited.", "Review account sharing, location sharing and installed apps with safety in mind."],
+    lesson: "Possible surveillance needs a safety-first assessment; technical changes should not put someone at greater risk."
+  },
+  {
+    id: "DEV-005", title: "Unsolicited remote-access or screen-sharing request", category: "device",
+    platforms: ["Android", "Windows", "Phone"], threat: "remote access scam", risk: "high",
+    phrases: ["caller asked me to install anydesk to fix my phone", "someone wants remote access to my device", "support agent wants me to share my screen and open my bank app"],
+    keywords: ["remote access", "screen sharing", "anydesk"],
+    summary: "An unsolicited caller asking for remote access may be trying to view private information or control actions on your device.",
+    immediateActions: ["Do not install the remote-access app or share a session code.", "Never open banking or payment apps while an unknown person can view or control your screen."],
+    steps: ["End the call and contact the organisation using independently verified details.", "Review installed remote-access apps and remove untrusted ones with help if needed.", "Check account sessions and recent financial activity."],
+    ifAffected: ["End the remote session and contact your bank immediately if financial activity was visible or authorised.", "Change exposed passwords from a separate trusted device."],
+    prevention: ["Only use support sessions you initiated through a verified provider.", "Never disclose screen-sharing codes to unsolicited callers."],
+    lesson: "A caller's claim to be support does not justify giving them control of your device."
+  },
+  {
+    id: "DEV-006", title: "Fake phone cleaner or antivirus warning", category: "device",
+    platforms: ["Android", "Browser"], threat: "scareware", risk: "caution",
+    phrases: ["my phone says it has many viruses and needs this cleaner", "popup says install antivirus immediately", "a cleaner app says my phone is infected and asks me to pay"],
+    keywords: ["fake cleaner", "scareware", "virus popup"],
+    summary: "Alarmist popups and cleaner apps may exaggerate threats to push unwanted downloads, subscriptions or permissions.",
+    immediateActions: ["Do not tap the popup, call its number or install its suggested app.", "Close the browser tab or app using normal device controls."],
+    steps: ["Check device security using built-in protection or a reputable app obtained independently.", "Review recently installed apps and subscriptions.", "Update the operating system and browser."],
+    ifAffected: ["Uninstall unwanted apps and cancel unauthorised subscriptions through the official store or provider.", "If payment details were entered, contact the payment provider."],
+    prevention: ["Do not trust virus warnings from random webpages.", "Choose security software through reputable independent sources."],
+    lesson: "A webpage cannot reliably diagnose your phone simply by displaying an alarming warning."
+  },
+  {
+    id: "DEV-007", title: "Fake system update or security patch", category: "device",
+    platforms: ["Android", "Windows", "Browser"], threat: "update impersonation", risk: "high",
+    phrases: ["website says download an urgent android update apk", "message asks me to install a security patch from a link", "fake update popup appeared on my phone"],
+    keywords: ["fake update", "security patch", "update apk"],
+    summary: "Attackers may disguise an app or file as an urgent operating-system update to persuade users to install it.",
+    immediateActions: ["Do not download or install updates from message links or popups.", "Use the device's built-in system update settings."],
+    steps: ["Check the installed OS version and available updates in Settings.", "Delete the downloaded file if it has not been installed.", "If installed, seek trusted device-security help and review account access."],
+    ifAffected: ["Secure important accounts from a separate trusted device.", "Contact your bank if credentials or financial activity may be at risk."],
+    prevention: ["Install operating-system updates only through official system settings.", "Ignore countdowns and threats that demand installation from an unknown website."],
+    lesson: "Real system updates are delivered through the device's trusted update mechanism, not random download links."
+  },
+  {
+    id: "DEV-008", title: "Suspicious app permissions or background activity", category: "device",
+    platforms: ["Android", "iPhone"], threat: "excessive data and permission access", risk: "caution",
+    phrases: ["an app is using my camera and microphone unexpectedly", "unknown app has access to contacts and location", "my phone app uses too much data in the background"],
+    keywords: ["app permissions", "background data", "camera microphone"],
+    summary: "Unexpected permission use or background activity may be caused by ordinary app behaviour or an unwanted app; review it rather than assuming infection.",
+    immediateActions: ["Revoke permissions that are unnecessary for the app's function.", "Avoid entering sensitive information into an app you cannot identify."],
+    steps: ["Review app permissions and privacy indicators in device settings.", "Check mobile-data and battery usage by app.", "Update or remove apps you no longer trust."],
+    ifAffected: ["Change credentials if you entered them into a suspicious app.", "Review location sharing and account sessions for unexpected access."],
+    prevention: ["Install fewer apps and review permissions periodically.", "Keep apps and the operating system updated."],
+    lesson: "Permission reviews help identify apps that have more access than their function requires."
+  },
+  {
+    id: "DEV-009", title: "Browser hijacker or unwanted extension", category: "device",
+    platforms: ["Chrome", "Edge", "Firefox", "Android"], threat: "browser hijacking", risk: "high",
+    phrases: ["my browser keeps redirecting to strange websites", "unknown extension changed my search engine", "browser opens ads and tabs by itself"],
+    keywords: ["browser hijacker", "redirects", "malicious extension"],
+    summary: "Unwanted extensions or notification permissions can change searches, inject adverts or redirect browsing.",
+    immediateActions: ["Do not enter passwords on pages reached through unexpected redirects.", "Avoid installing more cleanup tools suggested by the redirect."],
+    steps: ["Review and remove extensions you do not recognise.", "Check browser notification and site permissions.", "Reset affected browser settings if unwanted behaviour continues."],
+    ifAffected: ["Change passwords entered while the browser was compromised, using a trusted device.", "Review sessions for important accounts and remove unfamiliar access."],
+    prevention: ["Install extensions only when necessary and verify their publisher.", "Review browser permissions and remove extensions you no longer use."],
+    lesson: "A browser extension can have broad access to browsing data; install only what you trust."
+  },
+  {
+    id: "DEV-010", title: "Unexplained battery drain, overheating or data use", category: "device",
+    platforms: ["Android", "iPhone"], threat: "possible unwanted background activity", risk: "caution",
+    phrases: ["my phone battery drains suddenly and gets hot", "mobile data is disappearing without explanation", "phone is overheating even when I am not using it"],
+    keywords: ["battery drain", "overheating", "data usage"],
+    summary: "Battery drain, heat and data spikes have many possible causes, including updates, poor signal or ageing batteries. They are not proof of spyware.",
+    immediateActions: ["Check battery and data usage by app before installing any cleaner.", "If the phone becomes dangerously hot, stop using it and follow the manufacturer's safety guidance."],
+    steps: ["Review battery and mobile-data usage in device settings.", "Update the operating system and apps; remove unfamiliar apps.", "If the issue persists, ask an authorised repair provider to assess the device."],
+    ifAffected: ["If other signs suggest account compromise, secure accounts from a separate trusted device.", "Back up important data safely before professional repair or reset."],
+    prevention: ["Keep software updated and remove apps you no longer need.", "Use battery and data reports to identify unusual changes over time."],
+    lesson: "A single device symptom rarely proves malware; look for corroborating evidence and check ordinary causes."
+  },
+  {
+    id: "DEV-011", title: "Lost or stolen phone containing important accounts", category: "device",
+    platforms: ["Android", "iPhone"], threat: "device and account exposure", risk: "high",
+    phrases: ["my phone was stolen and my bank apps are on it", "I lost my phone with my sim card inside", "someone stole my android phone what should I do"],
+    keywords: ["stolen phone", "lost device", "sim card"],
+    summary: "A lost device may expose accounts, messages and one-time codes, especially if the screen lock is weak or the SIM remains active.",
+    immediateActions: ["Use the official Find My Device or Find My service from another trusted device if available.", "Contact your mobile operator to suspend the SIM and ask about replacement."],
+    steps: ["Change the primary email and financial account passwords from a trusted device.", "Contact your bank to secure mobile banking and report suspicious activity.", "Use the official device service to lock or erase the phone if appropriate."],
+    ifAffected: ["Review account sessions and revoke access from the missing device.", "Monitor financial activity and report unauthorised transactions promptly."],
+    prevention: ["Use a strong screen lock and enable device-location and remote-lock features.", "Keep recovery codes and backups accessible separately from the phone."],
+    lesson: "Secure the SIM, key accounts and device through official channels as soon as possible."
+  },
+  {
+    id: "DEV-012", title: "Files suddenly locked or ransom demand displayed", category: "device",
+    platforms: ["Windows", "Android"], threat: "ransomware", risk: "high",
+    phrases: ["my files are locked and a message demands payment", "computer says pay bitcoin to recover documents", "phone files have strange extensions and ransom note"],
+    keywords: ["ransomware", "files encrypted", "ransom note"],
+    summary: "A ransom note and inaccessible files may indicate ransomware. Paying does not guarantee recovery and can expose victims to further demands.",
+    immediateActions: ["Disconnect the affected device from networks where practical to limit spread.", "Do not rush to pay or install tools offered by the ransom note."],
+    steps: ["Preserve the ransom message and note which files or devices are affected.", "Contact a reputable incident-response professional or your organisation's IT team.", "Restore only from known-good backups after the device is assessed and cleaned."],
+    ifAffected: ["Change important credentials from a separate clean device.", "Report the incident through appropriate organisational or national channels and preserve evidence."],
+    prevention: ["Keep offline or protected backups and test restoration.", "Update software and avoid unexpected attachments and downloads."],
+    lesson: "Ransom payment is not a reliable recovery method; contain the incident and use trusted recovery support."
+  },
+  {
+    id: "DEV-013", title: "Suspicious app will not uninstall", category: "device",
+    platforms: ["Android"], threat: "persistent unwanted application", risk: "high",
+    phrases: ["unknown app refuses to uninstall from my phone", "uninstall button is greyed out for suspicious app", "app keeps reinstalling itself on android"],
+    keywords: ["cannot uninstall", "persistent app", "unwanted application"],
+    summary: "An app that resists removal may have elevated permissions, be managed by an organisation or be part of unwanted software.",
+    immediateActions: ["Do not grant it more permissions or enter sensitive information.", "Avoid downloading random removal utilities."],
+    steps: ["Check whether the device is legitimately managed by an employer or school.", "Review device-admin and accessibility settings for the app.", "If it remains, seek authorised technical support before considering a reset."],
+    ifAffected: ["Secure accounts from a separate trusted device and review financial activity.", "Back up essential personal files carefully before professional remediation."],
+    prevention: ["Avoid installing apps from unsolicited links.", "Understand requested privileges before approving them."],
+    lesson: "Elevated device privileges can prevent normal removal; use trusted support rather than unknown cleanup tools."
+  },
+  {
+    id: "DEV-014", title: "Unknown USB device or public charging accessory", category: "device",
+    platforms: ["Android", "iPhone", "Laptop"], threat: "untrusted physical connection", risk: "caution",
+    phrases: ["should I connect my phone to an unknown usb port", "public charging station asks me to trust this computer", "strange usb device was plugged into my laptop"],
+    keywords: ["unknown usb", "public charging", "trust this computer"],
+    summary: "Untrusted USB accessories or computers may request data access or expose a device to physical tampering.",
+    immediateActions: ["Do not approve data access or trust prompts for an unfamiliar computer.", "Use your own charger and a power adapter or a charge-only cable where possible."],
+    steps: ["Disconnect an unfamiliar accessory if you did not intend to use it.", "Review trusted computers and device connection permissions where supported.", "Ask IT or an authorised technician to inspect an unknown USB device before use."],
+    ifAffected: ["If you approved access to an unknown computer, review device trust settings and secure exposed accounts.", "Have suspicious hardware assessed by a qualified technician."],
+    prevention: ["Use trusted chargers, cables and accessories.", "Keep devices locked and do not approve unexpected data-transfer prompts."],
+    lesson: "Charging should not require granting an unknown computer access to your data."
+  },
+  {
+    id: "DEV-015", title: "Compromised phone followed by account takeover", category: "device",
+    platforms: ["Android", "iPhone", "Email", "Banking"], threat: "device-to-account compromise", risk: "high",
+    phrases: ["after installing an app my email and bank accounts were accessed", "my phone may be infected and accounts are sending messages", "someone took over my accounts after I clicked an app link"],
+    keywords: ["device compromise", "account takeover", "infected phone"],
+    summary: "A compromised device can expose passwords, messages or active sessions. Secure accounts from a separate trusted device while the phone is assessed.",
+    immediateActions: ["Stop using the suspected device for password changes or banking.", "Use a separate trusted device to secure your primary email account first."],
+    steps: ["Change reused or exposed passwords and enable multi-factor authentication.", "Revoke unfamiliar sessions and check recovery email addresses and phone numbers.", "Contact your bank and mobile operator if financial or SIM access may be affected."],
+    ifAffected: ["Preserve alerts and suspicious messages.", "Have the device assessed and restore it only through trusted procedures; monitor accounts for renewed access."],
+    prevention: ["Keep devices updated and install apps only from trusted sources.", "Use unique passwords and multi-factor authentication."],
+    lesson: "When the device itself may be compromised, account recovery should begin from a separate trusted device."
+  }
+];
+COACH_SCENARIOS.push(...DEVICE_SCENARIOS);
+
 
 function normalise(value: string): string {
   return value.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
