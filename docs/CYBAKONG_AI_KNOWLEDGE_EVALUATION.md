@@ -175,3 +175,10 @@ The adapter is dependency-injected and is not wired into the public Coach route.
 The second source-specific adapter reads only the latest submitted attempt from `cybakong_public_assessment_attempts`. It selects `status`, `score_percent` and `submitted_at`, filters by the verified public CybaKong UID and submitted status at query level, orders by submission time descending, and limits the result to one row. The adapter validates the score range and timestamp, then returns only the percentage for the existing context normaliser to convert into a coarse performance band. It does not query the assessment answer-detail table, question snapshots, correct options or raw answers. No submitted attempt produces no assessment signal.
 
 The adapter remains unwired from the public Coach route pending the separate data-access and release approval gates. Contract tests cover the ownership filter, latest-submission selection, field minimisation, validation and non-integration.
+
+
+## Simulation learning-context source adapter
+
+The third source-specific adapter counts completed public Simulation Lab attempts from `cybakong_public_simulation_attempts`. It selects only `id`, `status` and `completed_at`, and applies both the verified public CybaKong UID and completed status as query-level filters. It validates the completion records and enforces a 1,000-record summary bound before returning only `simulationCompletedCount`. It does not read scenario content, answer metadata, selected choices, correct choices or scores.
+
+The adapter remains unwired from the public Coach route pending separate data-access and release approval. Contract tests cover ownership/status filters, field minimisation, bounded validation and deliberate non-integration.
