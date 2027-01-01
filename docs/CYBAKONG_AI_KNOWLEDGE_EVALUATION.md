@@ -62,3 +62,7 @@ The offline Coach currently offers English and a basic Pidgin adaptation. Yoruba
 A deterministic triage layer classifies a small set of high-signal descriptions into a recommended next workflow: credential exposure, financial loss, suspicious links, impersonation, payment evidence, advance-fee pressure, account protection or general guidance. The offline Coach uses this classification to prioritise the matching existing safety guidance when multiple risk signals overlap.
 
 Triage is a routing aid only. It does not verify a report, inspect an account, determine whether a person is fraudulent, or initiate an external action. Unknown descriptions receive cautious general guidance. The tests cover urgent credential and financial incidents, payment-evidence limits, distinct link/impersonation paths, and the no-network/no-database boundary.
+
+## Shared recommendation standard
+
+All six Coach capabilities inherit a common recommendation standard in the system prompt. It requires one prioritised next action, concrete and proportionate steps, independent official-channel verification for suspected loss or compromise, account-level payment confirmation rather than screenshot trust, and capability-appropriate learning or personal-security actions. It also prevents the Coach from implying an existing CybaKong tool has already run. Contract tests verify that these rules are shared across all capability profiles.
