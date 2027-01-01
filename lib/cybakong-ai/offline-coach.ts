@@ -120,8 +120,15 @@ export function runOfflineCoach(input: CoachInput): CoachResponse {
     }
   }
 
-  if (input.capability === "incident" && triage.priority === "urgent") {
-    steps = [triage.nextStep, ...steps.filter((step) => step !== triage.nextStep)].slice(0, 8);
+  if (triage.intent !== "general") {
+    // Keep the same risk-led action at the top regardless of which Coach
+    // capability the user opened. Remove exact duplicates before applying
+    // the response step limit.
+    const normaliseStep = (value: string) => value.toLowerCase().replace(/\\s+/g, " ").trim();
+    const prioritisedSteps = [triage.nextStep, ...steps].filter((step, index, all) =>
+      all.findIndex((candidate) => normaliseStep(candidate) === normaliseStep(step)) === index,
+    );
+    steps = prioritisedSteps.slice(0, 8);
   }
 
   const supportedOfflineLanguage: CoachLanguage = language === "pidgin" ? "pidgin" : "english";
