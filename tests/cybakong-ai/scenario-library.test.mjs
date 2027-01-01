@@ -13,7 +13,7 @@ const scenarioModule = await import(`data:text/javascript;base64,${Buffer.from(c
 
 
 test("scenario library starts with a structured messaging, SMS and email collection", () => {
-  assert.ok(scenarioModule.COACH_SCENARIOS.length >= 95);
+  assert.ok(scenarioModule.COACH_SCENARIOS.length >= 110);
   assert.equal(new Set(scenarioModule.COACH_SCENARIOS.map((item) => item.id)).size, scenarioModule.COACH_SCENARIOS.length);
   for (const scenario of scenarioModule.COACH_SCENARIOS) {
     assert.ok(scenario.id);
@@ -31,6 +31,7 @@ test("scenario library starts with a structured messaging, SMS and email collect
   assert.ok(scenarioModule.COACH_SCENARIOS.some((item) => item.category === "email"));
   assert.ok(scenarioModule.COACH_SCENARIOS.some((item) => item.category === "financial"));
   assert.ok(scenarioModule.COACH_SCENARIOS.some((item) => item.category === "device"));
+  assert.ok(scenarioModule.COACH_SCENARIOS.some((item) => item.category === "crypto"));
 });
 
 test("alternative descriptions resolve to the same canonical scenario", () => {
@@ -82,4 +83,18 @@ test("device security and malware scenarios cover common compromise symptoms and
   assert.equal(scenarioModule.matchCoachScenario("Caller asked me to install AnyDesk to fix my phone")?.id, "DEV-005");
   assert.equal(scenarioModule.matchCoachScenario("My phone was stolen and my bank apps are on it")?.id, "DEV-011");
   assert.equal(scenarioModule.matchCoachScenario("My files are locked and a message demands payment")?.id, "DEV-012");
+});
+
+
+test("crypto and digital asset scenarios cover wallet, transaction and exchange risks", () => {
+  const ids = new Set(scenarioModule.COACH_SCENARIOS.map((item) => item.id));
+  for (const id of ["CRYPTO-001", "CRYPTO-002", "CRYPTO-003", "CRYPTO-004", "CRYPTO-005", "CRYPTO-006", "CRYPTO-007", "CRYPTO-008", "CRYPTO-009", "CRYPTO-010", "CRYPTO-011", "CRYPTO-012", "CRYPTO-013", "CRYPTO-014"]) {
+    assert.ok(ids.has(id), "missing " + id);
+  }
+  assert.equal(scenarioModule.matchCoachScenario("Someone asked me for my crypto seed phrase")?.id, "CRYPTO-001");
+  assert.equal(scenarioModule.matchCoachScenario("A website asks me to approve unlimited token spending")?.id, "CRYPTO-002");
+  assert.equal(scenarioModule.matchCoachScenario("My wallet history shows a similar address I did not use")?.id, "CRYPTO-004");
+  assert.equal(scenarioModule.matchCoachScenario("I sent USDT on the wrong network")?.id, "CRYPTO-005");
+  assert.equal(scenarioModule.matchCoachScenario("Crypto exchange support says pay tax to unlock withdrawal")?.id, "CRYPTO-008");
+  assert.equal(scenarioModule.matchCoachScenario("Someone logged into my crypto exchange account")?.id, "CRYPTO-010");
 });
