@@ -627,7 +627,7 @@ const sourceGuides = [
 ];
 
 // Migrated directly from the general VBYT Secure Accounts guide.
-export const bitget-walletTopics: SecureAccountTopic[] = sourceGuides.map((guide, index) => ({
+export const bitgetWalletTopics: SecureAccountTopic[] = sourceGuides.map((guide, index) => ({
   ...guide,
   id: "bitget-wallet-" + String(index + 1).padStart(2, "0"),
 }));
