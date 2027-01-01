@@ -20,7 +20,7 @@ export type CoachResponse = {
   steps: string[];
   lesson: string;
   risk: "low" | "caution" | "high" | "unknown";
-  mode: "offline-knowledge";
+  mode: "offline-knowledge" | "live-ai";
   language: CoachLanguage;
   disclaimer: string;
 };
