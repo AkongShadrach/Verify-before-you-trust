@@ -5,6 +5,7 @@ import { validateCoachRequest } from "@/lib/cybakong-ai/coach-request";
 import { resolveCoachCapability } from "@/lib/cybakong-ai/capability-router";
 import { buildCoachLearningJourney } from "@/lib/cybakong-ai/learning-journey";
 import { loadDevelopmentCoachLearningContext } from "@/lib/cybakong-ai/server-learning-context";
+import { createConfiguredCoachRateLimiter } from "@/lib/cybakong-ai/rate-limit";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -65,14 +66,39 @@ export async function POST(request: NextRequest) {
   const allowlist = (process.env.CYBAKONG_AI_PREVIEW_USER_IDS || "").split(",").map((value) => value.trim()).filter(Boolean);
   if (!allowlist.includes(user.id)) return json({ error: "This Coach preview is limited to approved test accounts." }, 403);
 
-  const now = Date.now();
-  const recent = (requests.get(user.id) ?? []).filter((time) => now - time < 60_000);
-  if (recent.length >= 12) return json({ error: "Please wait a moment before sending another message." }, 429);
-  recent.push(now);
-  requests.set(user.id, recent);
-  if (requests.size > 2000) {
-    for (const [key, times] of requests) {
-      if (times.every((time) => now - time >= 60_000)) requests.delete(key);
+  // Distributed limiting is opt-in. If explicitly enabled, missing or
+  // unavailable Upstash configuration fails closed; it never falls back to
+  // the process-local limiter. The legacy limiter remains preview-only fallback
+  // while the distributed feature flag is off.
+  let distributedLimiter;
+  try {
+    distributedLimiter = createConfiguredCoachRateLimiter(process.env);
+  } catch {
+    return json({ error: "The Coach is temporarily unavailable. Please try again shortly." }, 503);
+  }
+
+  if (distributedLimiter) {
+    try {
+      const decision = await distributedLimiter({ verifiedUserId: user.id });
+      if (!decision.allowed) {
+        return NextResponse.json(
+          { error: "Please wait a moment before sending another message." },
+          { status: 429, headers: { "Cache-Control": "private, no-store", "Retry-After": String(decision.retryAfterSeconds) } },
+        );
+      }
+    } catch {
+      return json({ error: "The Coach is temporarily unavailable. Please try again shortly." }, 503);
+    }
+  } else {
+    const now = Date.now();
+    const recent = (requests.get(user.id) ?? []).filter((time) => now - time < 60_000);
+    if (recent.length >= 12) return json({ error: "Please wait a moment before sending another message." }, 429);
+    recent.push(now);
+    requests.set(user.id, recent);
+    if (requests.size > 2000) {
+      for (const [key, times] of requests) {
+        if (times.every((time) => now - time >= 60_000)) requests.delete(key);
+      }
     }
   }
 
