@@ -373,3 +373,17 @@ Audit: `docs/CYBAKONG_GENERAL_LEARNING_PAGE_AUDIT_09_CHECK_POS_AMOUNT.md`.
 - Audit commit: `ccafb981d44f1fd7f8e3f48d95233fb1e53e9679`.
 - Detailed general Learning Center audits: **16 of 24 completed; 8 remain**.
 - No production database mutation or production deployment.
+
+
+## General Learning Center detailed audit — Page 17
+
+- Audited `think-before-installing` against the six Module 19 lesson IDs found in the device-security content registry, and supporting Module 18 malware/device-compromise lessons.
+- Confirmed content for trusted app sources, publisher and app identity checks, APK/sideloading, permission least privilege, fake banking/financial apps, cracked/modified apps, integrity verification, and response after suspicious installation or credential exposure.
+- Source scenario slugs: `fake-bank-app`, `malicious-apk`, `phone-permission`, `fake-security-update`, `job-interview-apk`, `remote-support-install`, `grant-application-install`, `delivery-app-install`, `cracked-software-download`. Academy examples include an unverified WhatsApp school attendance APK, a wallet bonus link, an unfamiliar loan app requesting contacts/SMS/accessibility, and apps that resist removal.
+- Key distinctions preserved: app stores reduce but do not eliminate risk; APK is a format not a malware verdict; legitimate enterprise sideloading differs from unsolicited APK distribution; permission needs depend on app purpose; uninstalling does not undo exposed credentials or recovery phrases.
+- **Registry/maintainability flag:** The M19 lesson headings and assessment IDs appear embedded in the unusually large `CT-A06-M18-L06` content record in `devices.ts`. This audit does not claim independent learner-facing resolution of all six M19 records. A separate resolver/registry integrity check is required before asserting the lesson navigation is correct. No runtime change made.
+- Disposition: content is present in existing M19 material; no new lesson. Audit recommends a later compression and registry-structure review.
+- Audit: `docs/CYBAKONG_GENERAL_LEARNING_PAGE_AUDIT_17_THINK_BEFORE_INSTALLING.md`.
+- Audit commit: `38fd91a483535857dfc89a679c02c5d67e24d8a7`.
+- Detailed general Learning Center audits: **17 of 24 completed; 7 remain**.
+- No production database mutation or production deployment.
