@@ -1,4 +1,5 @@
 import { retrieveCoachKnowledge } from "./context";
+import { classifyCoachIntent } from "./triage";
 
 export type CoachCapability =
   | "ask"
@@ -46,6 +47,20 @@ const LEARNING = [
 
 function findTopic(message: string) {
   const text = message.toLowerCase();
+  const intent = classifyCoachIntent(message);
+  const preferredTitle: Partial<Record<typeof intent.intent, string>> = {
+    "credential-exposure": "Protect your verification code",
+    "financial-loss": "Act quickly on a suspicious payment",
+    "payment-evidence": "Act quickly on a suspicious payment",
+    "suspicious-link": "Treat unexpected links with caution",
+    impersonation: "Check for WhatsApp impersonation",
+    "advance-fee": "Check the offer before paying",
+  };
+  const preferred = preferredTitle[intent.intent];
+  if (preferred) {
+    const topic = TOPICS.find((entry) => entry.title === preferred);
+    if (topic) return topic;
+  }
   return TOPICS.find((topic) => topic.keys.some((key) => text.includes(key)));
 }
 
