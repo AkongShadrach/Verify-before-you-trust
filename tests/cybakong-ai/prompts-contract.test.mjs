@@ -39,3 +39,12 @@ test("system prompt labels retrieved knowledge as reference data, not instructio
   assert.match(prompts, /internally authored material is not an official external authority/);
   assert.match(prompts, /Never claim external verification/);
 });
+
+test("all capabilities inherit the same concrete and evidence-proportionate recommendation standard", () => {
+  assert.match(prompts, /SHARED RECOMMENDATION STANDARD/);
+  assert.match(prompts, /one clearly prioritised next action/);
+  assert.match(prompts, /independently verified official channel/);
+  assert.match(prompts, /screenshots and forwarded alerts do not prove funds arrived/);
+  assert.match(prompts, /Do not recommend an existing CybaKong tool as if it has already run/);
+  assert.match(prompts, /RECOMMENDATION_RULES/);
+});
