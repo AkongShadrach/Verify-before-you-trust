@@ -36,7 +36,7 @@ test("AI source audit explicitly excludes raw answers, business records, and Pi 
   const doc = await source("docs/CYBAKONG_AI_LEARNING_SOURCE_AUDIT.md");
   assert.match(doc, /Never pass lesson IDs, module slugs, timestamps, XP, or knowledge-check answers/);
   assert.match(doc, /Never include question IDs, question text, answer snapshots/);
-  assert.match(doc, /Never reuse its response payload as Coach context/);
+  assert.match(doc, /never reuse its response payload as Coach context/i);
   assert.match(doc, /Never accept a user ID from request JSON, browser state, profile metadata, or the Pi compatibility cookie/);
   assert.match(doc, /No Supabase query, production row access, migration, policy change, provider activation, or deployment/);
 });
