@@ -432,3 +432,18 @@ Audit: `docs/CYBAKONG_GENERAL_LEARNING_PAGE_AUDIT_09_CHECK_POS_AMOUNT.md`.
 - Audit commit: `8f58c71adaf44d3d309e8108403510cfc886d6a8`.
 - Detailed general Learning Center audits: **20 of 24 completed; 4 remain**.
 - No production database mutation or production deployment.
+
+
+## General Learning Center detailed audit — Page 21
+
+- Audited `first-response-when-something-goes-wrong` (Knowledge Center article `incident-first-response`) against all six Module 29 incident-response lessons and all six Module 31 financial-incident lessons; checked the supporting M30 account/device and M32 evidence/reporting destinations and the M21 lost-device boundary.
+- Confirmed the six M29 records are distinct and the `INCIDENT_RESPONSE_LESSON_CONTENT` registry is imported and included in `getAcademyLessonContent`. Each M29 lesson contains four knowledge-check questions (24 total); M31 likewise has six lessons with four questions each.
+- Coverage includes incident recognition and triage, scope/priority, safe containment, account/device and financial protection, recovery readiness, evidence preservation, official reporting/escalation and personal response planning.
+- Recorded all 20 source scenario slugs and mapped their objectives to the relevant Academy modules. This audit does not claim one-to-one published simulation database coverage for every slug.
+- Preserved distinctions: immediate containment must not be delayed by evidence collection; use independently verified official provider channels; do not follow attacker-supplied recovery instructions; never disclose OTPs/PINs/passwords/private keys/recovery phrases; do not transfer funds to a caller's “safe account”; do not repeat a delayed or failed-looking payment before checking the original; incident reporting does not guarantee reimbursement or reversal.
+- Nigerian financial scenarios include unauthorised debit, supplier invoice redirection and POS/card discrepancies.
+- Disposition: M29 plus M30/M31/M32 and M21 provide sufficient coverage; no new lesson or runtime code change. M29 lessons run 23–24 minutes and M31 lessons about 24 minutes; later editorial review should consolidate repeated generic explanations without erasing specialist response steps.
+- Audit: `docs/CYBAKONG_GENERAL_LEARNING_PAGE_AUDIT_21_FIRST_RESPONSE_INCIDENT.md`.
+- Audit commit: `bc05fae28a1cb5ffa680296a346caa30d73e878a`.
+- Detailed general Learning Center audits: **21 of 24 completed; 3 remain**.
+- No production database mutation or production deployment.
