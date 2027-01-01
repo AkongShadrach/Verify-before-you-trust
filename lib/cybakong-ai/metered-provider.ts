@@ -63,8 +63,10 @@ export async function executeMeteredCoachProvider(
   const model = process.env.CYBAKONG_AI_MODEL;
   if (!apiKey || !model) throw new Error("CYBAKONG_AI_PROVIDER_NOT_CONFIGURED");
 
-  const safeInput = prepareCoachInput(input);\n  const reservation = await reserveCybaKongAiCoachUse(userId);
-  let providerInvoked = false;\n  let confirmedUsage: { input: number; output: number; model: string; providerRequestId: string | null } | null = null;
+  const safeInput = prepareCoachInput(input);
+  const reservation = await reserveCybaKongAiCoachUse(userId);
+  let providerInvoked = false;
+  let confirmedUsage: { input: number; output: number; model: string; providerRequestId: string | null } | null = null;
 
   try {
     providerInvoked = true;
