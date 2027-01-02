@@ -232,6 +232,26 @@ test("mobile telecom scenarios cover SIM, carrier-account, porting and recovery 
   assert.equal(scenarioModule.matchCoachScenario("My number has been taken over by a SIM swap")?.id, "TEL-013");
 });
 
+\n
+test("IoT and smart-home scenarios cover distinct connected-device risks", () => {
+  const ids = new Set(scenarioModule.COACH_SCENARIOS.map((item) => item.id));
+  for (let n = 1; n <= 12; n++) {
+    const id = "IOT-" + String(n).padStart(3, "0");
+    assert.ok(ids.has(id), "missing " + id);
+    const scenario = scenarioModule.COACH_SCENARIOS.find((item) => item.id === id);
+    assert.equal(scenario.category, "iot");
+    assert.ok(scenario.phrases.length >= 3);
+    assert.ok(scenario.immediateActions.length >= 2);
+    assert.ok(scenario.steps.length >= 2);
+    assert.ok(scenario.ifAffected.length >= 2);
+    assert.ok(scenario.prevention.length >= 2);
+    assert.equal(scenarioModule.matchCoachScenario(scenario.phrases[0])?.id, id);
+  }
+  assert.equal(scenarioModule.matchCoachScenario("An unknown person has access to my smart door lock app")?.id, "IOT-002");
+  assert.equal(scenarioModule.matchCoachScenario("The manufacturer no longer provides updates for my smart device")?.id, "IOT-009");
+  assert.equal(scenarioModule.matchCoachScenario("I sold a smart device but forgot to remove my account")?.id, "IOT-012");
+});
+
 
 test("workplace and small-business scenarios cover distinct operational security risks", () => {
   const ids = new Set(scenarioModule.COACH_SCENARIOS.map((item) => item.id));
