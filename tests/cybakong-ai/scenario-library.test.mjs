@@ -547,7 +547,7 @@ test("agriculture and agribusiness scenarios provide complete guidance and match
     assert.equal(scenarioModule.matchCoachScenario(scenario.phrases[0])?.id, id);
   }
   assert.equal(scenarioModule.matchCoachScenario("A seller offered me unusually cheap fertiliser online")?.id, "AGR-001");
-  assert.equal(scenarioModule.matchCoachScenario("Someone changed a farm worker's salary account without approval")?.id, "AGR-010");
+  assert.equal(scenarioModule.matchCoachScenario("Someone changed a worker's salary account without approval")?.id, "AGR-010");
   assert.equal(scenarioModule.matchCoachScenario("Our farm workers' live locations were shared in a public group")?.id, "AGR-014");
   assert.equal(scenarioModule.matchCoachScenario("Our farm office computers are encrypted by ransomware")?.id, "AGR-015");
 });
