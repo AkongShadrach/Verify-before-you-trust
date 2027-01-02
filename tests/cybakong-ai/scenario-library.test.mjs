@@ -13,7 +13,7 @@ const scenarioModule = await import(`data:text/javascript;base64,${Buffer.from(c
 
 
 test("scenario library starts with a structured messaging, SMS and email collection", () => {
-  assert.ok(scenarioModule.COACH_SCENARIOS.length >= 212);
+  assert.ok(scenarioModule.COACH_SCENARIOS.length >= 227);
   assert.equal(new Set(scenarioModule.COACH_SCENARIOS.map((item) => item.id)).size, scenarioModule.COACH_SCENARIOS.length);
   for (const scenario of scenarioModule.COACH_SCENARIOS) {
     assert.ok(scenario.id);
@@ -39,6 +39,7 @@ test("scenario library starts with a structured messaging, SMS and email collect
   assert.ok(scenarioModule.COACH_SCENARIOS.some((item) => item.category === "browser"));
   assert.ok(scenarioModule.COACH_SCENARIOS.some((item) => item.category === "network"));
   assert.ok(scenarioModule.COACH_SCENARIOS.some((item) => item.category === "cloud"));
+  assert.ok(scenarioModule.COACH_SCENARIOS.some((item) => item.category === "mobile-telecom"));
 });
 
 test("alternative descriptions resolve to the same canonical scenario", () => {
@@ -210,4 +211,22 @@ test("cloud storage scenarios cover account access, sharing, backups and recover
     assert.ok(scenario.phrases.length >= 3);
     assert.equal(scenarioModule.matchCoachScenario(scenario.phrases[0])?.id, id);
   }
+});
+
+
+test("mobile telecom scenarios cover SIM, carrier-account, porting and recovery risks", () => {
+  const ids = new Set(scenarioModule.COACH_SCENARIOS.map((item) => item.id));
+  for (let n = 1; n <= 15; n++) {
+    const id = "TEL-" + String(n).padStart(3, "0");
+    assert.ok(ids.has(id), "missing " + id);
+    const scenario = scenarioModule.COACH_SCENARIOS.find((item) => item.id === id);
+    assert.equal(scenario.category, "mobile-telecom");
+    assert.ok(scenario.phrases.length >= 3);
+    assert.ok(scenario.immediateActions.length >= 2);
+    assert.ok(scenario.ifAffected.length >= 2);
+    assert.equal(scenarioModule.matchCoachScenario(scenario.phrases[0])?.id, id);
+  }
+  assert.equal(scenarioModule.matchCoachScenario("My phone number is being moved to another network without permission")?.id, "TEL-002");
+  assert.equal(scenarioModule.matchCoachScenario("Someone asked me to send my SIM PIN or PUK code")?.id, "TEL-012");
+  assert.equal(scenarioModule.matchCoachScenario("My number has been taken over by a SIM swap")?.id, "TEL-013");
 });
