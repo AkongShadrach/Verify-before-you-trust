@@ -19,7 +19,7 @@ const { validateCoachRequest } = module;
 test("accepts a valid Coach request and returns only validated fields", () => {
   const result = validateCoachRequest({ capability: "ask", language: "english", message: "Is this message suspicious?" });
   assert.equal(result.ok, true);
-  assert.deepEqual(result.value, { capability: "ask", language: "english", message: "Is this message suspicious?" });
+  assert.deepEqual(result.value, { capability: "ask", language: "english", message: "Is this message suspicious?", conversationHistory: [] });
 });
 
 test("rejects unsupported capabilities, languages and extra fields", () => {
@@ -42,4 +42,17 @@ test("preserves the accepted message and capability without trusting client engi
   assert.equal(valid.ok, true);
   assert.equal(valid.value.capability, "threat");
   assert.equal(valid.value.language, "pidgin");
+});
+
+test("accepts a bounded learner conversation history", () => {
+  const result = validateCoachRequest({
+    capability: "ask", language: "english", message: "They now want an advance payment",
+    conversationHistory: ["I met someone working abroad", "We have been dating", "They say there is an emergency"],
+  });
+  assert.equal(result.ok, true);
+  assert.equal(result.value.conversationHistory.length, 3);
+  assert.equal(validateCoachRequest({
+    capability: "ask", language: "english", message: "Help me",
+    conversationHistory: Array(9).fill("earlier message"),
+  }).ok, false);
 });
