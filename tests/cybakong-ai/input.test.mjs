@@ -94,3 +94,17 @@ test("redaction remains conservative when ordinary text mentions security terms"
   });
   assert.match(result.message, /passwords and OTPs should never be shared/i);
 });
+
+test("prepareCoachInput redacts secrets in earlier conversation messages too", () => {
+  const result = inputModule.prepareCoachInput({
+    capability: "ask",
+    message: "They have now asked me to send money. What should I do?",
+    conversationHistory: [
+      "They asked me to share my OTP: 123456.",
+      "My password is BlueRiver!42 and I am worried.",
+    ],
+  });
+  assert.equal(result.conversationHistory.length, 2);
+  assert.doesNotMatch(result.conversationHistory.join(" "), /123456|BlueRiver!42/);
+  assert.match(result.conversationHistory.join(" "), /REDACTED/);
+});
