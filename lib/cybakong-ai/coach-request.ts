@@ -30,7 +30,11 @@ export function validateCoachRequest(value: unknown): CoachRequestValidation {
     return { ok: false, error: "Enter a question or describe what happened (3–3,000 characters)." };
   }
 
-  if (record.conversationHistory !== undefined && (!Array.isArray(record.conversationHistory) || record.conversationHistory.length > 8 || record.conversationHistory.some((item) => typeof item !== "string" || item.length > 3000))) {\n    return { ok: false, error: "Conversation context is invalid or too long." };\n  }\n\n  if (!allowedLanguages.includes(record.language as CoachLanguage)) {
+  if (record.conversationHistory !== undefined && (!Array.isArray(record.conversationHistory) || record.conversationHistory.length > 8 || record.conversationHistory.some((item) => typeof item !== "string" || item.length > 3000))) {
+    return { ok: false, error: "Conversation context is invalid or too long." };
+  }
+
+  if (!allowedLanguages.includes(record.language as CoachLanguage)) {
     return { ok: false, error: "Choose a supported Coach language." };
   }
 
@@ -39,7 +43,8 @@ export function validateCoachRequest(value: unknown): CoachRequestValidation {
     value: {
       capability: route.capability,
       message: record.message.slice(0, 3000),
-      language: record.language as CoachLanguage,\n      conversationHistory: Array.isArray(record.conversationHistory) ? record.conversationHistory.map((item) => item.trim()).filter(Boolean).slice(-8) : [],
+      language: record.language as CoachLanguage,
+      conversationHistory: Array.isArray(record.conversationHistory) ? record.conversationHistory.map((item) => item.trim()).filter(Boolean).slice(-8) : [],
     },
   };
 }
