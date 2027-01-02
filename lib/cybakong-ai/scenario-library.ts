@@ -3,7 +3,7 @@ export type CoachScenarioRisk = "low" | "caution" | "high";
 export type CoachScenario = {
   id: string;
   title: string;
-  category: "messaging" | "sms" | "email" | "financial" | "device" | "crypto" | "privacy" | "opportunities" | "ai-scams" | "authentication" | "browser" | "network" | "cloud" | "mobile-telecom" | "workplace" | "iot" | "travel" | "healthcare" | "public-services";
+  category: "messaging" | "sms" | "email" | "financial" | "device" | "crypto" | "privacy" | "opportunities" | "ai-scams" | "authentication" | "browser" | "network" | "cloud" | "mobile-telecom" | "workplace" | "iot" | "travel" | "healthcare" | "public-services" | "education";
   platforms: string[];
   threat: string;
   risk: CoachScenarioRisk;
@@ -5867,6 +5867,190 @@ const PUBLIC_SERVICE_SCENARIOS: CoachScenario[] = [
 COACH_SCENARIOS.push(...PUBLIC_SERVICE_SCENARIOS);
 
 
+
+const EDUCATION_SCENARIOS: CoachScenario[] = [
+  {
+    id: "EDU-001", title: "Secure a school management or student information account", category: "education",
+    platforms: ["School management system"], threat: "student information system takeover", risk: "high",
+    phrases: ["Someone logged into my school student portal without permission", "My school profile has a new phone number I did not add", "A person changed my child's school records through the parent portal"],
+    keywords: ["student information system takeover", "school cybersecurity", "education account safety"],
+    summary: "School management and student information systems hold personal, academic and family records. Unauthorised access can expose or alter them.",
+    immediateActions: ["Contact the school's IT or administration team through a known channel and report the access.", "Avoid sharing passwords, verification codes or sensitive student information with an unverified contact."],
+    steps: ["Use the official recovery process and change the password from a trusted device.", "Check recent account activity and remove unfamiliar access where the service allows.", "Keep a record of the incident and the school's case or reference number."],
+    ifAffected: ["Ask the school to review account activity and correct unauthorised changes.", "Preserve messages, screenshots and transaction or account details for the institution's investigation."],
+    prevention: ["Use a unique password and multi-factor authentication where available.", "Use official school portals and independently verified contact channels for important notices."],
+    lesson: "Secure a school management or student information account. Verify school accounts, notices and payment requests through the institution's established channels."
+  },
+  {
+    id: "EDU-002", title: "Recognise learning management system phishing", category: "education",
+    platforms: ["Learning management system"], threat: "LMS credential phishing", risk: "high",
+    phrases: ["A message says my school learning portal will close unless I sign in through a link", "My teacher sent a course login link from an unfamiliar email address", "A learning platform page asks me to enter my school password again"],
+    keywords: ["LMS credential phishing", "school cybersecurity", "education account safety"],
+    summary: "Fake LMS login pages can steal student or staff credentials and expose coursework or records.",
+    immediateActions: ["Do not use the message link; open the learning platform through the school's known website or app.", "Avoid sharing passwords, verification codes or sensitive student information with an unverified contact."],
+    steps: ["Check the sender and course notice with the school independently.", "Check recent account activity and remove unfamiliar access where the service allows.", "Keep a record of the incident and the school's case or reference number."],
+    ifAffected: ["Change exposed credentials and report the fake page to the school.", "Preserve messages, screenshots and transaction or account details for the institution's investigation."],
+    prevention: [undefined, "Use official school portals and independently verified contact channels for important notices."],
+    lesson: "Recognise learning management system phishing. Verify school accounts, notices and payment requests through the institution's established channels."
+  },
+  {
+    id: "EDU-003", title: "Protect online classroom and video lesson access", category: "education",
+    platforms: ["Video classroom"], threat: "virtual classroom intrusion", risk: "caution",
+    phrases: ["An unknown person joined my online class using a student's name", "Someone shared our classroom meeting link publicly", "A stranger keeps entering my school's video lessons"],
+    keywords: ["virtual classroom intrusion", "school cybersecurity", "education account safety"],
+    summary: "Exposed classroom links and weak meeting controls can allow disruption, harassment or unauthorised recording.",
+    immediateActions: ["Tell the teacher or meeting host and avoid sharing the classroom link further.", "Avoid sharing passwords, verification codes or sensitive student information with an unverified contact."],
+    steps: ["Use waiting rooms, passcodes and host approval where supported.", "Check recent account activity and remove unfamiliar access where the service allows.", "Keep a record of the incident and the school's case or reference number."],
+    ifAffected: ["Report incidents to the school and preserve relevant meeting details.", "Preserve messages, screenshots and transaction or account details for the institution's investigation."],
+    prevention: [undefined, "Use official school portals and independently verified contact channels for important notices."],
+    lesson: "Protect online classroom and video lesson access. Verify school accounts, notices and payment requests through the institution's established channels."
+  },
+  {
+    id: "EDU-004", title: "Respond to a compromised student email account", category: "education",
+    platforms: ["Student email"], threat: "student mailbox compromise", risk: "high",
+    phrases: ["Someone is sending messages from my school email account", "My student email password stopped working and I did not change it", "My school mailbox has sent password reset emails I did not request"],
+    keywords: ["student mailbox compromise", "school cybersecurity", "education account safety"],
+    summary: "A compromised student mailbox can expose private messages and be used to target classmates or reset other accounts.",
+    immediateActions: ["Report the suspected compromise to school IT and secure the account through its official recovery process.", "Avoid sharing passwords, verification codes or sensitive student information with an unverified contact."],
+    steps: ["Change reused passwords on other services and review forwarding rules and active sessions.", "Check recent account activity and remove unfamiliar access where the service allows.", "Keep a record of the incident and the school's case or reference number."],
+    ifAffected: ["Warn contacts about suspicious messages sent from the account.", "Preserve messages, screenshots and transaction or account details for the institution's investigation."],
+    prevention: [undefined, "Use official school portals and independently verified contact channels for important notices."],
+    lesson: "Respond to a compromised student email account. Verify school accounts, notices and payment requests through the institution's established channels."
+  },
+  {
+    id: "EDU-005", title: "Verify school staff impersonation and parent payment requests", category: "education",
+    platforms: ["School messaging"], threat: "school staff impersonation", risk: "high",
+    phrases: ["Someone claiming to be my child's teacher asked me to pay school fees into a personal account", "A school administrator messaged from a new number asking for an urgent transfer", "A teacher sent different bank details for a school payment"],
+    keywords: ["school staff impersonation", "school cybersecurity", "education account safety"],
+    summary: "Criminals may impersonate teachers or administrators to redirect fees and collect family information.",
+    immediateActions: ["Do not pay the new account or disclose student details until the request is confirmed.", "Avoid sharing passwords, verification codes or sensitive student information with an unverified contact."],
+    steps: ["Call the school using a previously known official number and verify the fee and beneficiary.", "Check recent account activity and remove unfamiliar access where the service allows.", "Keep a record of the incident and the school's case or reference number."],
+    ifAffected: ["If paid, contact your bank promptly and notify school management.", "Preserve messages, screenshots and transaction or account details for the institution's investigation."],
+    prevention: [undefined, "Use official school portals and independently verified contact channels for important notices."],
+    lesson: "Verify school staff impersonation and parent payment requests. Verify school accounts, notices and payment requests through the institution's established channels."
+  },
+  {
+    id: "EDU-006", title: "Check a suspicious exam timetable or results portal", category: "education",
+    platforms: ["Exam portal"], threat: "exam portal phishing", risk: "high",
+    phrases: ["A link says my exam results are ready but asks for my email password", "Someone sent a new exam timetable portal asking for my student ID and PIN", "My school results page redirects to an unfamiliar website"],
+    keywords: ["exam portal phishing", "school cybersecurity", "education account safety"],
+    summary: "Fake exam and results pages may harvest credentials, student identifiers or payment information.",
+    immediateActions: ["Do not enter credentials or pay an unofficial result-release fee.", "Avoid sharing passwords, verification codes or sensitive student information with an unverified contact."],
+    steps: ["Open the examination or school portal independently and confirm the announcement with the institution.", "Check recent account activity and remove unfamiliar access where the service allows.", "Keep a record of the incident and the school's case or reference number."],
+    ifAffected: ["Change exposed passwords and report the fake page to the school or examination body.", "Preserve messages, screenshots and transaction or account details for the institution's investigation."],
+    prevention: [undefined, "Use official school portals and independently verified contact channels for important notices."],
+    lesson: "Check a suspicious exam timetable or results portal. Verify school accounts, notices and payment requests through the institution's established channels."
+  },
+  {
+    id: "EDU-007", title: "Verify online exam and proctoring software", category: "education",
+    platforms: ["Exam software"], threat: "proctoring malware and fake downloads", risk: "high",
+    phrases: ["An online exam requires me to download a proctoring app from a file-sharing link", "A test supervisor sent an unknown browser extension before my exam", "The exam software asks for remote access to my computer"],
+    keywords: ["proctoring malware and fake downloads", "school cybersecurity", "education account safety"],
+    summary: "Imitation exam tools and unnecessary remote-access requests can expose devices, credentials and private files.",
+    immediateActions: ["Do not install the unverified file or grant remote access.", "Avoid sharing passwords, verification codes or sensitive student information with an unverified contact."],
+    steps: ["Confirm the exact software and download source with the institution's official exam instructions.", "Check recent account activity and remove unfamiliar access where the service allows.", "Keep a record of the incident and the school's case or reference number."],
+    ifAffected: ["If installed, disconnect suspicious remote sessions and seek trusted technical help.", "Preserve messages, screenshots and transaction or account details for the institution's investigation."],
+    prevention: [undefined, "Use official school portals and independently verified contact channels for important notices."],
+    lesson: "Verify online exam and proctoring software. Verify school accounts, notices and payment requests through the institution's established channels."
+  },
+  {
+    id: "EDU-008", title: "Protect school computer labs and shared devices", category: "education",
+    platforms: ["School computer lab"], threat: "shared lab credential exposure", risk: "caution",
+    phrases: ["I used a school computer and forgot to sign out of my student account", "The computer lab browser saved my school password", "A previous student can still access my files on a shared school computer"],
+    keywords: ["shared lab credential exposure", "school cybersecurity", "education account safety"],
+    summary: "Shared lab computers can retain sessions, downloads and saved credentials for the next user.",
+    immediateActions: ["Sign out and close the session; change any password that may have been saved.", "Avoid sharing passwords, verification codes or sensitive student information with an unverified contact."],
+    steps: ["Ask lab staff to remove saved credentials and review unexpected account activity.", "Check recent account activity and remove unfamiliar access where the service allows.", "Keep a record of the incident and the school's case or reference number."],
+    ifAffected: ["Avoid saving passwords and sensitive files on shared devices.", "Preserve messages, screenshots and transaction or account details for the institution's investigation."],
+    prevention: [undefined, "Use official school portals and independently verified contact channels for important notices."],
+    lesson: "Protect school computer labs and shared devices. Verify school accounts, notices and payment requests through the institution's established channels."
+  },
+  {
+    id: "EDU-009", title: "Secure parent and guardian school portal access", category: "education",
+    platforms: ["Parent portal"], threat: "parent portal account exposure", risk: "high",
+    phrases: ["Someone accessed my parent school portal and viewed my child's details", "My child's school portal recovery email was changed", "A person claiming to be school support wants my parent portal code"],
+    keywords: ["parent portal account exposure", "school cybersecurity", "education account safety"],
+    summary: "Parent portals can expose children's personal details, attendance, contacts and family information.",
+    immediateActions: ["Do not share a verification code; report suspicious access to the school through a known channel.", "Avoid sharing passwords, verification codes or sensitive student information with an unverified contact."],
+    steps: ["Recover the account, review linked guardians and contact details, and revoke unknown sessions.", "Check recent account activity and remove unfamiliar access where the service allows.", "Keep a record of the incident and the school's case or reference number."],
+    ifAffected: ["Ask the school to correct unauthorised changes and review who can access the child's record.", "Preserve messages, screenshots and transaction or account details for the institution's investigation."],
+    prevention: [undefined, "Use official school portals and independently verified contact channels for important notices."],
+    lesson: "Secure parent and guardian school portal access. Verify school accounts, notices and payment requests through the institution's established channels."
+  },
+  {
+    id: "EDU-010", title: "Share student work and class files safely", category: "education",
+    platforms: ["Student collaboration"], threat: "education file-sharing exposure", risk: "caution",
+    phrases: ["A classmate shared a school document link that lets anyone edit it", "My assignment folder is public and contains my personal details", "Someone sent me a school file-sharing invitation I was not expecting"],
+    keywords: ["education file-sharing exposure", "school cybersecurity", "education account safety"],
+    summary: "Misconfigured collaboration links can expose student work, personal information or allow unwanted edits.",
+    immediateActions: ["Do not open unexpected file invitations; restrict public access to sensitive work.", "Avoid sharing passwords, verification codes or sensitive student information with an unverified contact."],
+    steps: ["Check sharing permissions and remove unknown collaborators.", "Check recent account activity and remove unfamiliar access where the service allows.", "Keep a record of the incident and the school's case or reference number."],
+    ifAffected: ["Use school-approved collaboration tools and share with named recipients only.", "Preserve messages, screenshots and transaction or account details for the institution's investigation."],
+    prevention: [undefined, "Use official school portals and independently verified contact channels for important notices."],
+    lesson: "Share student work and class files safely. Verify school accounts, notices and payment requests through the institution's established channels."
+  },
+  {
+    id: "EDU-011", title: "Respond to an education records data breach", category: "education",
+    platforms: ["Education records"], threat: "student data breach", risk: "high",
+    phrases: ["My school says student records may have been exposed in a data breach", "Someone posted a spreadsheet containing student names and results", "A school data breach notice asks me to verify my password through a link"],
+    keywords: ["student data breach", "school cybersecurity", "education account safety"],
+    summary: "Education records can contain identifying, academic and family information that may be misused after exposure.",
+    immediateActions: ["Verify the notice with the institution independently and do not follow embedded credential links.", "Avoid sharing passwords, verification codes or sensitive student information with an unverified contact."],
+    steps: ["Ask what data was affected, when, and what protective steps the school recommends.", "Check recent account activity and remove unfamiliar access where the service allows.", "Keep a record of the incident and the school's case or reference number."],
+    ifAffected: ["Watch for targeted impersonation and report misuse of exposed information.", "Preserve messages, screenshots and transaction or account details for the institution's investigation."],
+    prevention: [undefined, "Use official school portals and independently verified contact channels for important notices."],
+    lesson: "Respond to an education records data breach. Verify school accounts, notices and payment requests through the institution's established channels."
+  },
+  {
+    id: "EDU-012", title: "Secure a teacher or school administrator account", category: "education",
+    platforms: ["School staff account"], threat: "education staff account takeover", risk: "high",
+    phrases: ["A teacher's school account is sending strange attachments to parents", "Someone changed the recovery details on a school administrator account", "A school staff member received an unexpected multi-factor approval prompt"],
+    keywords: ["education staff account takeover", "school cybersecurity", "education account safety"],
+    summary: "Staff accounts may provide access to student records, school communications and administrative systems.",
+    immediateActions: ["Report the event to school IT immediately and do not approve unexpected sign-in prompts.", "Avoid sharing passwords, verification codes or sensitive student information with an unverified contact."],
+    steps: ["Secure the account, revoke unknown sessions and review forwarding or delegated access.", "Check recent account activity and remove unfamiliar access where the service allows.", "Keep a record of the incident and the school's case or reference number."],
+    ifAffected: ["Notify affected families through verified school communication channels if needed.", "Preserve messages, screenshots and transaction or account details for the institution's investigation."],
+    prevention: [undefined, "Use official school portals and independently verified contact channels for important notices."],
+    lesson: "Secure a teacher or school administrator account. Verify school accounts, notices and payment requests through the institution's established channels."
+  },
+  {
+    id: "EDU-013", title: "Check suspicious school transport and meal payment messages", category: "education",
+    platforms: ["School services"], threat: "school service payment impersonation", risk: "caution",
+    phrases: ["A message asks me to pay school bus fees through a new personal account", "Someone sent a lunch account top-up link from an unknown number", "A school transport provider says I must pay a penalty immediately by transfer"],
+    keywords: ["school service payment impersonation", "school cybersecurity", "education account safety"],
+    summary: "Impersonators may exploit routine school service payments to divert money or collect payment credentials.",
+    immediateActions: ["Pause payment and confirm the charge with the school or provider using known contact details.", "Avoid sharing passwords, verification codes or sensitive student information with an unverified contact."],
+    steps: ["Check the beneficiary and approved payment method before paying.", "Check recent account activity and remove unfamiliar access where the service allows.", "Keep a record of the incident and the school's case or reference number."],
+    ifAffected: ["Keep receipts and report unauthorised payment requests to the school.", "Preserve messages, screenshots and transaction or account details for the institution's investigation."],
+    prevention: [undefined, "Use official school portals and independently verified contact channels for important notices."],
+    lesson: "Check suspicious school transport and meal payment messages. Verify school accounts, notices and payment requests through the institution's established channels."
+  },
+  {
+    id: "EDU-014", title: "Protect school-issued tablets and laptops", category: "education",
+    platforms: ["School device"], threat: "school device loss and exposure", risk: "high",
+    phrases: ["My child lost a school tablet that still has their school account signed in", "A school laptop was stolen with downloaded student records on it", "A former student still has access to a returned school device"],
+    keywords: ["school device loss and exposure", "school cybersecurity", "education account safety"],
+    summary: "Lost or poorly reset school devices may expose student accounts, school files and saved sessions.",
+    immediateActions: ["Notify school IT and ask them to lock or revoke access to the device.", "Avoid sharing passwords, verification codes or sensitive student information with an unverified contact."],
+    steps: ["Change exposed credentials and use device-management tools to locate, lock or erase it where authorised.", "Check recent account activity and remove unfamiliar access where the service allows.", "Keep a record of the incident and the school's case or reference number."],
+    ifAffected: ["Keep school devices updated and report loss promptly.", "Preserve messages, screenshots and transaction or account details for the institution's investigation."],
+    prevention: [undefined, "Use official school portals and independently verified contact channels for important notices."],
+    lesson: "Protect school-issued tablets and laptops. Verify school accounts, notices and payment requests through the institution's established channels."
+  },
+  {
+    id: "EDU-015", title: "Verify unexpected school disciplinary or attendance notices", category: "education",
+    platforms: ["School communication"], threat: "school notice impersonation", risk: "caution",
+    phrases: ["I received a school suspension notice from an unfamiliar email address", "A message says my child was absent and asks me to sign in through a link", "Someone claiming to be the principal demands an urgent response and personal information"],
+    keywords: ["school notice impersonation", "school cybersecurity", "education account safety"],
+    summary: "Fake disciplinary and attendance notices can create panic and direct families to credential-harvesting pages.",
+    immediateActions: ["Do not open attachments or submit information through the message link.", "Avoid sharing passwords, verification codes or sensitive student information with an unverified contact."],
+    steps: ["Contact the school office using its established number or parent portal.", "Check recent account activity and remove unfamiliar access where the service allows.", "Keep a record of the incident and the school's case or reference number."],
+    ifAffected: ["Report impersonation and preserve the message for the school to investigate.", "Preserve messages, screenshots and transaction or account details for the institution's investigation."],
+    prevention: [undefined, "Use official school portals and independently verified contact channels for important notices."],
+    lesson: "Verify unexpected school disciplinary or attendance notices. Verify school accounts, notices and payment requests through the institution's established channels."
+  }
+];
+COACH_SCENARIOS.push(...EDUCATION_SCENARIOS);
 
 function normalise(value: string): string {
   return value.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
