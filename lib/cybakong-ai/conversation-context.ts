@@ -7,7 +7,6 @@ export type CoachConversationAssessment = {
   steps: string[];
   timeline: Array<{ signal: string; firstMessageIndex: number }>;
   needsClarification: boolean;
-  contradictions: Array<{ claimType: string; earlierValue: string; laterValue: string; earlierMessageIndex: number; laterMessageIndex: number }>;
 } | null;
 
 type Pattern = {
@@ -118,44 +117,6 @@ function hasTerm(transcript: string, term: string): boolean {
   return haystack.includes(needle);
 }
 
-type ExtractedClaim = { claimType: string; value: string; messageIndex: number };
-
-const KNOWN_LOCATIONS = [
-  "nigeria", "ghana", "kenya", "south africa", "uganda", "rwanda", "cameroon",
-  "united kingdom", "uk", "england", "scotland", "united states", "usa", "america",
-  "canada", "australia", "new zealand", "united arab emirates", "uae", "dubai",
-  "qatar", "saudi arabia", "germany", "france", "italy", "spain", "netherlands",
-  "ireland", "china", "india", "japan", "turkey", "turkiye",
-];
-
-function findClaimContradictions(messages: string[]) {
-  const claims: Array<{ claimType: string; value: string; messageIndex: number }> = [];
-  const locationPhrases = ["currently in ", "i am in ", "im in ", "based in ", "working in "];
-  messages.forEach((message, messageIndex) => {
-    for (const location of KNOWN_LOCATIONS) {
-      if (locationPhrases.some((phrase) => message.includes(phrase + location))) {
-        claims.push({ claimType: "stated-location", value: location, messageIndex });
-      }
-    }
-  });
-
-  const contradictions: Array<{ claimType: string; earlierValue: string; laterValue: string; earlierMessageIndex: number; laterMessageIndex: number }> = [];
-  for (let index = 1; index < claims.length; index += 1) {
-    const earlier = claims[index - 1];
-    const later = claims[index];
-    if (earlier && later && earlier.value !== later.value && earlier.messageIndex !== later.messageIndex) {
-      contradictions.push({
-        claimType: "stated-location",
-        earlierValue: earlier.value,
-        laterValue: later.value,
-        earlierMessageIndex: earlier.messageIndex,
-        laterMessageIndex: later.messageIndex,
-      });
-    }
-  }
-  return contradictions;
-}
-
 /** Evaluates learner-authored messages only; assistant responses never become evidence. */
 export function assessCoachConversation(history: string[], currentMessage = ""): CoachConversationAssessment {
   // Keep message boundaries: flattening the transcript would lose the order
@@ -190,18 +151,7 @@ export function assessCoachConversation(history: string[], currentMessage = ""):
     "they corrected the story", "the earlier message was wrong", "i misunderstood",
     "actually that is not true", "actually it is not true", "i need to correct that",
   ];
-  const locationClaims = KNOWN_LOCATIONS.flatMap((location) => {
-    const phrases = ["currently in " + location, "i am in " + location, "im in " + location, "based in " + location, "working in " + location];
-    const messageIndex = messages.findIndex((message) => phrases.some((phrase) => message.includes(phrase)));
-    return messageIndex >= 0 ? [{ value: location, messageIndex }] : [];
-  }).sort((a, b) => a.messageIndex - b.messageIndex);
-  const contradictions = locationClaims.slice(1).flatMap((claim, index) => {
-    const earlier = locationClaims[index];
-    return earlier && earlier.value !== claim.value && earlier.messageIndex !== claim.messageIndex
-      ? [{ claimType: "stated-location", earlierValue: earlier.value, laterValue: claim.value, earlierMessageIndex: earlier.messageIndex, laterMessageIndex: claim.messageIndex }]
-      : [];
-  });
-  const needsClarification = contradictions.length > 0 || messages.some((message) =>
+  const needsClarification = messages.some((message) =>
     correctionTerms.some((term) => hasTerm(message, term)),
   );
   const timeline = best.evidence
@@ -222,14 +172,11 @@ export function assessCoachConversation(history: string[], currentMessage = ""):
       ? "developing"
       : best.matchedSignals.length >= best.pattern.minimum + 1 ? "strong" : "developing",
     title: needsClarification ? "Some details need clarification before assessing this situation" : best.pattern.title,
-    summary: best.pattern.summary + sequenceNote + (contradictions.length
-      ? " Some factual claims appear inconsistent across messages (" + contradictions.map((item) => item.earlierValue + " then " + item.laterValue).join("; ") + "). This may be a correction or misunderstanding; clarify before drawing conclusions."
-      : "") + clarificationNote,
+    summary: best.pattern.summary + sequenceNote + clarificationNote,
     steps: needsClarification
       ? ["Pause payments, transfers and other irreversible actions while the details are unclear.", "Clarify exactly which earlier statement was incorrect and what the corrected information is.", "Verify the identity and request independently using a previously trusted channel.", ...best.pattern.steps.slice(0, 3)]
       : best.pattern.steps,
     timeline,
     needsClarification,
-    contradictions,
   };
 }
