@@ -51,7 +51,7 @@ const PATTERNS: Pattern[] = [
     id: "payment-diversion",
     signals: [
       { id: "invoice-or-existing-payment", terms: ["invoice", "supplier", "vendor", "contractor", "payment due", "outstanding balance", "purchase order", "account department"] },
-      { id: "changed-payment-destination", terms: ["new account number", "different bank account", "updated bank details", "change of account", "send to this account", "new beneficiary", "replacement account", "changed payment details"] },
+      { id: "changed-payment-destination", terms: ["new account number", "different bank account", "updated bank details", "updated their bank details", "change of account", "send to this account", "new beneficiary", "replacement account", "changed payment details"] },
       { id: "pressure-or-secrecy", terms: ["keep this confidential", "do not call", "before close of business", "pay today", "urgent transfer", "don't tell", "do not tell", "avoid delay"] },
       { id: "verification-bypass", terms: ["use this email only", "reply here", "cannot take calls", "phone unavailable", "skip the usual approval", "no need to confirm"] },
     ],
