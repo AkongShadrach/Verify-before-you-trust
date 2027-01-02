@@ -3,7 +3,7 @@ export type CoachScenarioRisk = "low" | "caution" | "high";
 export type CoachScenario = {
   id: string;
   title: string;
-  category: "messaging" | "sms" | "email" | "financial" | "device" | "crypto" | "privacy" | "opportunities" | "ai-scams" | "authentication" | "browser" | "network" | "cloud" | "mobile-telecom";
+  category: "messaging" | "sms" | "email" | "financial" | "device" | "crypto" | "privacy" | "opportunities" | "ai-scams" | "authentication" | "browser" | "network" | "cloud" | "mobile-telecom" | "workplace";
   platforms: string[];
   threat: string;
   risk: CoachScenarioRisk;
@@ -4968,6 +4968,192 @@ const MOBILE_TELECOM_SCENARIOS: CoachScenario[] = [
     lesson: "Unexpected disconnection may result from an administrative issue, inactivity or unauthorised account changes. The number may eventually be reassigned under operator rules."
   }
 ];
+
+
+const WORKPLACE_SCENARIOS: CoachScenario[] = [
+  {
+    id: "WORK-001", title: "Respond to a compromised business email account", category: "workplace",
+    platforms: ["Business email", "Microsoft 365", "Google Workspace"], threat: "business email compromise", risk: "high",
+    phrases: ["I think someone has accessed our company email account", "Our business mailbox is sending messages we did not write", "An employee email account appears to be compromised"],
+    keywords: ["business email compromise", "company mailbox", "unauthorised email access"],
+    summary: "An attacker with access to a business mailbox may read sensitive conversations, impersonate staff or redirect payments.",
+    immediateActions: ["Contact your email administrator using a trusted channel and report the suspected compromise.", "From a trusted device, secure the account and revoke unfamiliar sessions, app passwords and connected applications."],
+    steps: ["Reset the affected password and enable multi-factor authentication; check forwarding rules, delegates and recovery details.", "Review sign-in and mailbox audit logs for unfamiliar access or messages.", "Notify colleagues and relevant customers if fraudulent messages may have been sent."],
+    ifAffected: ["Preserve suspicious messages, sign-in records and timestamps for investigation.", "If payment instructions were changed, contact the bank and affected counterparties immediately."],
+    prevention: ["Require multi-factor authentication and unique passwords for business accounts.", "Train staff to report unusual sign-ins, forwarding rules and payment requests."],
+    lesson: "A compromised mailbox can be used to make fraudulent requests appear to come from a trusted colleague."
+  },
+  {
+    id: "WORK-002", title: "Verify a supplier's changed bank details", category: "workplace",
+    platforms: ["Business email", "Accounts payable", "Banking"], threat: "invoice and payment redirection", risk: "high",
+    phrases: ["A supplier emailed new bank details for an invoice", "Our vendor says future payments must go to a different account", "An invoice has different payment details from the last one"],
+    keywords: ["supplier bank details", "invoice redirection", "changed beneficiary"],
+    summary: "Criminals may intercept or imitate supplier conversations and replace payment details with an account they control.",
+    immediateActions: ["Pause the payment; do not rely on the email thread or attached invoice as confirmation.", "Call a previously verified supplier contact using a number already on file, not a number in the new message."],
+    steps: ["Confirm the account change with an authorised supplier representative through a separate channel.", "Follow your organisation's approval and callback procedure and document who verified the change.", "Check beneficiary details carefully before releasing funds."],
+    ifAffected: ["Contact your bank immediately and request urgent recall or fraud review.", "Notify the genuine supplier and preserve the email headers, invoice and payment records."],
+    prevention: ["Require independent callback verification for every change to supplier payment details.", "Use dual approval for new beneficiaries and high-value transfers."],
+    lesson: "A familiar email conversation is not a safe channel for verifying a change to payment instructions."
+  },
+  {
+    id: "WORK-003", title: "Check an urgent payment request from an executive", category: "workplace",
+    platforms: ["Email", "Work chat", "Finance"], threat: "executive impersonation", risk: "high",
+    phrases: ["My CEO sent an urgent message asking me to transfer company money", "The managing director wants a confidential payment outside normal process", "A senior manager says not to tell anyone about a payment"],
+    keywords: ["CEO fraud", "executive impersonation", "urgent confidential payment"],
+    summary: "An attacker may impersonate a senior leader and use urgency, secrecy or authority to bypass payment controls.",
+    immediateActions: ["Do not transfer funds or disclose credentials based only on the message.", "Verify the request directly with the executive using a known number or established internal process."],
+    steps: ["Confirm the purpose, beneficiary and amount independently.", "Require the normal documented approval, even if the message claims the matter is confidential.", "Report pressure to bypass controls to the finance lead or security contact."],
+    ifAffected: ["Contact the bank immediately if funds were sent.", "Preserve the message and report the impersonation to your organisation's security or management team."],
+    prevention: ["Use dual authorisation and out-of-band verification for unusual payments.", "Make clear that no executive can waive basic payment controls through an informal message."],
+    lesson: "Authority and urgency do not replace independent verification or financial approval."
+  },
+  {
+    id: "WORK-004", title: "Remove access when an employee leaves", category: "workplace",
+    platforms: ["Business systems", "Email", "Cloud services"], threat: "orphaned employee access", risk: "caution",
+    phrases: ["A former employee can still access our company systems", "How do we secure accounts after a staff member leaves", "An ex-worker still has access to business email and files"],
+    keywords: ["employee offboarding", "former staff access", "orphaned accounts"],
+    summary: "Accounts, sessions, keys and shared credentials left active after a departure can expose company information.",
+    immediateActions: ["Use the approved offboarding process to disable access at the agreed time.", "Identify critical systems, remote sessions, shared devices and credentials associated with the person."],
+    steps: ["Disable or transfer the user's business identity and revoke active sessions and tokens.", "Remove access to email, cloud storage, finance tools, VPN and third-party services.", "Transfer ownership of business files and rotate shared secrets the person could know."],
+    ifAffected: ["Review recent activity for access after the person's authorised departure.", "Preserve logs and escalate any unexplained downloads, changes or sign-ins."],
+    prevention: ["Use a documented joiner-mover-leaver process with an accountable owner.", "Prefer individual accounts and centrally managed access over shared passwords."],
+    lesson: "Ending employment does not automatically disable every digital permission granted during employment."
+  },
+  {
+    id: "WORK-005", title: "Replace shared staff logins with individual accounts", category: "workplace",
+    platforms: ["Business systems", "Point of sale", "Cloud services"], threat: "shared-account misuse", risk: "caution",
+    phrases: ["Everyone in our office uses the same login", "Several workers share one company account and password", "We cannot tell which employee changed a business record"],
+    keywords: ["shared login", "shared password", "accountability"],
+    summary: "Shared credentials make it difficult to identify who performed an action and complicate access removal when staff roles change.",
+    immediateActions: ["Stop sharing the password in chats or informal documents.", "Check whether the service supports individual users, roles and activity logs."],
+    steps: ["Create named accounts and assign only the permissions each role needs.", "Move business ownership and records to an organisation-controlled account.", "Rotate the shared password after migration and review access logs."],
+    ifAffected: ["Review sensitive changes made through the shared account where logs allow.", "Remove unknown users and secure any exposed recovery email or phone number."],
+    prevention: ["Use individual accounts, role-based permissions and multi-factor authentication.", "Store unavoidable service credentials in an approved password manager with controlled access."],
+    lesson: "Individual accounts improve accountability and make it possible to remove one person's access without disrupting everyone."
+  },
+  {
+    id: "WORK-006", title: "Check a suspicious point-of-sale terminal", category: "workplace",
+    platforms: ["Retail", "Point of sale", "Payment terminal"], threat: "payment terminal tampering", risk: "high",
+    phrases: ["Our card payment terminal looks different or has an unfamiliar attachment", "A customer noticed something unusual on our POS machine", "The shop card terminal may have been tampered with"],
+    keywords: ["POS tampering", "card terminal", "payment skimmer"],
+    summary: "An altered or substituted payment terminal may expose card data or redirect transactions.",
+    immediateActions: ["Stop using the suspect terminal and offer a trusted alternative payment method.", "Do not remove or investigate unfamiliar attachments yourself; contact the payment provider or authorised technician."],
+    steps: ["Compare the terminal identifier and physical condition with the provider's records.", "Ask the acquirer or provider to inspect, replace or secure the device.", "Check transaction records for unfamiliar activity and follow the provider's incident process."],
+    ifAffected: ["Notify the payment provider and your bank promptly about suspected card-data exposure.", "Preserve the device and relevant transaction records for authorised investigation."],
+    prevention: ["Record terminal identifiers and perform routine visual checks.", "Restrict physical access and report unexpected device replacements or maintenance visits."],
+    lesson: "A payment terminal should be checked through the authorised provider when its condition or identity is uncertain."
+  },
+  {
+    id: "WORK-007", title: "Secure a company WhatsApp account", category: "workplace",
+    platforms: ["WhatsApp Business", "Messaging"], threat: "business messaging account takeover", risk: "high",
+    phrases: ["Someone has taken over our business WhatsApp number", "Our company WhatsApp is sending messages we did not approve", "A staff member shared the business WhatsApp verification code"],
+    keywords: ["business whatsapp takeover", "company whatsapp", "business messaging"],
+    summary: "A compromised business messaging account can be used to impersonate the company, deceive customers or request payments.",
+    immediateActions: ["Do not share any verification code or PIN; use the official app to regain control where possible.", "Warn staff through another trusted channel and pause unusual payment or account-change requests."],
+    steps: ["Review linked devices and remove sessions you do not recognise.", "Enable two-step verification and secure the email and phone number used for recovery.", "Notify customers through a separate verified channel if fraudulent messages were sent."],
+    ifAffected: ["Follow the platform's official account recovery process and contact the mobile operator if the number may be compromised.", "Preserve messages and notify customers not to act on suspicious payment instructions."],
+    prevention: ["Limit who can administer the business account and train staff never to share codes.", "Use a documented process for customer payment and account-change requests."],
+    lesson: "A business messaging profile is a public-facing identity and should be protected like a company email account."
+  },
+  {
+    id: "WORK-008", title: "Investigate a payroll bank-account change", category: "workplace",
+    platforms: ["Payroll", "Human resources", "Banking"], threat: "payroll diversion", risk: "high",
+    phrases: ["An employee's salary account was changed without their knowledge", "Payroll received an email requesting a new salary bank account", "Someone may have redirected a worker's salary"],
+    keywords: ["payroll diversion", "salary account change", "payroll fraud"],
+    summary: "An attacker may impersonate an employee or compromise a mailbox to redirect salary payments.",
+    immediateActions: ["Pause the requested change until the employee's identity is verified independently.", "Contact the employee through a previously recorded trusted channel, not by replying to the change request."],
+    steps: ["Require identity checks and documented approval for payroll detail changes.", "Review who accessed or edited the payroll record and when.", "Confirm the final beneficiary details before the payroll file is submitted."],
+    ifAffected: ["Contact the bank and payroll provider immediately to trace or stop the payment.", "Notify the genuine employee and preserve the request, approval trail and payroll logs."],
+    prevention: ["Use dual approval and out-of-band verification for salary-account changes.", "Restrict payroll editing rights and review them regularly."],
+    lesson: "Payroll details should never be changed solely on the strength of an email or chat request."
+  },
+  {
+    id: "WORK-009", title: "Protect company data on personal devices", category: "workplace",
+    platforms: ["BYOD", "Mobile devices", "Business apps"], threat: "unmanaged personal-device exposure", risk: "caution",
+    phrases: ["Staff use personal phones to access confidential company files", "A worker's personal phone with business email was lost", "Company documents are stored on employees' private devices"],
+    keywords: ["BYOD", "personal phone company data", "unmanaged device"],
+    summary: "Personal devices may lack business security controls, and loss or sharing of the device can expose work accounts and files.",
+    immediateActions: ["Report the lost or exposed device to the organisation's authorised administrator.", "Revoke business sessions and access tokens where appropriate; do not erase personal data without an approved process."],
+    steps: ["Identify which business accounts, files and applications were accessible from the device.", "Use supported device-management controls to remove company data or disable access.", "Change exposed credentials and review recent account activity."],
+    ifAffected: ["Notify the data-protection or security lead if personal or customer information may have been exposed.", "Preserve relevant access records and follow the organisation's incident procedure."],
+    prevention: ["Set a clear bring-your-own-device policy with screen locks, updates and encryption requirements.", "Separate business data from personal data using supported work profiles or managed apps."],
+    lesson: "Allowing personal devices to access work data should come with clear security requirements and a recovery plan."
+  },
+  {
+    id: "WORK-010", title: "Review a contractor's access to company systems", category: "workplace",
+    platforms: ["Contractors", "Cloud services", "Business systems"], threat: "third-party access abuse", risk: "high",
+    phrases: ["A contractor has access to more company files than they need", "An external IT person still has our admin login", "How should we secure a vendor's access to business systems"],
+    keywords: ["contractor access", "vendor permissions", "third party account"],
+    summary: "External support accounts can become a route into company systems if access is excessive, shared or left active after work ends.",
+    immediateActions: ["Identify the contractor's named accounts, privileges and active sessions.", "Remove unnecessary administrator access and suspend accounts that cannot be verified."],
+    steps: ["Give each contractor a named account with time-limited, task-specific permissions.", "Require multi-factor authentication and approved remote-support tools.", "Review activity and revoke access when the contract or task ends."],
+    ifAffected: ["Preserve access logs and investigate unexpected changes or downloads.", "Rotate credentials or keys that were shared outside approved controls."],
+    prevention: ["Maintain an inventory of vendors, access owners and expiry dates.", "Do not share permanent administrator credentials with external providers."],
+    lesson: "Third-party access should be limited, attributable, monitored and removed when no longer required."
+  },
+  {
+    id: "WORK-011", title: "Respond to a lost company laptop", category: "workplace",
+    platforms: ["Laptops", "Business email", "Remote work"], threat: "lost corporate device", risk: "high",
+    phrases: ["An employee lost a laptop containing company information", "A company computer was stolen while travelling", "Our work laptop is missing and had business accounts signed in"],
+    keywords: ["lost company laptop", "stolen work computer", "corporate device"],
+    summary: "A missing work laptop may expose local files, saved sessions and access to company systems, especially if it was not encrypted.",
+    immediateActions: ["Report the loss to the organisation's IT or security contact promptly.", "Revoke active sessions and tokens and use approved device-management tools to lock or locate the device where available."],
+    steps: ["Identify the data and accounts accessible from the laptop.", "Change credentials that may have been stored or exposed and review sign-in activity.", "Follow company procedures for remote wipe, law-enforcement reporting and data-breach assessment."],
+    ifAffected: ["Notify customers, regulators or other parties only through the organisation's approved incident process.", "Preserve device-management and account logs for investigation."],
+    prevention: ["Use full-disk encryption, automatic screen locking and strong sign-in protection.", "Keep business data backed up to approved managed storage rather than only on the device."],
+    lesson: "A lost device is also a possible account and data incident, not merely a hardware loss."
+  },
+  {
+    id: "WORK-012", title: "Handle a suspected leak of customer or staff records", category: "workplace",
+    platforms: ["Customer records", "HR", "Business systems"], threat: "unauthorised business data disclosure", risk: "high",
+    phrases: ["A staff member accidentally sent customer records to the wrong person", "Our company spreadsheet with personal data was publicly accessible", "Someone may have downloaded confidential employee information"],
+    keywords: ["customer data leak", "staff records exposure", "business data disclosure"],
+    summary: "Accidental sharing, excessive permissions or unauthorised downloads can expose personal or confidential business information.",
+    immediateActions: ["Restrict the exposed link or access using the system's approved controls.", "Notify the organisation's privacy or security lead promptly; do not conceal or independently delete evidence."],
+    steps: ["Determine what information was exposed, who could access it and for how long.", "Preserve audit logs and identify whether the recipient accessed or copied the data.", "Follow the organisation's legal, contractual and regulatory notification process."],
+    ifAffected: ["Provide affected people with accurate guidance only through the authorised response team.", "Record containment steps, evidence and decisions for follow-up."],
+    prevention: ["Apply least-privilege access, expiry dates and approved sharing settings.", "Train staff to check recipients and permissions before sending sensitive files."],
+    lesson: "A data incident requires prompt containment, evidence preservation and assessment by the responsible privacy or security team."
+  },
+  {
+    id: "WORK-013", title: "Check an unexpected remote-support session", category: "workplace",
+    platforms: ["IT support", "Remote access", "Business devices"], threat: "unauthorised remote access", risk: "high",
+    phrases: ["Someone claiming to be IT support asked to control my work computer", "A remote support session started that our team did not approve", "An unknown technician wants remote access to our office computer"],
+    keywords: ["remote support", "remote access session", "unapproved technician"],
+    summary: "Unverified remote access can expose business files, credentials and systems to an unauthorised person.",
+    immediateActions: ["Do not approve the session or disclose passwords and one-time codes.", "If a session is active and unauthorised, disconnect it and contact your known IT support channel."],
+    steps: ["Verify the support request with your internal IT contact using established details.", "Ask IT to review remote-access software, active sessions and recent system changes.", "Change credentials entered or exposed during the session from a trusted device."],
+    ifAffected: ["Preserve session notifications and relevant device logs; avoid wiping the device before IT review.", "Escalate possible data exposure or financial access to the appropriate incident lead."],
+    prevention: ["Use approved remote-support tools and ticketed authorisation.", "Never allow unsolicited callers to control a business device."],
+    lesson: "Remote support should be initiated or verified through a known organisational process."
+  },
+  {
+    id: "WORK-014", title: "Protect business backups from ransomware", category: "workplace",
+    platforms: ["Business servers", "Cloud backup", "IT operations"], threat: "backup compromise and ransomware impact", risk: "high",
+    phrases: ["Our business backups are connected to the same network as every computer", "Ransomware could delete our company's backups", "We do not know whether our business backups can actually be restored"],
+    keywords: ["business backup security", "ransomware backups", "restore testing"],
+    summary: "Backups that remain continuously accessible from compromised systems may also be encrypted or deleted during a ransomware incident.",
+    immediateActions: ["Ask the authorised IT team to verify backup isolation and protect recovery credentials.", "Do not connect backup media to a device suspected of being compromised."],
+    steps: ["Maintain protected, access-controlled backup copies with at least one isolated or immutable recovery option where feasible.", "Test restoration regularly and document recovery priorities.", "Keep backup administration separate from everyday user accounts."],
+    ifAffected: ["Isolate affected systems according to the incident plan and involve qualified responders.", "Preserve evidence and verify clean recovery points before restoring systems."],
+    prevention: ["Follow a documented backup and recovery schedule with monitored failures.", "Test that critical business data and systems can be restored within acceptable recovery targets."],
+    lesson: "A backup is useful only when it is protected from the incident and can be restored successfully."
+  },
+  {
+    id: "WORK-015", title: "Report a workplace cybersecurity incident safely", category: "workplace",
+    platforms: ["Small business", "Office", "Remote work"], threat: "delayed incident reporting", risk: "caution",
+    phrases: ["An employee is afraid to report that they clicked a phishing link at work", "A staff member noticed a security mistake but wants to hide it", "What should workers do after a possible cybersecurity incident"],
+    keywords: ["workplace incident reporting", "employee clicked phishing", "security mistake"],
+    summary: "Delaying reports can give attackers more time to access accounts, move through systems or misuse exposed information.",
+    immediateActions: ["Report what happened promptly through the organisation's designated security or management channel.", "Do not hide the incident, delete messages or attempt unauthorised repairs."],
+    steps: ["Share what was clicked, entered, downloaded or approved and the approximate time.", "Follow instructions from authorised IT or incident responders, including account protection steps.", "Keep relevant messages and screenshots if safe and permitted by policy."],
+    ifAffected: ["If money or personal data may be involved, alert the responsible finance or privacy lead immediately.", "Record actions taken and remain available to clarify the sequence of events."],
+    prevention: ["Create a clear, blame-aware reporting route and teach staff how to use it.", "Run short exercises so employees know whom to contact and what evidence to preserve."],
+    lesson: "Fast, honest reporting helps an organisation contain an incident before its impact grows."
+  }
+];
+
+COACH_SCENARIOS.push(...WORKPLACE_SCENARIOS);
 
 COACH_SCENARIOS.push(...MOBILE_TELECOM_SCENARIOS);
 
