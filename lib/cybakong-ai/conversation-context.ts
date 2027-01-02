@@ -128,29 +128,30 @@ const KNOWN_LOCATIONS = [
   "ireland", "china", "india", "japan", "turkey", "turkiye",
 ];
 
-function extractClaims(messages: string[]): ExtractedClaim[] {
-  const claims: ExtractedClaim[] = [];
+function findClaimContradictions(messages: string[]) {
+  const claims: Array<{ claimType: string; value: string; messageIndex: number }> = [];
+  const locationPhrases = ["currently in ", "i am in ", "im in ", "based in ", "working in "];
   messages.forEach((message, messageIndex) => {
     for (const location of KNOWN_LOCATIONS) {
-      const prefixes = ["currently in ", "i am in ", "im in ", "currently based in ", "based in ", "currently working in ", "working in "];
-      if (prefixes.some((prefix) => message.includes(prefix + location))) {
+      if (locationPhrases.some((phrase) => message.includes(phrase + location))) {
         claims.push({ claimType: "stated-location", value: location, messageIndex });
       }
     }
   });
-  return claims;
-}
 
-function findClaimContradictions(messages: string[]) {
-  const claims = extractClaims(messages);
   const contradictions: Array<{ claimType: string; earlierValue: string; laterValue: string; earlierMessageIndex: number; laterMessageIndex: number }> = [];
-  const seen = new Map<string, ExtractedClaim>();
-  for (const claim of claims) {
-    const earlier = [...seen.values()].at(-1);
-    if (earlier && earlier.value !== claim.value && earlier.messageIndex !== claim.messageIndex) {
-      contradictions.push({ claimType: claim.claimType, earlierValue: earlier.value, laterValue: claim.value, earlierMessageIndex: earlier.messageIndex, laterMessageIndex: claim.messageIndex });
+  for (let index = 1; index < claims.length; index += 1) {
+    const earlier = claims[index - 1];
+    const later = claims[index];
+    if (earlier && later && earlier.value !== later.value && earlier.messageIndex !== later.messageIndex) {
+      contradictions.push({
+        claimType: "stated-location",
+        earlierValue: earlier.value,
+        laterValue: later.value,
+        earlierMessageIndex: earlier.messageIndex,
+        laterMessageIndex: later.messageIndex,
+      });
     }
-    seen.set(claim.value, claim);
   }
   return contradictions;
 }
