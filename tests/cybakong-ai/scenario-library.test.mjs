@@ -13,7 +13,7 @@ const scenarioModule = await import(`data:text/javascript;base64,${Buffer.from(c
 
 
 test("scenario library starts with a structured messaging, SMS and email collection", () => {
-  assert.ok(scenarioModule.COACH_SCENARIOS.length >= 197);
+  assert.ok(scenarioModule.COACH_SCENARIOS.length >= 212);
   assert.equal(new Set(scenarioModule.COACH_SCENARIOS.map((item) => item.id)).size, scenarioModule.COACH_SCENARIOS.length);
   for (const scenario of scenarioModule.COACH_SCENARIOS) {
     assert.ok(scenario.id);
@@ -38,6 +38,7 @@ test("scenario library starts with a structured messaging, SMS and email collect
   assert.ok(scenarioModule.COACH_SCENARIOS.some((item) => item.category === "authentication"));
   assert.ok(scenarioModule.COACH_SCENARIOS.some((item) => item.category === "browser"));
   assert.ok(scenarioModule.COACH_SCENARIOS.some((item) => item.category === "network"));
+  assert.ok(scenarioModule.COACH_SCENARIOS.some((item) => item.category === "cloud"));
 });
 
 test("alternative descriptions resolve to the same canonical scenario", () => {
@@ -193,6 +194,19 @@ test("network security scenarios cover Wi-Fi, DNS, router and connected-device r
     assert.ok(ids.has(id), "missing " + id);
     const scenario = scenarioModule.COACH_SCENARIOS.find((item) => item.id === id);
     assert.equal(scenario.category, "network");
+    assert.ok(scenario.phrases.length >= 3);
+    assert.equal(scenarioModule.matchCoachScenario(scenario.phrases[0])?.id, id);
+  }
+});
+
+
+test("cloud storage scenarios cover account access, sharing, backups and recovery", () => {
+  const ids = new Set(scenarioModule.COACH_SCENARIOS.map((item) => item.id));
+  for (let n = 1; n <= 15; n++) {
+    const id = "CLOUD-" + String(n).padStart(3, "0");
+    assert.ok(ids.has(id), "missing " + id);
+    const scenario = scenarioModule.COACH_SCENARIOS.find((item) => item.id === id);
+    assert.equal(scenario.category, "cloud");
     assert.ok(scenario.phrases.length >= 3);
     assert.equal(scenarioModule.matchCoachScenario(scenario.phrases[0])?.id, id);
   }
