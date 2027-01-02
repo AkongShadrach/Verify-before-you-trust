@@ -13,7 +13,7 @@ const scenarioModule = await import(`data:text/javascript;base64,${Buffer.from(c
 
 
 test("scenario library starts with a structured messaging, SMS and email collection", () => {
-  assert.ok(scenarioModule.COACH_SCENARIOS.length >= 152);
+  assert.ok(scenarioModule.COACH_SCENARIOS.length >= 167);
   assert.equal(new Set(scenarioModule.COACH_SCENARIOS.map((item) => item.id)).size, scenarioModule.COACH_SCENARIOS.length);
   for (const scenario of scenarioModule.COACH_SCENARIOS) {
     assert.ok(scenario.id);
@@ -35,6 +35,7 @@ test("scenario library starts with a structured messaging, SMS and email collect
   assert.ok(scenarioModule.COACH_SCENARIOS.some((item) => item.category === "privacy"));
   assert.ok(scenarioModule.COACH_SCENARIOS.some((item) => item.category === "opportunities"));
   assert.ok(scenarioModule.COACH_SCENARIOS.some((item) => item.category === "ai-scams"));
+  assert.ok(scenarioModule.COACH_SCENARIOS.some((item) => item.category === "authentication"));
 });
 
 test("alternative descriptions resolve to the same canonical scenario", () => {
@@ -150,4 +151,21 @@ test("AI-enabled impersonation and synthetic media scenarios map to canonical gu
   assert.equal(scenarioModule.matchCoachScenario("An AI trading bot guarantees daily profit if I deposit")?.id, "AI-010");
   assert.equal(scenarioModule.matchCoachScenario("A website asks me to record my face and ID for an unknown job")?.id, "AI-011");
   assert.equal(scenarioModule.matchCoachScenario("Someone sent me an AI video of myself asking for money")?.id, "AI-012");
+});
+
+
+test("authentication and account recovery scenarios cover modern sign-in risks", () => {
+  const ids = new Set(scenarioModule.COACH_SCENARIOS.map((item) => item.id));
+  for (const id of ["AUTH-001", "AUTH-002", "AUTH-003", "AUTH-004", "AUTH-005", "AUTH-006", "AUTH-007", "AUTH-008", "AUTH-009", "AUTH-010", "AUTH-011", "AUTH-012", "AUTH-013", "AUTH-014", "AUTH-015"]) {
+    assert.ok(ids.has(id), "missing " + id);
+  }
+  const byId = (id) => scenarioModule.COACH_SCENARIOS.find((item) => item.id === id);
+  for (const id of ids) {
+    if (!id.startsWith("AUTH-")) continue;
+    const scenario = byId(id);
+    assert.equal(scenario.category, "authentication");
+    assert.equal(scenario.risk, "high");
+    assert.ok(scenario.phrases.length >= 3);
+    assert.equal(scenarioModule.matchCoachScenario(scenario.phrases[0])?.id, id);
+  }
 });
