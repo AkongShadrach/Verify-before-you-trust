@@ -3,7 +3,7 @@ export type CoachScenarioRisk = "low" | "caution" | "high";
 export type CoachScenario = {
   id: string;
   title: string;
-  category: "messaging" | "sms" | "email" | "financial" | "device" | "crypto" | "privacy" | "opportunities" | "ai-scams" | "authentication" | "browser" | "network" | "cloud" | "mobile-telecom" | "workplace" | "iot" | "travel" | "healthcare" | "public-services" | "education";
+  category: "messaging" | "sms" | "email" | "financial" | "device" | "crypto" | "privacy" | "opportunities" | "ai-scams" | "authentication" | "browser" | "network" | "cloud" | "mobile-telecom" | "workplace" | "iot" | "travel" | "healthcare" | "public-services" | "education" | "nonprofit";
   platforms: string[];
   threat: string;
   risk: CoachScenarioRisk;
@@ -6051,6 +6051,175 @@ const EDUCATION_SCENARIOS: CoachScenario[] = [
   }
 ];
 COACH_SCENARIOS.push(...EDUCATION_SCENARIOS);
+
+const NONPROFIT_SCENARIOS: CoachScenario[] = [
+  {
+    id: "NGO-001", title: "Verify charity donation appeals", category: "nonprofit",
+    platforms: ["Charities", "NGOs", "Foundations", "Community organisations"], threat: "donation impersonation", risk: "high",
+    phrases: ["A fundraiser says I must donate to a personal bank account","Someone is collecting donations using a charity's name but a different account","A charity sent me a new payment link and I want to verify it"], keywords: ["donation impersonation","charity cybersecurity","NGO security","nonprofit data protection","community organisation safety"],
+    summary: "Fraudsters may impersonate a legitimate charity or divert donations to accounts they control.",
+    immediateActions: ["Pause the donation and do not use the new account or link.","Contact the charity through its independently verified website or published phone number."],
+    steps: ["Check the organisation's legal name and official donation channels.","Confirm the beneficiary and any changed payment details with a known staff contact.","Look for pressure, secrecy or claims that payment must happen immediately."],
+    ifAffected: ["If you paid, contact your bank or payment provider promptly and request a fraud investigation.","Keep the receipt, account details and original appeal; notify the real charity."],
+    prevention: ["Donate through independently verified official channels.","Reconfirm any changed beneficiary details before transferring money."],
+    lesson: "Verify charity donation appeals. Verify organisational requests, payment instructions and access changes through independently trusted channels."
+  },
+  {
+    id: "NGO-002", title: "Secure a charity's online fundraising page", category: "nonprofit",
+    platforms: ["Charities", "NGOs", "Foundations", "Community organisations"], threat: "fundraising platform compromise", risk: "high",
+    phrases: ["Our charity fundraising page was changed without permission","Someone replaced the donation link on our campaign page","Donors say our charity page is sending them to a suspicious site"], keywords: ["fundraising platform compromise","charity cybersecurity","NGO security","nonprofit data protection","community organisation safety"],
+    summary: ["An altered fundraising page can redirect donations or collect donor payment information."],
+    immediateActions: ["Ask the platform to suspend the affected page or payment route.","Warn donors through a separate verified channel not to use the affected link."],
+    steps: ["Contact the fundraising platform using its official support route.","Change administrator credentials, revoke unfamiliar sessions and review page editors.","Check destination links, payout details and recent changes."],
+    ifAffected: ["Ask the platform to investigate transactions and preserve audit records.","Notify affected donors and follow the platform's refund or dispute process."],
+    prevention: ["Require MFA for page administrators.","Use role-based access and review campaign links and payout settings regularly."],
+    lesson: "Secure a charity's online fundraising page. Verify organisational requests, payment instructions and access changes through independently trusted channels."
+  },
+  {
+    id: "NGO-003", title: "Protect donor and beneficiary records", category: "nonprofit",
+    platforms: ["Charities", "NGOs", "Foundations", "Community organisations"], threat: "donor data exposure", risk: "high",
+    phrases: ["Our NGO donor list may have leaked","Someone accessed beneficiary details from our charity database","A volunteer shared a spreadsheet containing donor personal information"], keywords: ["donor data exposure","charity cybersecurity","NGO security","nonprofit data protection","community organisation safety"],
+    summary: ["Donor and beneficiary records can expose contact details, financial context or vulnerable people's identities."],
+    immediateActions: ["Restrict access to the exposed file or system and notify the organisation's data lead.","Do not circulate the exposed records further."],
+    steps: ["Identify which records and people may be affected.","Revoke public links, unknown collaborators and exposed credentials.","Preserve relevant access logs and follow applicable data-protection and reporting duties."],
+    ifAffected: ["Inform affected people through a safe verified channel where required.","Watch for targeted impersonation and report suspected misuse."],
+    prevention: ["Collect only necessary data and set retention periods.","Use named-user access, encryption and periodic permission reviews."],
+    lesson: "Protect donor and beneficiary records. Verify organisational requests, payment instructions and access changes through independently trusted channels."
+  },
+  {
+    id: "NGO-004", title: "Stop fake charity and disaster-relief campaigns", category: "nonprofit",
+    platforms: ["Charities", "NGOs", "Foundations", "Community organisations"], threat: "fake relief campaign", risk: "high",
+    phrases: ["A disaster relief fundraiser is using a fake charity name","Someone is collecting emergency donations after a flood but will not identify the organisation","A social media relief appeal asks for urgent transfers to a private account"], keywords: ["fake relief campaign","charity cybersecurity","NGO security","nonprofit data protection","community organisation safety"],
+    summary: ["Scammers exploit emergencies and public sympathy with invented or unauthorised campaigns."],
+    immediateActions: ["Do not transfer money or share identity or card details until the organiser is verified.","Check the campaign through the named charity's official channels."],
+    steps: ["Verify the organisation, campaign purpose and named beneficiary independently.","Check whether the campaign is listed on the charity's verified website or recognised fundraising partner.","Be cautious of copied logos, emotional pressure and unverifiable claims."],
+    ifAffected: ["If you donated, contact your bank or payment provider promptly.","Report the fake appeal to the platform and the impersonated organisation."],
+    prevention: ["Verify emergency appeals before sharing or donating.","Share the charity's official campaign link rather than screenshots or forwarded payment details."],
+    lesson: "Stop fake charity and disaster-relief campaigns. Verify organisational requests, payment instructions and access changes through independently trusted channels."
+  },
+  {
+    id: "NGO-005", title: "Prevent volunteer account takeover", category: "nonprofit",
+    platforms: ["Charities", "NGOs", "Foundations", "Community organisations"], threat: "volunteer account compromise", risk: "high",
+    phrases: ["A volunteer's charity email has been hacked","Someone is sending messages from our NGO volunteer account","A volunteer received an unexpected login approval request"], keywords: ["volunteer account compromise","charity cybersecurity","NGO security","nonprofit data protection","community organisation safety"],
+    summary: ["A compromised volunteer account can be used to impersonate the organisation or access shared records."],
+    immediateActions: ["Alert the organisation's account administrator and pause suspicious messages or sharing.","Do not approve unexpected MFA prompts."],
+    steps: ["Reset the account password from a trusted device and revoke unfamiliar sessions.","Review recovery details, forwarding rules, connected apps and shared-drive access.","Check whether the account sent messages or accessed beneficiary information."],
+    ifAffected: ["Warn recipients about suspicious messages and ask IT to review access logs.","Remove unauthorised sharing and secure other accounts with reused passwords."],
+    prevention: ["Use MFA and unique passwords for volunteer accounts.","Remove access promptly when a volunteer's role ends."],
+    lesson: "Prevent volunteer account takeover. Verify organisational requests, payment instructions and access changes through independently trusted channels."
+  },
+  {
+    id: "NGO-006", title: "Verify supplier and grant payment changes", category: "nonprofit",
+    platforms: ["Charities", "NGOs", "Foundations", "Community organisations"], threat: "supplier payment diversion", risk: "high",
+    phrases: ["A supplier emailed our NGO new bank details for an invoice","Someone changed the bank account for a grant payment","Our foundation received an invoice with different beneficiary details"], keywords: ["supplier payment diversion","charity cybersecurity","NGO security","nonprofit data protection","community organisation safety"],
+    summary: ["Attackers may compromise or imitate supplier communications to divert organisational funds."],
+    immediateActions: ["Pause payment until the change is independently verified.","Call a known supplier or finance contact using previously saved details."],
+    steps: ["Compare the request with the existing supplier record.","Require a second authorised person to approve bank-detail changes.","Check for unusual urgency, altered email domains or unexpected attachments."],
+    ifAffected: ["Contact the bank immediately if funds were sent and request a recall or fraud review.","Preserve the email headers, invoice and approval records."],
+    prevention: ["Verify bank changes through a separate known channel.","Use dual approval and documented supplier-change procedures."],
+    lesson: "Verify supplier and grant payment changes. Verify organisational requests, payment instructions and access changes through independently trusted channels."
+  },
+  {
+    id: "NGO-007", title: "Protect charity social media pages", category: "nonprofit",
+    platforms: ["Charities", "NGOs", "Foundations", "Community organisations"], threat: "charity social media takeover", risk: "high",
+    phrases: ["Our NGO Facebook page is posting fake donation links","A charity Instagram account has been taken over","Someone changed the recovery email on our foundation's social account"], keywords: ["charity social media takeover","charity cybersecurity","NGO security","nonprofit data protection","community organisation safety"],
+    summary: ["A hijacked public page can mislead supporters, solicit fraudulent donations and damage trust."],
+    immediateActions: ["Warn followers through another verified channel not to use recent payment links.","Start recovery through the platform's official account-recovery process."],
+    steps: ["Secure the linked email account first.","Change passwords, revoke unknown sessions and review administrators and connected apps.","Check profile details, pinned posts, ads and payment links for unauthorised changes."],
+    ifAffected: ["Report fraudulent posts and notify donors who may have paid.","Preserve evidence and ask the platform to review the compromise."],
+    prevention: ["Use MFA and separate named administrators.","Keep recovery email and phone details current and remove former staff access."],
+    lesson: "Protect charity social media pages. Verify organisational requests, payment instructions and access changes through independently trusted channels."
+  },
+  {
+    id: "NGO-008", title: "Check suspicious grant and donor emails", category: "nonprofit",
+    platforms: ["Charities", "NGOs", "Foundations", "Community organisations"], threat: "grant phishing", risk: "high",
+    phrases: ["An email says our NGO has won a grant but asks for a processing fee","A donor sent a link asking us to sign in to receive funds","A foundation grant officer wants our email password to release funding"], keywords: ["grant phishing","charity cybersecurity","NGO security","nonprofit data protection","community organisation safety"],
+    summary: ["Fake grant and donor messages can steal credentials, collect fees or redirect payments."],
+    immediateActions: ["Do not pay an advance fee or disclose passwords, OTPs or recovery codes.","Verify the grantor or donor through independently found contact details."],
+    steps: ["Check the sender's domain and the grant programme on the funder's official website.","Confirm award status and requirements with a known grants contact.","Do not open unexpected attachments or sign in through emailed links."],
+    ifAffected: ["If credentials were entered, reset them and revoke active sessions.","If money was sent, contact the bank or payment provider immediately."],
+    prevention: ["Track grant applications through official portals.","Treat guaranteed awards, secrecy and release fees as warning signs."],
+    lesson: "Check suspicious grant and donor emails. Verify organisational requests, payment instructions and access changes through independently trusted channels."
+  },
+  {
+    id: "NGO-009", title: "Remove former staff and volunteer access", category: "nonprofit",
+    platforms: ["Charities", "NGOs", "Foundations", "Community organisations"], threat: "former volunteer access", risk: "high",
+    phrases: ["A former volunteer still has access to our charity Google Drive","Someone who left our NGO can still log into its systems","How do we remove a former staff member from charity accounts"], keywords: ["former volunteer access","charity cybersecurity","NGO security","nonprofit data protection","community organisation safety"],
+    summary: ["Unremoved accounts and shared credentials can expose organisational systems and sensitive records."],
+    immediateActions: ["Disable access that is no longer required, following the organisation's offboarding process.","Preserve ownership of important files and accounts before removing access."],
+    steps: ["List email, cloud, finance, social media and donor-platform accounts the person could access.","Revoke sessions, tokens, app passwords and shared links.","Rotate shared secrets and transfer ownership to current authorised staff."],
+    ifAffected: ["Review recent access and changes for suspicious activity.","Restore secure ownership of files and payment systems."],
+    prevention: ["Use individual accounts and a documented offboarding checklist.","Review access after role changes and at regular intervals."],
+    lesson: "Remove former staff and volunteer access. Verify organisational requests, payment instructions and access changes through independently trusted channels."
+  },
+  {
+    id: "NGO-010", title: "Secure shared charity cloud folders", category: "nonprofit",
+    platforms: ["Charities", "NGOs", "Foundations", "Community organisations"], threat: "charity file sharing exposure", risk: "caution",
+    phrases: ["Our NGO shared drive is accessible to anyone with the link","A volunteer shared beneficiary documents publicly","Someone changed our charity cloud folder permissions"], keywords: ["charity file sharing exposure","charity cybersecurity","NGO security","nonprofit data protection","community organisation safety"],
+    summary: ["Public or overly broad file links can expose donor, beneficiary, staff and grant information."],
+    immediateActions: ["Disable public access to the affected folder or file if authorised.","Notify the data owner and avoid forwarding the exposed link."],
+    steps: ["Review who has access and remove unknown users.","Check link settings, download permissions and version history.","Identify whether sensitive records were viewed or changed."],
+    ifAffected: ["Restore altered files and notify affected people through the organisation's incident process.","Ask the cloud provider to assist if access logs or recovery are needed."],
+    prevention: ["Share with named accounts and least-privilege roles.","Set expiry dates for external links and review permissions routinely."],
+    lesson: "Secure shared charity cloud folders. Verify organisational requests, payment instructions and access changes through independently trusted channels."
+  },
+  {
+    id: "NGO-011", title: "Identify fake charity registration and compliance portals", category: "nonprofit",
+    platforms: ["Charities", "NGOs", "Foundations", "Community organisations"], threat: "charity compliance phishing", risk: "caution",
+    phrases: ["A message says our NGO registration will be cancelled unless we sign in","Someone sent a charity compliance renewal link asking for director details","A fake government portal is collecting our foundation documents"], keywords: ["charity compliance phishing","charity cybersecurity","NGO security","nonprofit data protection","community organisation safety"],
+    summary: ["Impersonated regulators or registration services may harvest organisational and director information."],
+    immediateActions: ["Do not upload identity documents or pay through the unexpected link.","Open the regulator's official portal independently or contact its published office."],
+    steps: ["Verify the notice reference and deadline with the regulator.","Check the domain and required process against official guidance.","Ask an authorised officer to review any requested documents before submission."],
+    ifAffected: ["If documents or credentials were submitted, notify the organisation's leadership and secure affected accounts.","Contact the relevant authority through verified channels if identity documents may be misused."],
+    prevention: ["Bookmark official regulatory portals.","Limit access to sensitive governance documents and verify unexpected compliance demands."],
+    lesson: "Identify fake charity registration and compliance portals. Verify organisational requests, payment instructions and access changes through independently trusted channels."
+  },
+  {
+    id: "NGO-012", title: "Secure charity payment and mobile money accounts", category: "nonprofit",
+    platforms: ["Charities", "NGOs", "Foundations", "Community organisations"], threat: "charity payment account compromise", risk: "high",
+    phrases: ["Someone accessed our NGO mobile money wallet","A charity payment account shows a transfer we did not make","Our donation payment dashboard beneficiary was changed"], keywords: ["charity payment account compromise","charity cybersecurity","NGO security","nonprofit data protection","community organisation safety"],
+    summary: ["Compromised payment accounts can divert donations and expose transaction information."],
+    immediateActions: ["Contact the bank, wallet provider or payment processor through its official channel and request a security hold.","Stop using the affected payment links until verified."],
+    steps: ["Change credentials from a trusted device and revoke active sessions.","Review beneficiaries, payout destinations, API keys and administrator roles.","Preserve transaction references and access alerts."],
+    ifAffected: ["Report unauthorised transfers immediately and request a formal investigation.","Notify donors if payment instructions or personal data were affected."],
+    prevention: ["Use MFA, dual approval and transaction alerts.","Restrict payment dashboard access and reconcile payouts regularly."],
+    lesson: "Secure charity payment and mobile money accounts. Verify organisational requests, payment instructions and access changes through independently trusted channels."
+  },
+  {
+    id: "NGO-013", title: "Protect beneficiary identity and case files", category: "nonprofit",
+    platforms: ["Charities", "NGOs", "Foundations", "Community organisations"], threat: "beneficiary identity misuse", risk: "high",
+    phrases: ["Someone is asking our NGO beneficiaries for ID documents over WhatsApp","A charity caseworker's phone contains exposed beneficiary files","A person is pretending to be an aid worker to collect beneficiary information"], keywords: ["beneficiary identity misuse","charity cybersecurity","NGO security","nonprofit data protection","community organisation safety"],
+    summary: ["Sensitive beneficiary information can be exploited for fraud, coercion or targeted impersonation."],
+    immediateActions: ["Stop sending documents to the unverified contact.","Contact the organisation's safeguarding or data-protection lead."],
+    steps: ["Verify the worker's identity through the organisation's known process.","Share only information necessary for the service and use approved secure channels.","Check whether files or devices containing case records were exposed."],
+    ifAffected: ["Support affected people through safe contact methods and follow safeguarding procedures.","Report suspected misuse to appropriate authorities or service providers."],
+    prevention: ["Minimise identity data collection and restrict case-file access.","Train staff and volunteers on safe document handling and identity verification."],
+    lesson: "Protect beneficiary identity and case files. Verify organisational requests, payment instructions and access changes through independently trusted channels."
+  },
+  {
+    id: "NGO-014", title: "Detect impersonation of charity leaders", category: "nonprofit",
+    platforms: ["Charities", "NGOs", "Foundations", "Community organisations"], threat: "charity executive impersonation", risk: "high",
+    phrases: ["Someone is pretending to be our foundation director and asking for urgent transfers","A message from our NGO chairperson asks me to buy gift cards","Our charity staff received a fake CEO email requesting donor data"], keywords: ["charity executive impersonation","charity cybersecurity","NGO security","nonprofit data protection","community organisation safety"],
+    summary: ["Attackers impersonate trusted leaders to pressure staff into sending money or disclosing confidential information."],
+    immediateActions: ["Pause the request and do not send money, gift cards or donor records.","Confirm with the leader using a separate known contact method."],
+    steps: ["Check the sender address and message context, not just the display name.","Require normal approval and recordkeeping even for urgent requests.","Warn colleagues if the impersonation is circulating."],
+    ifAffected: ["If money or data was sent, notify finance and leadership immediately and contact the relevant provider.","Preserve the message and report the impersonation to the email or social platform."],
+    prevention: ["Use dual approval for payments and sensitive data exports.","Establish a verification phrase or callback process for exceptional requests."],
+    lesson: "Detect impersonation of charity leaders. Verify organisational requests, payment instructions and access changes through independently trusted channels."
+  },
+  {
+    id: "NGO-015", title: "Respond to ransomware affecting a charity", category: "nonprofit",
+    platforms: ["Charities", "NGOs", "Foundations", "Community organisations"], threat: "charity ransomware incident", risk: "high",
+    phrases: ["Our NGO computers show a ransomware message","Charity files have been encrypted and someone demands payment","A foundation cannot access its donor database after a malware alert"], keywords: ["charity ransomware incident","charity cybersecurity","NGO security","nonprofit data protection","community organisation safety"],
+    summary: ["Ransomware can disrupt essential services and expose donor or beneficiary data."],
+    immediateActions: ["Disconnect affected devices from networks without deleting evidence.","Alert the organisation's incident lead and IT support immediately."],
+    steps: ["Use a clean device for communications and account resets.","Preserve ransom notes and system alerts; do not connect backup drives to affected devices.","Assess whether cloud accounts and shared credentials may also be compromised."],
+    ifAffected: ["Restore from known-clean backups after systems are assessed and secured.","Consider legal, regulatory and safeguarding notification duties if personal data was exposed.","Do not assume paying guarantees recovery or deletion of stolen data."],
+    prevention: ["Maintain offline or immutable backups and test restoration.","Patch systems, use MFA and limit administrator privileges."],
+    lesson: "Respond to ransomware affecting a charity. Verify organisational requests, payment instructions and access changes through independently trusted channels."
+  }
+];
+COACH_SCENARIOS.push(...NONPROFIT_SCENARIOS);
 
 function normalise(value: string): string {
   return value.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
