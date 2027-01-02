@@ -12,6 +12,7 @@ const scenarioSource = await readFile(new URL("../../lib/cybakong-ai/scenario-li
 // Keep this evaluation isolated from network, providers, databases and user records.
 const isolatedCoachSource = coachSource
   .replace('import { assessCoachConversation } from "./conversation-context";', "const assessCoachConversation = () => null;")
+  .replace('import { assessExplicitClaimContext } from "./claim-context";', "const assessExplicitClaimContext = () => null;")
   .replace(
   'import { retrieveCoachKnowledge } from "./context";',
   'const retrieveCoachKnowledge = () => ({ entries: [] });',
