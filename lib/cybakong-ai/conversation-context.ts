@@ -27,7 +27,7 @@ const PATTERNS: Pattern[] = [
       { id: "relationship-or-trust-building", terms: ["relationship", "dating", "love", "marry", "marriage", "fiance", "fiancé", "girlfriend", "boyfriend", "family", "trust", "partner"] },
       { id: "emergency-or-urgent-story", terms: ["emergency", "urgent", "accident", "hospital", "repair", "lawyer", "engineer", "mechanic", "mother is sick", "medical problem", "stranded"] },
       { id: "advance-payment-request", terms: ["send money", "transfer money", "pay", "payment", "advance", "cover the cost", "help me pay", "release fee", "deposit", "send funds"] },
-      { id: "repayment-or-appreciation-promise", terms: ["pay you back", "repay", "refund", "reimburse", "return the money", "appreciation", "extra money", "with interest", "once i can transfer", "when my transfer works"] },
+      { id: "repayment-or-appreciation-promise", terms: ["pay me back", "pay you back", "repay", "refund", "reimburse", "return the money", "appreciation", "extra money", "with interest", "once i can transfer", "when my transfer works"] },
     ],
     required: ["relationship-or-trust-building", "advance-payment-request"],
     minimum: 3,
