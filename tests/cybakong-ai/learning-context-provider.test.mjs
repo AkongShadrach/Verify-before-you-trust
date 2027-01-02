@@ -42,5 +42,5 @@ test("public Coach route uses only the verified identity for optional, developme
   assert.ok(serverLoader.includes('CYBAKONG_AI_LEARNING_CONTEXT_ENABLED !== "true"'));
   assert.ok(serverLoader.includes('process.env.VERCEL_ENV === "production"'));
   const requestValidator = await readFile(new URL("../../lib/cybakong-ai/coach-request.ts", import.meta.url), "utf8");
-  assert.ok(requestValidator.includes('new Set(["capability", "language", "message"])'));
+  assert.ok(requestValidator.includes('new Set(["capability", "language", "message", "conversationHistory"])'));
 });
