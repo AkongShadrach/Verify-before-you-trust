@@ -133,6 +133,17 @@ test("does not use a move mentioned after the later claim as an explanation", ()
   assert.equal(result.find((item) => item.kind === "location")?.status, "unexplained-difference");
 });
 
+test("does not accept a negated new role as an explanation", () => {
+  const messages = [
+    "I work as a nurse.",
+    "I changed jobs, but I did not become an electrical engineer.",
+    "I am an electrical engineer.",
+  ];
+  const claims = extraction.extractExplicitClaims(messages);
+  const result = comparison.compareExplicitClaims(claims, messages);
+  assert.equal(result.find((item) => item.kind === "job-role")?.status, "unexplained-difference");
+});
+
 test("does not accept a third-party job change as an explanation", () => {
   const messages = [
     "I work as a nurse.",
