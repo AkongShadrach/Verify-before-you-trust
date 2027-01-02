@@ -44,6 +44,7 @@ export function prepareCoachInput(input: {
   capability: "ask" | "threat" | "personal" | "learn" | "incident" | "language";
   message: string;
   language?: "english" | "pidgin" | "yoruba" | "igbo" | "hausa";
+  conversationHistory?: string[];
 }) {
   if (typeof input.message !== "string") {
     throw new Error("CYBAKONG_AI_INVALID_INPUT");
@@ -60,5 +61,6 @@ export function prepareCoachInput(input: {
   return {
     ...input,
     message: redactSubmittedSecrets(message),
+    conversationHistory: (input.conversationHistory ?? []).slice(-8).map((entry) => redactSubmittedSecrets(entry.trim()).slice(0, 3000)),
   };
 }
