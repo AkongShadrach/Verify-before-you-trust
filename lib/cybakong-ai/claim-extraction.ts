@@ -23,7 +23,7 @@ const CLAIM_PATTERNS: ClaimPattern[] = [
   },
   {
     kind: "location",
-    expression: /\bI(?:\s+am|['’]m)\s+in\s+([A-Za-z][A-Za-z ,.'-]{1,48})/i,
+    expression: /\bI(?:\s+am|['’]m)\s+(?:currently\s+)?in\s+([A-Za-z][A-Za-z ,.'-]{1,48})/i,
   },
   {
     kind: "job-role",
