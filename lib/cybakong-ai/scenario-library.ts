@@ -3,7 +3,7 @@ export type CoachScenarioRisk = "low" | "caution" | "high";
 export type CoachScenario = {
   id: string;
   title: string;
-  category: "energy" | "agriculture" | "messaging" | "insurance" | "emergency" | "sms" | "email" | "financial" | "device" | "crypto" | "privacy" | "opportunities" | "ai-scams" | "authentication" | "browser" | "network" | "cloud" | "mobile-telecom" | "workplace" | "iot" | "travel" | "healthcare" | "public-services" | "education" | "nonprofit" | "media" | "legal" | "romance";
+  category: "energy" | "agriculture" | "messaging" | "insurance" | "emergency" | "sms" | "email" | "financial" | "device" | "crypto" | "privacy" | "opportunities" | "ai-scams" | "authentication" | "browser" | "network" | "cloud" | "mobile-telecom" | "workplace" | "iot" | "travel" | "healthcare" | "public-services" | "education" | "nonprofit" | "media" | "legal" | "romance" | "cross-border";
   platforms: string[];
   threat: string;
   risk: CoachScenarioRisk;
@@ -7223,6 +7223,167 @@ const ROMANCE_SCENARIOS: CoachScenario[] = [
   }
 ];
 COACH_SCENARIOS.push(...ROMANCE_SCENARIOS);
+
+
+const CROSS_BORDER_SCENARIOS: CoachScenario[] = [
+  {
+    id: "XBR-001", title: "Recognise unexpected overseas inheritance messages", category: "cross-border",
+    platforms: ["Email", "WhatsApp", "Social media", "Online remittance and travel services"], threat: "cross-border advance-fee and impersonation fraud", risk: "high",
+    phrases: ["A stranger abroad says I have inherited money from a person I do not know","Someone emailed me that a deceased foreign citizen left me an inheritance","A person online says I am entitled to a large inheritance from overseas","I received a message claiming an unknown relative abroad left me money"],
+    keywords: ["unexpected inheritance","foreign inheritance","inheritance beneficiary","unknown deceased person"],
+    summary: "Unexpected inheritance messages may invent a deceased benefactor, distant relative or unclaimed estate to make a stranger believe a large sum is waiting. The scammer then introduces lawyers, administrators or fees.",
+    immediateActions: ["Do not pay a fee or provide identity or banking documents in response to an unsolicited inheritance notice.","Do not open attachments or follow links supplied in the message."],
+    steps: ["Ask for the deceased person's full identity, estate jurisdiction and the legal basis for naming you as beneficiary.","Independently locate the relevant probate court, estate registry or law firm; do not use only contact details in the message.","Consult an independent lawyer qualified in the relevant jurisdiction before signing documents or paying costs.","Treat secrecy, urgency and guaranteed large payouts as warning signs."],
+    ifAffected: ["If you paid, contact your bank or payment provider immediately and ask about recall or dispute options.","Preserve the message, attachments, sender details, payment instructions and all correspondence; report the account."],
+    prevention: ["Be sceptical of inheritances from people you never knew or cannot connect to your family history.","Never pay an unsolicited person to unlock an unverified inheritance."],
+    lesson: "Verify the person, organisation, legal process and payment directly through independently sourced official channels. Never pay an unverified fee to unlock an inheritance, investment, trip, parcel, salary or international transfer."
+  },
+  {
+    id: "XBR-002", title: "Detect fake next-of-kin and distant-relative claims", category: "cross-border",
+    platforms: ["Email", "WhatsApp", "Social media", "Online remittance and travel services"], threat: "cross-border advance-fee and impersonation fraud", risk: "high",
+    phrases: ["A foreign lawyer says my distant relative died and I am the next of kin","Someone claims a rich man abroad with my surname left me his estate","An online contact says we are related and I must claim a foreign estate","They say I was selected as next of kin because we share a family name"],
+    keywords: ["next of kin scam","distant relative inheritance","shared surname","foreign estate"],
+    summary: "Fraudsters may invent a family connection or exploit a shared surname to claim that the victim is next of kin to a wealthy deceased person. The supposed family link is used to create credibility before requests for documents and fees.",
+    immediateActions: ["Do not send passport scans, birth certificates, family records or money until the claim is independently verified.","Do not rely on a shared surname, family tree screenshot or online contact's story."],
+    steps: ["Ask for verifiable details of the deceased and the estate, including the jurisdiction and probate reference.","Check family relationships with relatives through known contact channels, without sharing sensitive records widely.","Verify the estate case with the relevant court or registry using independently sourced contact information.","Get advice from an independent lawyer rather than the lawyer introduced by the claimant."],
+    ifAffected: ["If personal records were shared, contact the issuing authority where appropriate and monitor for identity misuse.","If money was sent, contact the bank promptly and preserve all records and communications."],
+    prevention: ["Discuss unexpected family inheritance claims with trusted relatives before acting.","Keep birth, identity and family documents private and share them only when there is a verified legal need."],
+    lesson: "Verify the person, organisation, legal process and payment directly through independently sourced official channels. Never pay an unverified fee to unlock an inheritance, investment, trip, parcel, salary or international transfer."
+  },
+  {
+    id: "XBR-003", title: "Spot advance fees for releasing a supposed inheritance", category: "cross-border",
+    platforms: ["Email", "WhatsApp", "Social media", "Online remittance and travel services"], threat: "cross-border advance-fee and impersonation fraud", risk: "high",
+    phrases: ["They say I must pay probate and clearance charges before receiving my inheritance","The inheritance agent wants money for tax before releasing my foreign funds","A lawyer says I need to pay a certificate fee to unlock my estate money","They keep asking for another fee before the inheritance can be transferred"],
+    keywords: ["inheritance release fee","probate fee scam","estate clearance","tax before inheritance"],
+    summary: "A fake inheritance may develop into repeated advance-fee demands labelled probate, tax, certificate, anti-money-laundering clearance or transfer charges. A new fee after each payment is a strong warning sign.",
+    immediateActions: ["Stop payments until an independent professional verifies the estate, fee basis and recipient.","Do not borrow money or pay a supposed tax or clearance fee to a personal account."],
+    steps: ["Ask for the exact legal basis, official invoice, receiving institution and estate reference for every claimed charge.","Verify taxes and court fees directly with the relevant authority using independently found contact details.","Have an independent lawyer review the documents and payment route.","Do not accept a promise that one final fee will guarantee release."],
+    ifAffected: ["Contact your bank or payment provider promptly about payments already made.","Keep a timeline of every fee, beneficiary account, receipt and new explanation; report suspected fraud."],
+    prevention: ["Treat repeated or escalating fees as a reason to stop and investigate.","Never assume an official-looking receipt proves that a government charge is genuine."],
+    lesson: "Verify the person, organisation, legal process and payment directly through independently sourced official channels. Never pay an unverified fee to unlock an inheritance, investment, trip, parcel, salary or international transfer."
+  },
+  {
+    id: "XBR-004", title: "Recognise fake overseas investment invitations", category: "cross-border",
+    platforms: ["Email", "WhatsApp", "Social media", "Online remittance and travel services"], threat: "cross-border advance-fee and impersonation fraud", risk: "high",
+    phrases: ["Someone abroad promises guaranteed high returns if I invest with him","An online friend says he can put my money into a foreign investment scheme","A person I met online guarantees I will double my money through an overseas deal","They say I must send money abroad to join a private investment opportunity"],
+    keywords: ["overseas investment scam","guaranteed returns","foreign investment","private investment invitation"],
+    summary: "A scammer may use an overseas identity, wealth claims or a personal relationship to sell an investment with unrealistic or guaranteed returns. Fake dashboards and statements can make fabricated profits appear real.",
+    immediateActions: ["Do not transfer funds or share wallet keys, banking credentials or identity documents.","Do not make decisions based on screenshots of profits or pressure to join quickly."],
+    steps: ["Identify the exact legal entity, jurisdiction, product, custody arrangement and regulator.","Check authorisation directly with the relevant financial regulator using its official website, not links sent by the promoter.","Understand how returns are generated, how withdrawals work and what losses are possible.","Seek independent financial and legal advice before committing funds; avoid sending money to personal accounts."],
+    ifAffected: ["Contact your bank or exchange immediately if funds were transferred and ask about fraud reporting or recovery options.","Preserve wallet addresses, transaction IDs, chats, platform URLs and account statements; beware of recovery-fee scams."],
+    prevention: ["No legitimate investment can guarantee high returns without risk.","Never let romance, friendship or a claimed overseas lifestyle replace due diligence."],
+    lesson: "Verify the person, organisation, legal process and payment directly through independently sourced official channels. Never pay an unverified fee to unlock an inheritance, investment, trip, parcel, salary or international transfer."
+  },
+  {
+    id: "XBR-005", title: "Identify romance-linked investment platform manipulation", category: "cross-border",
+    platforms: ["Email", "WhatsApp", "Social media", "Online remittance and travel services"], threat: "cross-border advance-fee and impersonation fraud", risk: "high",
+    phrases: ["My online boyfriend wants me to invest on a trading app he introduced","A woman I met online shows profits and says I should copy her crypto trades","My long-distance partner says we should invest together on his private platform","Someone I am dating online helps me make profits but says I must deposit more to withdraw"],
+    keywords: ["romance investment scam","pig butchering","fake trading platform","relationship crypto investment"],
+    summary: "A person who builds a romantic or social relationship may gradually introduce a fake trading or cryptocurrency platform, show fabricated gains and encourage larger deposits. Small early withdrawals may be used to build confidence before funds are blocked.",
+    immediateActions: ["Stop deposits and do not pay extra tax, verification or liquidity fees to withdraw displayed profits.","Do not install remote-access software or share exchange credentials at the other person's request."],
+    steps: ["Check whether the platform is registered and independently reviewed by recognised regulators; a polished website is not proof.","Test no further transactions and do not trust profits displayed only inside the platform.","Verify any claimed withdrawal independently with your bank or exchange.","Discuss the situation with a trusted person who is not connected to the promoter."],
+    ifAffected: ["Contact your bank, card provider or crypto exchange immediately with transaction details.","Preserve platform URLs, wallet addresses, chat history, screenshots and transaction hashes; report impersonation and fraud.","Ignore anyone promising guaranteed recovery in exchange for an upfront fee."],
+    prevention: ["Do not invest through platforms introduced by online romantic contacts without independent due diligence.","Be wary of coached trades, guaranteed returns and escalating deposits to unlock withdrawals."],
+    lesson: "Verify the person, organisation, legal process and payment directly through independently sourced official channels. Never pay an unverified fee to unlock an inheritance, investment, trip, parcel, salary or international transfer."
+  },
+  {
+    id: "XBR-006", title: "Detect fake overseas travel sponsorship offers", category: "cross-border",
+    platforms: ["Email", "WhatsApp", "Social media", "Online remittance and travel services"], threat: "cross-border advance-fee and impersonation fraud", risk: "high",
+    phrases: ["My online partner says he will sponsor my trip abroad but I must pay processing fees","A stranger abroad promises to bring me overseas if I send money for sponsorship","Someone says a foreign company will sponsor my travel but I must pay an agent first","My online boyfriend says he has arranged my trip but needs money for travel documents"],
+    keywords: ["travel sponsorship scam","overseas sponsor","travel processing fee","fake sponsor"],
+    summary: "A fraudster may promise to sponsor travel, relocation or a visit abroad, then demand money for invitation letters, sponsorship registration, documentation or an agent. The sponsor, job or invitation may be fictitious.",
+    immediateActions: ["Do not pay the promoter or agent before independently verifying the sponsor and application route.","Do not send passport scans or sensitive personal data through unverified chats."],
+    steps: ["Verify the sponsor or host organisation through contact details independently obtained from its official website or registry.","Check visa and sponsorship requirements directly with the destination country's official immigration or embassy channels.","Confirm whether the sponsor is legally permitted and financially responsible for the claimed sponsorship.","Use an independently selected, appropriately authorised adviser if professional assistance is needed."],
+    ifAffected: ["If passport or identity data was shared, seek guidance from the issuing authority and monitor for misuse.","If money was sent, contact your bank promptly and retain messages, receipts and agent details."],
+    prevention: ["Do not confuse an invitation letter or screenshot with an approved visa or travel entitlement.","Be cautious of guaranteed visas, rushed deadlines and sponsors who require secret payments."],
+    lesson: "Verify the person, organisation, legal process and payment directly through independently sourced official channels. Never pay an unverified fee to unlock an inheritance, investment, trip, parcel, salary or international transfer."
+  },
+  {
+    id: "XBR-007", title: "Recognise fake visa, embassy and immigration processing agents", category: "cross-border",
+    platforms: ["Email", "WhatsApp", "Social media", "Online remittance and travel services"], threat: "cross-border advance-fee and impersonation fraud", risk: "high",
+    phrases: ["An agent on WhatsApp says he can guarantee my visa if I pay him","Someone claims to work at an embassy and wants a processing fee to his account","A travel agent sent me a fake visa approval letter and asks for more money","They say an immigration officer can fast-track my visa for cash"],
+    keywords: ["fake visa agent","embassy impersonation","immigration officer scam","guaranteed visa"],
+    summary: "Scammers impersonate visa agents, embassy staff or immigration officers and promise guaranteed approval or special access. They may use forged letters, badges and appointment documents to demand payment.",
+    immediateActions: ["Do not pay an individual claiming to be an official or send money to a personal account.","Do not rely on visa approval letters or appointment links received only through messaging apps."],
+    steps: ["Find visa requirements and fee schedules on the destination government's official immigration or embassy website.","Verify any licensed adviser or travel agent through the relevant official register.","Contact the embassy or visa application centre using independently sourced details to check appointments and document status.","Pay official fees only through the official payment route stated by the relevant authority."],
+    ifAffected: ["Contact your bank if you paid and preserve receipts, phone numbers, documents and messages.","If a passport or identity document is held by an agent, contact the issuing authority and appropriate local authorities for guidance."],
+    prevention: ["No private agent can guarantee a visa decision made by immigration authorities.","Treat claims of insider access, bribery or guaranteed approval as serious warning signs."],
+    lesson: "Verify the person, organisation, legal process and payment directly through independently sourced official channels. Never pay an unverified fee to unlock an inheritance, investment, trip, parcel, salary or international transfer."
+  },
+  {
+    id: "XBR-008", title: "Spot fake flight ticket and travel clearance payment demands", category: "cross-border",
+    platforms: ["Email", "WhatsApp", "Social media", "Online remittance and travel services"], threat: "cross-border advance-fee and impersonation fraud", risk: "high",
+    phrases: ["They sent me a flight booking but say I must pay a clearance fee before boarding","My sponsor says I need to pay airport security charges to release my ticket","An online partner says the airline needs extra money to validate my free ticket","A travel agent wants another payment for exit clearance after I bought my ticket"],
+    keywords: ["fake flight ticket","airport clearance fee","ticket validation scam","travel release fee"],
+    summary: "A fraudster may send a fabricated itinerary or booking screenshot and invent airline, airport, security or exit-clearance fees. Airline and airport charges should be verifiable directly with the carrier or relevant authority.",
+    immediateActions: ["Do not pay extra fees to the person who sent the itinerary.","Do not assume a booking screenshot or PDF means a ticket has been issued."],
+    steps: ["Check the booking reference directly with the airline using its official website or contact details.","Confirm the ticket status, passenger name, route and payment directly with the airline or authorised issuing agent.","Verify any claimed airport or government charge with the relevant official authority.","Do not share booking codes publicly because they may expose travel details."],
+    ifAffected: ["Contact your bank or card provider about any suspicious payment.","Preserve the itinerary, booking reference, payment records and communications; report fraudulent agents."],
+    prevention: ["Confirm ticket issuance directly with the airline before making onward plans.","Be sceptical of invented clearance, validation or release charges payable to an individual."],
+    lesson: "Verify the person, organisation, legal process and payment directly through independently sourced official channels. Never pay an unverified fee to unlock an inheritance, investment, trip, parcel, salary or international transfer."
+  },
+  {
+    id: "XBR-009", title: "Recognise fake overseas parcel and gift customs-fee scams", category: "cross-border",
+    platforms: ["Email", "WhatsApp", "Social media", "Online remittance and travel services"], threat: "cross-border advance-fee and impersonation fraud", risk: "high",
+    phrases: ["A man abroad says he sent me a gift parcel but customs needs money","Someone says my overseas package is held until I pay import clearance","My online partner sent a parcel and a courier is demanding an urgent release fee","They say a gift box from abroad contains money and I must pay customs first"],
+    keywords: ["parcel customs scam","gift parcel fee","courier release fee","fake package"],
+    summary: "A scammer may claim to send a valuable gift, cash or personal effects from abroad, then a fake courier or customs contact demands duties, insurance, anti-terror clearance or release fees. The parcel may not exist.",
+    immediateActions: ["Do not pay a courier or customs fee using payment details supplied only in the chat.","Do not click tracking links or provide identity documents to an unverified delivery contact."],
+    steps: ["Ask for the recognised courier name and tracking number, then check it directly on the courier's official website.","Contact the courier through independently sourced contact details to confirm whether the parcel exists and what charges legally apply.","Verify any customs duty with the relevant official customs authority and use its approved payment channel.","Be especially cautious if the sender says the parcel contains cash, gold or valuables and asks for secrecy."],
+    ifAffected: ["If money was sent, contact your bank promptly and preserve all tracking details and messages.","If identity documents or card details were shared, contact the relevant issuer or provider and secure affected accounts."],
+    prevention: ["A real parcel should have independently verifiable tracking and a traceable courier record.","Do not pay invented insurance, diplomatic, anti-terror or release fees to private individuals."],
+    lesson: "Verify the person, organisation, legal process and payment directly through independently sourced official channels. Never pay an unverified fee to unlock an inheritance, investment, trip, parcel, salary or international transfer."
+  },
+  {
+    id: "XBR-010", title: "Detect fake diplomatic pouch and special courier delivery stories", category: "cross-border",
+    platforms: ["Email", "WhatsApp", "Social media", "Online remittance and travel services"], threat: "cross-border advance-fee and impersonation fraud", risk: "high",
+    phrases: ["A courier says my partner sent money in a diplomatic bag that needs clearance","Someone says a diplomat is carrying my parcel and I must pay a release certificate","My online friend says cash is inside a diplomatic package and customs needs a fee","They claim a special courier has my foreign currency but I must pay to release it"],
+    keywords: ["diplomatic pouch scam","diplomatic bag fee","special courier","cash parcel"],
+    summary: "Fraudsters may invoke diplomatic immunity, embassy couriers or special government channels to make a fictitious parcel sound official. Demands for private release payments for a supposed diplomatic bag are a major warning sign.",
+    immediateActions: ["Do not send money or identity documents to the courier or supposed official.","Do not travel to meet an unknown courier or visit an unfamiliar location alone."],
+    steps: ["Understand that diplomatic bags are governed by official diplomatic procedures and are not a private parcel service for online acquaintances.","Verify any claimed embassy or government involvement directly through official contact channels.","Do not accept photographs of seals, badges or certificates as proof of a legitimate shipment.","Ask your own country's relevant authorities for guidance if someone claims a diplomatic parcel is addressed to you."],
+    ifAffected: ["Preserve messages, names, phone numbers, documents and payment instructions.","Contact your bank promptly if you paid and report the impersonation to the platform and appropriate authorities."],
+    prevention: ["Treat claims that cash or valuables are hidden in diplomatic luggage as highly suspicious.","Never pay a private person to unlock a supposed diplomatic pouch."],
+    lesson: "Verify the person, organisation, legal process and payment directly through independently sourced official channels. Never pay an unverified fee to unlock an inheritance, investment, trip, parcel, salary or international transfer."
+  },
+  {
+    id: "XBR-011", title: "Spot fake overseas salary and allowance release fees", category: "cross-border",
+    platforms: ["Email", "WhatsApp", "Social media", "Online remittance and travel services"], threat: "cross-border advance-fee and impersonation fraud", risk: "high",
+    phrases: ["My online partner says his salary abroad is blocked until I pay a release fee","A foreign worker says I must pay tax before his allowance can be sent to me","Someone claims an overseas employer needs me to pay a certificate fee to release wages","My friend abroad says his company cannot pay him until I send money for clearance"],
+    keywords: ["salary release fee","foreign allowance scam","blocked overseas wages","release certificate"],
+    summary: "A scammer may claim that salary, military allowance, contract earnings or benefits are waiting abroad but cannot be released until the victim pays a tax, certificate, account activation or clearance fee. The claimed funds and employer may be fictitious.",
+    immediateActions: ["Do not pay a fee to release another person's salary or allowance.","Do not provide your bank account to receive and forward unexplained funds."],
+    steps: ["Ask the alleged worker to resolve payroll issues directly with their employer and bank.","Verify the employer independently through official company channels and do not use contacts supplied only by the requester.","Check any claimed tax or statutory deduction with the relevant authority; personal payments to an intermediary are not proof of compliance.","Never agree to move funds through your account for someone you have not independently verified."],
+    ifAffected: ["If you paid, contact your bank immediately and preserve the request, beneficiary and transaction details.","If you received or forwarded funds, stop further transfers and explain the circumstances honestly to your bank."],
+    prevention: ["Employers normally handle employee payroll and statutory deductions through established processes.","Do not pay to unlock another person's wages, allowance or contract money."],
+    lesson: "Verify the person, organisation, legal process and payment directly through independently sourced official channels. Never pay an unverified fee to unlock an inheritance, investment, trip, parcel, salary or international transfer."
+  },
+  {
+    id: "XBR-012", title: "Recognise fake international bank transfer tax and clearance demands", category: "cross-border",
+    platforms: ["Email", "WhatsApp", "Social media", "Online remittance and travel services"], threat: "cross-border advance-fee and impersonation fraud", risk: "high",
+    phrases: ["They say an overseas transfer is waiting but I must pay a tax before it enters my account","A foreign bank officer wants a clearance fee to release money sent to me","Someone sent a transfer receipt and says I must pay anti money laundering charges to receive it","My online partner says the bank needs a beneficiary activation fee before sending his money"],
+    keywords: ["international transfer release fee","fake bank officer","beneficiary activation fee","transfer tax scam"],
+    summary: "A scammer may fabricate an international transfer and impersonate a bank officer, compliance department or intermediary to demand tax, anti-money-laundering clearance or beneficiary activation fees. Genuine transfer fees and taxes must be confirmed with the financial institution and relevant authority, not paid to a stranger.",
+    immediateActions: ["Do not pay a supposed bank officer or intermediary based on a chat or receipt screenshot.","Contact your own bank using the number on your card or its official website."],
+    steps: ["Ask your bank whether any incoming transfer actually exists and whether action is required from you.","Verify fees directly with the bank or licensed remittance provider through independently sourced channels.","Do not share OTPs, PINs, online banking passwords or remote access with anyone claiming to release funds.","Do not rely on emailed transfer confirmations or forged bank letters."],
+    ifAffected: ["If you paid or disclosed credentials, contact your bank's fraud team immediately and secure your account.","Preserve receipts, reference numbers, messages, email headers and account details; report impersonation."],
+    prevention: ["An incoming transfer screenshot is not proof that funds have cleared or are available.","Never pay a stranger to activate your bank account or unlock an unverified transfer."],
+    lesson: "Verify the person, organisation, legal process and payment directly through independently sourced official channels. Never pay an unverified fee to unlock an inheritance, investment, trip, parcel, salary or international transfer."
+  },
+  {
+    id: "XBR-013", title: "Verify fiancé and marriage-related visa or relocation agents", category: "cross-border",
+    platforms: ["Email", "WhatsApp", "Social media", "Online remittance and travel services"], threat: "cross-border advance-fee and impersonation fraud", risk: "high",
+    phrases: ["My online fiancé says I must pay an agent to process our marriage visa","Someone promises a spouse visa if I send money for a marriage certificate abroad","My long distance partner says his immigration lawyer needs a fee before I can join him","An agent says he can arrange a foreign marriage and residency papers for payment"],
+    keywords: ["fiancé visa scam","marriage visa agent","spouse visa processing","relocation marriage fraud"],
+    summary: "A person may use a promise of marriage or relocation to introduce a supposed immigration lawyer or marriage agent who demands fees for certificates, interviews or guaranteed residency. The relationship and agent may both be fabricated.",
+    immediateActions: ["Do not pay an agent or sign documents before verifying the partner, legal process and professional.","Do not send original identity documents or intimate material as proof of commitment."],
+    steps: ["Check the destination country's spouse or fiancé visa requirements directly with its official immigration authority.","Verify any lawyer or adviser independently and confirm their authority to practise in the relevant jurisdiction.","Confirm that the relationship and marriage documents meet the actual legal requirements; do not fabricate evidence.","Seek independent legal advice and keep control of your own application account and documents."],
+    ifAffected: ["If identity documents were misused, contact the issuing authority and relevant immigration service for guidance.","If money was paid, contact your bank and preserve the agent's details, contracts and communications."],
+    prevention: ["No agent can guarantee a visa or residency decision.","Do not let pressure to prove love or commitment override independent legal and financial checks."],
+    lesson: "Verify the person, organisation, legal process and payment directly through independently sourced official channels. Never pay an unverified fee to unlock an inheritance, investment, trip, parcel, salary or international transfer."
+  }
+];
+COACH_SCENARIOS.push(...CROSS_BORDER_SCENARIOS);
 
 
 function normalise(value: string): string {
