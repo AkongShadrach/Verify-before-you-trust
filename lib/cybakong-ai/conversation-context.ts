@@ -132,9 +132,10 @@ function extractClaims(messages: string[]): ExtractedClaim[] {
   const claims: ExtractedClaim[] = [];
   messages.forEach((message, messageIndex) => {
     for (const location of KNOWN_LOCATIONS) {
-      const escaped = location.replace(/ /g, "\\s+");
-      const pattern = new RegExp("\\b(?:i am|im|i'm|currently based|based|currently working|working)\\s+(?:currently\\s+)?(?:in|from)\\s+" + escaped + "\\b", "i");
-      if (pattern.test(message)) claims.push({ claimType: "stated-location", value: location, messageIndex });
+      const prefixes = ["i am in ", "i am currently in ", "im in ", "im currently in ", "currently based in ", "based in ", "currently working in ", "working in "];
+      if (prefixes.some((prefix) => message.includes(prefix + location))) {
+        claims.push({ claimType: "stated-location", value: location, messageIndex });
+      }
     }
   });
   return claims;
