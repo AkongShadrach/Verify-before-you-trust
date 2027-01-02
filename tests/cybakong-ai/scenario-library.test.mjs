@@ -13,7 +13,7 @@ const scenarioModule = await import(`data:text/javascript;base64,${Buffer.from(c
 
 
 test("scenario library starts with a structured messaging, SMS and email collection", () => {
-  assert.ok(scenarioModule.COACH_SCENARIOS.length >= 242);
+  assert.ok(scenarioModule.COACH_SCENARIOS.length >= 269);
   assert.equal(new Set(scenarioModule.COACH_SCENARIOS.map((item) => item.id)).size, scenarioModule.COACH_SCENARIOS.length);
   for (const scenario of scenarioModule.COACH_SCENARIOS) {
     assert.ok(scenario.id);
@@ -273,4 +273,36 @@ test("workplace and small-business scenarios cover distinct operational security
   assert.equal(scenarioModule.matchCoachScenario("A former employee can still access our company systems")?.id, "WORK-004");
   assert.equal(scenarioModule.matchCoachScenario("An employee's salary account was changed without their knowledge")?.id, "WORK-008");
   assert.equal(scenarioModule.matchCoachScenario("Our business backups are connected to the same network as every computer")?.id, "WORK-014");
+});
+
+
+test("travel and physical cybersecurity scenarios cover distinct journey risks", () => {
+  const ids = new Set(scenarioModule.COACH_SCENARIOS.map((item) => item.id));
+  for (let n = 1; n <= 15; n++) {
+    const id = "TRAVEL-" + String(n).padStart(3, "0");
+    assert.ok(ids.has(id), "missing " + id);
+    const scenario = scenarioModule.COACH_SCENARIOS.find((item) => item.id === id);
+    assert.equal(scenario.category, "travel");
+    assert.ok(scenario.phrases.length >= 3);
+    assert.ok(scenario.immediateActions.length >= 2);
+    assert.ok(scenario.steps.length >= 2);
+    assert.ok(scenario.ifAffected.length >= 2);
+    assert.ok(scenario.prevention.length >= 2);
+    assert.equal(scenarioModule.matchCoachScenario(scenario.phrases[0])?.id, id);
+  }
+  assert.equal(scenarioModule.matchCoachScenario("A public USB charging station is asking me to connect my phone")?.id, "TRAVEL-001");
+  assert.equal(scenarioModule.matchCoachScenario("The hotel Wi-Fi has two network names and I do not know which is real")?.id, "TRAVEL-002");
+  assert.equal(scenarioModule.matchCoachScenario("A hotel messaged me to pay again through a different link")?.id, "TRAVEL-003");
+  assert.equal(scenarioModule.matchCoachScenario("I lost my phone while travelling and my accounts are signed in")?.id, "TRAVEL-004");
+  assert.equal(scenarioModule.matchCoachScenario("A travel agent wants me to send my passport to a personal WhatsApp number")?.id, "TRAVEL-005");
+  assert.equal(scenarioModule.matchCoachScenario("I signed into Netflix on a hotel television and forgot to sign out")?.id, "TRAVEL-006");
+  assert.equal(scenarioModule.matchCoachScenario("I need to check my email on a hotel lobby computer")?.id, "TRAVEL-007");
+  assert.equal(scenarioModule.matchCoachScenario("I am travelling and worried about personal files on my phone being exposed")?.id, "TRAVEL-008");
+  assert.equal(scenarioModule.matchCoachScenario("The apartment host gave me a shared Wi-Fi password used by many guests")?.id, "TRAVEL-009");
+  assert.equal(scenarioModule.matchCoachScenario("A QR code on a hotel desk asks me to pay a service charge")?.id, "TRAVEL-010");
+  assert.equal(scenarioModule.matchCoachScenario("Someone may have watched me enter my phone PIN on a bus")?.id, "TRAVEL-011");
+  assert.equal(scenarioModule.matchCoachScenario("A travel agent sent me an eSIM QR code through an unknown link")?.id, "TRAVEL-012");
+  assert.equal(scenarioModule.matchCoachScenario("I am travelling and my only copy of my documents is on my phone")?.id, "TRAVEL-013");
+  assert.equal(scenarioModule.matchCoachScenario("A taxi driver says the ride app payment failed and sends me a new link")?.id, "TRAVEL-014");
+  assert.equal(scenarioModule.matchCoachScenario("I received an airline email saying my account will be suspended unless I sign in")?.id, "TRAVEL-015");
 });
