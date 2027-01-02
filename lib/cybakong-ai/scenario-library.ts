@@ -7688,15 +7688,67 @@ function normalise(value: string): string {
   return value.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
 }
 
-/** Match strong, reviewed user-expression variants to one canonical scenario. */
-export function matchCoachScenario(message: string): CoachScenario | null {
+const MATCH_STOP_WORDS = new Set([
+  "about", "after", "again", "also", "and", "are", "because", "been", "before", "being",
+  "but", "can", "could", "from", "have", "into", "just", "like", "made", "make", "many",
+  "might", "more", "most", "much", "need", "not", "now", "onto", "only", "other", "our",
+  "out", "over", "same", "said", "says", "send", "sent", "should", "some", "someone",
+  "something", "than", "that", "their", "them", "then", "there", "these", "they", "this",
+  "those", "through", "under", "until", "very", "want", "wants", "what", "when", "where",
+  "which", "while", "will", "with", "would", "your", "you", "mine", "myself", "someone",
+]);
+
+export type CoachScenarioMatch = {
+  scenario: CoachScenario;
+  score: number;
+  matchedTerms: string[];
+  matchedPhrases: string[];
+};
+
+/**
+ * Rank scenarios using multiple independent signals. Exact reviewed phrases remain
+ * decisive; otherwise, distinct keyword/phrase terms must combine to reach threshold.
+ */
+export function matchCoachScenarioCandidates(message: string, limit = 3): CoachScenarioMatch[] {
   const query = normalise(message);
-  if (query.length < 5) return null;
+  if (query.length < 5) return [];
+  const queryTokens = new Set(query.split(" ").filter((token) => token.length >= 3 && !MATCH_STOP_WORDS.has(token)));
+  const ranked: CoachScenarioMatch[] = [];
 
-  const matches = COACH_SCENARIOS.flatMap((scenario) =>
-    scenario.phrases.map((phrase) => ({ scenario, phrase: normalise(phrase) })),
-  ).filter(({ phrase }) => phrase.length >= 8 && ((" " + query + " ").includes(" " + phrase + " ") || query.includes(phrase)));
+  for (const scenario of COACH_SCENARIOS) {
+    const phrases = scenario.phrases.map(normalise).filter((phrase) => phrase.length >= 8);
+    const exactPhrases = phrases.filter((phrase) =>
+      (" " + query + " ").includes(" " + phrase + " ") || query.includes(phrase),
+    );
+    const keywords = scenario.keywords.map(normalise).filter(Boolean);
+    const exactKeywords = keywords.filter((keyword) =>
+      (" " + query + " ").includes(" " + keyword + " "),
+    );
+    const scenarioTokens = new Set(
+      [...scenario.title.split(" "), scenario.threat, ...keywords, ...phrases]
+        .flatMap((value) => normalise(value).split(" "))
+        .filter((token) => token.length >= 3 && !MATCH_STOP_WORDS.has(token)),
+    );
+    const matchedTerms = [...queryTokens].filter((token) => scenarioTokens.has(token));
+    const matchedPhrases = exactPhrases;
+    const overlapScore = matchedTerms.reduce((score, term) => {
+      const inKeyword = keywords.some((keyword) => keyword.split(" ").includes(term));
+      return score + (inKeyword ? 4 : 2);
+    }, 0);
+    const score = exactPhrases.length
+      ? 100 + Math.max(...exactPhrases.map((phrase) => phrase.length))
+      : exactKeywords.length * 14 + overlapScore;
 
-  matches.sort((a, b) => b.phrase.length - a.phrase.length);
-  return matches[0]?.scenario ?? null;
+    if (score >= 10 && (exactKeywords.length > 0 || matchedTerms.length >= 3 || exactPhrases.length > 0)) {
+      ranked.push({ scenario, score, matchedTerms, matchedPhrases });
+    }
+  }
+
+  return ranked.sort((a, b) => b.score - a.score || b.matchedTerms.length - a.matchedTerms.length)
+    .slice(0, Math.max(1, Math.min(5, limit)));
+}
+
+/** Preserve the existing single-scenario API while using composite signal matching. */
+export function matchCoachScenario(message: string): CoachScenario | null {
+  return matchCoachScenarioCandidates(message, 1)[0]?.scenario ?? null;
 }
