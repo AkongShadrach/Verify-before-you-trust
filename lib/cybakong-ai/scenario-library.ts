@@ -7083,10 +7083,10 @@ const ROMANCE_SCENARIOS: CoachScenario[] = [
     phrases: ["A stranger online says he loves me and wants marriage after a short time","My online boyfriend says he is a rich man living abroad and wants to marry me","Someone I met online is promising marriage but I have never independently verified who he is","An online partner says distance is the only thing stopping our wedding"],
     keywords: ["romance grooming","marriage promise","overseas partner","dating fraud"],
     summary: "A fraudster may build an intense romantic relationship while presenting a false identity, wealth or overseas lifestyle. Promises of marriage can be used to discourage questions and prepare a later request for money, documents or access.",
-    immediateActions: ["Do not send money, identity documents, intimate images, passwords or verification codes. Slow the relationship down and verify identity independently."],
-    steps: ["Keep communication on a platform where you can preserve evidence; reverse-search profile images cautiously; arrange live video conversations without relying on prerecorded clips; verify claimed work and identity through independent channels; do not accept secrecy or pressure as proof of love."],
-    ifAffected: ["If money or sensitive information was shared, preserve chats and payment records, contact the bank or provider promptly, secure affected accounts and seek support from someone you trust."],
-    prevention: ["Do not let promises of marriage replace time, independent verification and sensible financial boundaries."],
+    immediateActions: ["Do not send money, identity documents, intimate images, passwords or verification codes. Slow the relationship down and verify identity independently.","Pause and verify the request independently before taking action."],
+    steps: ["Keep communication on a platform where you can preserve evidence; reverse-search profile images cautiously; arrange live video conversations without relying on prerecorded clips; verify claimed work and identity through independent channels; do not accept secrecy or pressure as proof of love.","Pause and verify the request independently before taking action."],
+    ifAffected: ["If money or sensitive information was shared, preserve chats and payment records, contact the bank or provider promptly, secure affected accounts and seek support from someone you trust.","Pause and verify the request independently before taking action."],
+    prevention: ["Do not let promises of marriage replace time, independent verification and sensible financial boundaries.","Pause and verify the request independently before taking action."],
     lesson: "Trust, affection, family involvement, photographs, property claims and remittance receipts do not prove identity or ownership. Independently verify every claim and never pay urgent third-party requests or fees to release a promised refund."
   },
   {
@@ -7095,10 +7095,10 @@ const ROMANCE_SCENARIOS: CoachScenario[] = [
     phrases: ["My online partner is chatting with my parents and siblings to gain their trust","A man I met online has started involving my family in marriage plans","My online boyfriend sends greetings and gifts to my family so they will trust him","Someone is building a relationship with my relatives before asking me for money"],
     keywords: ["family grooming","relatives","parents","siblings","trust building"],
     summary: "A scammer may contact relatives, send greetings or small gifts and discuss marriage to make the relationship appear genuine. Family approval and familiarity do not verify the person's identity or intentions.",
-    immediateActions: ["Tell relatives not to send money, documents, account details or codes on the person's behalf."],
-    steps: ["Agree on one family rule: independently verify every financial request with the person concerned using a previously known contact method; keep screenshots of unusual requests; do not let a relative act as a payment intermediary."],
-    ifAffected: ["If relatives have paid, each should contact their bank or payment provider quickly and preserve their own evidence; report impersonation accounts to the platform."],
-    prevention: ["A scammer may groom a whole family, not just one person. Family involvement is not proof."],
+    immediateActions: ["Tell relatives not to send money, documents, account details or codes on the person's behalf.","Pause and verify the request independently before taking action."],
+    steps: ["Agree on one family rule: independently verify every financial request with the person concerned using a previously known contact method; keep screenshots of unusual requests; do not let a relative act as a payment intermediary.","Pause and verify the request independently before taking action."],
+    ifAffected: ["If relatives have paid, each should contact their bank or payment provider quickly and preserve their own evidence; report impersonation accounts to the platform.","Pause and verify the request independently before taking action."],
+    prevention: ["A scammer may groom a whole family, not just one person. Family involvement is not proof.","Pause and verify the request independently before taking action."],
     lesson: "Trust, affection, family involvement, photographs, property claims and remittance receipts do not prove identity or ownership. Independently verify every claim and never pay urgent third-party requests or fees to release a promised refund."
   },
   {
@@ -7107,10 +7107,10 @@ const ROMANCE_SCENARIOS: CoachScenario[] = [
     phrases: ["He says he is a wealthy Nigerian man living abroad but I cannot verify his identity","My online suitor claims to own businesses overseas and properties in Nigeria","A man abroad says he is rich but his identity and job details keep changing","The person I am dating online sends pictures from abroad as proof of his lifestyle"],
     keywords: ["fake overseas identity","wealthy suitor","abroad","stolen photos","false lifestyle"],
     summary: "Photos, travel stories, job titles and claims of wealth can be copied or fabricated. A polished profile or convincing video call is not sufficient proof of identity, ownership or financial capacity.",
-    immediateActions: ["Do not rely on photographs, profile details or screenshots as proof; do not pay verification, travel or clearance fees."],
-    steps: ["Check profile history and image reuse; ask consistent, ordinary questions without revealing personal data; verify professional or business claims through independently located sources; be alert to excuses that prevent reasonable verification."],
-    ifAffected: ["If identity documents or account credentials were shared, contact the relevant issuer or provider and monitor for misuse."],
-    prevention: ["Treat wealth claims as unverified until corroborated independently; never pay to unlock a relationship."],
+    immediateActions: ["Do not rely on photographs, profile details or screenshots as proof; do not pay verification, travel or clearance fees.","Pause and verify the request independently before taking action."],
+    steps: ["Check profile history and image reuse; ask consistent, ordinary questions without revealing personal data; verify professional or business claims through independently located sources; be alert to excuses that prevent reasonable verification.","Pause and verify the request independently before taking action."],
+    ifAffected: ["If identity documents or account credentials were shared, contact the relevant issuer or provider and monitor for misuse.","Pause and verify the request independently before taking action."],
+    prevention: ["Treat wealth claims as unverified until corroborated independently; never pay to unlock a relationship.","Pause and verify the request independently before taking action."],
     lesson: "Trust, affection, family involvement, photographs, property claims and remittance receipts do not prove identity or ownership. Independently verify every claim and never pay urgent third-party requests or fees to release a promised refund."
   },
   {
@@ -7119,10 +7119,10 @@ const ROMANCE_SCENARIOS: CoachScenario[] = [
     phrases: ["My overseas boyfriend says he owns houses in Nigeria and wants me to manage them","A man abroad wants me to collect rent and supervise his Nigerian properties","My online partner says no one manages his property here and he wants to appoint me","A supposed wealthy suitor offered me a job managing his houses in Nigeria"],
     keywords: ["property manager romance scam","manage houses","collect rent","overseas owner"],
     summary: "A romantic contact may invent or exaggerate property ownership and offer the victim a trusted manager role. The offer can be a pretext to obtain money for repairs, documents, agents or tenants, or to involve the victim in moving suspicious funds.",
-    immediateActions: ["Do not collect rent, receive funds, pay contractors or sign documents until ownership and authority are independently verified."],
-    steps: ["Check property ownership and the person's legal authority through appropriate independent Nigerian property and legal channels; visit only with safe arrangements and independent advice; require a written contract reviewed by a qualified lawyer; never use your personal account as a pass-through."],
-    ifAffected: ["If you have already received or transferred money, stop moving it, retain records and seek prompt advice from your bank and a qualified Nigerian lawyer."],
-    prevention: ["A romantic promise does not establish property ownership, employment or authority to appoint a manager."],
+    immediateActions: ["Do not collect rent, receive funds, pay contractors or sign documents until ownership and authority are independently verified.","Pause and verify the request independently before taking action."],
+    steps: ["Check property ownership and the person's legal authority through appropriate independent Nigerian property and legal channels; visit only with safe arrangements and independent advice; require a written contract reviewed by a qualified lawyer; never use your personal account as a pass-through.","Pause and verify the request independently before taking action."],
+    ifAffected: ["If you have already received or transferred money, stop moving it, retain records and seek prompt advice from your bank and a qualified Nigerian lawyer.","Pause and verify the request independently before taking action."],
+    prevention: ["A romantic promise does not establish property ownership, employment or authority to appoint a manager.","Pause and verify the request independently before taking action."],
     lesson: "Trust, affection, family involvement, photographs, property claims and remittance receipts do not prove identity or ownership. Independently verify every claim and never pay urgent third-party requests or fees to release a promised refund."
   },
   {
@@ -7131,10 +7131,10 @@ const ROMANCE_SCENARIOS: CoachScenario[] = [
     phrases: ["He sent me pictures of a beautiful house in Nigeria but I cannot confirm it belongs to him","My online partner sent house photos and documents as proof of his property","The man abroad sent pictures of his mansion and says I should manage it","Someone sent me property pictures and a deed over WhatsApp to prove ownership"],
     keywords: ["fake property photos","property deed","ownership documents","house pictures"],
     summary: "Property images may be copied from listings or other owners, while screenshots and documents can be forged or altered. Even genuine photos do not prove who owns or controls a property.",
-    immediateActions: ["Do not pay fees or accept responsibility based on photos, videos, deeds or screenshots sent in chat."],
-    steps: ["Search images and listing details; independently identify the property's location; obtain a professional title and ownership check through a qualified Nigerian property lawyer or relevant registry; verify the owner's identity and authority separately."],
-    ifAffected: ["If you submitted identity documents or signed anything, keep copies and get independent legal advice about possible misuse."],
-    prevention: ["A photograph proves only that an image exists; it does not prove ownership."],
+    immediateActions: ["Do not pay fees or accept responsibility based on photos, videos, deeds or screenshots sent in chat.","Pause and verify the request independently before taking action."],
+    steps: ["Search images and listing details; independently identify the property's location; obtain a professional title and ownership check through a qualified Nigerian property lawyer or relevant registry; verify the owner's identity and authority separately.","Pause and verify the request independently before taking action."],
+    ifAffected: ["If you submitted identity documents or signed anything, keep copies and get independent legal advice about possible misuse.","Pause and verify the request independently before taking action."],
+    prevention: ["A photograph proves only that an image exists; it does not prove ownership.","Pause and verify the request independently before taking action."],
     lesson: "Trust, affection, family involvement, photographs, property claims and remittance receipts do not prove identity or ownership. Independently verify every claim and never pay urgent third-party requests or fees to release a promised refund."
   },
   {
@@ -7143,10 +7143,10 @@ const ROMANCE_SCENARIOS: CoachScenario[] = [
     phrases: ["My online partner says his engineer in Nigeria needs urgent money to fix his house","He asked me to send 200000 naira to his mechanic for work on his property","A man abroad wants me to pay his contractor because he cannot transfer money","My supposed boyfriend says his house needs urgent repairs and I should pay the engineer"],
     keywords: ["engineer payment","mechanic","contractor","property repair","urgent transfer"],
     summary: "After gaining trust, a scammer may invent a repair emergency and ask the victim to pay an engineer, mechanic or contractor directly. The named person may be an accomplice or an invented contact.",
-    immediateActions: ["Do not transfer money to the named person or account. Independently contact the supposed property owner using a verified channel."],
-    steps: ["Ask for a formal work order and itemised invoice; verify the contractor's identity and business independently; verify property ownership and the owner's authority; arrange direct payment by the verified owner rather than acting as an intermediary."],
-    ifAffected: ["If paid, contact your bank immediately with the transaction reference and preserve messages, account details and invoices; do not pay follow-up charges."],
-    prevention: ["Urgency and a third-party account do not make a repair request genuine."],
+    immediateActions: ["Do not transfer money to the named person or account. Independently contact the supposed property owner using a verified channel.","Pause and verify the request independently before taking action."],
+    steps: ["Ask for a formal work order and itemised invoice; verify the contractor's identity and business independently; verify property ownership and the owner's authority; arrange direct payment by the verified owner rather than acting as an intermediary.","Pause and verify the request independently before taking action."],
+    ifAffected: ["If paid, contact your bank immediately with the transaction reference and preserve messages, account details and invoices; do not pay follow-up charges.","Pause and verify the request independently before taking action."],
+    prevention: ["Urgency and a third-party account do not make a repair request genuine.","Pause and verify the request independently before taking action."],
     lesson: "Trust, affection, family involvement, photographs, property claims and remittance receipts do not prove identity or ownership. Independently verify every claim and never pay urgent third-party requests or fees to release a promised refund."
   },
   {
@@ -7155,10 +7155,10 @@ const ROMANCE_SCENARIOS: CoachScenario[] = [
     phrases: ["My online boyfriend says his mother abroad or in Nigeria urgently needs money","A man I met online says his mother needs hospital money and he cannot send it","My online partner wants me to pay his family member's emergency bill","He says a relative is stranded and I must send money immediately"],
     keywords: ["fake family emergency","mother hospital","medical bill","relative stranded"],
     summary: "A scammer may use a supposed mother's illness, accident or family emergency to trigger sympathy and urgent payment. The story and beneficiary may be fabricated or controlled by the scammer.",
-    immediateActions: ["Pause. Do not send money or disclose financial details under pressure."],
-    steps: ["Verify the emergency with the relative or institution using contact details found independently; request a bill that can be confirmed directly with the provider; do not rely on phone numbers supplied only by the requester."],
-    ifAffected: ["If you paid, contact your bank or payment provider promptly and keep all evidence; seek support from a trusted person before responding to further requests."],
-    prevention: ["Compassion is not a requirement to bypass verification or send money to an unverified third party."],
+    immediateActions: ["Pause. Do not send money or disclose financial details under pressure.","Pause and verify the request independently before taking action."],
+    steps: ["Verify the emergency with the relative or institution using contact details found independently; request a bill that can be confirmed directly with the provider; do not rely on phone numbers supplied only by the requester.","Pause and verify the request independently before taking action."],
+    ifAffected: ["If you paid, contact your bank or payment provider promptly and keep all evidence; seek support from a trusted person before responding to further requests.","Pause and verify the request independently before taking action."],
+    prevention: ["Compassion is not a requirement to bypass verification or send money to an unverified third party.","Pause and verify the request independently before taking action."],
     lesson: "Trust, affection, family involvement, photographs, property claims and remittance receipts do not prove identity or ownership. Independently verify every claim and never pay urgent third-party requests or fees to release a promised refund."
   },
   {
@@ -7167,10 +7167,10 @@ const ROMANCE_SCENARIOS: CoachScenario[] = [
     phrases: ["My online partner says his lawyer needs money to process his property papers","He wants me to pay a Nigerian lawyer or agent before he can transfer his house","A supposed overseas property owner says I must pay legal fees for his documents","His lawyer contacted me on WhatsApp demanding urgent money for a property matter"],
     keywords: ["fake lawyer","legal fees","property papers","agent fee","documentation charge"],
     summary: "A fraudster may impersonate a lawyer, estate agent or official to make a fabricated property transaction look legitimate. Legal language, letterheads and seals can be copied.",
-    immediateActions: ["Do not pay the person who contacted you or rely on their supplied phone number."],
-    steps: ["Find the lawyer's details independently and verify professional status with the appropriate Nigerian legal body; contact the law office through independently sourced details; obtain a written engagement letter and invoice; consult your own lawyer before signing or paying."],
-    ifAffected: ["If you already paid, notify your bank and preserve the documents and communications; report suspected impersonation to the relevant professional body or authorities."],
-    prevention: ["A lawyer's name or letterhead in a message does not authenticate the sender or the transaction."],
+    immediateActions: ["Do not pay the person who contacted you or rely on their supplied phone number.","Pause and verify the request independently before taking action."],
+    steps: ["Find the lawyer's details independently and verify professional status with the appropriate Nigerian legal body; contact the law office through independently sourced details; obtain a written engagement letter and invoice; consult your own lawyer before signing or paying.","Pause and verify the request independently before taking action."],
+    ifAffected: ["If you already paid, notify your bank and preserve the documents and communications; report suspected impersonation to the relevant professional body or authorities.","Pause and verify the request independently before taking action."],
+    prevention: ["A lawyer's name or letterhead in a message does not authenticate the sender or the transaction.","Pause and verify the request independently before taking action."],
     lesson: "Trust, affection, family involvement, photographs, property claims and remittance receipts do not prove identity or ownership. Independently verify every claim and never pay urgent third-party requests or fees to release a promised refund."
   },
   {
@@ -7179,10 +7179,10 @@ const ROMANCE_SCENARIOS: CoachScenario[] = [
     phrases: ["He says his bank account abroad is blocked so I should pay his Nigerian engineer first","My online partner claims he cannot make transfers because of banking restrictions","A wealthy man abroad says his card or bank is not working and asks me to pay for him","He keeps giving reasons why he cannot transfer money but wants me to send it"],
     keywords: ["cannot transfer","bank blocked","card problem","transfer excuse","pay on my behalf"],
     summary: "Repeated claims that a wealthy overseas partner cannot make a transfer may be designed to shift financial risk to the victim. The excuse can change whenever the victim asks for direct payment or verification.",
-    immediateActions: ["Do not become the payer, borrower or money-transfer intermediary. Do not borrow to meet the request."],
-    steps: ["Ask the person to resolve the issue directly with their bank or provider; verify any claimed restriction independently; refuse to receive or forward money from unknown people; do not share account credentials or use your account for their transactions."],
-    ifAffected: ["If you have moved funds for them, stop and contact your bank's fraud team; explain the circumstances honestly and retain the full transaction trail."],
-    prevention: ["If they own the asset and have the means they claim, they should resolve payments through their own verified channels."],
+    immediateActions: ["Do not become the payer, borrower or money-transfer intermediary. Do not borrow to meet the request.","Pause and verify the request independently before taking action."],
+    steps: ["Ask the person to resolve the issue directly with their bank or provider; verify any claimed restriction independently; refuse to receive or forward money from unknown people; do not share account credentials or use your account for their transactions.","Pause and verify the request independently before taking action."],
+    ifAffected: ["If you have moved funds for them, stop and contact your bank's fraud team; explain the circumstances honestly and retain the full transaction trail.","Pause and verify the request independently before taking action."],
+    prevention: ["If they own the asset and have the means they claim, they should resolve payments through their own verified channels.","Pause and verify the request independently before taking action."],
     lesson: "Trust, affection, family involvement, photographs, property claims and remittance receipts do not prove identity or ownership. Independently verify every claim and never pay urgent third-party requests or fees to release a promised refund."
   },
   {
@@ -7191,10 +7191,10 @@ const ROMANCE_SCENARIOS: CoachScenario[] = [
     phrases: ["He promised to refund my 200000 and add 500000 appreciation if I pay his engineer","My online boyfriend says he will repay me with extra money for helping him","A man abroad offers a large appreciation payment if I cover a small urgent bill","He says I should pay now and he will send back more money when his transfer clears"],
     keywords: ["appreciation payment","refund plus bonus","extra money","advance payment","reward"],
     summary: "A promised large refund, bonus or appreciation can make an urgent payment seem profitable. The promise is not evidence that the person has funds or intends to repay; it may be bait to increase the amount sent.",
-    immediateActions: ["Do not pay because of a promised refund, bonus, commission or appreciation."],
-    steps: ["Calculate the risk as if the entire amount could be lost; verify the underlying obligation independently; never borrow or use savings needed for essentials; do not accept a private loan or payment arrangement without independent advice."],
-    ifAffected: ["If you paid, do not send more to recover the first payment; contact your bank quickly and preserve the promise and payment evidence."],
-    prevention: ["A promised reward does not turn an unverified payment request into a safe transaction."],
+    immediateActions: ["Do not pay because of a promised refund, bonus, commission or appreciation.","Pause and verify the request independently before taking action."],
+    steps: ["Calculate the risk as if the entire amount could be lost; verify the underlying obligation independently; never borrow or use savings needed for essentials; do not accept a private loan or payment arrangement without independent advice.","Pause and verify the request independently before taking action."],
+    ifAffected: ["If you paid, do not send more to recover the first payment; contact your bank quickly and preserve the promise and payment evidence.","Pause and verify the request independently before taking action."],
+    prevention: ["A promised reward does not turn an unverified payment request into a safe transaction.","Pause and verify the request independently before taking action."],
     lesson: "Trust, affection, family involvement, photographs, property claims and remittance receipts do not prove identity or ownership. Independently verify every claim and never pay urgent third-party requests or fees to release a promised refund."
   },
   {
@@ -7203,10 +7203,10 @@ const ROMANCE_SCENARIOS: CoachScenario[] = [
     phrases: ["After I paid his engineer he now says his mother needs another urgent payment","My online partner keeps inventing new reasons to ask for more money","I paid for repairs but now they want clearance and transport fees too","Every time I send money another emergency or fee appears"],
     keywords: ["repeat payment demands","escalating fees","new emergency","more money","recovery payment"],
     summary: "Once a victim pays, a scammer may invent further emergencies or charges, using sunk-cost pressure and promises of repayment to extract more. The supposed engineer, lawyer or relative may be part of the same scheme.",
-    immediateActions: ["Stop sending money immediately. Do not pay a fee to release a refund or recover earlier payments."],
-    steps: ["Preserve a dated timeline of every request and transfer; independently verify each claimed beneficiary; tell a trusted person what happened; contact the bank or payment provider and ask about available fraud-reporting or recall options."],
-    ifAffected: ["Report the accounts and preserve evidence; be cautious of anyone who later promises to recover the money for an upfront fee."],
-    prevention: ["A new explanation after every payment is a reason to stop, not a reason to pay again."],
+    immediateActions: ["Stop sending money immediately. Do not pay a fee to release a refund or recover earlier payments.","Pause and verify the request independently before taking action."],
+    steps: ["Preserve a dated timeline of every request and transfer; independently verify each claimed beneficiary; tell a trusted person what happened; contact the bank or payment provider and ask about available fraud-reporting or recall options.","Pause and verify the request independently before taking action."],
+    ifAffected: ["Report the accounts and preserve evidence; be cautious of anyone who later promises to recover the money for an upfront fee.","Pause and verify the request independently before taking action."],
+    prevention: ["A new explanation after every payment is a reason to stop, not a reason to pay again.","Pause and verify the request independently before taking action."],
     lesson: "Trust, affection, family involvement, photographs, property claims and remittance receipts do not prove identity or ownership. Independently verify every claim and never pay urgent third-party requests or fees to release a promised refund."
   },
   {
@@ -7215,10 +7215,10 @@ const ROMANCE_SCENARIOS: CoachScenario[] = [
     phrases: ["He sent me a fake Western Union receipt and told me to go to the bank to collect money","My online boyfriend sent a MoneyGram transfer document but the bank cannot confirm it","Someone says they sent me money from abroad and wants me to pay a release fee","He sent a remittance screenshot and says I must pay tax or clearance before collection"],
     keywords: ["fake MoneyGram","fake Western Union","remittance receipt","money transfer proof","release fee"],
     summary: "A fraudster may send forged or altered remittance receipts, tracking screenshots or confirmation documents to convince the victim that repayment is already on its way. They may then demand taxes, clearance, conversion or release fees. A receipt image is not proof that funds are available.",
-    immediateActions: ["Do not pay a release, tax, clearance or conversion fee to the sender or an intermediary. Do not share one-time codes or identity details through an unverified link."],
-    steps: ["Check the transaction directly with the official MoneyGram or Western Union service using independently sourced official contact details or its official tracking process; do not rely on a screenshot or phone number sent by the requester; confirm availability with the receiving institution before travelling or making decisions."],
-    ifAffected: ["If you paid a fee, contact your bank promptly and preserve the document, tracking reference, chats and account details; report suspected fake documents to the remittance provider."],
-    prevention: ["Only the remittance provider's independently verified system can confirm a real, available transfer; screenshots and receipts can be forged."],
+    immediateActions: ["Do not pay a release, tax, clearance or conversion fee to the sender or an intermediary. Do not share one-time codes or identity details through an unverified link.","Pause and verify the request independently before taking action."],
+    steps: ["Check the transaction directly with the official MoneyGram or Western Union service using independently sourced official contact details or its official tracking process; do not rely on a screenshot or phone number sent by the requester; confirm availability with the receiving institution before travelling or making decisions.","Pause and verify the request independently before taking action."],
+    ifAffected: ["If you paid a fee, contact your bank promptly and preserve the document, tracking reference, chats and account details; report suspected fake documents to the remittance provider.","Pause and verify the request independently before taking action."],
+    prevention: ["Only the remittance provider's independently verified system can confirm a real, available transfer; screenshots and receipts can be forged.","Pause and verify the request independently before taking action."],
     lesson: "Trust, affection, family involvement, photographs, property claims and remittance receipts do not prove identity or ownership. Independently verify every claim and never pay urgent third-party requests or fees to release a promised refund."
   }
 ];
