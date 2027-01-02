@@ -13,7 +13,7 @@ const scenarioModule = await import(`data:text/javascript;base64,${Buffer.from(c
 
 
 test("scenario library starts with a structured messaging, SMS and email collection", () => {
-  assert.ok(scenarioModule.COACH_SCENARIOS.length >= 430);
+  assert.ok(scenarioModule.COACH_SCENARIOS.length >= 442);
   assert.equal(new Set(scenarioModule.COACH_SCENARIOS.map((item) => item.id)).size, scenarioModule.COACH_SCENARIOS.length);
   for (const scenario of scenarioModule.COACH_SCENARIOS) {
     assert.ok(scenario.id);
@@ -619,4 +619,29 @@ test("cross-border inheritance, investment, travel, parcel and international pay
   assert.equal(scenarioModule.matchCoachScenario("My online partner says he will sponsor my trip abroad but I must pay processing fees")?.id, "XBR-006");
   assert.equal(scenarioModule.matchCoachScenario("A man abroad says he sent me a gift parcel but customs needs money")?.id, "XBR-009");
   assert.equal(scenarioModule.matchCoachScenario("They say an overseas transfer is waiting but I must pay a tax before it enters my account")?.id, "XBR-012");
+});
+
+
+test("professional persona impersonation scenarios provide complete verification and recovery guidance", () => {
+  const ids = Array.from({ length: 12 }, (_, index) => "PERS-" + String(index + 1).padStart(3, "0"));
+  for (const id of ids) {
+    const scenario = scenarioModule.COACH_SCENARIOS.find((item) => item.id === id);
+    assert.ok(scenario, "missing " + id);
+    assert.equal(scenario.category, "persona-fraud");
+    assert.equal(scenario.risk, "high");
+    for (const field of ["platforms", "phrases", "keywords", "immediateActions", "steps", "ifAffected", "prevention"]) {
+      assert.ok(Array.isArray(scenario[field]), id + " " + field + " must be an array");
+      assert.ok(scenario[field].length >= 2, id + " " + field + " must contain guidance");
+      assert.ok(scenario[field].every((item) => typeof item === "string" && item.trim().length > 0), id + " " + field + " must contain non-empty strings");
+    }
+    assert.ok(scenario.phrases.length >= 4, id + " needs alternate descriptions");
+    assert.ok(typeof scenario.summary === "string" && scenario.summary.trim().length > 0);
+    assert.ok(typeof scenario.lesson === "string" && scenario.lesson.trim().length > 0);
+    assert.equal(scenarioModule.matchCoachScenario(scenario.phrases[0])?.id, id);
+  }
+  assert.equal(scenarioModule.matchCoachScenario("An online soldier says he is deployed overseas and wants a relationship")?.id, "PERS-001");
+  assert.equal(scenarioModule.matchCoachScenario("A UN aid worker abroad says I must pay to receive humanitarian assistance")?.id, "PERS-004");
+  assert.equal(scenarioModule.matchCoachScenario("A man on an offshore oil rig says he cannot access his bank account")?.id, "PERS-005");
+  assert.equal(scenarioModule.matchCoachScenario("Someone is using a real doctor's photos with a different name online")?.id, "PERS-011");
+  assert.equal(scenarioModule.matchCoachScenario("A doctor abroad says he needs money for emergency evacuation from his workplace")?.id, "PERS-012");
 });
