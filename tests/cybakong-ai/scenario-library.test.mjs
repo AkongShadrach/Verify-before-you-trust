@@ -13,7 +13,7 @@ const scenarioModule = await import(`data:text/javascript;base64,${Buffer.from(c
 
 
 test("scenario library starts with a structured messaging, SMS and email collection", () => {
-  assert.ok(scenarioModule.COACH_SCENARIOS.length >= 269);
+  assert.ok(scenarioModule.COACH_SCENARIOS.length >= 284);
   assert.equal(new Set(scenarioModule.COACH_SCENARIOS.map((item) => item.id)).size, scenarioModule.COACH_SCENARIOS.length);
   for (const scenario of scenarioModule.COACH_SCENARIOS) {
     assert.ok(scenario.id);
@@ -41,6 +41,7 @@ test("scenario library starts with a structured messaging, SMS and email collect
   assert.ok(scenarioModule.COACH_SCENARIOS.some((item) => item.category === "cloud"));
   assert.ok(scenarioModule.COACH_SCENARIOS.some((item) => item.category === "mobile-telecom"));
   assert.ok(scenarioModule.COACH_SCENARIOS.some((item) => item.category === "workplace"));
+  assert.ok(scenarioModule.COACH_SCENARIOS.some((item) => item.category === "healthcare"));
 });
 
 test("alternative descriptions resolve to the same canonical scenario", () => {
@@ -305,4 +306,37 @@ test("travel and physical cybersecurity scenarios cover distinct journey risks",
   assert.equal(scenarioModule.matchCoachScenario("I am travelling and my only copy of my documents is on my phone")?.id, "TRAVEL-013");
   assert.equal(scenarioModule.matchCoachScenario("A taxi driver says the ride app payment failed and sends me a new link")?.id, "TRAVEL-014");
   assert.equal(scenarioModule.matchCoachScenario("I received an airline email saying my account will be suspended unless I sign in")?.id, "TRAVEL-015");
+});
+
+
+test("healthcare cybersecurity scenarios cover patient accounts, records, pharmacy and telehealth risks", () => {
+  const ids = new Set(scenarioModule.COACH_SCENARIOS.map((item) => item.id));
+  for (let n = 1; n <= 15; n++) {
+    const id = "HEALTH-" + String(n).padStart(3, "0");
+    assert.ok(ids.has(id), "missing " + id);
+    const scenario = scenarioModule.COACH_SCENARIOS.find((item) => item.id === id);
+    assert.equal(scenario.category, "healthcare");
+    assert.ok(scenario.phrases.length >= 3);
+    assert.ok(scenario.immediateActions.length >= 2);
+    assert.ok(scenario.steps.length >= 2);
+    assert.ok(scenario.ifAffected.length >= 2);
+    assert.ok(scenario.prevention.length >= 2);
+    assert.ok(scenario.lesson);
+    assert.equal(scenarioModule.matchCoachScenario(scenario.phrases[0])?.id, id);
+  }
+  assert.equal(scenarioModule.matchCoachScenario("Someone logged into my hospital patient portal without permission")?.id, "HEALTH-001");
+  assert.equal(scenarioModule.matchCoachScenario("Someone claims to be my clinic and wants me to confirm my identity in chat")?.id, "HEALTH-002");
+  assert.equal(scenarioModule.matchCoachScenario("A video consultation link asks me to sign in with my email password")?.id, "HEALTH-003");
+  assert.equal(scenarioModule.matchCoachScenario("Someone accessed my online pharmacy account")?.id, "HEALTH-004");
+  assert.equal(scenarioModule.matchCoachScenario("A clinic says my medical records may have been exposed in a data breach")?.id, "HEALTH-005");
+  assert.equal(scenarioModule.matchCoachScenario("Someone claiming to be my health insurer wants my policy login code")?.id, "HEALTH-006");
+  assert.equal(scenarioModule.matchCoachScenario("My clinic appointment was cancelled but I did not cancel it")?.id, "HEALTH-007");
+  assert.equal(scenarioModule.matchCoachScenario("A hospital sent me a payment link for a bill I do not recognise")?.id, "HEALTH-008");
+  assert.equal(scenarioModule.matchCoachScenario("I opened my patient portal on a shared computer and forgot to sign out")?.id, "HEALTH-009");
+  assert.equal(scenarioModule.matchCoachScenario("A clinic receptionist on WhatsApp wants a photo of my national ID")?.id, "HEALTH-010");
+  assert.equal(scenarioModule.matchCoachScenario("A message says my medicine has been recalled and links to a replacement form")?.id, "HEALTH-011");
+  assert.equal(scenarioModule.matchCoachScenario("A hospital staff account was accessed by someone outside the team")?.id, "HEALTH-012");
+  assert.equal(scenarioModule.matchCoachScenario("A social media agent says they can recover my hospital portal for a fee")?.id, "HEALTH-013");
+  assert.equal(scenarioModule.matchCoachScenario("Someone else is connected to my medical monitoring app")?.id, "HEALTH-014");
+  assert.equal(scenarioModule.matchCoachScenario("Someone used my identity to register at a clinic")?.id, "HEALTH-015");
 });
