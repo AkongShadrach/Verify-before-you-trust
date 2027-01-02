@@ -6,7 +6,7 @@ const route = await readFile(new URL("../../app/api/cybakong/ai/coach/route.ts",
 const validator = await readFile(new URL("../../lib/cybakong-ai/coach-request.ts", import.meta.url), "utf8");
 
 test("Coach API accepts only the three documented request fields", () => {
-  assert.ok(validator.includes('new Set(["capability", "language", "message"])'));
+  assert.ok(validator.includes('new Set(["capability", "language", "message", "conversationHistory"])'));
   assert.ok(validator.includes("Object.keys(record).some((key) => !acceptedFields.has(key))"));
   assert.ok(validator.includes("The request contains unsupported fields."));
 });
