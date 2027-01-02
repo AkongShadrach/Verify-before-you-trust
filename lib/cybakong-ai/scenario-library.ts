@@ -3,7 +3,7 @@ export type CoachScenarioRisk = "low" | "caution" | "high";
 export type CoachScenario = {
   id: string;
   title: string;
-  category: "messaging" | "sms" | "email" | "financial" | "device" | "crypto" | "privacy" | "opportunities" | "ai-scams" | "authentication" | "browser" | "network" | "cloud" | "mobile-telecom" | "workplace" | "iot" | "travel" | "healthcare";
+  category: "messaging" | "sms" | "email" | "financial" | "device" | "crypto" | "privacy" | "opportunities" | "ai-scams" | "authentication" | "browser" | "network" | "cloud" | "mobile-telecom" | "workplace" | "iot" | "travel" | "healthcare" | "public-services";
   platforms: string[];
   threat: string;
   risk: CoachScenarioRisk;
@@ -5678,6 +5678,193 @@ const HEALTHCARE_SCENARIOS: CoachScenario[] = [
   }
 ];
 COACH_SCENARIOS.push(...HEALTHCARE_SCENARIOS);
+
+
+
+
+const PUBLIC_SERVICE_SCENARIOS: CoachScenario[] = [
+  {
+    id: "PUBLIC-001", title: "Recognise a fake government-service portal", category: "public-services",
+    platforms: ["Government portal", "Web browser", "Email"], threat: "e-government phishing", risk: "high",
+    phrases: ["A government portal link asks me to enter my national identity details", "I found a government service website that looks official but the address is strange", "A message says I must sign in to a government portal through its link"],
+    keywords: ["fake government portal", "government website phishing", "e-government scam"],
+    summary: "A copied public-service website may collect identity information, passwords or payments. Official-looking logos and seals do not prove a site is genuine.",
+    immediateActions: ["Do not enter credentials, identity numbers or payment details on the unfamiliar page.", "Find the service independently through an official government directory or known agency website."],
+    steps: ["Check the exact domain and confirm it is linked from an authoritative government source.", "Contact the responsible agency using contact details published independently.", "Report a confirmed imitation site to the agency and relevant platform."],
+    ifAffected: ["Change any password entered on the page and secure the email account used for recovery.", "Contact the relevant agency if identity details were submitted and ask about protective steps.", "Contact your bank promptly if payment details or money were involved."],
+    prevention: ["Bookmark verified public-service websites instead of following unsolicited links.", "Be cautious of urgent notices demanding identity details or fees."],
+    lesson: "Reach public services through independently verified official channels, not links in unexpected messages."
+  },
+  {
+    id: "PUBLIC-002", title: "Check an electricity or utility payment request", category: "public-services",
+    platforms: ["Electricity", "Water utility", "SMS", "WhatsApp"], threat: "utility payment impersonation", risk: "high",
+    phrases: ["Someone sent me a new bank account to pay my electricity bill", "A utility agent says I must transfer money to a personal account to avoid disconnection", "A message contains a link to pay an unexpected electricity or water bill"],
+    keywords: ["electricity bill scam", "utility payment fraud", "fake disconnection notice"],
+    summary: "Fraudsters may impersonate utility providers and redirect bill payments or collect payment credentials.",
+    immediateActions: ["Do not transfer money to newly supplied personal account details or use the unsolicited link.", "Check the bill and payment options through the utility's verified app, portal or customer centre."],
+    steps: ["Confirm the customer or meter reference and amount through the official provider.", "Ask the provider to verify any changed payment instructions.", "Keep the receipt and confirm that payment is credited to the correct account."],
+    ifAffected: ["Contact your bank or payment provider promptly if you sent money to a suspicious recipient.", "Report the impersonation to the utility and preserve messages and transaction references."],
+    prevention: ["Use payment channels published by the utility itself.", "Treat threats of immediate disconnection as unverified until the provider confirms them."],
+    lesson: "Utility bills and payment instructions should be checked directly with the provider before payment."
+  },
+  {
+    id: "PUBLIC-003", title: "Avoid fake prepaid electricity token sellers", category: "public-services",
+    platforms: ["Prepaid meter", "Messaging", "Social media"], threat: "prepaid utility token fraud", risk: "high",
+    phrases: ["An online seller wants me to pay them for a discounted electricity meter token", "Someone says they can generate a prepaid meter token if I send my meter number and money", "I paid for an electricity token but the seller sent a fake code"],
+    keywords: ["prepaid meter token scam", "electricity token seller", "fake meter recharge"],
+    summary: "Unofficial token sellers may take payment, provide invalid codes or collect customer information. A discount or screenshot is not proof of an authorised sale.",
+    immediateActions: ["Do not send more money or share account credentials to obtain a replacement token.", "Verify the seller and token through the electricity provider's approved channels."],
+    steps: ["Check the token purchase reference and meter details with the provider or authorised vending platform.", "Keep the payment receipt and exact token transaction reference.", "Use only vending channels confirmed by the utility."],
+    ifAffected: ["Contact your bank or payment provider if the seller took payment fraudulently.", "Report the seller and provide transaction evidence to the utility and relevant platform."],
+    prevention: ["Use provider-listed or otherwise verified vending channels.", "Do not trust claims of guaranteed discounts or private token-generation services."],
+    lesson: "A prepaid token should come from an authorised vending channel and be verifiable against the transaction."
+  },
+  {
+    id: "PUBLIC-004", title: "Protect a tax or revenue-service account", category: "public-services",
+    platforms: ["Tax portal", "Revenue service", "Email"], threat: "tax portal account compromise", risk: "high",
+    phrases: ["Someone accessed my online tax account without permission", "My tax portal password or recovery email has changed unexpectedly", "I received a tax account login alert I did not initiate"],
+    keywords: ["tax portal hacked", "revenue account takeover", "tax account login alert"],
+    summary: "A compromised tax account may expose identity and financial records or allow unauthorised changes to submitted information.",
+    immediateActions: ["Open the tax service through its verified official website, not an alert link.", "Contact the revenue agency through its published support channel and report the suspected access."],
+    steps: ["Change the password from a trusted device and enable multi-factor authentication if available.", "Review account contact details, submissions and recent activity.", "Ask the agency to secure the account and explain how to dispute unauthorised changes."],
+    ifAffected: ["Keep copies of suspicious notices and any affected submission references.", "Secure the email account linked to tax recovery and change reused passwords.", "Follow the agency's formal process for correcting unauthorised filings or profile changes."],
+    prevention: ["Use unique credentials and multi-factor authentication where supported.", "Do not disclose tax portal codes or passwords to callers claiming to be officials."],
+    lesson: "Protect tax accounts because they combine identity information with sensitive financial records."
+  },
+  {
+    id: "PUBLIC-005", title: "Spot fake tax refund or tax penalty messages", category: "public-services",
+    platforms: ["SMS", "Email", "WhatsApp"], threat: "tax refund and penalty phishing", risk: "high",
+    phrases: ["A tax office message says I have a refund but must enter my bank details", "I received a tax penalty notice with a link to pay immediately", "Someone says my tax record will be blocked unless I pay a fine through a message"],
+    keywords: ["fake tax refund", "tax penalty phishing", "revenue payment scam"],
+    summary: "Fraudulent tax messages may promise refunds or threaten penalties to steal identity details, credentials or payments.",
+    immediateActions: ["Do not open the message link or provide bank details, passwords or OTPs.", "Verify the refund, penalty or filing notice through the revenue agency's official portal or published contact channel."],
+    steps: ["Check whether the notice appears in your official account.", "Ask the agency to confirm the reference number and any amount claimed.", "Pay only through a verified payment channel if the obligation is confirmed."],
+    ifAffected: ["Contact your bank if payment details were disclosed or money was sent.", "Change exposed credentials and report the impersonation to the revenue agency."],
+    prevention: ["Do not treat a refund promise or penalty countdown as proof of authenticity.", "Keep official tax notices and account references for comparison."],
+    lesson: "Tax refunds and penalties should be verified inside the official revenue-service channel."
+  },
+  {
+    id: "PUBLIC-006", title: "Secure a digital identity or citizen-service account", category: "public-services",
+    platforms: ["Digital identity", "Citizen portal", "Government app"], threat: "digital identity account takeover", risk: "high",
+    phrases: ["Someone changed the phone number on my digital identity account", "I received a login code for a citizen service account I did not request", "My government identity profile shows details I did not change"],
+    keywords: ["digital identity hacked", "citizen account takeover", "government identity profile"],
+    summary: "A compromised digital identity account may affect access to multiple public services and expose sensitive identity attributes.",
+    immediateActions: ["Do not share login or verification codes with anyone who contacts you.", "Contact the responsible identity authority through its independently verified support channel."],
+    steps: ["Use the official account recovery process from a trusted device.", "Ask the authority to review changes to contact details and recent access.", "Secure the email and mobile number used as recovery channels."],
+    ifAffected: ["Report suspected identity misuse and request the authority's formal protective process.", "Keep case references and records of unauthorised profile changes.", "Notify other affected service providers if the identity account is used to access their services."],
+    prevention: ["Protect identity credentials and recovery methods as high-value secrets.", "Use only official apps and portals and keep recovery details under your control."],
+    lesson: "Digital identity accounts can unlock several services, so suspicious changes need prompt official investigation."
+  },
+  {
+    id: "PUBLIC-007", title: "Check a suspicious public-benefit or subsidy notice", category: "public-services",
+    platforms: ["Government benefits", "SMS", "WhatsApp", "Social media"], threat: "benefit-program impersonation", risk: "high",
+    phrases: ["A message says I qualify for a government subsidy if I register and pay a fee", "Someone sent a public relief programme link asking for my bank login", "A benefit agent wants my OTP to release government support money"],
+    keywords: ["subsidy registration scam", "benefit programme phishing", "relief payment fraud"],
+    summary: "Fraudsters may copy public-benefit announcements to collect identity information, fees or account credentials. This is distinct from a genuine programme application process.",
+    immediateActions: ["Do not pay an unverified registration or release fee and never share an OTP.", "Confirm the programme through the responsible agency's official announcement and contact channel."],
+    steps: ["Check the programme's eligibility rules, application dates and official application route.", "Verify the organisation and any agent independently.", "Report fake registration pages or impersonating accounts."],
+    ifAffected: ["Contact your bank if credentials or payment details were shared.", "Report exposed identity information to the responsible agency and follow its identity-protection guidance."],
+    prevention: ["Rely on official programme announcements rather than forwarded messages.", "Be wary of guaranteed approval, secret application links and advance fees."],
+    lesson: "Public support programmes should be independently verifiable before you submit information or pay."
+  },
+  {
+    id: "PUBLIC-008", title: "Avoid fake vehicle licensing or traffic fine notices", category: "public-services",
+    platforms: ["Vehicle licensing", "Traffic authority", "SMS", "Email"], threat: "transport authority payment phishing", risk: "high",
+    phrases: ["A text says I have a traffic fine and must pay through a link today", "Someone sent me a vehicle licence renewal link from an unknown number", "A traffic notice asks for my card details to clear a penalty"],
+    keywords: ["fake traffic fine", "vehicle licence phishing", "road authority payment scam"],
+    summary: "Fake transport-authority notices can redirect payments or collect identity and card details.",
+    immediateActions: ["Do not pay through an unsolicited link or call the number in the message.", "Check the alleged fine or renewal directly with the relevant authority using its official channel."],
+    steps: ["Confirm the vehicle, registration and notice reference with the authority.", "Check the official amount and approved payment methods.", "Keep a receipt and confirmation from the genuine service."],
+    ifAffected: ["Contact your bank if you paid through a fraudulent page.", "Report the fake notice to the relevant authority and preserve the message and transaction details."],
+    prevention: ["Use official portals or verified service centres for licensing and fines.", "Treat threats of immediate arrest or penalty escalation as pressure tactics until verified."],
+    lesson: "Confirm traffic and licensing notices with the issuing authority before paying or submitting documents."
+  },
+  {
+    id: "PUBLIC-009", title: "Verify a public-service mobile app before installing", category: "public-services",
+    platforms: ["Android", "iOS", "Government app"], threat: "fake government application", risk: "high",
+    phrases: ["I found a government service APK shared in a WhatsApp group", "An app claiming to be a public agency asks for broad phone permissions", "A government app download link came from an unofficial website"],
+    keywords: ["fake government app", "government apk scam", "public service app permissions"],
+    summary: "Imitation apps may steal credentials, identity documents or messages. A government logo or app name does not prove the publisher is genuine.",
+    immediateActions: ["Do not install the file or grant permissions to the unverified app.", "Find the app through the agency's official website and the recognised app store listing."],
+    steps: ["Check the publisher name and whether the agency links to that exact app.", "Review requested permissions and whether they are necessary for the stated service.", "Keep the device and operating system updated."],
+    ifAffected: ["Disconnect the app from sensitive accounts where possible and seek trusted technical assistance if compromise is suspected.", "Change exposed credentials from a trusted device and contact the agency if identity documents were submitted."],
+    prevention: ["Avoid sideloaded public-service apps from forwarded links.", "Review publisher identity, permissions and update history before installing."],
+    lesson: "Install public-service apps only when their publisher and download route are confirmed by the responsible agency."
+  },
+  {
+    id: "PUBLIC-010", title: "Respond to a compromised public-service account", category: "public-services",
+    platforms: ["Citizen portal", "Utility portal", "Government service"], threat: "public-service account takeover", risk: "high",
+    phrases: ["Someone used my public service account to change my address", "My government portal has a service request I did not submit", "A public utility account shows a new contact or payment detail I did not add"],
+    keywords: ["government account hacked", "public service account changes", "utility profile takeover"],
+    summary: "Unauthorised changes to a public-service profile may affect correspondence, bills, applications or access to services.",
+    immediateActions: ["Contact the responsible agency through its official channel and report the unauthorised change.", "Do not rely on links or phone numbers in suspicious notifications."],
+    steps: ["Use the official recovery process and change the password from a trusted device.", "Ask the agency to review recent profile changes and suspend suspicious requests if possible.", "Secure linked email and phone recovery channels."],
+    ifAffected: ["Request correction of inaccurate profile information and confirmation of the action taken.", "Preserve notices, case numbers and evidence of unauthorised activity.", "Notify other services if the same credentials were reused."],
+    prevention: ["Use unique passwords and multi-factor authentication where available.", "Review account contact details and service requests periodically."],
+    lesson: "Report unexpected public-service account changes to the agency before they cause further disruption."
+  },
+  {
+    id: "PUBLIC-011", title: "Check an unexpected water or sanitation service notice", category: "public-services",
+    platforms: ["Water utility", "Sanitation service", "SMS", "Messaging"], threat: "water and sanitation service impersonation", risk: "caution",
+    phrases: ["A water company message says my supply will be disconnected unless I pay through a link", "Someone claiming to be a sanitation officer asks for a transfer to a personal account", "I received an unexpected water service inspection notice asking for my details"],
+    keywords: ["water bill scam", "sanitation officer impersonation", "utility inspection phishing"],
+    summary: "Impersonators may use service interruptions or inspection claims to obtain money and personal information.",
+    immediateActions: ["Do not pay a personal account or share sensitive details with an unverified visitor or sender.", "Confirm the notice with the utility or local authority using an official contact route."],
+    steps: ["Ask the provider to verify the account reference, inspection or service notice.", "Confirm the identity and authorisation of any field worker through the provider.", "Record the notice and report suspected impersonation."],
+    ifAffected: ["Contact your bank if you transferred money.", "Report the incident to the utility and preserve messages, receipts or visitor details."],
+    prevention: ["Know how the local provider identifies staff and collects payments.", "Verify unusual visits, fees and disconnection warnings independently."],
+    lesson: "Verify service notices and field-worker identities with the responsible utility before paying or sharing details."
+  },
+  {
+    id: "PUBLIC-012", title: "Protect an online public-records request", category: "public-services",
+    platforms: ["Public records portal", "Government email", "Web browser"], threat: "public records request impersonation", risk: "caution",
+    phrases: ["A records office emailed me an attachment asking for my portal password", "Someone says they need my login to retrieve a public document", "A public records request page asks me to install a browser extension"],
+    keywords: ["public records portal scam", "records request phishing", "document retrieval impersonation"],
+    summary: "Fake records services may harvest credentials or install unwanted software under the pretext of retrieving official documents.",
+    immediateActions: ["Do not share your password or install an extension from an unsolicited message.", "Contact the records office through its official published channel."],
+    steps: ["Open the records portal independently and check the request status.", "Confirm required documents, fees and delivery methods with the agency.", "Use only the portal's documented upload and download process."],
+    ifAffected: ["Change exposed credentials and report the incident to the records office.", "Scan for suspicious software using reputable security tools if an untrusted download was run."],
+    prevention: ["Use unique credentials for records portals.", "Treat requests for passwords, remote access or unrelated software as suspicious."],
+    lesson: "Official document requests should not require you to surrender account credentials to an intermediary."
+  },
+  {
+    id: "PUBLIC-013", title: "Respond to a suspicious government-service field visit", category: "public-services",
+    platforms: ["In-person service", "Doorstep visit", "Phone"], threat: "public official impersonation", risk: "high",
+    phrases: ["Someone at my door claims to be a government inspector and wants my ID and bank details", "A person says they are from a public agency and demands an instant cash payment", "An unknown caller says an official will visit unless I pay a fine now"],
+    keywords: ["fake government inspector", "public official impersonation", "doorstep fee scam"],
+    summary: "A person may impersonate a public official to pressure residents into handing over identity documents, money or access to property.",
+    immediateActions: ["Do not hand over money, documents or account credentials under pressure.", "Verify the person's identity and visit with the relevant agency using an independently sourced number."],
+    steps: ["Ask for official identification and the purpose of the visit without relying on the presented details alone.", "Contact the agency to confirm the staff member and any claimed fee or enforcement action.", "If you feel unsafe, move to a secure place and contact appropriate local authorities."],
+    ifAffected: ["Report suspected impersonation to the agency and relevant authorities.", "Contact your bank if payment details or money were taken and preserve available evidence."],
+    prevention: ["Learn the agency's official payment and inspection procedures.", "Do not allow urgency or threats to bypass independent verification."],
+    lesson: "Verify public officials and service visits through the agency before providing information or payment."
+  },
+  {
+    id: "PUBLIC-014", title: "Check a public transport card or commuter account alert", category: "public-services",
+    platforms: ["Transport card", "Transit app", "Email", "SMS"], threat: "transit account phishing", risk: "caution",
+    phrases: ["A message says my transport card will expire unless I register through a link", "Someone sent a refund link for my bus or rail travel card", "My transit app shows a top-up I did not make"],
+    keywords: ["transit card scam", "transport app phishing", "commuter account fraud"],
+    summary: "Fake transit notices may steal account credentials or payment details, while unexpected top-ups can indicate account misuse.",
+    immediateActions: ["Do not use the message link; open the official transit app or website directly.", "Check the card balance, recent activity and registered contact details."],
+    steps: ["Confirm any expiry, refund or fare notice with the transport operator.", "Change the password and revoke unfamiliar sessions if the account appears compromised.", "Report unrecognised top-ups or charges to the operator and payment provider."],
+    ifAffected: ["Contact your bank or card issuer about unauthorised payments.", "Ask the transit operator to secure the account and review suspicious transactions."],
+    prevention: ["Use official top-up channels and unique account credentials.", "Treat surprise refunds and urgent card-expiry links with caution."],
+    lesson: "Transit account alerts and refunds should be verified through the operator's genuine service."
+  },
+  {
+    id: "PUBLIC-015", title: "Protect public-service kiosks and shared terminals", category: "public-services",
+    platforms: ["Government kiosk", "Service centre", "Shared terminal"], threat: "public kiosk credential exposure", risk: "high",
+    phrases: ["I used a public government kiosk and may have left my account signed in", "A shared service-centre computer saved my identity portal password", "I noticed an unfamiliar device or browser extension on a public service terminal"],
+    keywords: ["government kiosk security", "shared public terminal", "public service computer privacy"],
+    summary: "Shared service terminals may retain sessions, downloaded documents or saved credentials, exposing personal records to later users.",
+    immediateActions: ["Sign out of the service and close the session if you can safely return to the terminal.", "From a trusted device, change any password that may have been saved or exposed."],
+    steps: ["Use the portal's option to revoke other sessions if available.", "Ask the service centre to remove saved credentials and report suspicious terminal behaviour.", "Check account activity and recovery details for changes."],
+    ifAffected: ["Contact the agency if documents or identity information may have been exposed.", "Secure linked email and identity accounts and preserve relevant incident details."],
+    prevention: ["Avoid saving passwords or downloading sensitive records to shared terminals.", "Always sign out and clear the session using the provider's recommended process."],
+    lesson: "Treat public kiosks as untrusted devices and never leave a sensitive government account session open."
+  }
+];
+COACH_SCENARIOS.push(...PUBLIC_SERVICE_SCENARIOS);
 
 
 
