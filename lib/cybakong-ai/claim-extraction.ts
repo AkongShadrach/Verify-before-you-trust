@@ -45,7 +45,6 @@ function normaliseClaim(value: string): string {
 
 function isQuoted(message: string, matchIndex: number, matchLength: number): boolean {
   const before = message.slice(0, matchIndex);
-  const after = message.slice(matchIndex, matchIndex + matchLength);
   const openingDouble = before.lastIndexOf('"');
   const closingDouble = message.indexOf('"', matchIndex);
   if (openingDouble >= 0 && closingDouble >= matchIndex + matchLength - 1) return true;
