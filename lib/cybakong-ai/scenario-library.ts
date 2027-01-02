@@ -3,7 +3,7 @@ export type CoachScenarioRisk = "low" | "caution" | "high";
 export type CoachScenario = {
   id: string;
   title: string;
-  category: "messaging" | "sms" | "email" | "financial" | "device" | "crypto" | "privacy" | "opportunities" | "ai-scams" | "authentication" | "browser" | "network";
+  category: "messaging" | "sms" | "email" | "financial" | "device" | "crypto" | "privacy" | "opportunities" | "ai-scams" | "authentication" | "browser" | "network" | "cloud";
   platforms: string[];
   threat: string;
   risk: CoachScenarioRisk;
@@ -4120,6 +4120,671 @@ const NETWORK_SCENARIOS: CoachScenario[] = [
 ];
 
 COACH_SCENARIOS.push(...NETWORK_SCENARIOS);
+
+const CLOUD_SCENARIOS: CoachScenario[] = [
+  {
+    "id": "CLOUD-001",
+    "title": "Secure a cloud account after an unfamiliar sign-in",
+    "threat": "cloud account compromise",
+    "risk": "high",
+    "phrases": [
+      "My Google Drive shows a sign in I do not recognise",
+      "Someone accessed my OneDrive account",
+      "I received an alert about an unknown cloud account login"
+    ],
+    "keywords": [
+      "cloud login",
+      "google drive",
+      "onedrive",
+      "unknown sign in"
+    ],
+    "summary": "An unfamiliar cloud sign-in may expose stored files, backups and linked services. It may also be a location or device mismatch, so verify the activity.",
+    "immediateActions": [
+      "Use a trusted device to secure the account and sign out unfamiliar sessions.",
+      "Do not approve unexpected sign-in prompts."
+    ],
+    "steps": [
+      "Open the provider's official security page directly.",
+      "Change the password, enable multi-factor authentication and review recovery methods.",
+      "Check recent activity, connected apps and file-sharing changes."
+    ],
+    "ifAffected": [
+      "Revoke unfamiliar sessions and third-party access.",
+      "Review files for unexpected changes or sharing and notify affected collaborators."
+    ],
+    "prevention": [
+      "Use a unique password and MFA.",
+      "Keep recovery email and phone secure and review sign-in alerts."
+    ],
+    "category": "cloud",
+    "platforms": [
+      "Google Drive",
+      "Microsoft OneDrive",
+      "iCloud",
+      "Dropbox",
+      "Cloud storage"
+    ],
+    "lesson": "An unfamiliar cloud sign-in may expose stored files, backups and linked services. It may also be a location or device mismatch, so verify the activity."
+  },
+  {
+    "id": "CLOUD-002",
+    "title": "Check an unexpected cloud file-sharing invitation",
+    "threat": "cloud sharing phishing",
+    "risk": "high",
+    "phrases": [
+      "I received a Google Drive share from someone I do not know",
+      "A stranger shared a document with me",
+      "An unexpected OneDrive file invite asks me to sign in"
+    ],
+    "keywords": [
+      "drive share",
+      "shared document",
+      "cloud invitation",
+      "file invite"
+    ],
+    "summary": "Unexpected sharing invitations can be used to deliver phishing links, malicious files or deceptive login pages.",
+    "immediateActions": [
+      "Do not open the file or sign in through the invitation if you did not expect it.",
+      "Do not download unexpected attachments."
+    ],
+    "steps": [
+      "Verify the sender through a separate known channel.",
+      "Open the cloud provider directly to inspect the invitation safely.",
+      "Report and remove suspicious shares using the provider's controls."
+    ],
+    "ifAffected": [
+      "If credentials were entered, change them through the official provider and revoke sessions.",
+      "Scan downloaded files with reputable security tools."
+    ],
+    "prevention": [
+      "Limit who can share files with you where settings allow.",
+      "Treat unexpected documents and urgent instructions with caution."
+    ],
+    "category": "cloud",
+    "platforms": [
+      "Google Drive",
+      "Microsoft OneDrive",
+      "iCloud",
+      "Dropbox",
+      "Cloud storage"
+    ],
+    "lesson": "Unexpected sharing invitations can be used to deliver phishing links, malicious files or deceptive login pages."
+  },
+  {
+    "id": "CLOUD-003",
+    "title": "Remove public access from a private cloud document",
+    "threat": "public cloud link exposure",
+    "risk": "high",
+    "phrases": [
+      "Anyone with the link can see my private Google Drive file",
+      "I accidentally made a document public",
+      "My OneDrive folder is shared with everyone"
+    ],
+    "keywords": [
+      "anyone with link",
+      "public document",
+      "drive sharing",
+      "folder shared"
+    ],
+    "summary": "A public or broadly shared link may expose private documents to people beyond the intended audience.",
+    "immediateActions": [
+      "Change link access to restricted immediately.",
+      "Remove unknown collaborators and stop sharing the affected folder."
+    ],
+    "steps": [
+      "Review the file's sharing settings and inherited folder permissions.",
+      "Check access logs or activity where available.",
+      "Create a new restricted link only for intended recipients."
+    ],
+    "ifAffected": [
+      "Assume the content may have been copied if the link was public.",
+      "Notify affected people or your organisation if sensitive information was exposed."
+    ],
+    "prevention": [
+      "Use named-recipient access rather than public links for sensitive files.",
+      "Review sharing permissions before sending links."
+    ],
+    "category": "cloud",
+    "platforms": [
+      "Google Drive",
+      "Microsoft OneDrive",
+      "iCloud",
+      "Dropbox",
+      "Cloud storage"
+    ],
+    "lesson": "A public or broadly shared link may expose private documents to people beyond the intended audience."
+  },
+  {
+    "id": "CLOUD-004",
+    "title": "Respond to a cloud storage quota or billing phishing alert",
+    "threat": "cloud quota and billing phishing",
+    "risk": "high",
+    "phrases": [
+      "Email says my cloud storage will be deleted unless I pay",
+      "A Drive storage warning links to a payment page",
+      "My iCloud is full and the email asks for card details"
+    ],
+    "keywords": [
+      "cloud storage full",
+      "storage quota email",
+      "icloud payment",
+      "drive billing"
+    ],
+    "summary": "Fake storage warnings create urgency to steal account credentials or payment details. Genuine quota notices should be checked inside the provider's official account.",
+    "immediateActions": [
+      "Do not use the email or SMS payment link.",
+      "Do not enter account credentials or card details on the linked page."
+    ],
+    "steps": [
+      "Open the cloud provider's official app or website independently.",
+      "Check storage usage, billing status and subscription details there.",
+      "Report the message if no matching notice exists."
+    ],
+    "ifAffected": [
+      "Contact your bank if card details were submitted.",
+      "Change credentials if you signed in on the linked page."
+    ],
+    "prevention": [
+      "Manage storage from the official account interface.",
+      "Treat urgent deletion threats and unexpected payment links as suspicious."
+    ],
+    "category": "cloud",
+    "platforms": [
+      "Google Drive",
+      "Microsoft OneDrive",
+      "iCloud",
+      "Dropbox",
+      "Cloud storage"
+    ],
+    "lesson": "Fake storage warnings create urgency to steal account credentials or payment details. Genuine quota notices should be checked inside the provider's official account."
+  },
+  {
+    "id": "CLOUD-005",
+    "title": "Review suspicious third-party app access to cloud files",
+    "threat": "cloud OAuth consent abuse",
+    "risk": "high",
+    "phrases": [
+      "An app I do not know has access to my Google Drive",
+      "I clicked allow on a cloud app permission screen",
+      "A connected app can read all my OneDrive files"
+    ],
+    "keywords": [
+      "third party app access",
+      "oauth consent",
+      "connected apps",
+      "drive permissions"
+    ],
+    "summary": "A third-party app may receive access to cloud data when permission is granted. A legitimate-looking consent screen does not prove the app is trustworthy.",
+    "immediateActions": [
+      "Revoke access for apps you do not recognise or no longer need.",
+      "Stop using the suspicious app."
+    ],
+    "steps": [
+      "Open the provider's official security settings.",
+      "Review connected apps and the exact permissions granted.",
+      "Change passwords and review sessions if the app may have captured credentials."
+    ],
+    "ifAffected": [
+      "Check cloud activity for unexpected downloads, edits or sharing.",
+      "Notify your organisation if work data may have been accessed."
+    ],
+    "prevention": [
+      "Grant the minimum permissions needed.",
+      "Review app access periodically and avoid consent prompts from unsolicited links."
+    ],
+    "category": "cloud",
+    "platforms": [
+      "Google Drive",
+      "Microsoft OneDrive",
+      "iCloud",
+      "Dropbox",
+      "Cloud storage"
+    ],
+    "lesson": "A third-party app may receive access to cloud data when permission is granted. A legitimate-looking consent screen does not prove the app is trustworthy."
+  },
+  {
+    "id": "CLOUD-006",
+    "title": "Recover files after accidental cloud deletion",
+    "threat": "cloud file deletion recovery",
+    "risk": "caution",
+    "phrases": [
+      "I accidentally deleted important files from Google Drive",
+      "My cloud folder disappeared",
+      "Someone deleted my OneDrive documents"
+    ],
+    "keywords": [
+      "deleted cloud files",
+      "drive trash",
+      "onedrive restore",
+      "missing files"
+    ],
+    "summary": "Cloud providers often retain deleted items temporarily, but retention and recovery options vary by service and account type.",
+    "immediateActions": [
+      "Stop making bulk changes to the affected folders.",
+      "Check the provider's trash or recycle bin promptly."
+    ],
+    "steps": [
+      "Use the official restore or version history feature.",
+      "Check shared folders and other signed-in devices to understand whether files were moved or deleted.",
+      "For work accounts, contact the administrator quickly about retention or backup recovery."
+    ],
+    "ifAffected": [
+      "Restore only the intended files and verify their contents.",
+      "If deletion appears malicious, secure the account and preserve activity records."
+    ],
+    "prevention": [
+      "Keep a separate backup of important files.",
+      "Understand the provider's retention limits and version history."
+    ],
+    "category": "cloud",
+    "platforms": [
+      "Google Drive",
+      "Microsoft OneDrive",
+      "iCloud",
+      "Dropbox",
+      "Cloud storage"
+    ],
+    "lesson": "Cloud providers often retain deleted items temporarily, but retention and recovery options vary by service and account type."
+  },
+  {
+    "id": "CLOUD-007",
+    "title": "Protect cloud backups from ransomware or mass deletion",
+    "threat": "cloud backup compromise",
+    "risk": "high",
+    "phrases": [
+      "My cloud backup files are being renamed or encrypted",
+      "Ransomware is syncing into my cloud drive",
+      "My backups disappeared after my computer was attacked"
+    ],
+    "keywords": [
+      "cloud backup ransomware",
+      "encrypted cloud files",
+      "backup deleted",
+      "sync ransomware"
+    ],
+    "summary": "Ransomware or destructive changes can sync into cloud storage, affecting files and sometimes available versions or backups.",
+    "immediateActions": [
+      "Disconnect the affected device from the network to stop ongoing sync if safe.",
+      "Do not delete backup versions or pay a demand before getting trusted help."
+    ],
+    "steps": [
+      "Use a clean device to access the cloud account and review recent activity.",
+      "Pause sync for the affected device using official controls.",
+      "Check version history, recycle bin and protected backups; contact your organisation's IT team if applicable."
+    ],
+    "ifAffected": [
+      "Restore clean versions only after the compromised device is contained and cleaned.",
+      "Change cloud credentials and revoke suspicious sessions."
+    ],
+    "prevention": [
+      "Keep a separate offline or immutable backup where practical.",
+      "Use MFA and test file restoration periodically."
+    ],
+    "category": "cloud",
+    "platforms": [
+      "Google Drive",
+      "Microsoft OneDrive",
+      "iCloud",
+      "Dropbox",
+      "Cloud storage"
+    ],
+    "lesson": "Ransomware or destructive changes can sync into cloud storage, affecting files and sometimes available versions or backups."
+  },
+  {
+    "id": "CLOUD-008",
+    "title": "Check whether a cloud recovery email or phone was changed",
+    "threat": "cloud recovery setting takeover",
+    "risk": "high",
+    "phrases": [
+      "My cloud account recovery email changed without me",
+      "Someone added their phone number to my iCloud account",
+      "My Google account recovery details are unfamiliar"
+    ],
+    "keywords": [
+      "recovery email changed",
+      "cloud recovery phone",
+      "icloud recovery",
+      "google recovery"
+    ],
+    "summary": "Unauthorised recovery changes can let another person regain access even after a password change.",
+    "immediateActions": [
+      "Use the provider's official account recovery and security process immediately.",
+      "Do not approve unfamiliar recovery prompts."
+    ],
+    "steps": [
+      "Secure the primary email account first if it controls cloud recovery.",
+      "Review recovery email, phone, trusted devices and security keys.",
+      "Remove unknown recovery methods and enable MFA."
+    ],
+    "ifAffected": [
+      "Revoke unfamiliar sessions and check files and sharing activity.",
+      "Contact provider support through official channels if you are locked out."
+    ],
+    "prevention": [
+      "Keep recovery methods current and under your control.",
+      "Protect the email account used to recover cloud services."
+    ],
+    "category": "cloud",
+    "platforms": [
+      "Google Drive",
+      "Microsoft OneDrive",
+      "iCloud",
+      "Dropbox",
+      "Cloud storage"
+    ],
+    "lesson": "Unauthorised recovery changes can let another person regain access even after a password change."
+  },
+  {
+    "id": "CLOUD-009",
+    "title": "Verify a request to share sensitive work files",
+    "threat": "business cloud file-sharing fraud",
+    "risk": "high",
+    "phrases": [
+      "My manager asked me to share payroll files to a new Gmail address",
+      "A colleague wants customer data sent to a personal cloud account",
+      "Someone requested confidential files through a new sharing link"
+    ],
+    "keywords": [
+      "share payroll files",
+      "customer data",
+      "work files",
+      "personal cloud"
+    ],
+    "summary": "A request to move sensitive work data to a new or personal account may be mistaken or malicious, including business email compromise.",
+    "immediateActions": [
+      "Do not share the files until the request is independently verified.",
+      "Follow your organisation's data-handling policy."
+    ],
+    "steps": [
+      "Confirm the request with the person through a known internal channel.",
+      "Check the recipient address and required access level.",
+      "Use approved company storage and sharing controls."
+    ],
+    "ifAffected": [
+      "Notify your security or privacy contact if data was already shared.",
+      "Revoke access where authorised and preserve relevant records."
+    ],
+    "prevention": [
+      "Use least-privilege sharing and approved business accounts.",
+      "Require independent confirmation for unusual data-transfer requests."
+    ],
+    "category": "cloud",
+    "platforms": [
+      "Google Drive",
+      "Microsoft OneDrive",
+      "iCloud",
+      "Dropbox",
+      "Cloud storage"
+    ],
+    "lesson": "A request to move sensitive work data to a new or personal account may be mistaken or malicious, including business email compromise."
+  },
+  {
+    "id": "CLOUD-010",
+    "title": "Review cloud file version history after unexpected changes",
+    "threat": "cloud document tampering",
+    "risk": "caution",
+    "phrases": [
+      "Someone changed my shared document without permission",
+      "My cloud spreadsheet contents were altered",
+      "A file in my shared folder has a strange new version"
+    ],
+    "keywords": [
+      "document changed",
+      "version history",
+      "cloud file tampering",
+      "shared spreadsheet"
+    ],
+    "summary": "Unexpected edits may come from collaborators, sync conflicts or unauthorised access. Version history can help identify and recover earlier content.",
+    "immediateActions": [
+      "Avoid overwriting the file repeatedly before checking its history.",
+      "Restrict access if active unauthorised editing is suspected."
+    ],
+    "steps": [
+      "Review version history and activity logs in the official service.",
+      "Identify the account responsible where the provider exposes that information.",
+      "Restore a known-good version and review collaborator permissions."
+    ],
+    "ifAffected": [
+      "Secure the account if the edit came from an unfamiliar session.",
+      "Preserve copies of relevant versions for investigation."
+    ],
+    "prevention": [
+      "Limit edit permissions to people who need them.",
+      "Keep important documents backed up and review collaborator access."
+    ],
+    "category": "cloud",
+    "platforms": [
+      "Google Drive",
+      "Microsoft OneDrive",
+      "iCloud",
+      "Dropbox",
+      "Cloud storage"
+    ],
+    "lesson": "Unexpected edits may come from collaborators, sync conflicts or unauthorised access. Version history can help identify and recover earlier content."
+  },
+  {
+    "id": "CLOUD-011",
+    "title": "Avoid fake cloud document sign-in pages",
+    "threat": "cloud document phishing",
+    "risk": "high",
+    "phrases": [
+      "A shared document asks me to sign in again through a strange page",
+      "Google Docs link opens a Microsoft login page I did not expect",
+      "A cloud file says my session expired and wants my password"
+    ],
+    "keywords": [
+      "fake cloud login",
+      "document sign in",
+      "session expired",
+      "microsoft login"
+    ],
+    "summary": "Attackers can imitate cloud document sign-in pages to capture passwords and multi-factor codes.",
+    "immediateActions": [
+      "Close the suspicious page and do not enter credentials or codes.",
+      "Open the cloud service directly using its official app or saved address."
+    ],
+    "steps": [
+      "Check the sharing invitation and sender independently.",
+      "Compare the page domain with the provider's genuine domain.",
+      "Report the link to the cloud provider or mail service."
+    ],
+    "ifAffected": [
+      "Change credentials from a trusted device and revoke sessions if details were entered.",
+      "Check connected apps and account activity."
+    ],
+    "prevention": [
+      "Avoid signing in through unexpected document links.",
+      "Use MFA and inspect the domain before entering credentials."
+    ],
+    "category": "cloud",
+    "platforms": [
+      "Google Drive",
+      "Microsoft OneDrive",
+      "iCloud",
+      "Dropbox",
+      "Cloud storage"
+    ],
+    "lesson": "Attackers can imitate cloud document sign-in pages to capture passwords and multi-factor codes."
+  },
+  {
+    "id": "CLOUD-012",
+    "title": "Secure photos and private files in cloud albums",
+    "threat": "cloud photo privacy exposure",
+    "risk": "high",
+    "phrases": [
+      "My private photos are visible through a shared album",
+      "Someone I do not know joined my iCloud shared album",
+      "My cloud photo link is accessible to anyone"
+    ],
+    "keywords": [
+      "shared album",
+      "private photos",
+      "photo link",
+      "icloud album"
+    ],
+    "summary": "Shared albums and public photo links can expose personal images to unintended viewers or allow resharing.",
+    "immediateActions": [
+      "Disable public link access or remove unknown participants.",
+      "Stop sharing the affected album while reviewing permissions."
+    ],
+    "steps": [
+      "Review album members, link settings and shared-library options.",
+      "Check whether the provider allows link rotation or activity review.",
+      "Use restricted sharing for private photos."
+    ],
+    "ifAffected": [
+      "Assume publicly accessible images may have been copied.",
+      "Report abusive redistribution through the provider's official process where available."
+    ],
+    "prevention": [
+      "Review album permissions before sharing.",
+      "Avoid public links for sensitive personal images."
+    ],
+    "category": "cloud",
+    "platforms": [
+      "Google Drive",
+      "Microsoft OneDrive",
+      "iCloud",
+      "Dropbox",
+      "Cloud storage"
+    ],
+    "lesson": "Shared albums and public photo links can expose personal images to unintended viewers or allow resharing."
+  },
+  {
+    "id": "CLOUD-013",
+    "title": "Check a cloud sync conflict or duplicate folder safely",
+    "threat": "cloud sync conflict and duplicate files",
+    "risk": "caution",
+    "phrases": [
+      "My cloud drive created duplicate folders and files",
+      "I see sync conflict copies on my laptop",
+      "Cloud sync says it cannot merge my changes"
+    ],
+    "keywords": [
+      "sync conflict",
+      "duplicate cloud files",
+      "sync error",
+      "conflicted copy"
+    ],
+    "summary": "Sync conflicts can create duplicates or overwrite newer work, often after offline edits or multiple devices changing the same file.",
+    "immediateActions": [
+      "Do not delete all duplicate copies until you identify the latest valid version.",
+      "Pause repeated edits while the conflict is reviewed."
+    ],
+    "steps": [
+      "Check modified dates and version history in the provider's official interface.",
+      "Compare the contents of conflicting copies.",
+      "Resolve the conflict using the provider's documented process and verify sync completes."
+    ],
+    "ifAffected": [
+      "Restore from version history or backup if content was overwritten.",
+      "Contact provider support or your administrator if files continue disappearing."
+    ],
+    "prevention": [
+      "Allow sync to complete before editing on another device.",
+      "Keep separate backups of important work."
+    ],
+    "category": "cloud",
+    "platforms": [
+      "Google Drive",
+      "Microsoft OneDrive",
+      "iCloud",
+      "Dropbox",
+      "Cloud storage"
+    ],
+    "lesson": "Sync conflicts can create duplicates or overwrite newer work, often after offline edits or multiple devices changing the same file."
+  },
+  {
+    "id": "CLOUD-014",
+    "title": "Protect a lost device that contains cloud access",
+    "threat": "lost device cloud session exposure",
+    "risk": "high",
+    "phrases": [
+      "I lost my phone and my Google Drive is signed in",
+      "My laptop with cloud storage was stolen",
+      "Someone may access my OneDrive from my missing device"
+    ],
+    "keywords": [
+      "lost device cloud account",
+      "stolen laptop",
+      "drive signed in",
+      "revoke device"
+    ],
+    "summary": "A lost device may retain cloud sessions, downloaded files or synchronised data, even if the cloud password is later changed.",
+    "immediateActions": [
+      "Use the provider's official device or session page to sign out the missing device.",
+      "Secure the device and primary email account."
+    ],
+    "steps": [
+      "Revoke the device's cloud sessions and review recent sign-ins.",
+      "Use official find, lock or erase features where supported and appropriate.",
+      "Change passwords and review MFA and recovery methods."
+    ],
+    "ifAffected": [
+      "Check cloud activity and sharing for unfamiliar downloads or changes.",
+      "Notify your organisation if work files were stored on the device."
+    ],
+    "prevention": [
+      "Use device encryption, screen locks and remote-finding features.",
+      "Avoid storing unnecessary sensitive files locally."
+    ],
+    "category": "cloud",
+    "platforms": [
+      "Google Drive",
+      "Microsoft OneDrive",
+      "iCloud",
+      "Dropbox",
+      "Cloud storage"
+    ],
+    "lesson": "A lost device may retain cloud sessions, downloaded files or synchronised data, even if the cloud password is later changed."
+  },
+  {
+    "id": "CLOUD-015",
+    "title": "Check cloud storage access after leaving a shared computer",
+    "threat": "shared computer cloud session exposure",
+    "risk": "high",
+    "phrases": [
+      "I forgot to sign out of Google Drive on a cyber cafe computer",
+      "My OneDrive is still logged in on an office shared PC",
+      "I used cloud storage on a public computer and left"
+    ],
+    "keywords": [
+      "forgot sign out drive",
+      "shared computer cloud",
+      "cyber cafe",
+      "public pc"
+    ],
+    "summary": "A shared computer may retain cloud sessions, downloaded files, browser data or saved credentials after a user leaves.",
+    "immediateActions": [
+      "From your own trusted device, sign out the shared computer's cloud session.",
+      "Change credentials if they may have been saved or exposed."
+    ],
+    "steps": [
+      "Review active sessions and revoke the shared computer.",
+      "Check recent account activity and file downloads.",
+      "If files were downloaded, consider the sensitivity and notify the relevant owner or organisation."
+    ],
+    "ifAffected": [
+      "Change the password and revoke sessions if access cannot be confirmed as closed.",
+      "Preserve evidence if you find unfamiliar activity."
+    ],
+    "prevention": [
+      "Avoid saving passwords on shared devices.",
+      "Sign out and revoke sessions remotely after using public computers."
+    ],
+    "category": "cloud",
+    "platforms": [
+      "Google Drive",
+      "Microsoft OneDrive",
+      "iCloud",
+      "Dropbox",
+      "Cloud storage"
+    ],
+    "lesson": "A shared computer may retain cloud sessions, downloaded files, browser data or saved credentials after a user leaves."
+  }
+];
+
+COACH_SCENARIOS.push(...CLOUD_SCENARIOS);
 
 function normalise(value: string): string {
   return value.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
