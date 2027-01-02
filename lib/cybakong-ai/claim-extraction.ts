@@ -15,15 +15,15 @@ type ClaimPattern = {
 const CLAIM_PATTERNS: ClaimPattern[] = [
   {
     kind: "location",
-    expression: /\bI\s+(?:am|['’]m)\s+(?:(?:currently|now)\s+)?(?:living|based|located|staying)\s+in\s+([A-Za-z][A-Za-z .'-]{1,48})/i,
+    expression: /\bI(?:\s+am|['’]m)\s+(?:(?:currently|now)\s+)?(?:living|based|located|staying)\s+in\s+([A-Za-z][A-Za-z .'-]{1,48})/i,
   },
   {
     kind: "location",
-    expression: /\bI\s+live\s+in\s+([A-Za-z][A-Za-z .'-]{1,48})/i,
+    expression: /\bI(?:\s+currently)?\s+live\s+in\s+([A-Za-z][A-Za-z .'-]{1,48})/i,
   },
   {
     kind: "location",
-    expression: /\bI\s+(?:am|['’]m)\s+in\s+([A-Za-z][A-Za-z .'-]{1,48})/i,
+    expression: /\bI(?:\s+am|['’]m)\s+in\s+([A-Za-z][A-Za-z .'-]{1,48})/i,
   },
   {
     kind: "job-role",
