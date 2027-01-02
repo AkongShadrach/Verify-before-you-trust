@@ -3,24 +3,26 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import ts from "typescript";
 
-async function loadTypeScript(path) {
-  const source = await readFile(new URL(path, import.meta.url), "utf8");
-  const compiled = ts.transpileModule(source, {
+function compileTypeScript(source) {
+  return ts.transpileModule(source, {
     compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ES2022 },
   }).outputText;
-  return import("data:text/javascript;base64," + Buffer.from(compiled).toString("base64"));
 }
 
-const extraction = await loadTypeScript("../../lib/cybakong-ai/claim-extraction.ts");
-const comparison = await loadTypeScript("../../lib/cybakong-ai/claim-comparison.ts");
+async function compiledDataUrl(path) {
+  const source = await readFile(new URL(path, import.meta.url), "utf8");
+  return "data:text/javascript;base64," + Buffer.from(compileTypeScript(source)).toString("base64");
+}
+
+const extractionUrl = await compiledDataUrl("../../lib/cybakong-ai/claim-extraction.ts");
+const comparisonUrl = await compiledDataUrl("../../lib/cybakong-ai/claim-comparison.ts");
 const contextSource = await readFile(new URL("../../lib/cybakong-ai/claim-context.ts", import.meta.url), "utf8");
-const compiledContext = ts.transpileModule(
+const contextModule = compileTypeScript(
   contextSource
-    .replace('"./claim-extraction"', '"data:text/javascript;base64,' + Buffer.from(await readFile(new URL("../../lib/cybakong-ai/claim-extraction.ts", import.meta.url), "utf8")).toString("base64") + '"')
-    .replace('"./claim-comparison"', '"data:text/javascript;base64,' + Buffer.from(await readFile(new URL("../../lib/cybakong-ai/claim-comparison.ts", import.meta.url), "utf8")).toString("base64") + '"'),
-  { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ES2022 } },
-).outputText;
-const context = await import("data:text/javascript;base64," + Buffer.from(compiledContext).toString("base64"));
+    .replace('"./claim-extraction"', JSON.stringify(extractionUrl))
+    .replace('"./claim-comparison"', JSON.stringify(comparisonUrl)),
+);
+const context = await import("data:text/javascript;base64," + Buffer.from(contextModule).toString("base64"));
 
 test("returns a clarification prompt for differing explicit locations", () => {
   const result = context.assessExplicitClaimContext([
