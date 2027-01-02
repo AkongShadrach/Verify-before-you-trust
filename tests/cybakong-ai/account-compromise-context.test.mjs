@@ -15,6 +15,7 @@ const triageModule = await import(`data:text/javascript;base64,${Buffer.from(com
 
 const isolatedCoach = coachSource
   .replace('import { assessCoachConversation } from "./conversation-context";', "const assessCoachConversation = () => null;")
+  .replace('import { assessExplicitClaimContext } from "./claim-context";', "const assessExplicitClaimContext = () => null;")
   .replace('import { retrieveCoachKnowledge } from "./context";', 'const retrieveCoachKnowledge = () => ({ entries: [] });')
   .replace('import { classifyCoachIntent } from "./triage";', triageSource.replace(/^import type .*;\\s*/m, ""))
   .replace('import { matchCoachScenario } from "./scenario-library";', scenarioSource.replaceAll("normalise(", "normaliseScenario("));
