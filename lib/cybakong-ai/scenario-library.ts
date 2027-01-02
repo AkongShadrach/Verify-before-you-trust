@@ -3,7 +3,7 @@ export type CoachScenarioRisk = "low" | "caution" | "high";
 export type CoachScenario = {
   id: string;
   title: string;
-  category: "messaging" | "sms" | "email" | "financial" | "device" | "crypto" | "privacy" | "opportunities" | "ai-scams" | "authentication" | "browser" | "network" | "cloud" | "mobile-telecom" | "workplace" | "iot" | "travel";
+  category: "messaging" | "sms" | "email" | "financial" | "device" | "crypto" | "privacy" | "opportunities" | "ai-scams" | "authentication" | "browser" | "network" | "cloud" | "mobile-telecom" | "workplace" | "iot" | "travel" | "healthcare";
   platforms: string[];
   threat: string;
   risk: CoachScenarioRisk;
@@ -5492,6 +5492,193 @@ const TRAVEL_SCENARIOS: CoachScenario[] = [
 ];
 
 COACH_SCENARIOS.push(...TRAVEL_SCENARIOS);
+
+
+
+const HEALTHCARE_SCENARIOS: CoachScenario[] = [
+  {
+    id: "HEALTH-001", title: "Protect a patient-portal account", category: "healthcare",
+    platforms: ["Patient portal", "Hospital website"], threat: "patient portal account takeover", risk: "high",
+    phrases: ["Someone logged into my hospital patient portal without permission", "My medical portal password stopped working and details changed", "I received a patient portal login alert I do not recognise"],
+    keywords: ["patient portal hacked", "medical account login", "hospital portal takeover"],
+    summary: "A compromised patient portal may expose personal details, appointments, messages or medical records. An unfamiliar alert needs independent checking.",
+    immediateActions: ["Open the portal using its official app or a web address you already trust; do not use the alert link.", "Contact the provider's official support or records office and report the suspected access."],
+    steps: ["Change the portal password from a trusted device and use a unique password.", "Review recovery contacts, active sessions and recent account activity where available.", "Ask the provider to secure the account and explain how to review access to your records."],
+    ifAffected: ["Tell the provider what information or account access may have been exposed.", "Change reused passwords on other services and secure the email account used for recovery.", "Keep suspicious alerts and provider case references."],
+    prevention: ["Use a unique password and multi-factor authentication if offered.", "Keep recovery details current and never share portal codes with callers."],
+    lesson: "Patient portals contain sensitive personal information; secure them like other high-value accounts."
+  },
+  {
+    id: "HEALTH-002", title: "Recognise a fake hospital or clinic message", category: "healthcare",
+    platforms: ["SMS", "WhatsApp", "Email"], threat: "healthcare provider impersonation", risk: "high",
+    phrases: ["A hospital texted me from a new number asking for my details", "Someone claims to be my clinic and wants me to confirm my identity in chat", "A message using my doctor's name asks me to send personal information"],
+    keywords: ["fake hospital message", "clinic impersonation", "doctor message scam"],
+    summary: "Scammers may impersonate a hospital, clinic or clinician to collect identity details, passwords or payments.",
+    immediateActions: ["Do not send identity documents, passwords, OTPs or payment details in the unsolicited chat.", "Call the clinic using a number from prior trusted paperwork or its independently found official website."],
+    steps: ["Ask the provider to confirm whether the message and request are genuine.", "Check whether the sender's number or email is listed by the provider, but do not rely on display names alone.", "Report impersonation to the platform and provider."],
+    ifAffected: ["Contact your bank if you paid or shared card details.", "Tell the provider if personal or patient information was disclosed and secure any affected accounts."],
+    prevention: ["Save verified provider contact details before you need them.", "Treat unexpected urgency and requests for security codes as warning signs."],
+    lesson: "Verify healthcare contacts through a known channel before sharing personal or financial information."
+  },
+  {
+    id: "HEALTH-003", title: "Check a suspicious telehealth appointment link", category: "healthcare",
+    platforms: ["Telehealth", "Video consultation", "Email"], threat: "fake telehealth meeting link", risk: "high",
+    phrases: ["A video consultation link asks me to sign in with my email password", "Someone sent a telemedicine appointment link from an unfamiliar domain", "My online clinic appointment link wants me to install an unknown app"],
+    keywords: ["telehealth phishing", "fake video appointment", "telemedicine link"],
+    summary: "A fake consultation page can steal credentials or persuade you to install unsafe software.",
+    immediateActions: ["Do not enter your email password or install software from an unverified appointment link.", "Confirm the appointment and approved platform directly with the clinic."],
+    steps: ["Open the clinic's official website or app and check the appointment details.", "Ask the provider which video platform and application it uses.", "If a download is required, obtain it from the official app store or vendor website."],
+    ifAffected: ["Change any password entered on the suspicious page and enable multi-factor authentication.", "Remove an untrusted app if safe to do so and seek reputable technical support if device compromise is suspected."],
+    prevention: ["Keep appointment confirmations and provider contact details in a trusted channel.", "Avoid links that request unrelated account credentials or unexpected device permissions."],
+    lesson: "A real appointment should be confirmable directly with the provider without trusting an unsolicited link."
+  },
+  {
+    id: "HEALTH-004", title: "Secure an online pharmacy account", category: "healthcare",
+    platforms: ["Online pharmacy", "Pharmacy app"], threat: "pharmacy account takeover", risk: "high",
+    phrases: ["Someone accessed my online pharmacy account", "My pharmacy app shows an order I did not place", "I received a password reset for my medicine delivery account that I did not request"],
+    keywords: ["pharmacy account hacked", "medicine order fraud", "online pharmacy login"],
+    summary: "An exposed pharmacy account may reveal personal details, order history, delivery addresses or saved payment information.",
+    immediateActions: ["Open the pharmacy service directly and check orders, addresses and payment methods.", "Contact the pharmacy through independently verified support details if activity is unfamiliar."],
+    steps: ["Change the password and sign out other sessions if the service supports it.", "Remove unrecognised addresses or payment methods after documenting suspicious activity.", "Ask the pharmacy to investigate unauthorised orders and secure the account."],
+    ifAffected: ["Contact your bank or payment provider about unauthorised charges.", "Tell the pharmacy if someone may have accessed order or personal information.", "Change the password anywhere else it was reused."],
+    prevention: ["Use a unique password and multi-factor authentication where available.", "Do not share pharmacy login codes with callers or delivery agents."],
+    lesson: "Pharmacy accounts can reveal private information as well as payment details, so protect access carefully."
+  },
+  {
+    id: "HEALTH-005", title: "Respond to a medical-records breach notice", category: "healthcare",
+    platforms: ["Hospital", "Clinic", "Email", "Patient portal"], threat: "medical data breach exposure", risk: "high",
+    phrases: ["A clinic says my medical records may have been exposed in a data breach", "I received a hospital data leak notification about patient information", "A healthcare provider informed me that someone accessed my records"],
+    keywords: ["medical data breach", "patient records leak", "hospital privacy incident"],
+    summary: "A genuine breach notice may involve identity details, contact information or sensitive records. Fake notices can also be used to launch follow-up phishing.",
+    immediateActions: ["Verify the notice directly with the provider using independently sourced contact details.", "Do not follow links or call numbers in an unexpected breach message until verified."],
+    steps: ["Ask what categories of information were involved and when the exposure occurred.", "Ask what protective steps the provider has taken and what it recommends for affected accounts.", "Be alert for follow-up messages using details from the incident to appear convincing."],
+    ifAffected: ["Change credentials if login details may have been exposed.", "Monitor relevant accounts for unusual activity and report identity misuse to the appropriate organisation.", "Keep the verified notice and provider correspondence."],
+    prevention: ["Share medical information only through verified provider channels.", "Use unique credentials for patient portals and secure the email account linked to them."],
+    lesson: "Verify breach notifications and understand exactly what information may have been exposed before responding."
+  },
+  {
+    id: "HEALTH-006", title: "Spot health-insurance impersonation", category: "healthcare",
+    platforms: ["Insurance portal", "Phone", "SMS", "Email"], threat: "health-insurance identity phishing", risk: "high",
+    phrases: ["Someone claiming to be my health insurer wants my policy login code", "I got a message saying my health cover will end unless I verify my details", "A caller says they need my insurance password to process a claim"],
+    keywords: ["health insurance scam", "insurance policy phishing", "medical cover impersonation"],
+    summary: "Fraudsters may impersonate insurers to obtain identity information, policy details, payment data or account access.",
+    immediateActions: ["Do not disclose passwords, OTPs or full payment credentials to the caller.", "Contact the insurer using the number on your policy documents or its official app."],
+    steps: ["Ask the insurer to confirm the claim, policy notice or verification request.", "Review recent claims and policy changes through the official account.", "Report suspicious calls or messages to the insurer."],
+    ifAffected: ["Ask the insurer to secure the policy account and review unauthorised changes.", "Contact your bank if payment information or money was involved.", "Change exposed passwords and preserve the communication."],
+    prevention: ["Keep policy documents and official contact details accessible.", "Treat threats of immediate cancellation as unverified until confirmed independently."],
+    lesson: "Insurance identity checks should happen through verified insurer channels, never through unsolicited requests for passwords or codes."
+  },
+  {
+    id: "HEALTH-007", title: "Protect a medical appointment booking account", category: "healthcare",
+    platforms: ["Clinic booking portal", "Hospital app"], threat: "appointment account manipulation", risk: "caution",
+    phrases: ["My clinic appointment was cancelled but I did not cancel it", "Someone changed the phone number on my hospital booking account", "I see appointments in my medical booking profile that I did not make"],
+    keywords: ["appointment account changed", "clinic booking hacked", "medical appointment fraud"],
+    summary: "Unauthorised changes to a booking profile can disrupt appointments and expose contact details.",
+    immediateActions: ["Contact the clinic through a known official channel to confirm the appointment status.", "Do not pay a new fee or use a replacement link supplied in an unexpected message."],
+    steps: ["Review the booking profile and recent notifications.", "Change the account password if access appears compromised.", "Ask the clinic to restore accurate contact details and confirm any affected appointments."],
+    ifAffected: ["Tell the provider about unauthorised changes and request a record of the incident.", "Secure the email or phone account used to receive booking notifications."],
+    prevention: ["Use a unique password for booking services.", "Keep your contact details current and review unexpected appointment changes promptly."],
+    lesson: "Confirm appointment changes directly with the provider before acting on unexpected notifications."
+  },
+  {
+    id: "HEALTH-008", title: "Avoid fake medical payment and billing requests", category: "healthcare",
+    platforms: ["SMS", "Email", "WhatsApp", "Payment portal"], threat: "medical billing phishing", risk: "high",
+    phrases: ["A hospital sent me a payment link for a bill I do not recognise", "Someone says I must pay a clinic balance into a personal bank account", "I received a medical invoice attachment asking for card details"],
+    keywords: ["fake medical bill", "hospital payment scam", "clinic invoice phishing"],
+    summary: "Fraudulent billing messages may imitate providers and redirect payments or collect card details.",
+    immediateActions: ["Do not pay through an unsolicited link or personal account.", "Check the bill with the provider using contact details from a previous genuine visit or official source."],
+    steps: ["Ask the billing office to confirm the invoice number, service and amount.", "Use the provider's established payment channel and obtain a receipt.", "Report the message if the provider confirms it is fraudulent."],
+    ifAffected: ["Contact your bank promptly if you paid or entered card details.", "Tell the provider if an impersonator used its name and preserve the invoice and payment evidence."],
+    prevention: ["Keep genuine invoices and receipts for comparison.", "Verify new payment instructions independently, especially changed account details."],
+    lesson: "A medical bill is not genuine simply because it uses a clinic name or patient reference."
+  },
+  {
+    id: "HEALTH-009", title: "Protect medical information on a shared device", category: "healthcare",
+    platforms: ["Shared computer", "Family device", "Browser"], threat: "medical account session exposure", risk: "high",
+    phrases: ["I opened my patient portal on a shared computer and forgot to sign out", "My medical records are still open on a family member's device", "I saved my hospital portal password in a public computer browser"],
+    keywords: ["shared device patient portal", "medical session left open", "patient portal public computer"],
+    summary: "A shared or public device may retain patient-portal sessions, passwords, downloads or private messages.",
+    immediateActions: ["Sign out of the patient portal and close the browser session if you can still access the device.", "Use the provider's security options to sign out other sessions and change a saved or exposed password."],
+    steps: ["Remove saved credentials from the shared browser where possible.", "Delete downloaded records only when you can do so safely and lawfully.", "Check account activity and ask the provider about remote session revocation if needed."],
+    ifAffected: ["Change the portal password from a trusted personal device.", "Tell the provider if records may have been viewed or copied without permission."],
+    prevention: ["Avoid accessing sensitive records on public devices.", "Never save patient-portal passwords on shared browsers and always sign out."],
+    lesson: "Treat patient records as confidential and avoid leaving authenticated sessions on devices other people use."
+  },
+  {
+    id: "HEALTH-010", title: "Check an unexpected request for identity documents", category: "healthcare",
+    platforms: ["Clinic", "Hospital", "WhatsApp", "Email"], threat: "medical identity-document harvesting", risk: "high",
+    phrases: ["A clinic receptionist on WhatsApp wants a photo of my national ID", "Someone says I must send my passport before they can confirm a hospital appointment", "An unknown health service asks me to upload identity documents through a message link"],
+    keywords: ["clinic asks for id photo", "medical identity document scam", "patient id upload"],
+    summary: "Some providers legitimately need identity information, but an unsolicited request may be an attempt to collect documents for identity fraud.",
+    immediateActions: ["Do not send documents to an unverified number or upload them to an unfamiliar page.", "Ask the provider through its official contact channel whether the documents are required and how to submit them securely."],
+    steps: ["Confirm the organisation, purpose, minimum required information and retention process.", "Use the provider's verified portal or in-person process if appropriate.", "Avoid sending more information than the provider genuinely needs."],
+    ifAffected: ["Tell the provider if documents went to an impersonator.", "Monitor relevant accounts and report suspected identity misuse to the appropriate authorities."],
+    prevention: ["Verify the recipient and purpose before sharing identity documents.", "Use secure submission channels and avoid keeping unnecessary copies on shared devices."],
+    lesson: "Identity documents should only be shared after verifying the organisation, purpose and submission channel."
+  },
+  {
+    id: "HEALTH-011", title: "Recognise fake medicine recall or safety alerts", category: "healthcare",
+    platforms: ["SMS", "Social media", "Email", "Messaging"], threat: "medical safety alert impersonation", risk: "high",
+    phrases: ["A message says my medicine has been recalled and links to a replacement form", "A viral post claims a pharmacy is collecting patient details for a drug safety alert", "Someone sent a medicine recall notice asking me to register my details"],
+    keywords: ["fake medicine recall", "drug safety phishing", "pharmacy recall alert"],
+    summary: "False recall or safety notices can be used to collect personal details, drive unsafe downloads or redirect payments. A message alone does not establish a genuine recall.",
+    immediateActions: ["Do not submit personal information or payment through the message link.", "Verify the notice with the medicine supplier, pharmacy or relevant official regulator using independently found details."],
+    steps: ["Check the exact product and batch information against an official notice where available.", "Ask a licensed healthcare provider or pharmacy to confirm the communication.", "Report impersonation to the platform and the organisation being copied."],
+    ifAffected: ["Change credentials if you entered them on a suspicious page.", "Contact your bank if payment details were disclosed and report any identity information shared."],
+    prevention: ["Rely on verified provider and regulator announcements for product alerts.", "Do not forward unverified medical warnings as confirmed facts."],
+    lesson: "Verify medical safety announcements with authoritative sources rather than acting on viral messages."
+  },
+  {
+    id: "HEALTH-012", title: "Secure a healthcare staff or clinician account", category: "healthcare",
+    platforms: ["Clinical system", "Hospital email", "Staff portal"], threat: "clinical staff account compromise", risk: "high",
+    phrases: ["A hospital staff account was accessed by someone outside the team", "A clinician received a login approval they did not initiate", "Someone is using a healthcare worker's account to view patient files"],
+    keywords: ["clinician account hacked", "hospital staff login", "clinical system unauthorised access"],
+    summary: "A compromised staff account may expose patient information or allow unauthorised changes to clinical workflows.",
+    immediateActions: ["Report the suspected compromise immediately to the organisation's IT or security team through its approved channel.", "Do not share codes or approve unexpected sign-in prompts."],
+    steps: ["Follow the organisation's incident process and preserve relevant alerts.", "Have the authorised security team revoke sessions, reset credentials and review access logs.", "Assess which systems and records may have been accessed, following organisational policy."],
+    ifAffected: ["Escalate through the organisation's privacy, security and clinical governance processes.", "Do not independently access, copy or disclose patient records while investigating."],
+    prevention: ["Use individual staff accounts, strong authentication and least-privilege access.", "Lock screens and report unexpected access prompts promptly."],
+    lesson: "Clinical system access must remain individually attributable, restricted and promptly reported when suspicious."
+  },
+  {
+    id: "HEALTH-013", title: "Avoid fake health-support or patient-recovery agents", category: "healthcare",
+    platforms: ["Social media", "Messaging", "Phone"], threat: "healthcare support impersonation", risk: "high",
+    phrases: ["A social media agent says they can recover my hospital portal for a fee", "Someone claims to work for patient support and asks for my login code", "A recovery agent promises to remove a medical record leak if I pay"],
+    keywords: ["patient portal recovery scam", "fake health support", "medical records recovery fee"],
+    summary: "Fraudsters may target worried patients with fake support, account recovery or data-removal promises.",
+    immediateActions: ["Do not pay an unsolicited recovery agent or share passwords, OTPs or remote-access permissions.", "Contact the healthcare provider through its official support or privacy channel."],
+    steps: ["Ask the provider to confirm the account issue and its official recovery process.", "Block and report impersonating accounts.", "Preserve messages and payment requests as evidence."],
+    ifAffected: ["Contact your bank if you paid and secure any account credentials you disclosed.", "Tell the provider if an agent obtained access to your patient account or records."],
+    prevention: ["Use only provider-published support and recovery channels.", "Be suspicious of guaranteed recovery, secrecy and advance fees."],
+    lesson: "Only the verified provider can confirm its account-recovery and patient-data support process."
+  },
+  {
+    id: "HEALTH-014", title: "Protect a medical device companion account", category: "healthcare",
+    platforms: ["Medical device app", "Wearable", "Remote monitoring"], threat: "connected medical-device account exposure", risk: "high",
+    phrases: ["Someone else is connected to my medical monitoring app", "My health wearable account shows a device I do not recognise", "A remote patient monitoring app has an unknown linked user"],
+    keywords: ["medical device app security", "remote monitoring account", "health wearable unknown device"],
+    summary: "An exposed companion account may reveal personal readings, schedules or device-related information. The correct response depends on the device and provider.",
+    immediateActions: ["Use the manufacturer's or care provider's verified support channel to report the unknown access.", "Do not make clinical setting changes based on an unverified message or online instruction."],
+    steps: ["Review linked devices and account sessions using the official app, if available.", "Ask the provider or manufacturer how to revoke unknown access safely.", "Secure the linked email account and change reused passwords."],
+    ifAffected: ["Tell the responsible care provider if private readings or device information may have been exposed.", "Follow the manufacturer's approved process for account recovery and device security."],
+    prevention: ["Use unique credentials and multi-factor authentication where supported.", "Keep companion apps and device firmware updated through official channels."],
+    lesson: "Protect the account connected to a medical device and use approved support for security changes."
+  },
+  {
+    id: "HEALTH-015", title: "Respond to suspected medical identity theft", category: "healthcare",
+    platforms: ["Hospital", "Insurance", "Pharmacy", "Patient portal"], threat: "medical identity theft", risk: "high",
+    phrases: ["Someone used my identity to register at a clinic", "I found medical bills or pharmacy orders I did not make", "My insurance record contains a patient visit that was not mine"],
+    keywords: ["medical identity theft", "fake patient record", "unauthorised medical claim"],
+    summary: "Medical identity misuse can create false records, fraudulent claims or unexpected bills. It should be investigated by the affected provider and insurer.",
+    immediateActions: ["Contact the provider or insurer through verified channels and report the disputed record or claim.", "Keep copies of bills, claim references and communications without altering original records."],
+    steps: ["Ask the organisation to investigate and explain its process for correcting inaccurate records.", "Secure patient-portal, insurance and email accounts linked to the identity.", "Request confirmation of any action taken and keep case references."],
+    ifAffected: ["Dispute unauthorised claims or charges with the insurer and relevant provider.", "Report suspected identity misuse to the appropriate identity-protection or law-enforcement authority in your jurisdiction."],
+    prevention: ["Protect identity documents and patient-portal credentials.", "Review unexpected healthcare bills, claims and account notices promptly."],
+    lesson: "Report suspected medical identity misuse to the organisations holding the records and follow their formal correction process."
+  }
+];
+COACH_SCENARIOS.push(...HEALTHCARE_SCENARIOS);
+
 
 
 function normalise(value: string): string {
