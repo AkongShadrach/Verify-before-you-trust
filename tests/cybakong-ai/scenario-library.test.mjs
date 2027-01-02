@@ -13,7 +13,7 @@ const scenarioModule = await import(`data:text/javascript;base64,${Buffer.from(c
 
 
 test("scenario library starts with a structured messaging, SMS and email collection", () => {
-  assert.ok(scenarioModule.COACH_SCENARIOS.length >= 344);
+  assert.ok(scenarioModule.COACH_SCENARIOS.length >= 359);
   assert.equal(new Set(scenarioModule.COACH_SCENARIOS.map((item) => item.id)).size, scenarioModule.COACH_SCENARIOS.length);
   for (const scenario of scenarioModule.COACH_SCENARIOS) {
     assert.ok(scenario.id);
@@ -457,4 +457,26 @@ test("media and journalism scenarios provide complete guidance and match alterna
   assert.equal(scenarioModule.matchCoachScenario("Someone published an article on our website without approval")?.id, "MEDIA-004");
   assert.equal(scenarioModule.matchCoachScenario("A voice note supposedly from a public official may be AI generated")?.id, "MEDIA-008");
   assert.equal(scenarioModule.matchCoachScenario("Our newspaper website redirects visitors to an unfamiliar site")?.id, "MEDIA-015");
+});
+
+test("legal services scenarios provide complete guidance and match alternate descriptions", () => {
+  const ids = Array.from({ length: 15 }, (_, index) => "LEGAL-" + String(index + 1).padStart(3, "0"));
+  for (const id of ids) {
+    const scenario = scenarioModule.COACH_SCENARIOS.find((item) => item.id === id);
+    assert.ok(scenario, "missing " + id);
+    assert.equal(scenario.category, "legal");
+    for (const field of ["platforms", "phrases", "keywords", "immediateActions", "steps", "ifAffected", "prevention"]) {
+      assert.ok(Array.isArray(scenario[field]), id + " " + field + " must be an array");
+      assert.ok(scenario[field].length >= 2, id + " " + field + " must contain guidance");
+      assert.ok(scenario[field].every((item) => typeof item === "string" && item.trim().length > 0), id + " " + field + " must contain non-empty strings");
+    }
+    assert.ok(scenario.phrases.length >= 3, id + " needs alternate descriptions");
+    assert.ok(typeof scenario.summary === "string" && scenario.summary.trim().length > 0);
+    assert.ok(typeof scenario.lesson === "string" && scenario.lesson.trim().length > 0);
+    assert.equal(scenarioModule.matchCoachScenario(scenario.phrases[0])?.id, id);
+  }
+  assert.equal(scenarioModule.matchCoachScenario("I received a court summons by WhatsApp with a payment link")?.id, "LEGAL-002");
+  assert.equal(scenarioModule.matchCoachScenario("My lawyer sent new bank details for paying legal fees")?.id, "LEGAL-003");
+  assert.equal(scenarioModule.matchCoachScenario("A legal case file was accidentally shared with the public")?.id, "LEGAL-004");
+  assert.equal(scenarioModule.matchCoachScenario("Someone claims they can secure bail if I pay them immediately")?.id, "LEGAL-012");
 });
