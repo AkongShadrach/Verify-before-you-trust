@@ -13,7 +13,7 @@ const scenarioModule = await import(`data:text/javascript;base64,${Buffer.from(c
 
 
 test("scenario library starts with a structured messaging, SMS and email collection", () => {
-  assert.ok(scenarioModule.COACH_SCENARIOS.length >= 227);
+  assert.ok(scenarioModule.COACH_SCENARIOS.length >= 242);
   assert.equal(new Set(scenarioModule.COACH_SCENARIOS.map((item) => item.id)).size, scenarioModule.COACH_SCENARIOS.length);
   for (const scenario of scenarioModule.COACH_SCENARIOS) {
     assert.ok(scenario.id);
@@ -40,6 +40,7 @@ test("scenario library starts with a structured messaging, SMS and email collect
   assert.ok(scenarioModule.COACH_SCENARIOS.some((item) => item.category === "network"));
   assert.ok(scenarioModule.COACH_SCENARIOS.some((item) => item.category === "cloud"));
   assert.ok(scenarioModule.COACH_SCENARIOS.some((item) => item.category === "mobile-telecom"));
+  assert.ok(scenarioModule.COACH_SCENARIOS.some((item) => item.category === "workplace"));
 });
 
 test("alternative descriptions resolve to the same canonical scenario", () => {
@@ -229,4 +230,26 @@ test("mobile telecom scenarios cover SIM, carrier-account, porting and recovery 
   assert.equal(scenarioModule.matchCoachScenario("My phone number is being moved to another network without permission")?.id, "TEL-002");
   assert.equal(scenarioModule.matchCoachScenario("Someone asked me to send my SIM PIN or PUK code")?.id, "TEL-012");
   assert.equal(scenarioModule.matchCoachScenario("My number has been taken over by a SIM swap")?.id, "TEL-013");
+});
+
+
+test("workplace and small-business scenarios cover distinct operational security risks", () => {
+  const ids = new Set(scenarioModule.COACH_SCENARIOS.map((item) => item.id));
+  for (let n = 1; n <= 15; n++) {
+    const id = "WORK-" + String(n).padStart(3, "0");
+    assert.ok(ids.has(id), "missing " + id);
+    const scenario = scenarioModule.COACH_SCENARIOS.find((item) => item.id === id);
+    assert.equal(scenario.category, "workplace");
+    assert.ok(scenario.phrases.length >= 3);
+    assert.ok(scenario.immediateActions.length >= 2);
+    assert.ok(scenario.steps.length >= 2);
+    assert.ok(scenario.ifAffected.length >= 2);
+    assert.ok(scenario.prevention.length >= 2);
+    assert.equal(scenarioModule.matchCoachScenario(scenario.phrases[0])?.id, id);
+  }
+  assert.equal(scenarioModule.matchCoachScenario("A supplier emailed new bank details for an invoice")?.id, "WORK-002");
+  assert.equal(scenarioModule.matchCoachScenario("Our CEO wants a secret urgent payment")?.id, "WORK-003");
+  assert.equal(scenarioModule.matchCoachScenario("A former employee can still access our company systems")?.id, "WORK-004");
+  assert.equal(scenarioModule.matchCoachScenario("An employee salary account was changed without their knowledge")?.id, "WORK-008");
+  assert.equal(scenarioModule.matchCoachScenario("Our business backups are connected to the same network as every computer")?.id, "WORK-014");
 });
