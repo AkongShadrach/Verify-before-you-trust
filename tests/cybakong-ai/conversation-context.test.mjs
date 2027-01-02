@@ -45,3 +45,54 @@ test("limits context to the latest eight learner messages", () => {
   ], "");
   assert.equal(assessment?.confidence, "strong");
 });
+
+
+test("recognises account-takeover signals spread across messages", () => {
+  const result = module.assessCoachConversation([
+    "A caller said they are from customer support.",
+    "They said my account will be suspended immediately.",
+    "They asked me to read out the one time password.",
+  ], "I also saw a login from a new device.");
+  assert.equal(result?.id, "account-takeover");
+  assert.equal(result?.confidence, "strong");
+  assert.ok(result.steps.some((step) => /do not share/i.test(step)));
+});
+
+test("recognises supplier payment redirection across messages", () => {
+  const result = module.assessCoachConversation([
+    "Our supplier sent an invoice for the outstanding balance.",
+    "A message says they have updated their bank details.",
+  ], "They say pay today and do not call because the phone is unavailable.");
+  assert.equal(result?.id, "payment-diversion");
+  assert.ok(result.summary.includes("business email compromise"));
+});
+
+test("recognises employment advance-fee pattern without requiring exact phrases", () => {
+  const result = module.assessCoachConversation([
+    "A recruiter sent me an appointment letter after an interview.",
+    "They say I must pay a training fee before resumption.",
+  ], "They say the offer expires today.");
+  assert.equal(result?.id, "employment-advance-fee");
+});
+
+test("recognises investment deposit and withdrawal-fee escalation", () => {
+  const result = module.assessCoachConversation([
+    "I joined an online trading platform.",
+    "They say I need to add funds to unlock the profit.",
+  ], "Now they want a clearance fee before I can withdraw.");
+  assert.equal(result?.id, "investment-escalation");
+});
+
+test("recognises community payment impersonation while recommending verification", () => {
+  const result = module.assessCoachConversation([
+    "A message claims to be from our town union chairman.",
+    "It asks members for security dues.",
+  ], "They gave a new personal account and say the payment is urgent.");
+  assert.equal(result?.id, "community-payment-impersonation");
+  assert.match(result.summary, /legitimate community collections do exist/i);
+});
+
+test("does not trigger broad contextual patterns from isolated generic terms", () => {
+  assert.equal(module.assessCoachConversation(["The chairman called me."], "It is urgent."), null);
+  assert.equal(module.assessCoachConversation(["I am looking for a job."], "I had an interview."), null);
+});
