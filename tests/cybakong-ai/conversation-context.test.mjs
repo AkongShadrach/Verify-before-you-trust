@@ -144,6 +144,7 @@ test("drops old evidence outside the bounded message window", () => {
     "Unrelated update four.",
     "Unrelated update five.",
     "Unrelated update six.",
+    "Unrelated update seven.",
   ], "I am now asking about a recipe.");
   assert.equal(result, null);
 });
