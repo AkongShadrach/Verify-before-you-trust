@@ -13,7 +13,7 @@ const scenarioModule = await import(`data:text/javascript;base64,${Buffer.from(c
 
 
 test("scenario library starts with a structured messaging, SMS and email collection", () => {
-  assert.ok(scenarioModule.COACH_SCENARIOS.length >= 284);
+  assert.ok(scenarioModule.COACH_SCENARIOS.length >= 299);
   assert.equal(new Set(scenarioModule.COACH_SCENARIOS.map((item) => item.id)).size, scenarioModule.COACH_SCENARIOS.length);
   for (const scenario of scenarioModule.COACH_SCENARIOS) {
     assert.ok(scenario.id);
@@ -42,6 +42,7 @@ test("scenario library starts with a structured messaging, SMS and email collect
   assert.ok(scenarioModule.COACH_SCENARIOS.some((item) => item.category === "mobile-telecom"));
   assert.ok(scenarioModule.COACH_SCENARIOS.some((item) => item.category === "workplace"));
   assert.ok(scenarioModule.COACH_SCENARIOS.some((item) => item.category === "healthcare"));
+  assert.ok(scenarioModule.COACH_SCENARIOS.some((item) => item.category === "public-services"));
 });
 
 test("alternative descriptions resolve to the same canonical scenario", () => {
@@ -339,4 +340,37 @@ test("healthcare cybersecurity scenarios cover patient accounts, records, pharma
   assert.equal(scenarioModule.matchCoachScenario("A social media agent says they can recover my hospital portal for a fee")?.id, "HEALTH-013");
   assert.equal(scenarioModule.matchCoachScenario("Someone else is connected to my medical monitoring app")?.id, "HEALTH-014");
   assert.equal(scenarioModule.matchCoachScenario("Someone used my identity to register at a clinic")?.id, "HEALTH-015");
+});
+
+
+test("government portal and public-service scenarios cover distinct civic and utility risks", () => {
+  const ids = new Set(scenarioModule.COACH_SCENARIOS.map((item) => item.id));
+  for (let n = 1; n <= 15; n++) {
+    const id = "PUBLIC-" + String(n).padStart(3, "0");
+    assert.ok(ids.has(id), "missing " + id);
+    const scenario = scenarioModule.COACH_SCENARIOS.find((item) => item.id === id);
+    assert.equal(scenario.category, "public-services");
+    assert.ok(scenario.phrases.length >= 3);
+    assert.ok(scenario.immediateActions.length >= 2);
+    assert.ok(scenario.steps.length >= 2);
+    assert.ok(scenario.ifAffected.length >= 2);
+    assert.ok(scenario.prevention.length >= 2);
+    assert.ok(scenario.lesson);
+    assert.equal(scenarioModule.matchCoachScenario(scenario.phrases[0])?.id, id);
+  }
+  assert.equal(scenarioModule.matchCoachScenario("A government portal link asks me to enter my national identity details")?.id, "PUBLIC-001");
+  assert.equal(scenarioModule.matchCoachScenario("Someone sent me a new bank account to pay my electricity bill")?.id, "PUBLIC-002");
+  assert.equal(scenarioModule.matchCoachScenario("An online seller wants me to pay them for a discounted electricity meter token")?.id, "PUBLIC-003");
+  assert.equal(scenarioModule.matchCoachScenario("Someone accessed my online tax account without permission")?.id, "PUBLIC-004");
+  assert.equal(scenarioModule.matchCoachScenario("A tax office message says I have a refund but must enter my bank details")?.id, "PUBLIC-005");
+  assert.equal(scenarioModule.matchCoachScenario("Someone changed the phone number on my digital identity account")?.id, "PUBLIC-006");
+  assert.equal(scenarioModule.matchCoachScenario("A message says I qualify for a government subsidy if I register and pay a fee")?.id, "PUBLIC-007");
+  assert.equal(scenarioModule.matchCoachScenario("A text says I have a traffic fine and must pay through a link today")?.id, "PUBLIC-008");
+  assert.equal(scenarioModule.matchCoachScenario("I found a government service APK shared in a WhatsApp group")?.id, "PUBLIC-009");
+  assert.equal(scenarioModule.matchCoachScenario("Someone used my public service account to change my address")?.id, "PUBLIC-010");
+  assert.equal(scenarioModule.matchCoachScenario("A water company message says my supply will be disconnected unless I pay through a link")?.id, "PUBLIC-011");
+  assert.equal(scenarioModule.matchCoachScenario("A records office emailed me an attachment asking for my portal password")?.id, "PUBLIC-012");
+  assert.equal(scenarioModule.matchCoachScenario("Someone at my door claims to be a government inspector and wants my ID and bank details")?.id, "PUBLIC-013");
+  assert.equal(scenarioModule.matchCoachScenario("A message says my transport card will expire unless I register through a link")?.id, "PUBLIC-014");
+  assert.equal(scenarioModule.matchCoachScenario("I used a public government kiosk and may have left my account signed in")?.id, "PUBLIC-015");
 });
