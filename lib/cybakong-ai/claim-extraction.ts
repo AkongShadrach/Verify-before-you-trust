@@ -68,6 +68,15 @@ function isHypotheticalOrAttributed(message: string, matchIndex: number): boolea
 }
 
 function cleanValue(raw: string): string {
+  const sentenceBoundary = /[.!?](?=\s+[A-Z]|$)/g;
+  let boundary: RegExpExecArray | null;
+  while ((boundary = sentenceBoundary.exec(raw)) !== null) {
+    const precedingWord = raw.slice(0, boundary.index).trim().split(/\s+/).at(-1)?.toLowerCase();
+    if (boundary[0] === "." && ["st", "mt", "ft"].includes(precedingWord ?? "")) continue;
+    raw = raw.slice(0, boundary.index);
+    break;
+  }
+
   return raw
     .replace(/\s+(?:and|but|because|while|when|so)\b.*$/i, "")
     .replace(/[\s,;:]+$/, "")
