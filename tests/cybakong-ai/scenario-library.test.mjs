@@ -250,6 +250,6 @@ test("workplace and small-business scenarios cover distinct operational security
   assert.equal(scenarioModule.matchCoachScenario("A supplier emailed new bank details for an invoice")?.id, "WORK-002");
   assert.equal(scenarioModule.matchCoachScenario("My CEO sent an urgent message asking me to transfer company money")?.id, "WORK-003");
   assert.equal(scenarioModule.matchCoachScenario("A former employee can still access our company systems")?.id, "WORK-004");
-  assert.equal(scenarioModule.matchCoachScenario("An employee salary account was changed without their knowledge")?.id, "WORK-008");
+  assert.equal(scenarioModule.matchCoachScenario("An employee's salary account was changed without their knowledge")?.id, "WORK-008");
   assert.equal(scenarioModule.matchCoachScenario("Our business backups are connected to the same network as every computer")?.id, "WORK-014");
 });
