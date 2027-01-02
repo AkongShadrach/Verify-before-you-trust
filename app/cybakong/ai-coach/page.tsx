@@ -184,6 +184,7 @@ export default function CybaKongAiCoachPage() {
         throw new Error("CybaKong returned an unexpected response. Please try again.");
       }
       setResult(data.result);
+      setConversationHistory((previous) => [...previous, message].slice(-8));
       setDraft("");
     } catch (err) {
       setError(err instanceof Error ? err.message : "The Coach could not complete that request.");
@@ -197,6 +198,7 @@ export default function CybaKongAiCoachPage() {
     setDraft("");
     setResult(null);
     setError("");
+    setConversationHistory([]);
   }
 
   const selected = capabilities.find((item) => item.id === capability)!;
