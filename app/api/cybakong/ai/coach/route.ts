@@ -146,13 +146,13 @@ export async function POST(request: NextRequest) {
 
   const validation = validateCoachRequest(body);
   if (!validation.ok) return json({ error: validation.error }, 400);
-  const { capability, message, language } = validation.value;
+  const { capability, message, language, conversationHistory } = validation.value;
   const route = resolveCoachCapability(capability);
   if (!route) return json({ error: "Choose a valid Coach capability." }, 400);
 
   // Hash validated request content so the guard never retains raw learner text.
   const fingerprint = createHash("sha256")
-    .update(JSON.stringify([capability, language, message]))
+    .update(JSON.stringify([capability, language, message, conversationHistory]))
     .digest("hex");
   const releaseDuplicateGuard = coachIdempotency.acquire(user.id, fingerprint);
   if (!releaseDuplicateGuard) {
@@ -169,7 +169,7 @@ export async function POST(request: NextRequest) {
   let outcome: CoachOperationalOutcome = "failed";
   try {
     const execution = await withCoachExecutionDeadline(
-      (signal) => runCoachGateway({ capability, message, language }, route.adapter, signal),
+      (signal) => runCoachGateway({ capability, message, language, conversationHistory }, route.adapter, signal),
       { parentSignal: request.signal },
     );
 
@@ -207,7 +207,7 @@ export async function POST(request: NextRequest) {
     // failure to the learner. Timeouts and explicit cancellations retain
     // their dedicated responses above.
     try {
-      const fallback = buildCoachFallbackResponse({ capability, message, language });
+      const fallback = buildCoachFallbackResponse({ capability, message, language, conversationHistory });
       outcome = "completed";
       return json({
         result: {
