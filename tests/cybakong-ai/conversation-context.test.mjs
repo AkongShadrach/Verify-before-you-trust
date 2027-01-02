@@ -96,3 +96,54 @@ test("does not trigger broad contextual patterns from isolated generic terms", (
   assert.equal(module.assessCoachConversation(["The chairman called me."], "It is urgent."), null);
   assert.equal(module.assessCoachConversation(["I am looking for a job."], "I had an interview."), null);
 });
+
+
+test("preserves the order in which a multi-message romance story develops", () => {
+  const result = module.assessCoachConversation([
+    "He says he works offshore abroad.",
+    "We have grown close and he talks about marriage.",
+    "He says there is an emergency with his mother.",
+    "He asks me to pay a hospital bill.",
+    "He promises to reimburse me when his transfer arrives.",
+  ], "");
+  assert.equal(result?.id, "romance-advance-fee");
+  assert.deepEqual(result?.timeline.map((item) => item.firstMessageIndex), [0, 1, 2, 3, 4]);
+  assert.match(result.summary, /order and development/i);
+});
+
+test("recognises a delayed payment demand after earlier relationship-building", () => {
+  const result = module.assessCoachConversation([
+    "Someone abroad has been building a relationship with me.",
+    "They say they want to marry me and have introduced me to family.",
+    "They later mentioned an urgent problem with a contractor.",
+    "After several days they asked me to cover the payment.",
+  ], "They promised to pay me back.");
+  assert.equal(result?.id, "romance-advance-fee");
+  assert.equal(result?.timeline.at(-1)?.signal, "repayment-or-appreciation-promise");
+});
+
+test("treats an explicit correction as a reason to clarify, not as proof of fraud", () => {
+  const result = module.assessCoachConversation([
+    "A recruiter sent me an appointment letter.",
+    "They asked for a training fee before resumption.",
+  ], "I need to correct that: I was mistaken about the fee request.");
+  assert.equal(result?.id, "employment-advance-fee");
+  assert.equal(result?.needsClarification, true);
+  assert.equal(result?.confidence, "developing");
+  assert.match(result.summary, /clarify which detail changed/i);
+  assert.ok(result.steps.some((step) => /clarify exactly/i.test(step)));
+});
+
+test("drops old evidence outside the bounded message window", () => {
+  const result = module.assessCoachConversation([
+    "A caller claimed to be bank staff.",
+    "They asked for my OTP.",
+    "Unrelated update one.",
+    "Unrelated update two.",
+    "Unrelated update three.",
+    "Unrelated update four.",
+    "Unrelated update five.",
+    "Unrelated update six.",
+  ], "I am now asking about a recipe.");
+  assert.equal(result, null);
+});
