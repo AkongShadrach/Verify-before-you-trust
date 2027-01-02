@@ -3,7 +3,7 @@ export type CoachScenarioRisk = "low" | "caution" | "high";
 export type CoachScenario = {
   id: string;
   title: string;
-  category: "messaging" | "sms" | "email" | "financial" | "device" | "crypto" | "privacy" | "opportunities" | "ai-scams" | "authentication" | "browser" | "network" | "cloud" | "mobile-telecom" | "workplace" | "iot" | "travel" | "healthcare" | "public-services" | "education" | "nonprofit" | "media";
+  category: "messaging" | "sms" | "email" | "financial" | "device" | "crypto" | "privacy" | "opportunities" | "ai-scams" | "authentication" | "browser" | "network" | "cloud" | "mobile-telecom" | "workplace" | "iot" | "travel" | "healthcare" | "public-services" | "education" | "nonprofit" | "media" | "legal";
   platforms: string[];
   threat: string;
   risk: CoachScenarioRisk;
@@ -6344,6 +6344,130 @@ const MEDIA_SCENARIOS: CoachScenario[] = [
   }
 ];
 COACH_SCENARIOS.push(...MEDIA_SCENARIOS);
+
+const LEGAL_SCENARIOS: CoachScenario[] = [
+  {
+    id: "LEGAL-001", title: "Verify a lawyer's identity and licence", category: "legal",
+    platforms: ["Law firms", "Legal professionals", "Courts", "Clients"], threat: "fake legal representative", risk: "high",
+    phrases: ["Someone claiming to be my lawyer contacted me from a new number","A person says they are a solicitor but I cannot verify their firm","An online lawyer wants payment before showing professional details"], keywords: ["fake legal representative","legal cybersecurity","law firm security","client confidentiality","court fraud"],
+    summary: "Fraudsters may pose as legal professionals to collect fees, identity documents or confidential case information.", immediateActions: ["Do not pay or send case documents until the person's identity is verified.","Contact the law firm using independently sourced official contact details."],
+    steps: ["Check the lawyer's name and professional status through the relevant official professional body or regulator.","Call the law firm's published switchboard and confirm the person's role.","Be cautious of pressure, secrecy, guaranteed outcomes or unusual payment methods."], ifAffected: ["If money or documents were sent, contact the bank or payment provider promptly and preserve messages.","Warn the genuine firm if its identity is being impersonated."], prevention: ["Use independently verified professional directories and firm contact details.","Confirm material changes in contact or payment instructions through a second channel."],
+    lesson: "Verify a lawyer's identity and licence. Verify legal identities, court processes, payment instructions and document access independently. For legal decisions, seek advice from a qualified legal professional."
+  },
+  {
+    id: "LEGAL-002", title: "Recognise fake court summons and hearing notices", category: "legal",
+    platforms: ["Law firms", "Legal professionals", "Courts", "Clients"], threat: "court notice phishing", risk: "high",
+    phrases: ["I received a court summons by WhatsApp with a payment link","A text says I will be arrested unless I pay a court fine today","Someone emailed me a hearing notice with an unfamiliar attachment"], keywords: ["court notice phishing","legal cybersecurity","law firm security","client confidentiality","court fraud"],
+    summary: "Fraudulent court notices use fear of legal consequences to prompt payments, credential disclosure or malware downloads.", immediateActions: ["Do not click payment links or open unexpected attachments.","Do not ignore a potentially genuine legal notice; verify it independently."],
+    steps: ["Identify the court named and contact its registry using official published details.","Ask a qualified lawyer to review the notice if its authenticity or implications are unclear.","Check case references and dates directly with the court, not through contact details in the message."], ifAffected: ["Preserve the notice and delivery details.","If credentials or payment information were submitted, secure the account and contact the payment provider."], prevention: ["Know how the relevant court officially serves notices.","Treat threats demanding immediate payment through personal accounts as suspicious."],
+    lesson: "Recognise fake court summons and hearing notices. Verify legal identities, court processes, payment instructions and document access independently. For legal decisions, seek advice from a qualified legal professional."
+  },
+  {
+    id: "LEGAL-003", title: "Verify legal fees and client-account payment requests", category: "legal",
+    platforms: ["Law firms", "Legal professionals", "Courts", "Clients"], threat: "legal fee diversion", risk: "high",
+    phrases: ["My lawyer sent new bank details for paying legal fees","A law firm asked me to pay a court deposit into a personal account","Someone says I must pay an urgent legal processing fee to release my file"], keywords: ["legal fee diversion","legal cybersecurity","law firm security","client confidentiality","court fraud"],
+    summary: "Criminals may impersonate lawyers or compromise email accounts to divert legal fees and client funds.", immediateActions: ["Pause the transfer and do not rely on the message's reply address or phone number.","Call the firm using a previously verified number to confirm the amount and beneficiary."],
+    steps: ["Confirm account name, bank and payment purpose with an authorised person at the firm.","Use a second-person approval process for large or changed payments.","Ask for a formal invoice through the firm's verified communication channel."], ifAffected: ["Contact the sending bank immediately if funds were transferred and request a fraud recall or investigation.","Notify the genuine law firm and preserve emails, invoices and transaction records."], prevention: ["Verify every change to payment details by a separate trusted channel.","Never treat an email account alone as proof of a payment instruction."],
+    lesson: "Verify legal fees and client-account payment requests. Verify legal identities, court processes, payment instructions and document access independently. For legal decisions, seek advice from a qualified legal professional."
+  },
+  {
+    id: "LEGAL-004", title: "Protect confidential client files", category: "legal",
+    platforms: ["Law firms", "Legal professionals", "Courts", "Clients"], threat: "client confidentiality breach", risk: "high",
+    phrases: ["A legal case file was accidentally shared with the public","Someone outside our firm accessed confidential client documents","A staff member sent case papers to the wrong recipient"], keywords: ["client confidentiality breach","legal cybersecurity","law firm security","client confidentiality","court fraud"],
+    summary: "Unauthorised disclosure of case files can expose personal data, legal strategy, privileged communications and sensitive evidence.", immediateActions: ["Restrict access to the exposed file and stop further sharing.","Notify the firm's designated data-protection or security lead promptly."],
+    steps: ["Identify the files, recipients, permissions and exposure period.","Revoke public links and unknown access while preserving audit logs.","Follow the firm's confidentiality, professional and data-protection procedures."], ifAffected: ["Assess whether affected clients or authorities must be notified under applicable rules.","Document the incident and take steps to prevent further disclosure."], prevention: ["Use named-user access and encryption for sensitive files.","Verify recipients before sending and review sharing permissions regularly."],
+    lesson: "Protect confidential client files. Verify legal identities, court processes, payment instructions and document access independently. For legal decisions, seek advice from a qualified legal professional."
+  },
+  {
+    id: "LEGAL-005", title: "Respond to law firm email compromise", category: "legal",
+    platforms: ["Law firms", "Legal professionals", "Courts", "Clients"], threat: "law firm mailbox compromise", risk: "high",
+    phrases: ["A client received a suspicious email from our law firm's address","Someone is replying to client emails from a compromised lawyer account","Our firm's email account has unfamiliar forwarding rules"], keywords: ["law firm mailbox compromise","legal cybersecurity","law firm security","client confidentiality","court fraud"],
+    summary: "A compromised law firm mailbox can expose client communications and enable convincing payment or document fraud.", immediateActions: ["Alert the firm's IT or security lead and warn affected clients through verified alternate channels.","Stop relying on the compromised mailbox for payment instructions."],
+    steps: ["Secure the account from a trusted device and revoke unfamiliar sessions.","Review forwarding rules, delegates, recovery methods and connected applications.","Check sent, deleted and inbox rules for fraudulent correspondence."], ifAffected: ["Investigate which client matters and documents may have been exposed.","Notify affected clients and relevant parties according to professional and legal obligations."], prevention: ["Require MFA and unique passwords for firm accounts.","Review mailbox rules and access logs and train staff to verify payment changes."],
+    lesson: "Respond to law firm email compromise. Verify legal identities, court processes, payment instructions and document access independently. For legal decisions, seek advice from a qualified legal professional."
+  },
+  {
+    id: "LEGAL-006", title: "Preserve electronic evidence and document integrity", category: "legal",
+    platforms: ["Law firms", "Legal professionals", "Courts", "Clients"], threat: "electronic evidence tampering", risk: "high",
+    phrases: ["A digital document may have been altered before it was submitted as evidence","Someone changed the timestamp on a case file","I received an electronic recording and need to preserve its original form"], keywords: ["electronic evidence tampering","legal cybersecurity","law firm security","client confidentiality","court fraud"],
+    summary: "Improper handling can undermine evidence integrity, chain of custody and the ability to establish what happened.", immediateActions: ["Preserve the original file and avoid editing, renaming or repeatedly forwarding it.","Record who supplied it, when it was received and how it was stored."],
+    steps: ["Follow the firm's evidence-handling policy and applicable court requirements.","Use qualified forensic support where authenticity or metadata is disputed.","Maintain an access and transfer log and create verified working copies when authorised."], ifAffected: ["Tell the responsible lawyer if integrity may have been compromised.","Do not make claims about authenticity without an appropriate examination."], prevention: ["Train staff in evidence preservation and secure storage.","Use controlled access, audit logs and documented transfer procedures."],
+    lesson: "Preserve electronic evidence and document integrity. Verify legal identities, court processes, payment instructions and document access independently. For legal decisions, seek advice from a qualified legal professional."
+  },
+  {
+    id: "LEGAL-007", title: "Avoid fake electronic signature portals", category: "legal",
+    platforms: ["Law firms", "Legal professionals", "Courts", "Clients"], threat: "fake e-signature portal", risk: "high",
+    phrases: ["A client sent me a document-signing link asking for my email password","A legal agreement portal wants an unexpected verification payment","I received an e-signature request from an unfamiliar domain"], keywords: ["fake e-signature portal","legal cybersecurity","law firm security","client confidentiality","court fraud"],
+    summary: "Fake signing pages can steal email credentials, identity data or payment details under the appearance of routine legal paperwork.", immediateActions: ["Do not enter email passwords or payment details on the unexpected page.","Verify the document request with the sender through a known channel."],
+    steps: ["Navigate to the signing provider independently rather than following the message link.","Check the sender, document context and destination domain carefully.","Ask the law firm to resend through its established signing workflow if uncertain."], ifAffected: ["If credentials were entered, change them from a trusted device and revoke active sessions.","Notify the sender and monitor for suspicious account activity."], prevention: ["Use approved e-signature providers and known workflows.","Never share mailbox passwords to view or sign a document."],
+    lesson: "Avoid fake electronic signature portals. Verify legal identities, court processes, payment instructions and document access independently. For legal decisions, seek advice from a qualified legal professional."
+  },
+  {
+    id: "LEGAL-008", title: "Identify forged legal documents and orders", category: "legal",
+    platforms: ["Law firms", "Legal professionals", "Courts", "Clients"], threat: "forged legal document", risk: "high",
+    phrases: ["Someone sent me a fake court order demanding that I pay money","A legal notice has a case number but the court says it does not exist","I suspect a lawyer's letter was forged"], keywords: ["forged legal document","legal cybersecurity","law firm security","client confidentiality","court fraud"],
+    summary: "Forged documents can pressure recipients into payments, disclosure or actions that may harm their legal position.", immediateActions: ["Do not pay or disclose information solely because a document looks official.","Verify the issuing body and document through independently obtained contact details."],
+    steps: ["Contact the court registry, law firm or issuing authority using its official channels.","Ask a qualified lawyer to assess authenticity and any deadline or response obligation.","Preserve the original document and the message that delivered it."], ifAffected: ["If money was sent, contact the bank promptly and retain transaction evidence.","Seek qualified legal guidance before responding to a purported order."], prevention: ["Verify important documents at source.","Be cautious of personal payment accounts, threats and secrecy demands."],
+    lesson: "Identify forged legal documents and orders. Verify legal identities, court processes, payment instructions and document access independently. For legal decisions, seek advice from a qualified legal professional."
+  },
+  {
+    id: "LEGAL-009", title: "Secure client portals and case-management accounts", category: "legal",
+    platforms: ["Law firms", "Legal professionals", "Courts", "Clients"], threat: "client portal takeover", risk: "high",
+    phrases: ["Someone accessed my law firm's client portal without permission","A client account password was reset unexpectedly","Our case management system shows unfamiliar logins"], keywords: ["client portal takeover","legal cybersecurity","law firm security","client confidentiality","court fraud"],
+    summary: "Compromised portals can expose case documents, contact details, billing records and privileged communications.", immediateActions: ["Suspend suspicious sessions and notify the firm's system administrator.","Warn affected users not to follow unexpected password-reset messages."],
+    steps: ["Reset credentials from a trusted device and enable MFA.","Review account recovery settings, user roles, API access and recent downloads.","Check whether connected email and cloud storage accounts were also accessed."], ifAffected: ["Assess which client matters and records were viewed or exported.","Follow incident, client-notification and regulatory procedures as applicable."], prevention: ["Use MFA and least-privilege access for client systems.","Review sign-in alerts and remove access when clients or staff no longer need it."],
+    lesson: "Secure client portals and case-management accounts. Verify legal identities, court processes, payment instructions and document access independently. For legal decisions, seek advice from a qualified legal professional."
+  },
+  {
+    id: "LEGAL-010", title: "Respond to ransomware in a law firm", category: "legal",
+    platforms: ["Law firms", "Legal professionals", "Courts", "Clients"], threat: "law firm ransomware", risk: "high",
+    phrases: ["Our law firm's case files have been encrypted and a ransom is demanded","The office cannot open client documents after a malware warning","A ransomware note appeared on our legal practice computers"], keywords: ["law firm ransomware","legal cybersecurity","law firm security","client confidentiality","court fraud"],
+    summary: "Ransomware can interrupt legal work, threaten deadlines and expose confidential client information.", immediateActions: ["Disconnect affected devices from networks without deleting evidence.","Alert firm leadership, IT responders and the responsible continuity lead."],
+    steps: ["Use clean devices for communications and avoid connecting backup media to affected systems.","Preserve ransom notes and alerts and assess whether cloud and email accounts are affected.","Prioritise urgent court deadlines and client-service continuity through approved procedures."], ifAffected: ["Restore from known-clean backups after systems are assessed and secured.","Assess possible data theft and applicable client or regulator notification duties.","Do not assume paying guarantees recovery or deletion of stolen information."], prevention: ["Maintain tested offline or immutable backups.","Patch systems, use MFA and restrict administrator privileges."],
+    lesson: "Respond to ransomware in a law firm. Verify legal identities, court processes, payment instructions and document access independently. For legal decisions, seek advice from a qualified legal professional."
+  },
+  {
+    id: "LEGAL-011", title: "Remove former staff and external counsel access", category: "legal",
+    platforms: ["Law firms", "Legal professionals", "Courts", "Clients"], threat: "former legal staff access", risk: "caution",
+    phrases: ["A former employee can still access our law firm's case files","An external lawyer's contract ended but their portal account remains active","We share a single login with temporary legal staff"], keywords: ["former legal staff access","legal cybersecurity","law firm security","client confidentiality","court fraud"],
+    summary: "Unmanaged access can expose confidential client matters after staff, contractors or external counsel leave.", immediateActions: ["Suspend access that is no longer required and avoid shared accounts.","Notify the system owner and preserve access records."],
+    steps: ["Review accounts, active sessions, shared links, delegated mailboxes and device access.","Reassign case ownership and revoke tokens and credentials associated with departing users.","Confirm external counsel access is limited to the matters they are authorised to handle."], ifAffected: ["Review logs for access after departure or outside authorised matters.","Rotate any shared credentials and assess potential client confidentiality exposure."], prevention: ["Use named accounts, least privilege and documented offboarding.","Set expiry dates for temporary access and conduct periodic permission reviews."],
+    lesson: "Remove former staff and external counsel access. Verify legal identities, court processes, payment instructions and document access independently. For legal decisions, seek advice from a qualified legal professional."
+  },
+  {
+    id: "LEGAL-012", title: "Recognise fake bail and emergency legal assistance offers", category: "legal",
+    platforms: ["Law firms", "Legal professionals", "Courts", "Clients"], threat: "fake bail assistance scam", risk: "high",
+    phrases: ["Someone claims they can secure bail if I pay them immediately","A caller says my relative is detained and demands money for a lawyer","A person promises to make a criminal case disappear for an upfront fee"], keywords: ["fake bail assistance scam","legal cybersecurity","law firm security","client confidentiality","court fraud"],
+    summary: "Scammers exploit distress by posing as lawyers, officials or intermediaries and demanding urgent payments.", immediateActions: ["Do not send money to an unverified personal account.","Contact the person concerned, their known lawyer or the relevant institution through independently verified channels."],
+    steps: ["Verify the identity and professional status of anyone offering legal representation.","Ask for a written engagement and formal fee details from a verifiable firm.","Seek advice from a qualified lawyer or recognised legal-aid service."], ifAffected: ["Contact your bank promptly if payment was made and preserve all communications.","Report threats or impersonation to appropriate authorities with supporting evidence."], prevention: ["Keep trusted contacts for genuine legal assistance.","Treat guaranteed outcomes, secrecy and urgent personal-account payments as warning signs."],
+    lesson: "Recognise fake bail and emergency legal assistance offers. Verify legal identities, court processes, payment instructions and document access independently. For legal decisions, seek advice from a qualified legal professional."
+  },
+  {
+    id: "LEGAL-013", title: "Verify court filing and e-filing portals", category: "legal",
+    platforms: ["Law firms", "Legal professionals", "Courts", "Clients"], threat: "court e-filing impersonation", risk: "high",
+    phrases: ["A link says I must log into a court filing portal to avoid losing my case","A court website asks for my email password to upload documents","Someone sent a fake e-filing payment page"], keywords: ["court e-filing impersonation","legal cybersecurity","law firm security","client confidentiality","court fraud"],
+    summary: "Lookalike court portals can harvest credentials, case documents and filing payments.", immediateActions: ["Do not enter credentials or upload documents through an unverified link.","Confirm the correct portal with the court registry or your lawyer."],
+    steps: ["Reach the e-filing service from the court's official website independently.","Check the domain and payment instructions against official guidance.","Confirm filing status directly with the registry if a deadline is approaching."], ifAffected: ["Change exposed credentials and notify the firm or court through verified channels.","Contact the payment provider if money was sent to a fraudulent portal."], prevention: ["Bookmark official court services after verifying them.","Use MFA where offered and confirm fees through published court procedures."],
+    lesson: "Verify court filing and e-filing portals. Verify legal identities, court processes, payment instructions and document access independently. For legal decisions, seek advice from a qualified legal professional."
+  },
+  {
+    id: "LEGAL-014", title: "Handle client identity documents securely", category: "legal",
+    platforms: ["Law firms", "Legal professionals", "Courts", "Clients"], threat: "client identity document exposure", risk: "high",
+    phrases: ["A client's passport scan was sent to the wrong person","Our law firm stores identity documents in an unrestricted folder","Someone is asking for client IDs through an unofficial chat account"], keywords: ["client identity document exposure","legal cybersecurity","law firm security","client confidentiality","court fraud"],
+    summary: "Identity documents held by legal practices can enable impersonation and financial fraud if mishandled or exposed.", immediateActions: ["Restrict access to the documents and stop forwarding them through informal channels.","Notify the firm's privacy or data-protection lead."],
+    steps: ["Identify whose documents were exposed and which copies or recipients are involved.","Remove public access and review downloads, sharing links and storage permissions.","Collect only identity information required for the matter and store it securely."], ifAffected: ["Follow applicable breach assessment and notification procedures.","Advise affected clients on proportionate protective steps where required."], prevention: ["Use encrypted, access-controlled storage with retention limits.","Verify identity-document requests and recipients before sharing."],
+    lesson: "Handle client identity documents securely. Verify legal identities, court processes, payment instructions and document access independently. For legal decisions, seek advice from a qualified legal professional."
+  },
+  {
+    id: "LEGAL-015", title: "Secure confidential case files and matter workspaces", category: "legal",
+    platforms: ["Law firms", "Legal professionals", "Courts", "Clients"], threat: "legal case file access exposure", risk: "high",
+    phrases: ["A shared case folder contains files from matters I am not assigned to","A client says another client can see their legal documents","Our firm's cloud workspace has public case-file links"], keywords: ["legal case file access exposure","legal cybersecurity","law firm security","client confidentiality","court fraud"],
+    summary: "Poorly separated matter workspaces can expose privileged information across clients, teams or external parties.", immediateActions: ["Restrict the affected workspace and revoke public or unintended access.","Notify the matter partner and designated security or privacy lead."],
+    steps: ["Review folder inheritance, group memberships, external guests and shared links.","Separate matter permissions and confirm access against client authorisations.","Preserve audit logs and identify any downloads or onward sharing."], ifAffected: ["Assess confidentiality and professional obligations and notify affected clients where required.","Document remediation and review similar workspaces for the same issue."], prevention: ["Use matter-specific access groups and named accounts.","Review permissions at matter opening, closure and staff changes."],
+    lesson: "Secure confidential case files and matter workspaces. Verify legal identities, court processes, payment instructions and document access independently. For legal decisions, seek advice from a qualified legal professional."
+  }
+];
+COACH_SCENARIOS.push(...LEGAL_SCENARIOS);
 
 function normalise(value: string): string {
   return value.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
