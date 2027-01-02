@@ -3,7 +3,7 @@ export type CoachScenarioRisk = "low" | "caution" | "high";
 export type CoachScenario = {
   id: string;
   title: string;
-  category: "messaging" | "emergency" | "sms" | "email" | "financial" | "device" | "crypto" | "privacy" | "opportunities" | "ai-scams" | "authentication" | "browser" | "network" | "cloud" | "mobile-telecom" | "workplace" | "iot" | "travel" | "healthcare" | "public-services" | "education" | "nonprofit" | "media" | "legal";
+  category: "messaging" | "insurance" | "emergency" | "sms" | "email" | "financial" | "device" | "crypto" | "privacy" | "opportunities" | "ai-scams" | "authentication" | "browser" | "network" | "cloud" | "mobile-telecom" | "workplace" | "iot" | "travel" | "healthcare" | "public-services" | "education" | "nonprofit" | "media" | "legal";
   platforms: string[];
   threat: string;
   risk: CoachScenarioRisk;
@@ -6653,6 +6653,191 @@ const EMERGENCY_SCENARIOS: CoachScenario[] = [
   }
 ];
 COACH_SCENARIOS.push(...EMERGENCY_SCENARIOS);
+
+
+const INSURANCE_SCENARIOS: CoachScenario[] = [
+  {
+    id: "INS-001", title: "Verify an insurance policy before paying", category: "insurance",
+    platforms: ["Insurance websites", "Email", "Phone", "Agents"], threat: "fake insurance policy", risk: "high",
+    phrases: ["An agent offered me an insurance policy but I cannot confirm the insurer", "I paid for cover and cannot find my policy on the insurer's system", "Someone is selling a cheap insurance policy through WhatsApp"],
+    keywords: ["fake insurance policy", "unverified insurer", "policy verification"],
+    summary: "Fraudsters may sell counterfeit policies or collect premiums without arranging genuine cover.",
+    immediateActions: ["Do not send more money or identity documents until the insurer and agent are verified.", "Contact the insurer through contact details found independently."],
+    steps: ["Confirm the insurer's legal identity and regulatory status with the relevant official regulator.", "Ask the insurer to confirm the policy number, cover, dates and premium directly.", "Check that the agent is authorised to represent the insurer."],
+    ifAffected: ["Contact your bank or payment provider promptly if you paid a suspected fraudster.", "Preserve receipts, policy documents, messages and agent details; seek advice on obtaining valid cover."],
+    prevention: ["Buy through an insurer or authorised intermediary you can independently verify.", "Read the policy schedule, exclusions and effective date before relying on the cover."],
+    lesson: "A policy document or payment receipt is not proof of active insurance; confirm cover directly with the insurer."
+  },
+  {
+    id: "INS-002", title: "Recognise insurance agent impersonation", category: "insurance",
+    platforms: ["Phone", "WhatsApp", "Email", "Social media"], threat: "insurance agent impersonation", risk: "high",
+    phrases: ["Someone claiming to be my insurance agent wants my policy login", "A caller says they work for my insurer and needs my OTP", "An insurance representative contacted me from a new number asking for payment"],
+    keywords: ["fake insurance agent", "insurer impersonation", "policy agent scam"],
+    summary: "An impersonator may use an insurer's name to steal policy details, credentials, identity documents or premium payments.",
+    immediateActions: ["Do not share passwords, OTPs, PINs or full card details.", "Verify the person's identity through the insurer's official contact channel."],
+    steps: ["End the unsolicited conversation and contact the insurer using a number or website found independently.", "Ask the insurer to confirm the agent's name, licence or authorisation and the purpose of the request.", "Use only payment instructions confirmed by the insurer."],
+    ifAffected: ["Ask the insurer to secure the policy account and flag suspicious contact.", "Contact your bank promptly if you paid or disclosed financial credentials."],
+    prevention: ["Keep a record of your authorised agent's verified contact details.", "Treat unexpected urgency, secrecy and requests for security codes as warning signs."],
+    lesson: "Verify an insurance representative with the insurer itself rather than relying on caller ID, logos or a business card."
+  },
+  {
+    id: "INS-003", title: "Protect an online insurance policy account", category: "insurance",
+    platforms: ["Insurer portals", "Mobile apps", "Email"], threat: "insurance account takeover", risk: "high",
+    phrases: ["Someone logged into my insurance account without permission", "My policy contact details changed and I did not change them", "I received a password reset for my insurer account that I did not request"],
+    keywords: ["insurance account hacked", "policy account takeover", "insurance login alert"],
+    summary: "An attacker with access to a policy account may change contact details, access identity documents or interfere with claims and payments.",
+    immediateActions: ["Open the insurer's official app or website directly and review account activity.", "Contact the insurer's security or customer-support team through a verified channel."],
+    steps: ["Change the account password from a trusted device and enable multi-factor authentication if available.", "Review email, phone, bank details, beneficiaries and active sessions for unauthorised changes.", "Ask the insurer to place appropriate safeguards on policy changes and claims."],
+    ifAffected: ["Use the insurer's official recovery process if access is lost.", "Secure the linked email account and report any suspicious policy or payment changes."],
+    prevention: ["Use a unique password and secure recovery email.", "Keep contact details current and review account notifications."],
+    lesson: "An insurance account contains valuable identity and financial information; secure it like a banking account."
+  },
+  {
+    id: "INS-004", title: "Stop insurance premium payment diversion", category: "insurance",
+    platforms: ["Email", "WhatsApp", "Bank transfers", "Payment portals"], threat: "premium payment redirection", risk: "high",
+    phrases: ["My insurer emailed new bank details for paying my premium", "An agent says I should transfer my insurance payment to a personal account", "The premium payment link is different from the one I used before"],
+    keywords: ["insurance premium diversion", "fake premium account", "payment instruction change"],
+    summary: "Criminals may impersonate insurers or compromise email accounts to redirect premiums to accounts they control.",
+    immediateActions: ["Pause the transfer and do not use the new details until independently confirmed.", "Call the insurer using a previously verified number or its official app."],
+    steps: ["Confirm the policy, amount, beneficiary name and payment channel directly with the insurer.", "Ask whether the payment instruction change was authorised and record the confirmation.", "Use a trusted payment route and retain the official receipt."],
+    ifAffected: ["Contact your bank immediately and request a fraud investigation or recall where possible.", "Notify the insurer and preserve the message, account details and transaction reference."],
+    prevention: ["Verify every change to payment instructions using a separate trusted channel.", "Use saved official payment details rather than links in unexpected messages."],
+    lesson: "A change in premium payment details must be independently confirmed before money is transferred."
+  },
+  {
+    id: "INS-005", title: "Check a suspicious insurance claim payment message", category: "insurance",
+    platforms: ["SMS", "Email", "Messaging", "Banking"], threat: "fake claim payout notice", risk: "high",
+    phrases: ["A message says my insurance claim is approved but I must pay a release fee", "Someone wants my OTP to deposit an insurance payout", "I received a claim settlement link from an unknown number"],
+    keywords: ["fake insurance payout", "claim release fee", "insurance settlement scam"],
+    summary: "A fake claim approval may be used to collect advance fees, card details or account security codes.",
+    immediateActions: ["Do not pay an advance release fee or disclose an OTP, PIN or password.", "Check the claim status by contacting the insurer through its official channel."],
+    steps: ["Confirm the claim reference and settlement amount directly with the insurer.", "Ask for the official documented settlement process and verify the receiving account details.", "Do not trust screenshots or payment confirmations supplied by the sender."],
+    ifAffected: ["Contact your bank promptly if you paid or shared financial details.", "Report the suspicious contact to the insurer and preserve all messages."],
+    prevention: ["Track claims through the official insurer portal or verified representative.", "Treat guaranteed payouts and urgent processing fees with caution."],
+    lesson: "Verify claim approval and payment arrangements directly with the insurer; never disclose account security codes to receive a payout."
+  },
+  {
+    id: "INS-006", title: "Identify a fake insurance claims portal", category: "insurance",
+    platforms: ["Websites", "Mobile apps", "Email", "SMS"], threat: "claims portal phishing", risk: "high",
+    phrases: ["A claims website asks me to sign in but the domain looks unfamiliar", "An insurer sent a claim form link that asks for my email password", "I found a mobile app claiming to process my insurance claim but cannot verify it"],
+    keywords: ["fake claims portal", "insurance phishing website", "claims app scam"],
+    summary: "Lookalike portals and fake apps can steal credentials, identity documents and sensitive claim evidence.",
+    immediateActions: ["Do not enter credentials or upload documents to the unverified page.", "Open the insurer's official website independently and locate its claims process."],
+    steps: ["Check whether the portal is linked from the insurer's independently verified website.", "Confirm the domain and app publisher with the insurer before submitting information.", "Use only the minimum documents requested through the verified claims channel."],
+    ifAffected: ["Change any exposed password and secure accounts where it was reused.", "Notify the insurer and contact your bank if payment information was entered."],
+    prevention: ["Bookmark the genuine claims portal after verifying it.", "Avoid claim links from unexpected texts, social posts or search advertisements."],
+    lesson: "A genuine claims process should be traceable from the insurer's official channels."
+  },
+  {
+    id: "INS-007", title: "Protect identity documents in insurance applications", category: "insurance",
+    platforms: ["Web forms", "Email", "Messaging", "Cloud storage"], threat: "insurance identity data theft", risk: "high",
+    phrases: ["An insurance agent wants my national ID and bank statement through a personal chat", "I uploaded my identity documents to a site I now suspect is fake", "Someone is collecting policy applications with unnecessary personal details"],
+    keywords: ["insurance identity theft", "policy application data", "identity document exposure"],
+    summary: "Insurance applications can contain identity, address, financial and health information that may be abused if collected or stored improperly.",
+    immediateActions: ["Pause sharing until the organisation and purpose are verified.", "Ask the insurer which documents are required and how to submit them securely."],
+    steps: ["Confirm the recipient works for the insurer or authorised intermediary.", "Use a secure official portal and provide only information necessary for the application.", "Ask how long documents are retained and who can access them."],
+    ifAffected: ["Notify the insurer if documents went to an unauthorised recipient.", "Monitor relevant financial and identity accounts for suspicious activity and follow issuing-authority guidance."],
+    prevention: ["Avoid sending identity documents to unknown personal numbers or public groups.", "Use access-controlled storage and secure deletion for unnecessary copies."],
+    lesson: "Identity documents submitted for insurance should be limited, necessary and sent only through verified secure channels."
+  },
+  {
+    id: "INS-008", title: "Respond to a suspicious insurance renewal notice", category: "insurance",
+    platforms: ["Email", "SMS", "Phone", "Insurer portals"], threat: "renewal phishing", risk: "caution",
+    phrases: ["I received an insurance renewal link from an unfamiliar sender", "A message says my policy expires today unless I pay through this link", "Someone is asking me to renew my policy by sending card details in chat"],
+    keywords: ["insurance renewal scam", "policy expiry phishing", "fake renewal notice"],
+    summary: "Fraudulent renewal notices can harvest payment details or divert premiums by creating fear that cover will lapse.",
+    immediateActions: ["Do not use the supplied payment link or send card details in chat.", "Check the policy expiry date and renewal amount through the insurer's official portal or verified contact."],
+    steps: ["Confirm the policy number, renewal terms and payment destination directly with the insurer.", "Ask about any changes to premium, cover or exclusions before paying.", "Keep proof of payment and confirmation of the renewed policy."],
+    ifAffected: ["Contact your bank if you entered payment details on a suspicious page.", "Ask the insurer to confirm whether the policy was renewed and whether cover is active."],
+    prevention: ["Set a reminder using the expiry date on your genuine policy documents.", "Use bookmarked official channels for renewals."],
+    lesson: "A renewal deadline should prompt verification, not rushed payment to an unconfirmed recipient."
+  },
+  {
+    id: "INS-009", title: "Verify an insurance claims adjuster or assessor", category: "insurance",
+    platforms: ["Phone", "Email", "Messaging", "In-person visits"], threat: "claims assessor impersonation", risk: "high",
+    phrases: ["Someone claiming to be a claims assessor wants to inspect my property", "A person says they are an insurance adjuster and asks for a fee", "An unknown assessor wants me to send claim photos and identity documents"],
+    keywords: ["fake claims adjuster", "insurance assessor scam", "claims inspector impersonation"],
+    summary: "An impersonator may pose as an assessor to collect fees, obtain sensitive documents or gain access to property.",
+    immediateActions: ["Do not pay an inspection fee or allow access until the appointment is confirmed.", "Contact the insurer through its official channel to verify the assessor and assignment."],
+    steps: ["Confirm the assessor's full name, organisation and claim reference with the insurer.", "Agree on the visit through the insurer and follow reasonable personal-safety precautions.", "Share only claim information relevant to the verified assessment."],
+    ifAffected: ["Report suspicious access or document requests to the insurer.", "If money was paid, contact your bank and preserve communications."],
+    prevention: ["Require insurer confirmation for unexpected visits.", "Do not rely solely on badges, branded clothing or identification cards."],
+    lesson: "Verify a claims assessor's assignment directly with the insurer before sharing documents or granting access."
+  },
+  {
+    id: "INS-010", title: "Check a suspicious motor insurance accident claim", category: "insurance",
+    platforms: ["Phone", "Messaging", "Web portals", "Repair services"], threat: "motor claim manipulation", risk: "high",
+    phrases: ["Someone says they can arrange my accident insurance claim for an upfront fee", "A repairer wants me to sign a blank motor insurance claim form", "An unknown person says I must use their workshop to get my claim approved"],
+    keywords: ["motor insurance claim scam", "accident claim fraud", "repairer impersonation"],
+    summary: "Fraudulent intermediaries may manipulate accident claims, inflate repairs, collect fees or obtain signatures on incomplete forms.",
+    immediateActions: ["Do not sign blank or incomplete claim forms.", "Contact your insurer to confirm approved procedures, assessors and repair arrangements."],
+    steps: ["Record the incident accurately and preserve genuine photographs and documents.", "Verify any repairer or assessor with the insurer before authorising work.", "Read every form and confirm the claim details before signing."],
+    ifAffected: ["Notify the insurer if a form was altered or submitted without your consent.", "Seek appropriate legal or consumer advice if a dispute or suspected fraud arises."],
+    prevention: ["Use the insurer's documented claims process.", "Keep copies of forms, estimates, correspondence and repair approvals."],
+    lesson: "Accident claims should reflect genuine events and documented costs; never sign blank forms or pay an unverified facilitator."
+  },
+  {
+    id: "INS-011", title: "Protect insurance beneficiary and nominee changes", category: "insurance",
+    platforms: ["Insurer portals", "Email", "Phone", "Paper forms"], threat: "beneficiary change fraud", risk: "high",
+    phrases: ["Someone changed the beneficiary on my life insurance policy", "I received a notice about a nominee change I did not request", "An agent says I must send my OTP to update my insurance beneficiary"],
+    keywords: ["insurance beneficiary fraud", "nominee change scam", "policy beneficiary takeover"],
+    summary: "Unauthorised beneficiary changes can redirect future benefits and may involve stolen credentials or forged documents.",
+    immediateActions: ["Contact the insurer immediately using verified details and dispute the change.", "Do not share an OTP or sign a change form you do not understand."],
+    steps: ["Ask the insurer to secure the policy and explain its process for freezing or reversing disputed changes.", "Review account activity, contact details and submitted documents.", "Request written confirmation of the current authorised beneficiary information."],
+    ifAffected: ["Follow the insurer's formal dispute and identity-verification process.", "Preserve notifications and seek qualified legal advice if ownership or entitlement is contested."],
+    prevention: ["Protect policy credentials and recovery channels.", "Review important policy details periodically and enable change notifications where available."],
+    lesson: "Beneficiary changes are high-impact transactions and should be verified directly with the insurer."
+  },
+  {
+    id: "INS-012", title: "Respond to an insurance data breach notice", category: "insurance",
+    platforms: ["Email", "SMS", "Insurer portals", "Phone"], threat: "insurance data breach exploitation", risk: "high",
+    phrases: ["My insurer says customer records may have been exposed", "I received a data breach notice and now callers know my policy details", "Someone is using information from my insurance application to impersonate the insurer"],
+    keywords: ["insurance data breach", "policyholder data exposure", "insurance breach phishing"],
+    summary: "Exposed policyholder information can be used for targeted phishing, identity fraud and convincing impersonation attempts.",
+    immediateActions: ["Verify the breach notice with the insurer through an independently located channel.", "Be alert for follow-up messages that use policy details to request passwords, OTPs or payment."],
+    steps: ["Ask what information was affected, when and what protective measures the insurer recommends.", "Change exposed credentials if applicable and secure linked email accounts.", "Review relevant financial and policy activity for unauthorised changes."],
+    ifAffected: ["Follow the insurer's incident guidance and applicable privacy procedures.", "Report suspicious transactions or identity misuse promptly to the relevant providers."],
+    prevention: ["Use unique passwords and multi-factor authentication.", "Treat detailed knowledge of your policy as insufficient proof that a caller is genuine."],
+    lesson: "After a data breach, criminals may use genuine personal details to make fake messages sound credible."
+  },
+  {
+    id: "INS-013", title: "Identify fake health or life insurance benefit offers", category: "insurance",
+    platforms: ["Phone", "Email", "Messaging", "Social media"], threat: "insurance benefit impersonation", risk: "high",
+    phrases: ["Someone says I have an unclaimed life insurance benefit but must pay a fee", "A caller promises a health insurance payout if I provide my bank OTP", "An agent offers a guaranteed insurance benefit refund through a personal account"],
+    keywords: ["fake insurance benefit", "unclaimed policy payout scam", "benefit refund fraud"],
+    summary: "Scammers may invent unclaimed benefits, refunds or policy bonuses to collect advance fees and sensitive information.",
+    immediateActions: ["Do not pay a release fee or share account security codes.", "Ask the insurer to confirm the policy and benefit through an official contact route."],
+    steps: ["Check whether the policy exists and whether the named benefit is part of its terms.", "Confirm eligibility, required documents and payment process directly with the insurer.", "Do not trust a caller's claim that a payout must be released immediately."],
+    ifAffected: ["Contact your bank promptly if you paid or disclosed credentials.", "Report the impersonation to the insurer and preserve the caller's details."],
+    prevention: ["Keep policy documents and beneficiary information accessible to authorised people.", "Verify unexpected refunds and benefit claims independently."],
+    lesson: "A promised insurance benefit is not genuine until the insurer confirms the policy, entitlement and payment process."
+  },
+  {
+    id: "INS-014", title: "Secure broker and insurance intermediary access", category: "insurance",
+    platforms: ["Broker portals", "Email", "Cloud services", "CRM systems"], threat: "broker account compromise", risk: "high",
+    phrases: ["Someone accessed our insurance brokerage system using a staff account", "A broker's email is sending clients changed policy documents", "A former insurance agent can still access our customer records"],
+    keywords: ["insurance broker compromise", "broker portal access", "insurance intermediary breach"],
+    summary: "Compromised broker accounts can expose client records, alter policy instructions or distribute fraudulent documents.",
+    immediateActions: ["Restrict the affected account and notify the brokerage security or management lead.", "Contact insurers and clients through trusted channels if policy instructions may have been altered."],
+    steps: ["Revoke unfamiliar sessions, tokens and third-party access.", "Reset credentials, enable multi-factor authentication and review mailbox forwarding rules.", "Audit customer-record access, policy changes and messages sent during the suspected compromise."],
+    ifAffected: ["Follow incident-response and privacy obligations, including required notifications.", "Coordinate with affected insurers and clients to validate documents and payment instructions."],
+    prevention: ["Use individual accounts, least privilege and prompt offboarding.", "Train staff to verify sensitive policy and payment changes out of band."],
+    lesson: "Insurance intermediaries hold sensitive customer data and must protect their accounts, email and delegated access."
+  },
+  {
+    id: "INS-015", title: "Respond to ransomware or malware at an insurance office", category: "insurance",
+    platforms: ["Office computers", "Claims systems", "Email", "Cloud storage"], threat: "insurance operations ransomware", risk: "high",
+    phrases: ["Our insurance office files are encrypted and a ransom message appeared", "Claims documents have become inaccessible after opening an attachment", "An insurer's computers are spreading malware across shared folders"],
+    keywords: ["insurance ransomware", "claims system malware", "insurance office cyber incident"],
+    summary: "Malware can disrupt policy administration, claims handling and access to confidential policyholder information.",
+    immediateActions: ["Isolate affected devices from networks without deleting evidence.", "Contact the organisation's incident-response or IT lead and activate its continuity process."],
+    steps: ["Do not use affected systems to access sensitive accounts or send customer notices.", "Preserve logs and evidence and determine which systems and data may be affected.", "Restore from known-clean backups only after the environment has been assessed and secured."],
+    ifAffected: ["Follow legal, regulatory, contractual and privacy incident procedures.", "Notify affected parties through trusted channels when required and monitor for follow-up extortion or phishing."],
+    prevention: ["Maintain tested offline or immutable backups and patch supported systems.", "Use multi-factor authentication, endpoint protection and staff phishing awareness."],
+    lesson: "A ransomware incident requires containment, evidence preservation, safe recovery and careful protection of policyholder data."
+  }
+];
+COACH_SCENARIOS.push(...INSURANCE_SCENARIOS);
 
 function normalise(value: string): string {
   return value.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
