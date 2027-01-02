@@ -148,3 +148,33 @@ test("drops old evidence outside the bounded message window", () => {
   ], "I am now asking about a recipe.");
   assert.equal(result, null);
 });
+
+
+test("flags conflicting explicit location claims across messages for clarification", () => {
+  const result = module.assessCoachConversation([
+    "I am currently in Nigeria for an overseas engineering contract.",
+    "We have been dating and discussing marriage.",
+    "There is an urgent problem with my mother.",
+    "Please pay the hospital bill and I will reimburse you.",
+    "I am currently in Canada and cannot access my account.",
+  ], "");
+  assert.equal(result?.id, "romance-advance-fee");
+  assert.equal(result?.needsClarification, true);
+  assert.equal(result?.confidence, "developing");
+  assert.equal(result?.contradictions.length, 1);
+  assert.equal(result?.contradictions[0]?.claimType, "stated-location");
+  assert.equal(result?.contradictions[0]?.earlierValue, "nigeria");
+  assert.equal(result?.contradictions[0]?.laterValue, "canada");
+  assert.match(result.summary, /factual claims appear inconsistent/i);
+});
+
+test("does not flag a single location claim or a location mentioned without a claim", () => {
+  const result = module.assessCoachConversation([
+    "I am currently in Nigeria.",
+    "We are in a relationship and discussing marriage.",
+    "There is an urgent hospital emergency.",
+    "Please pay the hospital and I will reimburse you.",
+    "My cousin lives in Canada.",
+  ], "");
+  assert.equal(result?.contradictions.length, 0);
+});
