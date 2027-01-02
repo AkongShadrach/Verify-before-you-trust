@@ -19,7 +19,6 @@ const CHANGE_EXPLANATIONS: Record<ExplicitClaim["kind"], RegExp[]> = {
   location: [
     /\b(?:i\s+)?(?:moved|relocated|transferred)\s+(?:to|from)\b/i,
     /\b(?:i\s+)?(?:returned|came back|travelled|traveled)\s+to\b/i,
-    /\b(?:i\s+)?(?:now|currently)\s+(?:live|work|am based|stay)\s+in\b/i,
     /\bmy\s+(?:new|current)\s+(?:home|location|base)\s+is\b/i,
   ],
   "job-role": [
@@ -46,16 +45,25 @@ export function compareExplicitClaims(
     const values = [...new Set(relevant.map((claim) => claim.normalisedValue))];
     const sourceMessageIndexes = [...new Set(relevant.map((claim) => claim.sourceMessageIndex))];
 
-    if (relevant.length < 2 || values.length < 2) {
+    if (relevant.length < 2) {
       return {
         kind,
         status: "insufficient-evidence",
         values,
         sourceMessageIndexes,
         needsClarification: false,
-        explanation: relevant.length < 2
-          ? "There are not enough separate explicit statements to compare."
-          : "The explicit statements currently agree.",
+        explanation: "There are not enough separate explicit statements to compare.",
+      };
+    }
+
+    if (values.length < 2) {
+      return {
+        kind,
+        status: "consistent",
+        values,
+        sourceMessageIndexes,
+        needsClarification: false,
+        explanation: "The explicit statements agree.",
       };
     }
 
