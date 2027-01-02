@@ -3,7 +3,7 @@ export type CoachScenarioRisk = "low" | "caution" | "high";
 export type CoachScenario = {
   id: string;
   title: string;
-  category: "messaging" | "sms" | "email" | "financial" | "device" | "crypto" | "privacy" | "opportunities" | "ai-scams" | "authentication" | "browser";
+  category: "messaging" | "sms" | "email" | "financial" | "device" | "crypto" | "privacy" | "opportunities" | "ai-scams" | "authentication" | "browser" | "network";
   platforms: string[];
   threat: string;
   risk: CoachScenarioRisk;
@@ -3486,6 +3486,640 @@ const BROWSER_SCENARIOS: CoachScenario[] = [
   }
 ];
 COACH_SCENARIOS.push(...BROWSER_SCENARIOS);
+
+const NETWORK_SCENARIOS: CoachScenario[] = [
+  {
+    "id": "NET-001",
+    "title": "Avoid fake public Wi-Fi hotspots",
+    "threat": "public Wi-Fi evil twin",
+    "risk": "high",
+    "phrases": [
+      "A public WiFi name looks almost identical to the cafe network",
+      "Someone created a fake hotspot with the same name",
+      "How do I check an evil twin public WiFi"
+    ],
+    "keywords": [
+      "public wifi",
+      "evil twin",
+      "fake hotspot"
+    ],
+    "summary": "A malicious hotspot can imitate a legitimate network name and intercept or manipulate traffic. A familiar network name does not prove authenticity.",
+    "immediateActions": [
+      "Disconnect and switch to mobile data or a trusted connection.",
+      "Do not continue sensitive activity on the suspicious hotspot."
+    ],
+    "steps": [
+      "Ask venue staff to confirm the exact network name and access process.",
+      "Forget the suspicious network and disable automatic connection.",
+      "Use HTTPS and a reputable VPN where appropriate, without treating either as proof the hotspot is safe."
+    ],
+    "ifAffected": [
+      "Change credentials entered while connected from a trusted connection and revoke unfamiliar sessions.",
+      "Contact your bank promptly if financial details may have been exposed."
+    ],
+    "prevention": [
+      "Confirm public network details with the provider.",
+      "Disable auto-join for public hotspots and avoid sensitive transactions on unverified networks."
+    ],
+    "category": "network",
+    "platforms": [
+      "Wi-Fi",
+      "Home routers",
+      "Mobile devices",
+      "Connected devices"
+    ],
+    "lesson": "A malicious hotspot can imitate a legitimate network name and intercept or manipulate traffic. A familiar network name does not prove authenticity."
+  },
+  {
+    "id": "NET-002",
+    "title": "Avoid fake captive portal sign-in pages",
+    "threat": "captive portal credential phishing",
+    "risk": "high",
+    "phrases": [
+      "Public WiFi login page asks for my email password",
+      "The hotspot sign in page wants my bank details",
+      "A cafe WiFi portal asks for my social media password"
+    ],
+    "keywords": [
+      "captive portal",
+      "wifi login page",
+      "portal password"
+    ],
+    "summary": "A portal may request limited access details, but it should not need your email, banking or social account password.",
+    "immediateActions": [
+      "Do not enter account passwords, OTPs or card details.",
+      "Disconnect if the page impersonates another service."
+    ],
+    "steps": [
+      "Confirm the access process with venue staff.",
+      "Check the page address and avoid unexpected downloads or updates.",
+      "Provide only information genuinely needed for network access."
+    ],
+    "ifAffected": [
+      "Change any password submitted and revoke other sessions.",
+      "Contact your bank or card provider if payment details were entered."
+    ],
+    "prevention": [
+      "Treat unrelated credential requests as phishing indicators.",
+      "Use mobile data when the portal cannot be verified."
+    ],
+    "category": "network",
+    "platforms": [
+      "Wi-Fi",
+      "Home routers",
+      "Mobile devices",
+      "Connected devices"
+    ],
+    "lesson": "A portal may request limited access details, but it should not need your email, banking or social account password."
+  },
+  {
+    "id": "NET-003",
+    "title": "Protect sensitive accounts on open Wi-Fi",
+    "threat": "unsecured public Wi-Fi exposure",
+    "risk": "high",
+    "phrases": [
+      "Is it safe to log into my bank on open public WiFi",
+      "I need to make a payment using airport free WiFi",
+      "Can someone see my information on unsecured WiFi"
+    ],
+    "keywords": [
+      "open wifi",
+      "public wifi",
+      "unsecured network"
+    ],
+    "summary": "Open Wi-Fi can expose users to tracking, deceptive network operators and unsafe local network conditions. HTTPS reduces exposure but does not make an untrusted network fully safe.",
+    "immediateActions": [
+      "Delay sensitive banking or account changes if possible.",
+      "Disable file sharing and disconnect when finished."
+    ],
+    "steps": [
+      "Prefer mobile data or a trusted personal hotspot for financial activity.",
+      "Keep devices and apps updated; use HTTPS and multi-factor authentication.",
+      "Never ignore certificate warnings."
+    ],
+    "ifAffected": [
+      "Review account activity and report anything unfamiliar.",
+      "Change credentials entered on a suspicious page."
+    ],
+    "prevention": [
+      "Avoid automatic connection to open networks.",
+      "Keep device sharing and discovery off on public networks."
+    ],
+    "category": "network",
+    "platforms": [
+      "Wi-Fi",
+      "Home routers",
+      "Mobile devices",
+      "Connected devices"
+    ],
+    "lesson": "Open Wi-Fi can expose users to tracking, deceptive network operators and unsafe local network conditions. HTTPS reduces exposure but does not make an untrusted network fully safe."
+  },
+  {
+    "id": "NET-004",
+    "title": "Change your router's default administrator password",
+    "threat": "router default admin credentials",
+    "risk": "high",
+    "phrases": [
+      "My home router still uses admin admin",
+      "How do I secure the default password on my WiFi router",
+      "Someone may know my router admin login"
+    ],
+    "keywords": [
+      "router admin password",
+      "default router password",
+      "admin admin"
+    ],
+    "summary": "Default router administrator credentials may be publicly known and allow others to change network settings.",
+    "immediateActions": [
+      "Do not share the router administrator password.",
+      "If access is suspected, use the official management process from a trusted device."
+    ],
+    "steps": [
+      "Find the official management address in manufacturer or ISP documentation.",
+      "Set a unique strong administrator password.",
+      "Review remote administration and disable it if unnecessary."
+    ],
+    "ifAffected": [
+      "Change the administrator password and review DNS, Wi-Fi, connected devices and remote access.",
+      "Contact your ISP if you cannot regain control."
+    ],
+    "prevention": [
+      "Replace default credentials during setup.",
+      "Keep firmware current and use a separate strong Wi-Fi password."
+    ],
+    "category": "network",
+    "platforms": [
+      "Wi-Fi",
+      "Home routers",
+      "Mobile devices",
+      "Connected devices"
+    ],
+    "lesson": "Default router administrator credentials may be publicly known and allow others to change network settings."
+  },
+  {
+    "id": "NET-005",
+    "title": "Check unexpected DNS changes on your router",
+    "threat": "router DNS tampering",
+    "risk": "high",
+    "phrases": [
+      "My router DNS settings changed and I did not change them",
+      "Websites open strange pages on my home WiFi",
+      "Could someone have changed my WiFi DNS server"
+    ],
+    "keywords": [
+      "router dns",
+      "dns settings changed",
+      "strange redirects"
+    ],
+    "summary": "Unexpected DNS settings can redirect devices to misleading destinations. This may also result from misconfiguration or an ISP change.",
+    "immediateActions": [
+      "Avoid banking and sensitive sign-ins on the affected network.",
+      "Do not follow payment or security prompts on redirected pages."
+    ],
+    "steps": [
+      "Access router settings using verified manufacturer instructions.",
+      "Record DNS settings and compare them with trusted ISP guidance.",
+      "Change the router admin password, update firmware and review connected devices."
+    ],
+    "ifAffected": [
+      "Change credentials entered on redirected pages from a trusted device.",
+      "Contact your ISP if settings keep changing."
+    ],
+    "prevention": [
+      "Use a strong router password and current firmware.",
+      "Review DNS settings after unexplained redirects."
+    ],
+    "category": "network",
+    "platforms": [
+      "Wi-Fi",
+      "Home routers",
+      "Mobile devices",
+      "Connected devices"
+    ],
+    "lesson": "Unexpected DNS settings can redirect devices to misleading destinations. This may also result from misconfiguration or an ISP change."
+  },
+  {
+    "id": "NET-006",
+    "title": "Investigate unexpected network configuration changes",
+    "threat": "rogue DHCP or network configuration",
+    "risk": "high",
+    "phrases": [
+      "My phone got a strange gateway and DNS on home WiFi",
+      "Devices are receiving unknown network settings",
+      "I think a rogue DHCP server is changing my network"
+    ],
+    "keywords": [
+      "rogue dhcp",
+      "unknown gateway",
+      "network configuration changed"
+    ],
+    "summary": "Unexpected gateway or DNS settings can indicate a misconfigured router, extender or unauthorised device supplying network configuration.",
+    "immediateActions": [
+      "Avoid sensitive activity until the settings are understood.",
+      "Do not install network-fix apps suggested by pop-ups."
+    ],
+    "steps": [
+      "Compare settings on more than one trusted device.",
+      "Check whether you recently added an extender or mesh unit.",
+      "Review router-connected devices and ask your ISP or administrator to investigate unfamiliar equipment."
+    ],
+    "ifAffected": [
+      "Change credentials entered during suspicious redirects.",
+      "Reset equipment only using official instructions after recording required settings."
+    ],
+    "prevention": [
+      "Use authorised DHCP services only.",
+      "Secure router and extender administration."
+    ],
+    "category": "network",
+    "platforms": [
+      "Wi-Fi",
+      "Home routers",
+      "Mobile devices",
+      "Connected devices"
+    ],
+    "lesson": "Unexpected gateway or DNS settings can indicate a misconfigured router, extender or unauthorised device supplying network configuration."
+  },
+  {
+    "id": "NET-007",
+    "title": "Respond to suspected DNS spoofing",
+    "threat": "DNS spoofing or cache manipulation",
+    "risk": "high",
+    "phrases": [
+      "My browser reaches a different website when I type the correct address",
+      "I think my DNS is sending me to a fake website",
+      "A known website resolves to a suspicious page"
+    ],
+    "keywords": [
+      "dns spoofing",
+      "dns poisoning",
+      "wrong website"
+    ],
+    "summary": "DNS manipulation can send a familiar domain to an unintended destination. Redirects can have other causes, so verify before concluding the network is compromised.",
+    "immediateActions": [
+      "Do not enter credentials or payment details on the unexpected page.",
+      "Use a trusted connection for sensitive accounts."
+    ],
+    "steps": [
+      "Compare access from a separate trusted network or mobile connection.",
+      "Review router DNS and device network configuration.",
+      "Ask your ISP or administrator to investigate persistent mismatches."
+    ],
+    "ifAffected": [
+      "Change credentials entered on a suspected fake page and revoke sessions.",
+      "Contact financial providers if payment information may be exposed."
+    ],
+    "prevention": [
+      "Keep routers and devices updated.",
+      "Use trusted DNS settings and never bypass browser warnings."
+    ],
+    "category": "network",
+    "platforms": [
+      "Wi-Fi",
+      "Home routers",
+      "Mobile devices",
+      "Connected devices"
+    ],
+    "lesson": "DNS manipulation can send a familiar domain to an unintended destination. Redirects can have other causes, so verify before concluding the network is compromised."
+  },
+  {
+    "id": "NET-008",
+    "title": "Respond to suspected HTTPS interception",
+    "threat": "HTTPS interception or downgrade warning",
+    "risk": "high",
+    "phrases": [
+      "My browser says the connection is not private on my home WiFi",
+      "A website certificate warning appears only on one network",
+      "Someone says bypass the HTTPS warning to continue"
+    ],
+    "keywords": [
+      "https warning",
+      "certificate interception",
+      "connection not private"
+    ],
+    "summary": "Certificate warnings can result from incorrect device time, captive portals, misconfiguration or interception. They should not be bypassed just to reach a site.",
+    "immediateActions": [
+      "Do not enter passwords or payment details while the warning remains.",
+      "Do not install unknown certificates or security profiles."
+    ],
+    "steps": [
+      "Check device date and time and retry on a trusted network.",
+      "Ask an authorised work or school administrator whether managed inspection is expected.",
+      "Contact the website or network provider if the warning persists."
+    ],
+    "ifAffected": [
+      "Change credentials entered after bypassing a warning.",
+      "Seek trusted help if an unknown certificate was installed."
+    ],
+    "prevention": [
+      "Keep device certificates and operating systems current.",
+      "Treat certificate warnings as a reason to stop and investigate."
+    ],
+    "category": "network",
+    "platforms": [
+      "Wi-Fi",
+      "Home routers",
+      "Mobile devices",
+      "Connected devices"
+    ],
+    "lesson": "Certificate warnings can result from incorrect device time, captive portals, misconfiguration or interception. They should not be bypassed just to reach a site."
+  },
+  {
+    "id": "NET-009",
+    "title": "Verify a Wi-Fi hotspot before connecting",
+    "threat": "SSID impersonation",
+    "risk": "caution",
+    "phrases": [
+      "There are two WiFi networks with the same name",
+      "A hotspot name has an extra character compared with the real one",
+      "How do I know which public WiFi is genuine"
+    ],
+    "keywords": [
+      "same wifi name",
+      "ssid impersonation",
+      "fake ssid"
+    ],
+    "summary": "Attackers can create network names that resemble a legitimate venue or provider. Similar names do not identify the real access point.",
+    "immediateActions": [
+      "Do not guess which network is genuine or enter credentials to test it.",
+      "Ask the venue or network owner to confirm the exact network."
+    ],
+    "steps": [
+      "Check exact spelling and access instructions with staff.",
+      "Disable auto-join for networks you do not recognise.",
+      "Forget networks you no longer use."
+    ],
+    "ifAffected": [
+      "Change credentials entered on a suspicious portal.",
+      "Review account activity if sensitive services were used."
+    ],
+    "prevention": [
+      "Use saved trusted networks and confirm new public network details directly with the provider."
+    ],
+    "category": "network",
+    "platforms": [
+      "Wi-Fi",
+      "Home routers",
+      "Mobile devices",
+      "Connected devices"
+    ],
+    "lesson": "Attackers can create network names that resemble a legitimate venue or provider. Similar names do not identify the real access point."
+  },
+  {
+    "id": "NET-010",
+    "title": "Review unexpected Bluetooth pairing requests",
+    "threat": "Bluetooth pairing abuse",
+    "risk": "caution",
+    "phrases": [
+      "My phone keeps getting Bluetooth pairing requests from unknown devices",
+      "A stranger wants to pair with my phone",
+      "I see a Bluetooth device connected that I do not recognise"
+    ],
+    "keywords": [
+      "unknown bluetooth device",
+      "pairing request",
+      "bluetooth connected"
+    ],
+    "summary": "Unsolicited Bluetooth pairing requests or unfamiliar connected devices may expose shared data or audio features, depending on permissions.",
+    "immediateActions": [
+      "Reject pairing requests you did not initiate.",
+      "Turn Bluetooth off temporarily if repeated requests continue."
+    ],
+    "steps": [
+      "Review paired devices and remove unfamiliar entries.",
+      "Keep the operating system updated and use non-discoverable settings where available.",
+      "Pair only with a device you can identify."
+    ],
+    "ifAffected": [
+      "Review sharing permissions and remove unknown pairings.",
+      "Check device and account activity if sensitive files may have been shared."
+    ],
+    "prevention": [
+      "Do not accept unknown pairing prompts.",
+      "Use confirmation or PIN protections where supported."
+    ],
+    "category": "network",
+    "platforms": [
+      "Wi-Fi",
+      "Home routers",
+      "Mobile devices",
+      "Connected devices"
+    ],
+    "lesson": "Unsolicited Bluetooth pairing requests or unfamiliar connected devices may expose shared data or audio features, depending on permissions."
+  },
+  {
+    "id": "NET-011",
+    "title": "Limit nearby file-sharing exposure",
+    "threat": "nearby sharing exposure",
+    "risk": "caution",
+    "phrases": [
+      "Anyone nearby can send files to my phone",
+      "My Quick Share is visible to everyone",
+      "How do I stop strangers sending AirDrop files"
+    ],
+    "keywords": [
+      "quick share",
+      "nearby share",
+      "airdrop"
+    ],
+    "summary": "Nearby sharing can expose a device to unsolicited files or requests when visibility is set too broadly.",
+    "immediateActions": [
+      "Decline unexpected transfers and do not open unsolicited files.",
+      "Set visibility to contacts or hidden/off when not sharing."
+    ],
+    "steps": [
+      "Review AirDrop, Quick Share or equivalent settings.",
+      "Confirm sender and file purpose before accepting.",
+      "Keep the device updated and scan unexpected downloads."
+    ],
+    "ifAffected": [
+      "Delete suspicious files without opening them and run a trusted security check if opened.",
+      "Change credentials if a file led to a fake sign-in page."
+    ],
+    "prevention": [
+      "Use restricted visibility and turn sharing off after use.",
+      "Accept files only from people and devices you recognise."
+    ],
+    "category": "network",
+    "platforms": [
+      "Wi-Fi",
+      "Home routers",
+      "Mobile devices",
+      "Connected devices"
+    ],
+    "lesson": "Nearby sharing can expose a device to unsolicited files or requests when visibility is set too broadly."
+  },
+  {
+    "id": "NET-012",
+    "title": "Secure smart devices connected to your Wi-Fi",
+    "threat": "IoT device weak security",
+    "risk": "high",
+    "phrases": [
+      "My smart TV or camera still uses its default password",
+      "How do I secure smart home devices on my WiFi",
+      "Unknown smart devices are appearing on my router"
+    ],
+    "keywords": [
+      "iot default password",
+      "smart home device",
+      "smart tv security"
+    ],
+    "summary": "Smart TVs, cameras and other connected devices can become entry points when they use default passwords, outdated software or unnecessary remote access.",
+    "immediateActions": [
+      "Change default credentials and disconnect devices you cannot identify or trust.",
+      "Avoid exposing device management directly to the internet."
+    ],
+    "steps": [
+      "Update firmware through the manufacturer's official app or site.",
+      "Set unique passwords and enable multi-factor authentication where available.",
+      "Review cloud access, remote viewing and network permissions."
+    ],
+    "ifAffected": [
+      "Remove unknown accounts and sessions and reset affected credentials.",
+      "Contact the manufacturer if remote access is suspected."
+    ],
+    "prevention": [
+      "Choose vendors that provide security updates.",
+      "Replace devices that no longer receive essential updates when practical."
+    ],
+    "category": "network",
+    "platforms": [
+      "Wi-Fi",
+      "Home routers",
+      "Mobile devices",
+      "Connected devices"
+    ],
+    "lesson": "Smart TVs, cameras and other connected devices can become entry points when they use default passwords, outdated software or unnecessary remote access."
+  },
+  {
+    "id": "NET-013",
+    "title": "Secure a smart camera with unexpected access",
+    "threat": "smart camera unauthorised access",
+    "risk": "high",
+    "phrases": [
+      "My security camera shows an unknown viewer",
+      "Someone may be watching my home camera remotely",
+      "My CCTV camera has an unfamiliar login"
+    ],
+    "keywords": [
+      "camera unknown viewer",
+      "cctv hacked",
+      "camera remote access"
+    ],
+    "summary": "An unfamiliar camera session may indicate shared credentials, an exposed account or a configuration issue.",
+    "immediateActions": [
+      "Disable remote viewing temporarily if safe to do so.",
+      "Do not engage an unknown viewer through the camera app."
+    ],
+    "steps": [
+      "Change the camera account password from a trusted device and enable MFA.",
+      "Review shared users, sessions, remote access and connected devices.",
+      "Update firmware through the official app."
+    ],
+    "ifAffected": [
+      "Revoke unknown users and sessions, preserve relevant logs and contact the vendor or installer.",
+      "Consider appropriate support if private footage may have been accessed."
+    ],
+    "prevention": [
+      "Use unique credentials and restrict camera administrators.",
+      "Keep firmware current and disable unneeded remote access."
+    ],
+    "category": "network",
+    "platforms": [
+      "Wi-Fi",
+      "Home routers",
+      "Mobile devices",
+      "Connected devices"
+    ],
+    "lesson": "An unfamiliar camera session may indicate shared credentials, an exposed account or a configuration issue."
+  },
+  {
+    "id": "NET-014",
+    "title": "Avoid fake router firmware updates",
+    "threat": "malicious or fake router firmware",
+    "risk": "high",
+    "phrases": [
+      "A website offers a router firmware update download",
+      "Someone sent me a router update file on WhatsApp",
+      "My router says install firmware from an unfamiliar link"
+    ],
+    "keywords": [
+      "router firmware download",
+      "fake firmware",
+      "router update file"
+    ],
+    "summary": "Unofficial firmware files or fake update pages can compromise router operation and expose every device using the network.",
+    "immediateActions": [
+      "Do not install the file or follow the supplied link.",
+      "Do not interrupt a legitimate update already in progress."
+    ],
+    "steps": [
+      "Identify the exact router model and hardware revision.",
+      "Check updates through the manufacturer's official support page or router interface.",
+      "Follow official update instructions and verify the source."
+    ],
+    "ifAffected": [
+      "If unofficial firmware was installed, contact the manufacturer or ISP for recovery guidance.",
+      "Change router and Wi-Fi credentials after trusted firmware is restored."
+    ],
+    "prevention": [
+      "Update only from the manufacturer or authorised provider.",
+      "Avoid firmware attachments and third-party download mirrors."
+    ],
+    "category": "network",
+    "platforms": [
+      "Wi-Fi",
+      "Home routers",
+      "Mobile devices",
+      "Connected devices"
+    ],
+    "lesson": "Unofficial firmware files or fake update pages can compromise router operation and expose every device using the network."
+  },
+  {
+    "id": "NET-015",
+    "title": "Investigate unknown devices or unusual data use on Wi-Fi",
+    "threat": "unknown devices and unusual network usage",
+    "risk": "caution",
+    "phrases": [
+      "My WiFi data is finishing faster than usual and I do not know why",
+      "Unknown devices are connected to my home router",
+      "My router shows devices I cannot identify"
+    ],
+    "keywords": [
+      "unknown wifi devices",
+      "unusual data usage",
+      "router connected devices"
+    ],
+    "summary": "Unexpected data use or unfamiliar device names can have benign explanations, including private device addresses, guests or automatic updates, but should be checked.",
+    "immediateActions": [
+      "Change the Wi-Fi password if there is strong reason to suspect unauthorised access.",
+      "Pause sensitive activity if a device appears to be misusing the connection."
+    ],
+    "steps": [
+      "Compare the router list with your phones, TVs, computers and smart devices.",
+      "Check private or randomised MAC address settings before labelling an entry malicious.",
+      "Review per-device data usage if available."
+    ],
+    "ifAffected": [
+      "Change the Wi-Fi password and reconnect only trusted devices.",
+      "Contact your ISP if unexplained usage continues."
+    ],
+    "prevention": [
+      "Use WPA2-AES or WPA3 where supported and a strong unique Wi-Fi password.",
+      "Review connected devices periodically and keep router firmware updated."
+    ],
+    "category": "network",
+    "platforms": [
+      "Wi-Fi",
+      "Home routers",
+      "Mobile devices",
+      "Connected devices"
+    ],
+    "lesson": "Unexpected data use or unfamiliar device names can have benign explanations, including private device addresses, guests or automatic updates, but should be checked."
+  }
+];
+
+COACH_SCENARIOS.push(...NETWORK_SCENARIOS);
 
 function normalise(value: string): string {
   return value.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
