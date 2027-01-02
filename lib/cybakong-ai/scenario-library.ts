@@ -3,7 +3,7 @@ export type CoachScenarioRisk = "low" | "caution" | "high";
 export type CoachScenario = {
   id: string;
   title: string;
-  category: "agriculture" | "messaging" | "insurance" | "emergency" | "sms" | "email" | "financial" | "device" | "crypto" | "privacy" | "opportunities" | "ai-scams" | "authentication" | "browser" | "network" | "cloud" | "mobile-telecom" | "workplace" | "iot" | "travel" | "healthcare" | "public-services" | "education" | "nonprofit" | "media" | "legal";
+  category: "energy" | "agriculture" | "messaging" | "insurance" | "emergency" | "sms" | "email" | "financial" | "device" | "crypto" | "privacy" | "opportunities" | "ai-scams" | "authentication" | "browser" | "network" | "cloud" | "mobile-telecom" | "workplace" | "iot" | "travel" | "healthcare" | "public-services" | "education" | "nonprofit" | "media" | "legal";
   platforms: string[];
   threat: string;
   risk: CoachScenarioRisk;
@@ -7022,6 +7022,59 @@ const AGRICULTURE_SCENARIOS: CoachScenario[] = [
   }
 ];
 COACH_SCENARIOS.push(...AGRICULTURE_SCENARIOS);
+
+const ENERGY_SCENARIOS: CoachScenario[] = [
+  {
+    id: "ENERGY-001", title: "Recognise fake discounted solar-system adverts and deposit scams", category: "energy",
+    platforms: ["Facebook", "WhatsApp", "Online marketplaces", "Mobile money and bank transfers"], threat: "fake solar promotion and advance-payment fraud", risk: "high",
+    phrases: [
+      "A Facebook advert offers a very cheap solar panel package and asks for a deposit on WhatsApp",
+      "A solar seller wants an upfront payment to transport panels and a freezer to my town",
+      "They say I must pay a processing fee to qualify for a discounted solar system",
+      "I paid a deposit for solar equipment and the seller now demands more money for delivery",
+      "A Facebook solar advert moved me to WhatsApp and the seller disappeared after payment",
+      "The solar company keeps inventing new charges after I paid for the promotion",
+      "A seller advertises cheap solar panels batteries lamps and cookers but wants money before delivery",
+      "The seller says I must pay insurance clearance or installation charges before my solar order can leave"
+    ],
+    keywords: ["solar scam", "solar panel advert", "cheap solar package", "solar deposit", "solar promotion", "Facebook solar advert", "WhatsApp solar seller", "advance fee", "delivery fee", "installation fee", "freezer", "solar cooker", "battery"],
+    summary: "Fraudulent social-media adverts may advertise solar panels, batteries, lamps, freezers, cookers or complete systems at unusually low promotional prices. The advertiser may move the conversation to WhatsApp or keep it on Facebook, then demand a deposit for delivery, transport, reservation or promotion processing. After payment, they may disappear or invent further charges such as clearance, insurance, installation or release fees. Repeated payment demands without verifiable fulfilment are a strong warning sign.",
+    immediateActions: [
+      "Do not send a deposit or any additional payment while the seller and offer remain unverified.",
+      "Do not share OTPs, banking passwords, card details or identity documents through the advert or chat.",
+      "Save screenshots of the advert, Facebook page, WhatsApp profile, phone numbers, payment instructions and every receipt."
+    ],
+    steps: [
+      "Treat an unusually low price, urgency and a request to pay before inspection or verified dispatch as warning signs, not proof of a bargain.",
+      "Find the seller's business identity and physical address independently; do not rely only on a Facebook page, profile badge, testimonials or documents sent in chat.",
+      "Contact the manufacturer or an authorised dealer using contact details obtained independently to confirm the seller, product model, warranty and advertised price.",
+      "Ask for a written quotation that itemises the panels, inverter, batteries, accessories, delivery, installation, warranty and refund terms.",
+      "Where practical, inspect the goods and business premises or use a trusted independent person before paying.",
+      "Verify any claimed promotion or government support directly with the organisation responsible, using an independently found official channel.",
+      "Use a traceable payment method to a verified business beneficiary and avoid paying personal accounts or repeated surprise fees.",
+      "If the seller changes the story or adds new charges after the deposit, stop payment and independently verify the claim before taking any further action."
+    ],
+    ifAffected: [
+      "Do not pay further invented fees to release, insure, register, clear or deliver the goods; another payment does not guarantee that the order exists.",
+      "Contact your bank, card issuer or payment provider immediately, explain that the transaction may be fraudulent and ask whether it can be stopped, recalled or disputed.",
+      "Report the Facebook advert, page or profile and the WhatsApp account through the platforms' reporting tools.",
+      "Preserve the original advert, chats, voice notes, phone numbers, account details, transaction references and timeline; do not delete the conversation.",
+      "If you shared passwords or one-time codes, secure the affected accounts from a trusted device and contact the relevant provider.",
+      "Warn others using a factual account of what happened, while avoiding publishing unrelated personal information."
+    ],
+    prevention: [
+      "Compare prices with established solar retailers and be sceptical of offers far below normal market value.",
+      "Verify the seller and authorised-dealer status independently before paying.",
+      "Insist on a detailed invoice, written delivery commitment, warranty and refund terms.",
+      "Do not let a Facebook-to-WhatsApp handoff create false trust; changing platforms does not verify the seller.",
+      "Never pay escalating transport, processing, clearance or insurance charges without independently confirming the contract and service.",
+      "For larger systems, obtain an independent assessment of the equipment specifications, installation and after-sales support."
+    ],
+    lesson: "A cheap solar advert is not proof of a genuine promotion. Verify the seller, equipment, total price and delivery arrangements before paying; if the seller keeps adding fees after a deposit, stop and treat it as a possible advance-payment scam."
+  }
+];
+COACH_SCENARIOS.push(...ENERGY_SCENARIOS);
+
 
 
 function normalise(value: string): string {
