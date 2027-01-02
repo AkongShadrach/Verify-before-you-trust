@@ -3,7 +3,7 @@ export type CoachScenarioRisk = "low" | "caution" | "high";
 export type CoachScenario = {
   id: string;
   title: string;
-  category: "messaging" | "sms" | "email" | "financial" | "device" | "crypto" | "privacy" | "opportunities" | "ai-scams" | "authentication" | "browser" | "network" | "cloud";
+  category: "messaging" | "sms" | "email" | "financial" | "device" | "crypto" | "privacy" | "opportunities" | "ai-scams" | "authentication" | "browser" | "network" | "cloud" | "mobile-telecom";
   platforms: string[];
   threat: string;
   risk: CoachScenarioRisk;
@@ -4785,6 +4785,191 @@ const CLOUD_SCENARIOS: CoachScenario[] = [
 ];
 
 COACH_SCENARIOS.push(...CLOUD_SCENARIOS);
+
+const MOBILE_TELECOM_SCENARIOS: CoachScenario[] = [
+  {
+    id: "TEL-001", title: "Protect your mobile network account PIN", category: "mobile-telecom",
+    platforms: ["Mobile network", "Telecom", "SIM"], threat: "carrier-account takeover", risk: "high",
+    phrases: ["Someone changed my mobile network account PIN","My telecom account PIN was reset without me","I cannot access my carrier account and did not change its password"],
+    keywords: ["carrier account pin","mobile operator account","telecom login"],
+    summary: "An attacker who controls your carrier account may request SIM changes, view account details or interfere with your number.",
+    immediateActions: ["Do not approve unfamiliar account changes.", "Contact the operator through its official app, website or service centre and report the unauthorised access."],
+    steps: ["Ask the operator to secure the account and review recent changes.", "Change the carrier-account password from a trusted device and add a unique account PIN where supported.", "Review contact details, authorised users and recent account activity."],
+    ifAffected: ["Use a unique password and protect account recovery email.", undefined],
+    prevention: [undefined, "Use official operator channels and keep account recovery information current."],
+    lesson: "An attacker who controls your carrier account may request SIM changes, view account details or interfere with your number."
+  },
+  {
+    id: "TEL-002", title: "Stop an unauthorised number port-out", category: "mobile-telecom",
+    platforms: ["Mobile network", "Telecom", "SIM"], threat: "unauthorised number porting", risk: "high",
+    phrases: ["My phone number is being moved to another network without permission","I received a porting request I did not make","Someone is trying to transfer my number to another carrier"],
+    keywords: ["port out","number transfer","mobile number porting"],
+    summary: "A fraudulent port-out can move control of your number to another operator and expose calls, messages and account recovery routes.",
+    immediateActions: ["Contact your current operator immediately and request that the transfer be stopped or investigated.", "Ask for a port-out lock or account-level transfer protection if available."],
+    steps: ["Verify any identity checks directly with the operator.", "If the number has moved, contact both operators and secure financial and email accounts linked to it.", "Monitor accounts that use the number for recovery."],
+    ifAffected: ["Keep carrier account details private and use transfer locks where offered.", undefined],
+    prevention: [undefined, "Use official operator channels and keep account recovery information current."],
+    lesson: "A fraudulent port-out can move control of your number to another operator and expose calls, messages and account recovery routes."
+  },
+  {
+    id: "TEL-003", title: "Check an unexpected eSIM activation", category: "mobile-telecom",
+    platforms: ["Mobile network", "Telecom", "SIM"], threat: "eSIM activation fraud", risk: "high",
+    phrases: ["An eSIM was activated on my number without my permission","I received an eSIM QR code request I did not make","My network says a new eSIM profile was added"],
+    keywords: ["esim fraud","esim activation","new esim profile"],
+    summary: "An unauthorised eSIM activation may transfer service to another device. A QR code or activation notice should only be used through the operator's verified process.",
+    immediateActions: ["Do not scan an unexpected eSIM QR code or approve an activation request.", "Contact the operator using independently verified details and ask it to check active SIM and eSIM profiles."],
+    steps: ["Ask the operator to deactivate any profile you do not recognise and restore your service securely.", "Secure accounts that rely on the affected number and review financial activity.", "Keep eSIM QR codes private and obtain them only from the operator through a verified channel."],
+    ifAffected: [undefined, undefined],
+    prevention: [undefined, "Use official operator channels and keep account recovery information current."],
+    lesson: "An unauthorised eSIM activation may transfer service to another device. A QR code or activation notice should only be used through the operator's verified process."
+  },
+  {
+    id: "TEL-004", title: "Respond to an unexpected SIM replacement notice", category: "mobile-telecom",
+    platforms: ["Mobile network", "Telecom", "SIM"], threat: "fraudulent SIM replacement", risk: "high",
+    phrases: ["I got a message that my SIM was replaced but I did not request it","My network sent a SIM swap confirmation I did not authorise","Someone collected a replacement SIM for my number"],
+    keywords: ["sim replacement notice","sim swap confirmation","replacement sim"],
+    summary: "A SIM replacement you did not request may indicate an attempt to take control of your number.",
+    immediateActions: ["Call the operator from another phone or visit an official service centre promptly.", "Ask it to verify the replacement request and suspend unauthorised SIM activity."],
+    steps: ["Request identity and account checks before a replacement is issued.", "If service has moved, prioritise securing banking, email and messaging accounts linked to the number.", "Keep official replacement receipts and notifications for investigation."],
+    ifAffected: ["Protect identity documents and carrier account PINs.", undefined],
+    prevention: [undefined, "Use official operator channels and keep account recovery information current."],
+    lesson: "A SIM replacement you did not request may indicate an attempt to take control of your number."
+  },
+  {
+    id: "TEL-005", title: "Secure your number after losing your phone", category: "mobile-telecom",
+    platforms: ["Mobile network", "Telecom", "SIM"], threat: "lost phone sim protection", risk: "high",
+    phrases: ["I lost my phone and need to stop someone using my SIM","My phone was stolen and my number is still active","How do I block my SIM after my phone was snatched"],
+    keywords: ["lost phone sim","block sim","stolen phone number"],
+    summary: "A stolen phone may allow access to calls, messages and account recovery codes if the SIM remains active.",
+    immediateActions: ["Ask your operator to temporarily bar the SIM and explain the phone was lost or stolen.", "Use official device-finding tools to lock the handset where available."],
+    steps: ["Contact your bank and important account providers if the device or number could expose access.", "Replace the SIM through the operator's verified process and review account sessions.", "Keep your phone's IMEI and purchase details somewhere safe; use a screen lock and device encryption."],
+    ifAffected: [undefined, undefined],
+    prevention: [undefined, "Use official operator channels and keep account recovery information current."],
+    lesson: "A stolen phone may allow access to calls, messages and account recovery codes if the SIM remains active."
+  },
+  {
+    id: "TEL-006", title: "Protect your mobile line from unauthorised changes", category: "mobile-telecom",
+    platforms: ["Mobile network", "Telecom", "SIM"], threat: "carrier profile change", risk: "high",
+    phrases: ["My network account address or email was changed without me","Someone added another person to manage my phone line","My mobile operator profile has unfamiliar details"],
+    keywords: ["carrier profile change","account contact changed","authorised user"],
+    summary: "Changes to carrier contact details or authorised users can help an attacker intercept account notices or request service changes.",
+    immediateActions: ["Contact the operator and ask it to freeze suspicious account changes.", "Verify the account owner, contact email, phone number and authorised users."],
+    steps: ["Restore correct details and add extra account verification if supported.", "Check whether a SIM replacement, eSIM or port-out request was also made.", "Review account changes regularly and secure the email address used for carrier recovery."],
+    ifAffected: [undefined, undefined],
+    prevention: [undefined, "Use official operator channels and keep account recovery information current."],
+    lesson: "Changes to carrier contact details or authorised users can help an attacker intercept account notices or request service changes."
+  },
+  {
+    id: "TEL-007", title: "Stop mobile number takeover through identity theft", category: "mobile-telecom",
+    platforms: ["Mobile network", "Telecom", "SIM"], threat: "carrier identity fraud", risk: "high",
+    phrases: ["Someone used my ID to register another SIM in my name","I found mobile lines registered with my identity that I do not know","A stranger registered a phone number using my details"],
+    keywords: ["sim registered with my id","unknown lines","identity registration"],
+    summary: "Unauthorised lines registered with your identity may expose you to fraud, unwanted charges or misuse of your personal information.",
+    immediateActions: ["Contact the operator and request an investigation of lines registered under your identity.", "Use the regulator's or operator's official process to dispute unknown registrations."],
+    steps: ["Secure identity documents and accounts that may have been exposed.", "Keep complaint references and written responses; escalate through the relevant telecom regulator if unresolved.", "Share identity documents only through verified channels and limit unnecessary copies."],
+    ifAffected: [undefined, undefined],
+    prevention: [undefined, "Use official operator channels and keep account recovery information current."],
+    lesson: "Unauthorised lines registered with your identity may expose you to fraud, unwanted charges or misuse of your personal information."
+  },
+  {
+    id: "TEL-008", title: "Respond to sudden loss of mobile signal", category: "mobile-telecom",
+    platforms: ["Mobile network", "Telecom", "SIM"], threat: "unexpected loss of signal", risk: "high",
+    phrases: ["My SIM suddenly shows no service and I did nothing","My phone has emergency calls only and my number may be taken","I stopped receiving calls and texts unexpectedly"],
+    keywords: ["no service","emergency calls only","sudden signal loss"],
+    summary: "A sudden loss of service can be caused by an outage or device fault, but it can also be a sign of SIM replacement or number transfer.",
+    immediateActions: ["Check whether there is a known local outage using the operator's official channel.", "If service does not return or account notices look unusual, contact the operator from another phone."],
+    steps: ["Ask it to check SIM status, recent replacements and porting requests.", "If compromise is suspected, notify your bank and secure important accounts through another channel.", "Do not assume every outage is a SIM swap; verify promptly and calmly."],
+    ifAffected: [undefined, undefined],
+    prevention: [undefined, "Use official operator channels and keep account recovery information current."],
+    lesson: "A sudden loss of service can be caused by an outage or device fault, but it can also be a sign of SIM replacement or number transfer."
+  },
+  {
+    id: "TEL-009", title: "Secure voicemail against unauthorised access", category: "mobile-telecom",
+    platforms: ["Mobile network", "Telecom", "SIM"], threat: "voicemail compromise", risk: "high",
+    phrases: ["Someone may be listening to my voicemail messages","I found voicemail settings changed without me","My voicemail PIN no longer works"],
+    keywords: ["voicemail pin","voicemail access","voicemail changed"],
+    summary: "Weak or default voicemail protection may expose private messages and, in some services, account recovery information.",
+    immediateActions: ["Change the voicemail PIN through the operator's official settings or support.", "Ask the operator to review unfamiliar voicemail access or forwarding settings."],
+    steps: ["Disable remote voicemail access if you do not need it and the operator supports this.", "If sensitive recovery messages may have been accessed, review affected accounts and change exposed credentials.", "Use a unique voicemail PIN and avoid predictable numbers."],
+    ifAffected: [undefined, undefined],
+    prevention: [undefined, "Use official operator channels and keep account recovery information current."],
+    lesson: "Weak or default voicemail protection may expose private messages and, in some services, account recovery information."
+  },
+  {
+    id: "TEL-010", title: "Check suspicious call forwarding on your line", category: "mobile-telecom",
+    platforms: ["Mobile network", "Telecom", "SIM"], threat: "call forwarding abuse", risk: "high",
+    phrases: ["My calls are being forwarded to a number I do not know","Someone enabled call forwarding on my SIM","I am missing calls and found an unfamiliar forwarding number"],
+    keywords: ["call forwarding","forward calls","unknown forwarding number"],
+    summary: "Unauthorised call forwarding can divert calls away from you and may expose verification or personal conversations.",
+    immediateActions: ["Contact your operator through an official channel and ask it to inspect forwarding settings.", "Remove unfamiliar forwarding destinations after verifying the line is secure."],
+    steps: ["Review voicemail and account recovery settings as well.", "If sensitive calls or codes may have been diverted, notify affected account providers.", "Check forwarding settings after travel, device changes or unexpected service interruptions."],
+    ifAffected: [undefined, undefined],
+    prevention: [undefined, "Use official operator channels and keep account recovery information current."],
+    lesson: "Unauthorised call forwarding can divert calls away from you and may expose verification or personal conversations."
+  },
+  {
+    id: "TEL-011", title: "Avoid fake telecom customer-care agents", category: "mobile-telecom",
+    platforms: ["Mobile network", "Telecom", "SIM"], threat: "telecom support impersonation", risk: "high",
+    phrases: ["A network customer care agent on WhatsApp wants my OTP","Someone claiming to be my mobile operator asked for my SIM PIN","A caller says they can fix my line if I share a code"],
+    keywords: ["fake telecom support","network agent otp","sim pin request"],
+    summary: "Scammers impersonate mobile operators to obtain verification codes, account PINs or identity details.",
+    immediateActions: ["Do not disclose OTPs, SIM PINs, passwords or account PINs to the caller.", "End the contact and reach the operator through its official app, website or published support number."],
+    steps: ["Ask whether there is a genuine issue or service request on your account.", "If you shared a code, contact the operator immediately and check for SIM or account changes.", "Treat unsolicited support contacts as unverified, even when caller ID looks familiar."],
+    ifAffected: [undefined, undefined],
+    prevention: [undefined, "Use official operator channels and keep account recovery information current."],
+    lesson: "Scammers impersonate mobile operators to obtain verification codes, account PINs or identity details."
+  },
+  {
+    id: "TEL-012", title: "Protect your SIM PIN and PUK", category: "mobile-telecom",
+    platforms: ["Mobile network", "Telecom", "SIM"], threat: "sim pin puk exposure", risk: "high",
+    phrases: ["Someone asked me to send my SIM PIN or PUK code","I shared my SIM PUK with another person","My SIM asks for a PUK and a stranger offered to unlock it"],
+    keywords: ["sim pin","puk code","sim unlock"],
+    summary: "SIM PIN and PUK codes protect access to the SIM. Sharing them can expose the line or cause it to become locked through incorrect attempts.",
+    immediateActions: ["Do not send the PIN or PUK to another person or enter it on an unfamiliar page.", "Use the operator's official app, packaging or service centre to obtain legitimate unlock guidance."],
+    steps: ["Do not guess the PUK repeatedly; incorrect attempts can permanently block the SIM.", "If you disclosed the code, contact the operator and request a security review.", "Store SIM credentials securely and keep them separate from the phone."],
+    ifAffected: [undefined, undefined],
+    prevention: [undefined, "Use official operator channels and keep account recovery information current."],
+    lesson: "SIM PIN and PUK codes protect access to the SIM. Sharing them can expose the line or cause it to become locked through incorrect attempts."
+  },
+  {
+    id: "TEL-013", title: "Recover your number after a confirmed SIM swap", category: "mobile-telecom",
+    platforms: ["Mobile network", "Telecom", "SIM"], threat: "sim swap recovery", risk: "high",
+    phrases: ["My number has been taken over by a SIM swap","I lost my phone number because someone swapped my SIM","My bank OTPs are going to another SIM after a takeover"],
+    keywords: ["sim swap recovery","number hijacked","otp redirected"],
+    summary: "Once a SIM swap is confirmed, the attacker may receive calls and text messages intended for you. Recovery needs coordination with the operator and affected account providers.",
+    immediateActions: ["Contact the operator urgently to reclaim the number and block unauthorised SIM profiles.", "Tell banks and critical account providers that your number may be compromised; request temporary protections."],
+    steps: ["Secure your primary email and other accounts from a trusted device, then revoke unfamiliar sessions.", "Review transactions, password resets and recovery changes; preserve alerts and complaint references.", "After service is restored, replace exposed recovery methods and enable stronger authentication where possible."],
+    ifAffected: [undefined, undefined],
+    prevention: [undefined, "Use official operator channels and keep account recovery information current."],
+    lesson: "Once a SIM swap is confirmed, the attacker may receive calls and text messages intended for you. Recovery needs coordination with the operator and affected account providers."
+  },
+  {
+    id: "TEL-014", title: "Protect a mobile number used for banking and account recovery", category: "mobile-telecom",
+    platforms: ["Mobile network", "Telecom", "SIM"], threat: "number recovery dependency", risk: "high",
+    phrases: ["My bank and email both use my phone number for OTPs","How can I protect my number because it is linked to my accounts","If someone gets my SIM can they reset my accounts"],
+    keywords: ["number linked to bank","sms otp recovery","phone number security"],
+    summary: "A phone number connected to banking, email and social accounts can become a high-value recovery route if someone takes control of the SIM.",
+    immediateActions: ["Ask your operator about account PINs, SIM-swap alerts and port-out restrictions.", "Enable authenticator-app or passkey sign-in where services support it, while keeping secure recovery options."],
+    steps: ["Review which accounts use SMS as their only recovery method.", "If your number is compromised, contact financial institutions and critical services through trusted alternate channels.", "Keep your email secure because it may control recovery for many other accounts."],
+    ifAffected: [undefined, undefined],
+    prevention: [undefined, "Use official operator channels and keep account recovery information current."],
+    lesson: "A phone number connected to banking, email and social accounts can become a high-value recovery route if someone takes control of the SIM."
+  },
+  {
+    id: "TEL-015", title: "Handle a mobile line that was disconnected unexpectedly", category: "mobile-telecom",
+    platforms: ["Mobile network", "Telecom", "SIM"], threat: "unexpected line disconnection", risk: "high",
+    phrases: ["My mobile number was disconnected and I did not request it","My operator says my line was deactivated without my permission","I cannot use my number and fear someone took it over"],
+    keywords: ["line disconnected","number deactivated","mobile line suspended"],
+    summary: "Unexpected disconnection may result from an administrative issue, inactivity or unauthorised account changes. The number may eventually be reassigned under operator rules.",
+    immediateActions: ["Contact the operator promptly using verified details and ask why the line was disconnected.", "Request a review of ownership, recent account activity and any replacement or port-out requests."],
+    steps: ["Ask what steps and deadlines apply to restore or secure the number.", "Notify banks and essential services if the number may no longer be under your control; update recovery methods securely.", "Keep registration details current and respond to genuine operator notices through official channels."],
+    ifAffected: [undefined, undefined],
+    prevention: [undefined, "Use official operator channels and keep account recovery information current."],
+    lesson: "Unexpected disconnection may result from an administrative issue, inactivity or unauthorised account changes. The number may eventually be reassigned under operator rules."
+  }
+];
+
+COACH_SCENARIOS.push(...MOBILE_TELECOM_SCENARIOS);
 
 function normalise(value: string): string {
   return value.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
