@@ -3,7 +3,7 @@ export type CoachScenarioRisk = "low" | "caution" | "high";
 export type CoachScenario = {
   id: string;
   title: string;
-  category: "messaging" | "insurance" | "emergency" | "sms" | "email" | "financial" | "device" | "crypto" | "privacy" | "opportunities" | "ai-scams" | "authentication" | "browser" | "network" | "cloud" | "mobile-telecom" | "workplace" | "iot" | "travel" | "healthcare" | "public-services" | "education" | "nonprofit" | "media" | "legal";
+  category: "agriculture" | "messaging" | "insurance" | "emergency" | "sms" | "email" | "financial" | "device" | "crypto" | "privacy" | "opportunities" | "ai-scams" | "authentication" | "browser" | "network" | "cloud" | "mobile-telecom" | "workplace" | "iot" | "travel" | "healthcare" | "public-services" | "education" | "nonprofit" | "media" | "legal";
   platforms: string[];
   threat: string;
   risk: CoachScenarioRisk;
@@ -6838,6 +6838,191 @@ const INSURANCE_SCENARIOS: CoachScenario[] = [
   }
 ];
 COACH_SCENARIOS.push(...INSURANCE_SCENARIOS);
+
+const AGRICULTURE_SCENARIOS: CoachScenario[] = [
+  {
+    id: "AGR-001", title: "Verify agricultural input suppliers", category: "agriculture",
+    platforms: ["Agricultural business", "Farm operations", "Online services"], threat: "input-supplier impersonation", risk: "high",
+    phrases: ["A seller offered me unusually cheap fertiliser online","Someone claims to represent an agricultural chemical supplier","A seed seller wants payment before I can verify the business"],
+    keywords: ["fertiliser supplier","seed seller","agrochemical"],
+    summary: "Check the supplier through independently sourced business contacts and confirm product registration and delivery terms before paying.",
+    immediateActions: ["Do not pay into a personal account based only on a social-media profile.","Ask for verifiable business identity, product details and a written invoice."],
+    steps: ["Contact the supplier using a number or office address obtained independently.","Check relevant product approvals and labels with the appropriate official regulator.","Confirm stock, quantity, delivery terms and refund conditions in writing."],
+    ifAffected: ["If you paid, contact your bank or payment provider promptly and preserve the advert, messages and receipt."],
+    prevention: ["Use established suppliers and documented procurement procedures.","Inspect goods and documentation before accepting large orders."],
+    lesson: "A convincing farm-input advert is not proof of a genuine supplier."
+  },
+  {
+    id: "AGR-002", title: "Detect fake farm subsidy and grant portals", category: "agriculture",
+    platforms: ["Agricultural business", "Farm operations", "Online services"], threat: "agricultural-benefit phishing", risk: "high",
+    phrases: ["A website says I must pay to register for a farmer subsidy","Someone sent me a link to claim an agricultural grant","A farm support programme asks for my bank PIN"],
+    keywords: ["farm subsidy","agricultural grant","farmer registration"],
+    summary: "Fraudsters may imitate government or development programmes to collect fees, identity documents or banking credentials.",
+    immediateActions: ["Do not pay an unofficial processing fee or disclose a PIN, OTP or password.","Do not upload identity documents until the programme is independently verified."],
+    steps: ["Find the programme announcement through the responsible agency's official channel.","Type the verified official address yourself rather than using a forwarded link.","Confirm eligibility, deadlines and any legitimate fees directly with the agency."],
+    ifAffected: ["If you submitted credentials, change them through the genuine service and contact your bank if financial details were exposed."],
+    prevention: ["Bookmark verified programme portals.","Treat urgent messages and guaranteed grant promises as warning signs."],
+    lesson: "A genuine benefit programme should be verifiable through its responsible agency."
+  },
+  {
+    id: "AGR-003", title: "Protect farm cooperative member records", category: "agriculture",
+    platforms: ["Agricultural business", "Farm operations", "Online services"], threat: "cooperative-data exposure", risk: "high",
+    phrases: ["Our farmers cooperative spreadsheet was shared publicly","Members' identity and bank details are exposed in a farm group","Someone sent our cooperative member list to the wrong people"],
+    keywords: ["farm cooperative","member records","farmer data"],
+    summary: "Cooperative records can expose identities, contact details, land information and payment details.",
+    immediateActions: ["Restrict the exposed file or revoke its public link.","Notify the cooperative's authorised data or security lead."],
+    steps: ["Identify the file, recipients, permissions and period of exposure.","Remove unnecessary personal and financial fields from shared working copies.","Use named accounts and least-privilege access for member records."],
+    ifAffected: ["Preserve relevant access logs and follow applicable privacy and notification procedures."],
+    prevention: ["Review sharing permissions regularly.","Use secure storage and avoid sending full member lists in open group chats."],
+    lesson: "Farm cooperative records deserve the same access controls as other sensitive personal data."
+  },
+  {
+    id: "AGR-004", title: "Prevent fake produce buyer and export orders", category: "agriculture",
+    platforms: ["Agricultural business", "Farm operations", "Online services"], threat: "buyer-payment fraud", risk: "high",
+    phrases: ["A buyer sent a fake payment screenshot for my farm produce","An export buyer wants me to pay a release certificate fee","Someone placed a large produce order but wants advance expenses"],
+    keywords: ["produce buyer","export order","fake payment alert"],
+    summary: "Fraudulent buyers may use forged payment evidence or invented clearance charges to obtain produce or money.",
+    immediateActions: ["Do not release produce based on screenshots or emails claiming payment.","Verify cleared funds in your own bank or payment account."],
+    steps: ["Call the buyer using independently verified business details.","Confirm payment directly with your bank, not through a link in the message.","Verify export, inspection and logistics requirements with the relevant authorities or licensed providers."],
+    ifAffected: ["If goods were released, preserve contracts, delivery records and communications and seek appropriate legal or commercial advice."],
+    prevention: ["Use signed purchase orders and verified counterparties.","Separate payment confirmation from buyer-provided evidence."],
+    lesson: "A payment screenshot is not proof that money has cleared."
+  },
+  {
+    id: "AGR-005", title: "Secure digital farm payment accounts", category: "agriculture",
+    platforms: ["Agricultural business", "Farm operations", "Online services"], threat: "farm-payment-account takeover", risk: "high",
+    phrases: ["Someone accessed our farm business mobile money account","Our cooperative payment account has an unknown device","A person asked for the OTP to our farm payment wallet"],
+    keywords: ["farm wallet","cooperative payment","mobile money"],
+    summary: "Compromised farm payment accounts can divert produce proceeds, input purchases and cooperative funds.",
+    immediateActions: ["Do not share OTPs or approve unfamiliar login prompts.","Contact the provider through its official channel if access looks compromised."],
+    steps: ["Change credentials from a trusted device and review active sessions.","Ask the provider to secure or temporarily restrict the account if unauthorised access is suspected.","Reconcile recent transactions with authorised cooperative records."],
+    ifAffected: ["Report unauthorised transfers immediately to the provider and bank and preserve transaction references."],
+    prevention: ["Use unique passwords, multi-factor authentication and dual approval for larger transfers.","Remove access promptly when staff or officers leave."],
+    lesson: "Protect farm proceeds with strong authentication and independent payment checks."
+  },
+  {
+    id: "AGR-006", title: "Detect fake agricultural equipment listings", category: "agriculture",
+    platforms: ["Agricultural business", "Farm operations", "Online services"], threat: "equipment-marketplace scam", risk: "high",
+    phrases: ["A tractor seller wants a deposit before I can inspect it","A farm machine listing is much cheaper than other sellers","The equipment dealer says I must pay transport insurance first"],
+    keywords: ["tractor listing","farm equipment","machinery deposit"],
+    summary: "Fake equipment listings may use stolen photographs, false identities and advance-fee demands.",
+    immediateActions: ["Do not send a deposit before verifying the seller and equipment.","Do not rely on photos, copied testimonials or pressure to act quickly."],
+    steps: ["Arrange an in-person inspection or independent inspection by a trusted mechanic.","Verify serial or chassis details and ownership documents where applicable.","Confirm the seller's business identity and payment beneficiary independently."],
+    ifAffected: ["If you paid, contact your bank promptly and preserve the listing, account details and messages."],
+    prevention: ["Use traceable payments and written sale agreements.","Be cautious of unusually low prices and repeated extra fees."],
+    lesson: "Verify the actual machine and seller, not just the online advert."
+  },
+  {
+    id: "AGR-007", title: "Protect farm management software accounts", category: "agriculture",
+    platforms: ["Agricultural business", "Farm operations", "Online services"], threat: "farm-software-account compromise", risk: "high",
+    phrases: ["Someone logged into our farm management dashboard","Our irrigation or farm records app shows an unknown administrator","A former farm manager still has access to our software"],
+    keywords: ["farm management software","farm dashboard","farm records"],
+    summary: "Unauthorised access can expose planting plans, stock, finances and operational information.",
+    immediateActions: ["Remove or suspend unknown sessions and accounts where safe to do so.","Preserve logs before making changes that could erase evidence."],
+    steps: ["Change administrator credentials from a trusted device.","Review user roles, connected apps, API keys and recent exports.","Contact the software provider through its verified support channel."],
+    ifAffected: ["Assess what records or operational settings were changed and restore trusted settings after review."],
+    prevention: ["Use named accounts, MFA and periodic access reviews.","Disable accounts immediately when roles change."],
+    lesson: "Farm software access should follow the same least-privilege rules as business systems."
+  },
+  {
+    id: "AGR-008", title: "Recognise fake veterinary and animal-health advice links", category: "agriculture",
+    platforms: ["Agricultural business", "Farm operations", "Online services"], threat: "animal-health phishing", risk: "high",
+    phrases: ["A message links to a fake livestock vaccination registration page","Someone claiming to be a vet asks for my farm account password","A livestock disease alert asks me to download an unknown app"],
+    keywords: ["livestock vaccination","veterinary alert","animal health"],
+    summary: "Impersonated veterinary or animal-health notices may steal credentials or spread malicious downloads.",
+    immediateActions: ["Do not install unknown apps or submit passwords through forwarded links.","Verify urgent disease notices with a known veterinary professional or official animal-health source."],
+    steps: ["Contact your established veterinarian or relevant agricultural authority independently.","Check the notice date, affected area and recommended action against trusted sources.","Use official app stores and verify the publisher before installing any tool."],
+    ifAffected: ["If you installed a suspicious app, disconnect it from sensitive accounts, remove it safely and scan the device."],
+    prevention: ["Keep veterinary contacts saved from trusted sources.","Share disease alerts only with their source and date clearly identified."],
+    lesson: "Urgent animal-health messages need source verification before action."
+  },
+  {
+    id: "AGR-009", title: "Secure agricultural research and field-study data", category: "agriculture",
+    platforms: ["Agricultural business", "Farm operations", "Online services"], threat: "agri-research-data leak", risk: "high",
+    phrases: ["Our crop trial data folder is accessible to anyone","A field research team shared farmer survey records publicly","Someone copied unpublished agricultural research files"],
+    keywords: ["crop trial data","field research","farmer survey"],
+    summary: "Research files may contain personal data, unpublished findings, farm locations or commercially sensitive information.",
+    immediateActions: ["Restrict public access and preserve a copy of relevant access logs.","Inform the project data owner or research lead."],
+    steps: ["Identify exposed datasets and whether they contain personal or location information.","Remove direct identifiers where they are not required for analysis.","Share research through approved repositories with explicit access controls."],
+    ifAffected: ["Follow institutional privacy, research ethics and incident-reporting procedures."],
+    prevention: ["Classify research data before collection and sharing.","Use access expiry dates and approved storage."],
+    lesson: "Open research does not mean every underlying participant record should be public."
+  },
+  {
+    id: "AGR-010", title: "Prevent farm payroll and supplier invoice diversion", category: "agriculture",
+    platforms: ["Agricultural business", "Farm operations", "Online services"], threat: "agribusiness-payment-diversion", risk: "high",
+    phrases: ["Our farm accountant received new supplier bank details by email","Someone changed a worker's salary account without approval","A farm manager sent urgent instructions to pay a different account"],
+    keywords: ["farm supplier bank change","farm payroll","invoice diversion"],
+    summary: "Attackers may compromise email or impersonate managers to redirect payroll and supplier payments.",
+    immediateActions: ["Pause the changed payment details until independently verified.","Do not use contact details contained only in the change request."],
+    steps: ["Call the supplier or employee using previously verified contact information.","Require a second authorised person to approve bank-detail changes.","Review mailbox rules and recent sign-ins if email compromise is suspected."],
+    ifAffected: ["Contact the bank immediately if a payment was sent to the wrong account and preserve the instruction trail."],
+    prevention: ["Use dual approval and a documented change-control process.","Train finance staff to verify requests through a separate channel."],
+    lesson: "A change in payment details must be independently confirmed before funds move."
+  },
+  {
+    id: "AGR-011", title: "Protect farm drones and remote equipment controls", category: "agriculture",
+    platforms: ["Agricultural business", "Farm operations", "Online services"], threat: "farm-drone-control compromise", risk: "high",
+    phrases: ["Someone else connected to our farm drone account","Our spraying drone app has an unknown operator","A stranger is controlling a farm monitoring device"],
+    keywords: ["farm drone","spraying drone","remote equipment"],
+    summary: "Unauthorised control of drones or remote equipment can create physical, privacy and operational risks.",
+    immediateActions: ["Stop unsafe operations using the manufacturer's documented safety procedure.","Keep people clear of the equipment and do not attempt risky recovery actions."],
+    steps: ["Secure the controller and associated account from a trusted device.","Revoke unknown operators and rotate credentials or access tokens.","Contact the manufacturer or qualified technician before returning equipment to service."],
+    ifAffected: ["Record the incident and inspect equipment configuration before resuming operations."],
+    prevention: ["Limit operator permissions and update firmware from verified sources.","Store controllers securely and use strong account authentication."],
+    lesson: "Remote farm equipment needs both cyber access controls and physical safety procedures."
+  },
+  {
+    id: "AGR-012", title: "Detect fake land and farm-lease documents", category: "agriculture",
+    platforms: ["Agricultural business", "Farm operations", "Online services"], threat: "agricultural-land-document fraud", risk: "high",
+    phrases: ["Someone sent me a fake farm lease document to sign online","A land agent wants payment before showing ownership papers","A digital farm tenancy agreement has suspicious edits"],
+    keywords: ["farm lease","land document","agricultural land"],
+    summary: "Forged or altered land documents can lead to financial loss and disputes over land access.",
+    immediateActions: ["Do not sign or pay until the parties and documents are checked.","Avoid sending identity documents to an unverified agent."],
+    steps: ["Verify the agent and landholder independently.","Have the document and relevant land records reviewed by a qualified local legal professional.","Confirm payment instructions directly with the verified parties."],
+    ifAffected: ["Preserve copies and payment records and seek qualified legal advice if a document may be forged."],
+    prevention: ["Use documented agreements and independent identity checks.","Do not rely solely on scanned stamps, signatures or messaging profiles."],
+    lesson: "A digital document or stamp is not proof of land ownership or authority."
+  },
+  {
+    id: "AGR-013", title: "Secure agricultural supply-chain tracking records", category: "agriculture",
+    platforms: ["Agricultural business", "Farm operations", "Online services"], threat: "produce-traceability tampering", risk: "high",
+    phrases: ["Our produce traceability records were changed without permission","A QR code on our farm produce leads to a fake page","Someone altered batch or certification information"],
+    keywords: ["produce traceability","farm QR code","batch records"],
+    summary: "Tampered traceability records can mislead buyers, damage trust and obscure food-safety information.",
+    immediateActions: ["Pause publication of disputed batch or certification details.","Preserve the original records and access history."],
+    steps: ["Verify the affected batch information against source documents and authorised inspectors.","Review who changed records and whether QR destinations were altered.","Publish corrections through the verified supply-chain channel."],
+    ifAffected: ["Notify affected buyers or partners through trusted contacts when inaccurate records were distributed."],
+    prevention: ["Restrict editing rights and retain version history.","Test QR destinations and reconcile digital records with physical batch documentation."],
+    lesson: "Traceability depends on trustworthy source records and controlled changes."
+  },
+  {
+    id: "AGR-014", title: "Protect farm-location and worker-safety information", category: "agriculture",
+    platforms: ["Agricultural business", "Farm operations", "Online services"], threat: "farm-location-privacy exposure", risk: "high",
+    phrases: ["Our farm workers' live locations were shared in a public group","A farm app exposes the location of our storage facility","Someone posted our field team's route and schedule online"],
+    keywords: ["farm location privacy","worker live location","field team route"],
+    summary: "Public location and schedule data can expose workers, valuable stock and isolated facilities to physical risks.",
+    immediateActions: ["Remove public live-location sharing and alert the responsible safety lead.","Do not repost precise routes, schedules or facility access details."],
+    steps: ["Review location permissions in mapping, messaging and farm apps.","Restrict access to location feeds and remove unnecessary historical data.","Share schedules only with staff who need them."],
+    ifAffected: ["Assess whether workers or facilities face immediate risk and follow the organisation's safety procedures."],
+    prevention: ["Disable continuous location sharing by default.","Avoid publishing real-time movement or storage-site details."],
+    lesson: "Location information can create physical safety risks even when no password is exposed."
+  },
+  {
+    id: "AGR-015", title: "Respond to ransomware in an agribusiness", category: "agriculture",
+    platforms: ["Agricultural business", "Farm operations", "Online services"], threat: "agribusiness-ransomware", risk: "high",
+    phrases: ["Our farm office computers are encrypted by ransomware","We cannot access farm records after a ransom message","A malware attack has stopped our produce processing systems"],
+    keywords: ["farm ransomware","agribusiness malware","processing system outage"],
+    summary: "Ransomware can disrupt farm operations, logistics, payroll and access to essential production records.",
+    immediateActions: ["Isolate affected systems from networks without deleting evidence.","Contact the organisation's IT or incident-response lead and activate continuity procedures."],
+    steps: ["Do not use affected devices to access banking or supplier accounts.","Preserve logs and identify affected systems and data.","Restore from known-clean backups only after systems have been assessed and secured."],
+    ifAffected: ["Contact relevant providers and authorities as appropriate and assess any personal-data exposure.","Do not assume paying a ransom guarantees recovery or deletion of stolen data."],
+    prevention: ["Maintain tested offline backups and patch supported systems.","Use MFA, endpoint protection and a documented incident-response plan."],
+    lesson: "Agribusiness ransomware response must protect people, operations, evidence and sensitive records."
+  }
+];
+COACH_SCENARIOS.push(...AGRICULTURE_SCENARIOS);
+
 
 function normalise(value: string): string {
   return value.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
