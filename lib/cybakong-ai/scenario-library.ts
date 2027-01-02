@@ -3,7 +3,7 @@ export type CoachScenarioRisk = "low" | "caution" | "high";
 export type CoachScenario = {
   id: string;
   title: string;
-  category: "energy" | "agriculture" | "messaging" | "insurance" | "emergency" | "sms" | "email" | "financial" | "device" | "crypto" | "privacy" | "opportunities" | "ai-scams" | "authentication" | "browser" | "network" | "cloud" | "mobile-telecom" | "workplace" | "iot" | "travel" | "healthcare" | "public-services" | "education" | "nonprofit" | "media" | "legal" | "romance" | "cross-border" | "persona-fraud";
+  category: "energy" | "agriculture" | "messaging" | "insurance" | "emergency" | "sms" | "email" | "financial" | "device" | "crypto" | "privacy" | "opportunities" | "ai-scams" | "authentication" | "browser" | "network" | "cloud" | "mobile-telecom" | "workplace" | "iot" | "travel" | "healthcare" | "public-services" | "education" | "nonprofit" | "media" | "legal" | "romance" | "cross-border" | "persona-fraud" | "community-impersonation";
   platforms: string[];
   threat: string;
   risk: CoachScenarioRisk;
@@ -7533,6 +7533,155 @@ const PERSONA_FRAUD_SCENARIOS: CoachScenario[] = [
   }
 ];
 COACH_SCENARIOS.push(...PERSONA_FRAUD_SCENARIOS);
+
+
+const COMMUNITY_IMPERSONATION_SCENARIOS: CoachScenario[] = [
+  {
+    id: "COMM-001", title: "Verify unexpected money requests from religious leaders", category: "community-impersonation",
+    platforms: ["WhatsApp", "Social media", "SMS", "Email"], threat: "religious-leader impersonation", risk: "high",
+    phrases: ["Someone using my pastor's photo is asking members to send money privately", "A person claiming to be our imam sent me a new account number for donations", "An online message says our religious leader urgently needs me to transfer funds", "A church leader's account is requesting confidential financial help"],
+    keywords: ["fake pastor account", "imam impersonation", "religious leader money request", "church account cloned"],
+    summary: "A scammer may copy a religious leader's name, photograph or writing style and contact members with a private or urgent payment request. The real leader may have no knowledge of the message.",
+    immediateActions: ["Do not transfer money to the new account or number yet.", "Verify the request with the leader or office using a contact method already known to the community."],
+    steps: ["Call the established office number or speak to a trusted administrator in person.", "Confirm the exact purpose, amount and authorised payment destination.", "Warn other members through a trusted existing channel if the account is fake.", "Report the impersonating profile to the platform."],
+    ifAffected: ["Contact your bank immediately and request help if you transferred money.", "Save the profile link, messages, account details and transaction receipt."],
+    prevention: ["Agree on an official, published donation channel and a process for confirming changes.", "Treat urgent private requests and secrecy instructions as warning signs."],
+    lesson: "Verify unexpected requests from trusted leaders through a second, previously established channel before sending money or information."
+  },
+  {
+    id: "COMM-002", title: "Spot fake religious charity and benevolence collections", category: "community-impersonation",
+    platforms: ["WhatsApp", "Social media", "Donation platforms", "Email"], threat: "religious-charity impersonation", risk: "high",
+    phrases: ["A fake church charity page is collecting donations in the pastor's name", "Someone says they are collecting zakat for our mosque but gives a personal account", "An online ministry is asking me to donate to a relief project I cannot verify", "A person claims to represent our fellowship and requests emergency offerings"],
+    keywords: ["fake church charity", "zakat collection scam", "ministry donation fraud", "religious relief fundraiser"],
+    summary: "Fraudsters may exploit religious generosity by inventing a charity, copying a ministry's identity or diverting legitimate collections into personal accounts.",
+    immediateActions: ["Pause the donation until the organisation and collection channel are confirmed.", "Do not share banking credentials, OTPs or card PINs with a fundraiser."],
+    steps: ["Contact the named religious organisation using details from its established publications or official website.", "Confirm that the project, beneficiary and account are authorised.", "Ask for transparent information about how funds will be used.", "Use the organisation's verified payment channel rather than a link sent by an unknown collector."],
+    ifAffected: ["Contact your bank or payment provider promptly if you paid.", "Preserve the fundraiser's page, messages, account details and receipts; alert the genuine organisation."],
+    prevention: ["Keep a known list of authorised donation channels.", "A familiar logo, scripture quotation or religious title does not prove a fundraiser is genuine."],
+    lesson: "Generosity should be paired with verification. Confirm the organisation, beneficiary and payment destination independently."
+  },
+  {
+    id: "COMM-003", title: "Authenticate traditional rulers and community elders online", category: "community-impersonation",
+    platforms: ["WhatsApp", "Social media", "SMS", "Email"], threat: "traditional-authority impersonation", risk: "high",
+    phrases: ["Someone using our traditional ruler's name says I must pay a community fee", "A person claims to be a chief and asks me to send money for a palace matter", "An online account pretending to be an elder is requesting my personal details", "A supposed community leader sent new bank details for a village levy"],
+    keywords: ["fake traditional ruler", "chief impersonation", "palace payment scam", "community elder fake account"],
+    summary: "A fraudster may impersonate a traditional ruler, chief, elder or palace representative to make a private demand appear authoritative and difficult to question.",
+    immediateActions: ["Do not pay or disclose personal information based only on the message.", "Confirm the request with the palace secretary or a recognised community office using a known contact."],
+    steps: ["Check the request with more than one trusted community representative.", "Confirm the purpose, approved amount and official collection method.", "Do not rely on a profile photograph, title, voice note or forwarded letter alone.", "Warn the community through its established communication channel if impersonation is confirmed."],
+    ifAffected: ["Contact your bank if money was sent and retain all evidence.", "Report the account to the platform and notify the genuine community office."],
+    prevention: ["Publish official levy and donation procedures through trusted community channels.", "Allow members to verify unusual requests without pressure or intimidation."],
+    lesson: "Respect for community institutions does not remove the need to authenticate payment requests and official instructions."
+  },
+  {
+    id: "COMM-004", title: "Detect fake community association executives", category: "community-impersonation",
+    platforms: ["WhatsApp groups", "Facebook", "SMS", "Email"], threat: "community-association impersonation", risk: "high",
+    phrases: ["Someone pretending to be our town union chairman is collecting dues", "A fake association secretary sent members a new account number", "An account claiming to be our landlord association executive wants an urgent levy", "A person says the community committee changed its payment instructions"],
+    keywords: ["fake town union chairman", "association dues scam", "community levy account change", "fake secretary"],
+    summary: "Scammers may impersonate association executives or committee members and announce new dues, levies, penalties or account details without authorisation.",
+    immediateActions: ["Do not pay the newly supplied account until the executive confirms it.", "Do not post identity documents or member records in response to the message."],
+    steps: ["Contact the chairperson or treasurer through a previously verified number.", "Confirm the decision in an established meeting record or official association notice.", "Verify the beneficiary name before payment.", "Ask administrators to remove impersonators and publish a correction."],
+    ifAffected: ["Contact your bank quickly if you paid and preserve the message and transaction receipt.", "Notify the association so other members can be warned."],
+    prevention: ["Use a consistent, documented payment process with dual approval for account changes.", "Never treat an unfamiliar group-admin announcement as sufficient authorisation."],
+    lesson: "Confirm dues, levies and account changes with the genuine association executives through established channels."
+  },
+  {
+    id: "COMM-005", title: "Verify funeral, condolence and bereavement fundraising appeals", category: "community-impersonation",
+    platforms: ["WhatsApp", "Social media", "SMS", "Crowdfunding platforms"], threat: "bereavement fundraising impersonation", risk: "high",
+    phrases: ["Someone is collecting funeral donations using a family's name without permission", "A message says a community member died and asks me to pay into a personal account", "A fake relative is requesting condolence money in a group chat", "A funeral contribution link appeared but the family has not confirmed it"],
+    keywords: ["fake funeral donation", "bereavement scam", "condolence contribution fraud", "fake family fundraiser"],
+    summary: "Scammers may exploit sympathy after a death or emergency by impersonating relatives, family representatives or community organisers and diverting contributions.",
+    immediateActions: ["Verify the news and fundraiser with a known family contact before contributing.", "Do not forward unconfirmed death announcements or payment links."],
+    steps: ["Contact a relative or recognised family representative using a number already saved.", "Confirm who is authorised to coordinate contributions and the correct beneficiary account.", "Check crowdfunding pages against the family's own announcement.", "Avoid sharing private family details or identity documents with unknown organisers."],
+    ifAffected: ["Contact your bank or payment provider promptly if you paid.", "Preserve the link, profile, messages and receipt and alert the family."],
+    prevention: ["Families and community groups should publish one clearly authorised contribution channel.", "Emotional urgency is a reason to verify carefully, not to skip checks."],
+    lesson: "Confirm bereavement news and authorised fundraising arrangements directly with the family before donating."
+  },
+  {
+    id: "COMM-006", title: "Identify fake scholarship and education sponsorship announcements from community leaders", category: "community-impersonation",
+    platforms: ["WhatsApp", "Facebook", "SMS", "Email"], threat: "community scholarship impersonation", risk: "high",
+    phrases: ["A fake town union chairman says students must pay to register for a scholarship", "Someone claims our chief is sponsoring students but asks for an application fee", "A community leader's name is being used to collect money for a bursary", "An online announcement promises a local scholarship after I submit my bank details"],
+    keywords: ["fake community scholarship", "bursary registration fee", "chief scholarship scam", "town union education grant"],
+    summary: "A fraudster may borrow the name of a respected community figure to advertise a false scholarship, collect application fees or harvest students' personal and banking information.",
+    immediateActions: ["Do not pay an unverified registration or award-release fee.", "Do not submit passwords, OTPs or full banking credentials."],
+    steps: ["Confirm the scholarship with the named community office or sponsor through independently sourced contacts.", "Check eligibility, deadlines and application steps in an official announcement.", "Verify the application website before uploading identity or school records.", "Ask whether any legitimate fee exists and obtain written confirmation from the actual sponsor."],
+    ifAffected: ["Contact your bank if financial credentials or money were exposed.", "If identity documents were shared, contact the relevant issuing authority and monitor for misuse."],
+    prevention: ["Publish scholarship announcements through official community channels.", "A leader's name or photograph on a flyer is not proof of sponsorship."],
+    lesson: "Verify scholarship sponsors and application routes independently; never pay an unverified fee to secure an award."
+  },
+  {
+    id: "COMM-007", title: "Recognise fake community food and emergency relief distribution", category: "community-impersonation",
+    platforms: ["WhatsApp", "Facebook", "SMS", "Online forms"], threat: "community-relief impersonation", risk: "high",
+    phrases: ["A fake community chairman says I must pay to register for free food support", "Someone claims to distribute relief materials for our town and wants my bank details", "A message says I have been selected for aid if I pay a delivery fee", "An online form using our community leader's name asks for my BVN to receive relief"],
+    keywords: ["fake relief distribution", "food aid registration scam", "community palliative fee", "BVN relief grant"],
+    summary: "Scammers may impersonate community officials to advertise food, cash or emergency relief, then demand registration or delivery payments or collect sensitive information.",
+    immediateActions: ["Do not pay to claim an unverified relief benefit.", "Never provide your PIN, password, OTP or banking login; question requests for BVN or identity data."],
+    steps: ["Confirm the programme with the named community office or distributing organisation.", "Ask for the official eligibility and distribution process.", "Verify forms and websites independently before submitting personal information.", "Do not use links from unsolicited messages when an official source can be located separately."],
+    ifAffected: ["Contact your bank if credentials or financial information were disclosed.", "Preserve the form URL, messages and payment details and alert the genuine organisers."],
+    prevention: ["Legitimate relief programmes should identify the responsible organisation and explain data use.", "Do not let scarcity or urgency pressure you into paying an unknown person."],
+    lesson: "Verify the organiser, eligibility and data-collection process before applying for community assistance."
+  },
+  {
+    id: "COMM-008", title: "Spot fake charity founders and community project representatives", category: "community-impersonation",
+    platforms: ["Social media", "WhatsApp", "Email", "Crowdfunding platforms"], threat: "charity-founder impersonation", risk: "high",
+    phrases: ["Someone is using a charity founder's name to ask donors for money privately", "A fake community foundation director wants donations sent to a personal wallet", "An account claims to represent a local NGO but the real founder denies it", "A person says they are collecting project funds on behalf of a foundation"],
+    keywords: ["fake charity founder", "foundation director impersonation", "NGO donation diverted", "charity representative scam"],
+    summary: "Fraudsters may impersonate a charity founder, project director or local foundation representative to divert donations or collect donor information outside the organisation's approved process.",
+    immediateActions: ["Pause the donation and contact the foundation through its established public channel.", "Do not send donor lists, identity documents or account access to an unverified representative."],
+    steps: ["Check the organisation's official website and public contact details independently.", "Ask the organisation to confirm the fundraiser, project and authorised beneficiary account.", "Where relevant, verify registration or governance information through the appropriate official registry.", "Use documented donation channels and request a receipt issued by the organisation."],
+    ifAffected: ["Contact your bank or payment provider promptly if you paid.", "Notify the genuine foundation and preserve the impersonating account and payment evidence."],
+    prevention: ["Foundations should publish authorised representatives and payment channels.", "Do not assume a familiar founder's name makes a new wallet or bank account legitimate."],
+    lesson: "Authenticate the representative and donation destination with the real organisation before contributing."
+  },
+  {
+    id: "COMM-009", title: "Verify local government and community programme representatives", category: "community-impersonation",
+    platforms: ["WhatsApp", "SMS", "Social media", "Email"], threat: "local programme-official impersonation", risk: "high",
+    phrases: ["Someone claims to be a local government official and asks me to pay to join a community programme", "A fake council representative says I must pay a processing fee for a public benefit", "An account using a councillor's photo asks residents for identity documents", "A person says they are registering households for a government project through WhatsApp"],
+    keywords: ["fake local government official", "council programme fee", "public benefit registration scam", "councillor impersonation"],
+    summary: "Scammers may impersonate local officials or programme coordinators to collect fees, identity data or political and financial information under the appearance of an official community exercise.",
+    immediateActions: ["Do not pay or submit sensitive information until the programme is confirmed.", "Do not share OTPs, passwords or banking PINs with anyone claiming to register residents."],
+    steps: ["Contact the relevant local government office using contact details independently obtained.", "Check whether the programme is publicly announced by the responsible agency.", "Verify the exact form, eligibility rules and any lawful fee directly with the office.", "Report copied official photographs or false notices to the institution."],
+    ifAffected: ["Contact your bank if you paid or disclosed credentials.", "Preserve the message, form and profile and notify the genuine public office."],
+    prevention: ["Public programmes should be traceable to a responsible agency and published process.", "A government logo or official-looking letterhead can be copied."],
+    lesson: "Confirm public programmes and representatives directly with the responsible government office before paying or sharing data."
+  },
+  {
+    id: "COMM-010", title: "Detect fake community security and neighbourhood-watch levies", category: "community-impersonation",
+    platforms: ["WhatsApp groups", "SMS", "Social media", "Email"], threat: "neighbourhood-security committee impersonation", risk: "high",
+    phrases: ["Someone pretending to be our vigilante coordinator is collecting security money", "A fake neighbourhood watch chairman sent a new account for monthly dues", "A person says residents must pay a security clearance fee to avoid trouble", "An unknown account is collecting money in the name of our community security team"],
+    keywords: ["fake vigilante levy", "neighbourhood watch scam", "community security dues", "security committee impersonation"],
+    summary: "A fraudster may impersonate a neighbourhood-watch coordinator or security committee to collect unauthorised levies, threaten residents or obtain personal details.",
+    immediateActions: ["Do not pay an unverified account or respond to threats with money.", "If there is an immediate safety concern, contact the appropriate emergency service or trusted local authority."],
+    steps: ["Confirm the levy with recognised community executives through an established contact.", "Ask for the written authorisation, purpose and approved payment process.", "Do not share household schedules, access codes or security arrangements with an unknown collector.", "Report threats or impersonation to the platform and appropriate authorities."],
+    ifAffected: ["Preserve threats, account details and payment receipts.", "Contact your bank if you paid and seek help from appropriate local authorities if threatened."],
+    prevention: ["Community security contributions should have transparent authorisation and accounting.", "No online collector should use intimidation to bypass verification."],
+    lesson: "Verify community security requests through recognised leadership and protect sensitive household information."
+  },
+  {
+    id: "COMM-011", title: "Recognise cloned community group administrators", category: "community-impersonation",
+    platforms: ["WhatsApp", "Telegram", "Facebook groups"], threat: "community group-admin impersonation", risk: "high",
+    phrases: ["Someone copied our WhatsApp group admin's profile and is messaging members privately", "A fake Telegram moderator says I must verify my account through a link", "A person claiming to be our town group administrator wants my OTP", "An unknown admin account is sending members a payment link"],
+    keywords: ["fake group admin", "cloned moderator", "community admin OTP", "group administrator impersonation"],
+    summary: "Scammers may copy an administrator's name and photo, then privately message members with malicious links, verification-code requests or fake payment instructions.",
+    immediateActions: ["Do not share any OTP, password or recovery code.", "Verify the message with the real administrator through the existing group or another known channel."],
+    steps: ["Check the group's actual administrator list using the app's built-in controls.", "Ask an established admin to confirm whether the private message is genuine.", "Do not sign in through links sent by the alleged moderator.", "Report and remove the cloned account through platform controls where possible."],
+    ifAffected: ["If you shared a code, secure the affected account immediately and review active sessions.", "If you paid, contact your bank and preserve the impersonating profile and messages."],
+    prevention: ["Admins should announce official account changes in the existing group.", "Never use a verification code to prove group membership to someone in a private chat."],
+    lesson: "Authenticate group administrators inside the established group and never disclose account verification codes."
+  },
+  {
+    id: "COMM-012", title: "Verify voice notes and deepfake messages from trusted community figures", category: "community-impersonation",
+    platforms: ["WhatsApp", "Telegram", "Social media", "Phone calls"], threat: "synthetic voice and trusted-person impersonation", risk: "high",
+    phrases: ["A voice note sounds exactly like our pastor asking for an urgent transfer", "Someone sent an audio message that sounds like our chairman requesting money", "A community elder called using a familiar voice but asked me to keep the payment secret", "A video of our leader announces a new account but the instruction seems unusual"],
+    keywords: ["fake pastor voice note", "deepfake community leader", "cloned chairman voice", "AI voice payment scam"],
+    summary: "A scammer may use edited audio, voice cloning or manipulated video to imitate a trusted leader and make urgent payment or information requests seem authentic.",
+    immediateActions: ["Do not transfer money or disclose information based on the audio or video alone.", "Call the person back using a saved number or confirm in person with another trusted representative."],
+    steps: ["Use a pre-agreed verification phrase or callback procedure for unusual requests.", "Confirm the amount, purpose and beneficiary through a separate established channel.", "Ask other authorised leaders to verify any new payment instructions.", "Report manipulated media to the platform and alert the genuine person."],
+    ifAffected: ["Contact your bank promptly if you transferred money.", "Preserve the original audio or video, sender details, message link and transaction record."],
+    prevention: ["Agree in advance that voice notes never authorise urgent account changes or large transfers on their own.", "Treat secrecy, urgency and refusal to accept a callback as warning signs."],
+    lesson: "A familiar voice or face is not sufficient authentication. Verify unusual instructions through a separate trusted channel."
+  }
+];
+COACH_SCENARIOS.push(...COMMUNITY_IMPERSONATION_SCENARIOS);
 
 
 function normalise(value: string): string {
