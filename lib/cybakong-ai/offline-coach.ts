@@ -17,6 +17,7 @@ export type CoachInput = {
   capability: CoachCapability;
   message: string;
   language?: CoachLanguage;
+  conversationHistory?: string[];
 };
 
 export type CoachResponse = {
