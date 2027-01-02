@@ -81,3 +81,65 @@ test("does not infer a change merely because a later claim says currently", () =
   const result = comparison.compareExplicitClaims(claims, messages);
   assert.equal(result.find((item) => item.kind === "location")?.status, "unexplained-difference");
 });
+
+
+test("does not accept an unrelated move as an explanation", () => {
+  const messages = [
+    "I currently live in Lagos.",
+    "My cousin moved to Canada last month.",
+    "I am currently in Canada.",
+  ];
+  const claims = extraction.extractExplicitClaims(messages);
+  const result = comparison.compareExplicitClaims(claims, messages);
+  assert.equal(result.find((item) => item.kind === "location")?.status, "unexplained-difference");
+});
+
+test("does not accept a hypothetical or negated move as an explanation", () => {
+  for (const explanation of [
+    "If I moved to Canada, I would need a visa.",
+    "I did not move to Canada.",
+    "I never moved to Canada.",
+  ]) {
+    const messages = [
+      "I currently live in Lagos.",
+      explanation,
+      "I am currently in Canada.",
+    ];
+    const claims = extraction.extractExplicitClaims(messages);
+    const result = comparison.compareExplicitClaims(claims, messages);
+    assert.equal(result.find((item) => item.kind === "location")?.status, "unexplained-difference", explanation);
+  }
+});
+
+test("does not accept a move to a different destination as an explanation", () => {
+  const messages = [
+    "I currently live in Lagos.",
+    "I moved to Ghana last month.",
+    "I am currently in Canada.",
+  ];
+  const claims = extraction.extractExplicitClaims(messages);
+  const result = comparison.compareExplicitClaims(claims, messages);
+  assert.equal(result.find((item) => item.kind === "location")?.status, "unexplained-difference");
+});
+
+test("does not use a move mentioned after the later claim as an explanation", () => {
+  const messages = [
+    "I currently live in Lagos.",
+    "I am currently in Canada.",
+    "I moved to Canada last month.",
+  ];
+  const claims = extraction.extractExplicitClaims(messages);
+  const result = comparison.compareExplicitClaims(claims, messages);
+  assert.equal(result.find((item) => item.kind === "location")?.status, "unexplained-difference");
+});
+
+test("does not accept a third-party job change as an explanation", () => {
+  const messages = [
+    "I work as a nurse.",
+    "My brother changed jobs and became an engineer.",
+    "I am an electrical engineer.",
+  ];
+  const claims = extraction.extractExplicitClaims(messages);
+  const result = comparison.compareExplicitClaims(claims, messages);
+  assert.equal(result.find((item) => item.kind === "job-role")?.status, "unexplained-difference");
+});
