@@ -10,7 +10,9 @@ const triageSource = await readFile(new URL("../../lib/cybakong-ai/triage.ts", i
 const scenarioSource = await readFile(new URL("../../lib/cybakong-ai/scenario-library.ts", import.meta.url), "utf8");
 
 // Keep this evaluation isolated from network, providers, databases and user records.
-const isolatedCoachSource = coachSource.replace(
+const isolatedCoachSource = coachSource
+  .replace('import { assessCoachConversation } from "./conversation-context";', "const assessCoachConversation = () => null;")
+  .replace(
   'import { retrieveCoachKnowledge } from "./context";',
   'const retrieveCoachKnowledge = () => ({ entries: [] });',
 );
