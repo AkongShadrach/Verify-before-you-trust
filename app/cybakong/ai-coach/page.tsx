@@ -129,7 +129,8 @@ export default function CybaKongAiCoachPage() {
   const [capability, setCapability] = useState<Capability>("ask");
   const [language, setLanguage] = useState<Language>("english");
   const [draft, setDraft] = useState("");
-  const [result, setResult] = useState<CoachResult | null>(null);\n  const [conversationHistory, setConversationHistory] = useState<string[]>([]);
+  const [result, setResult] = useState<CoachResult | null>(null);
+  const [conversationHistory, setConversationHistory] = useState<string[]>([]);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
   const [openToolsMenu, setOpenToolsMenu] = useState(false);
@@ -252,7 +253,8 @@ export default function CybaKongAiCoachPage() {
                 )}
 
                 <form ref={composerRef} className="ct-ai-composer" style={{ scrollMarginTop: "104px" }} onSubmit={(event) => submit(event)}>
-                  <label htmlFor="ct-ai-message">What would you like help with?</label>\n                  {conversationHistory.length > 0 && <p className="ct-ai-conversation-note" aria-live="polite">Conversation context active · {conversationHistory.length} earlier message{conversationHistory.length === 1 ? "" : "s"} included. Use Clear response to start a new conversation.</p>}
+                  <label htmlFor="ct-ai-message">What would you like help with?</label>
+                  {conversationHistory.length > 0 && <p className="ct-ai-conversation-note" aria-live="polite">Conversation context active · {conversationHistory.length} earlier message{conversationHistory.length === 1 ? "" : "s"} included. Use Clear response to start a new conversation.</p>}
                   <textarea id="ct-ai-message" value={draft} onChange={(event) => setDraft(event.target.value)} placeholder="Describe what happened or ask a question…" rows={3} maxLength={3000} disabled={sending}/>
                   <div className="ct-ai-composer-foot">
                     <span>{draft.length}/3000 · Never share passwords, OTPs or PINs</span>
