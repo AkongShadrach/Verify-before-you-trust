@@ -1,6 +1,7 @@
 import { retrieveCoachKnowledge } from "./context";
 import { classifyCoachIntent } from "./triage";
-import { matchCoachScenario } from "./scenario-library";\nimport { assessCoachConversation } from "./conversation-context";
+import { matchCoachScenario } from "./scenario-library";
+import { assessCoachConversation } from "./conversation-context";
 
 export type CoachCapability =
   | "ask"
@@ -98,13 +99,19 @@ export function runOfflineCoach(input: CoachInput): CoachResponse {
   const message = input.message.trim();
   const language = input.language ?? "english";
   const triage = classifyCoachIntent(message);
-  const conversationAssessment = assessCoachConversation(input.conversationHistory ?? [], message);\n  const topic = findTopic(message);
+  const conversationAssessment = assessCoachConversation(input.conversationHistory ?? [], message);
+  const topic = findTopic(message);
   let title = "Let's check this safely";
   let summary = "I don't have enough detail to identify the specific risk. CybaKong can still help you take a cautious next step.";
   let steps = ["Do not share passwords, OTPs, PINs, recovery phrases or private keys.", "Avoid clicking unexpected links or sending money while the request is unverified.", "Verify the person or organisation using a contact channel you already trust.", "Share the message wording with personal details and codes removed if you want more focused guidance."];
   let lesson = "A warning sign is not proof by itself. Combine several checks and verify independently.";
 
-  if (conversationAssessment) {\n    title = conversationAssessment.title;\n    summary = conversationAssessment.summary;\n    steps = conversationAssessment.steps;\n    lesson = "This is a pattern-based warning, not proof of identity or intent. Verify independently and do not send money while the story remains unverified.";\n  } else if (topic) {
+  if (conversationAssessment) {
+    title = conversationAssessment.title;
+    summary = conversationAssessment.summary;
+    steps = conversationAssessment.steps;
+    lesson = "This is a pattern-based warning, not proof of identity or intent. Verify independently and do not send money while the story remains unverified.";
+  } else if (topic) {
     // Specialist incident/threat topics take precedence over the selected
     // capability. The capability shapes the experience, never blocks the
     // learner from receiving the right safety guidance.
