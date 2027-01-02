@@ -132,7 +132,7 @@ function extractClaims(messages: string[]): ExtractedClaim[] {
   const claims: ExtractedClaim[] = [];
   messages.forEach((message, messageIndex) => {
     for (const location of KNOWN_LOCATIONS) {
-      const escaped = location.replace(/[.*+?^\${}()|[\]\\]/g, "\\/** Evaluates learner-authored messages only; assistant responses never become evidence. */");
+      const escaped = location.replace(/ /g, "\\s+");
       const pattern = new RegExp("\\b(?:i am|im|i'm|currently based|based|currently working|working)\\s+(?:currently\\s+)?(?:in|from)\\s+" + escaped + "\\b", "i");
       if (pattern.test(message)) claims.push({ claimType: "stated-location", value: location, messageIndex });
     }
