@@ -670,3 +670,32 @@ test("trusted community figure impersonation scenarios provide complete safety g
   assert.equal(scenarioModule.matchCoachScenario("A fake Telegram moderator says I must verify my account through a link")?.id, "COMM-011");
   assert.equal(scenarioModule.matchCoachScenario("A voice note sounds exactly like our pastor asking for an urgent transfer")?.id, "COMM-012");
 });
+
+
+test("composite signal matching recognises unseen wording from multiple warning signs", () => {
+  const soldier = scenarioModule.matchCoachScenarioCandidates(
+    "I met a man who says he is deployed with the army and needs me to pay for leave approval",
+  );
+  assert.equal(soldier[0]?.scenario.id, "PERS-001");
+  assert.ok(soldier[0].matchedTerms.length >= 3);
+  assert.ok(soldier[0].score >= 10);
+
+  const parcel = scenarioModule.matchCoachScenarioCandidates(
+    "A person abroad says a courier is holding a package and I must pay customs before delivery",
+  );
+  assert.equal(parcel[0]?.scenario.id, "XBR-009");
+  assert.ok(parcel[0].matchedTerms.length >= 3);
+
+  const community = scenarioModule.matchCoachScenarioCandidates(
+    "Our town union chairman's photo is being used to demand an urgent levy into a new bank account",
+  );
+  assert.equal(community[0]?.scenario.id, "COMM-004");
+
+  const voice = scenarioModule.matchCoachScenarioCandidates(
+    "The audio sounds like our pastor but the speaker is demanding secrecy and an immediate transfer",
+  );
+  assert.equal(voice[0]?.scenario.id, "COMM-012");
+
+  assert.equal(scenarioModule.matchCoachScenario("hello, how are you?"), null);
+  assert.deepEqual(scenarioModule.matchCoachScenarioCandidates("hello, how are you?"), []);
+});
