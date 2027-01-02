@@ -44,10 +44,14 @@ function explainsLocationChange(message: string, values: string[]): boolean {
 
 function explainsJobChange(message: string, laterClaim: ExplicitClaim): boolean {
   if (!isFirstPersonChangeStatement(message)) return false;
-  const normalisedMessage = normalise(message);
   const normalisedRole = normalise(laterClaim.value);
+  const rolePattern = normalisedRole.replace(/\s+/g, "\\s+");
   const hasChangeLanguage = /\bi\s+(?:changed|switched)\s+(?:jobs?|roles?|careers?)\b|\bi\s+(?:left|resigned from)\s+my\s+(?:job|role|position)\b|\bi\s+(?:started|began)\s+(?:working|a new role)\b|\bmy\s+(?:new|current)\s+(?:job|role|position)\s+is\b/i.test(message);
-  return hasChangeLanguage && normalisedMessage.includes(normalisedRole);
+  const roleEvidence = new RegExp(
+    "(?:working\\s+as|became|new\\s+role\\s+as|new\\s+(?:job|position)\\s+as|role\\s+is)\\s+(?:(?:a|an)\\s+)?" + rolePattern + "\\b",
+    "i",
+  ).test(message);
+  return hasChangeLanguage && roleEvidence;
 }
 
 /**
