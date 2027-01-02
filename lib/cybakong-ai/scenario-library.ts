@@ -3,7 +3,7 @@ export type CoachScenarioRisk = "low" | "caution" | "high";
 export type CoachScenario = {
   id: string;
   title: string;
-  category: "messaging" | "sms" | "email" | "financial" | "device" | "crypto" | "privacy" | "opportunities" | "ai-scams" | "authentication" | "browser" | "network" | "cloud" | "mobile-telecom" | "workplace" | "iot";
+  category: "messaging" | "sms" | "email" | "financial" | "device" | "crypto" | "privacy" | "opportunities" | "ai-scams" | "authentication" | "browser" | "network" | "cloud" | "mobile-telecom" | "workplace" | "iot" | "travel";
   platforms: string[];
   threat: string;
   risk: CoachScenarioRisk;
@@ -5306,6 +5306,193 @@ COACH_SCENARIOS.push(...WORKPLACE_SCENARIOS);
 COACH_SCENARIOS.push(...MOBILE_TELECOM_SCENARIOS);
 
 COACH_SCENARIOS.push(...IOT_SCENARIOS);
+
+
+const TRAVEL_SCENARIOS: CoachScenario[] = [
+  {
+    id: "TRAVEL-001", title: "Avoid unsafe public charging stations", category: "travel",
+    platforms: ["Airport", "Hotel", "Bus station", "Public USB charging"], threat: "malicious or untrusted charging connection", risk: "caution",
+    phrases: ["A public USB charging station is asking me to connect my phone", "Can someone steal my data through an airport charging port", "I need to charge my phone at a public USB kiosk"],
+    keywords: ["juice jacking", "public USB", "charging kiosk"],
+    summary: "A compromised USB port or cable may expose a device to data access or unwanted prompts. Ordinary power outlets with your own charger are generally a safer choice.",
+    immediateActions: ["Prefer a wall outlet with your own charger or a power bank.", "If a USB connection prompts you to trust a computer or transfer data, decline and disconnect."],
+    steps: ["Use a charge-only cable or a reputable USB data blocker when a USB port is unavoidable.", "Keep the device locked while charging and do not approve unfamiliar data-access prompts."],
+    ifAffected: ["Disconnect the cable and review any data-access permission you approved.", "If you transferred files or entered credentials, change exposed passwords from a trusted connection and review account activity."],
+    prevention: ["Carry your own charger and power bank.", "Avoid unknown cables and charging accessories left in public areas."],
+    lesson: "Treat public USB ports as data connections, not merely power outlets."
+  },
+  {
+    id: "TRAVEL-002", title: "Verify hotel and airport Wi-Fi before connecting", category: "travel",
+    platforms: ["Hotel Wi-Fi", "Airport Wi-Fi", "Public hotspots"], threat: "rogue or lookalike wireless network", risk: "high",
+    phrases: ["The hotel Wi-Fi has two network names and I do not know which is real", "An airport hotspot asks me to sign in with my email password", "Someone gave me a Wi-Fi name and password at the hotel"],
+    keywords: ["hotel wifi", "airport hotspot", "rogue access point", "evil twin"],
+    summary: "Attackers can create lookalike hotspots to intercept traffic or collect sign-in details. A network name alone does not prove that it is genuine.",
+    immediateActions: ["Confirm the exact network name and connection instructions with the hotel or airport using an official contact point.", "Do not enter your email, banking or social-account password into a Wi-Fi splash page."],
+    steps: ["Use mobile data or a trusted hotspot for sensitive activity when possible.", "Keep HTTPS warnings enabled and use a reputable VPN if your organisation provides one.", "Turn off automatic connection to open networks."],
+    ifAffected: ["Disconnect from the suspicious network and forget it on your device.", "If you entered a password, change it through the service's official app or website and review active sessions."],
+    prevention: ["Save verified network details only after confirming them with staff.", "Use multi-factor authentication and keep device software updated."],
+    lesson: "Verify a public network with the venue; never trust a hotspot simply because its name looks familiar."
+  },
+  {
+    id: "TRAVEL-003", title: "Spot fake hotel and travel booking messages", category: "travel",
+    platforms: ["Hotel booking", "Travel agency", "Email", "Messaging"], threat: "booking impersonation and payment diversion", risk: "high",
+    phrases: ["A hotel messaged me to pay again through a different link", "My travel booking says my reservation will be cancelled unless I pay now", "A booking agent sent new bank details after I made a reservation"],
+    keywords: ["hotel payment link", "booking scam", "reservation cancellation", "travel payment"],
+    summary: "Criminals may impersonate hotels or booking platforms and use urgency or changed payment details to divert money.",
+    immediateActions: ["Do not use the new link or pay the changed account details.", "Open the booking platform or hotel website independently and check the reservation."],
+    steps: ["Contact the property using the number or message channel listed in your original confirmed booking.", "Compare payment instructions with the original receipt and booking terms.", "Keep all messages and payment requests for review."],
+    ifAffected: ["Contact your bank or payment provider immediately and request guidance on stopping or tracing the payment.", "Report the message to the booking platform through its official support channel."],
+    prevention: ["Keep payments inside the official booking platform where required.", "Treat unexpected changes to payment details as a reason to verify independently."],
+    lesson: "A genuine reservation can be used as bait for a fake follow-up payment request."
+  },
+  {
+    id: "TRAVEL-004", title: "Protect your phone if it is lost while travelling", category: "travel",
+    platforms: ["Smartphone", "Travel", "Mobile banking"], threat: "device loss and account exposure during travel", risk: "high",
+    phrases: ["I lost my phone while travelling and my accounts are signed in", "My phone was stolen at the airport and it has my banking apps", "I left my unlocked phone in a taxi during a trip"],
+    keywords: ["lost phone travel", "stolen phone abroad", "travel device theft"],
+    summary: "A lost phone may expose email, payment, travel and identity accounts, especially if the device was unlocked.",
+    immediateActions: ["Use the official device-finding service to lock the phone or mark it lost.", "Contact your mobile carrier and bank through verified channels if the SIM or payment apps may be exposed."],
+    steps: ["Change the primary email password from a trusted device and revoke unfamiliar sessions.", "Remove payment cards or wallet access where supported.", "Record the device details and report theft to local authorities when appropriate."],
+    ifAffected: ["Ask the carrier about suspending the SIM and protecting the number against unauthorised replacement.", "Monitor financial and account activity and preserve incident reference numbers."],
+    prevention: ["Enable a strong screen lock, device encryption and remote-find features.", "Keep recovery codes and travel contact details separate from the phone."],
+    lesson: "Protect the email account and phone number first because they often control recovery for other accounts."
+  },
+  {
+    id: "TRAVEL-005", title: "Keep travel documents and identity scans private", category: "travel",
+    platforms: ["Passport", "Visa", "Travel documents", "Cloud storage"], threat: "identity-document exposure", risk: "high",
+    phrases: ["A travel agent wants me to send my passport to a personal WhatsApp number", "I uploaded my passport scan to an unknown travel website", "Someone at the hotel asked me to send a photo of my passport by email"],
+    keywords: ["passport scan", "visa document", "identity document sharing"],
+    summary: "Passport and visa images contain personal details that can be reused in impersonation or identity fraud.",
+    immediateActions: ["Verify why the document is needed and whether the recipient is authorised before sharing it.", "Do not send identity documents to an unverified personal account or unfamiliar upload page."],
+    steps: ["Use the official airline, government or verified agency portal where applicable.", "Share only the required pages and details; apply a purpose-specific watermark if accepted.", "Use a secure transfer method and check the recipient address carefully."],
+    ifAffected: ["Ask the recipient to delete an unintended copy and confirm whether it was shared further.", "Watch for identity-related messages or account attempts and contact the issuing authority if misuse is suspected."],
+    prevention: ["Store document scans in an access-controlled location.", "Delete unnecessary copies from public computers, shared devices and temporary downloads."],
+    lesson: "A passport scan should be treated like sensitive identity data, not an ordinary travel photo."
+  },
+  {
+    id: "TRAVEL-006", title: "Secure a hotel room's shared devices", category: "travel",
+    platforms: ["Hotel television", "Smart TV", "Guest room devices"], threat: "residual account sessions on shared devices", risk: "caution",
+    phrases: ["I signed into Netflix on a hotel television and forgot to sign out", "My account is still logged in on a hotel room smart TV", "How do I remove my account from a hotel television"],
+    keywords: ["hotel smart tv", "shared television login", "guest device sign out"],
+    summary: "Streaming and other accounts may remain signed in on a hotel television after checkout.",
+    immediateActions: ["Use the service's official account settings to sign out of unfamiliar or shared devices.", "Do not save passwords or payment details on a guest-room device."],
+    steps: ["Look for a sign-out option in the app or television settings before checkout.", "If no sign-out option is available, use the service's official remote sign-out or device-management page.", "Review account activity for unfamiliar access."],
+    ifAffected: ["Change the password if you cannot revoke the session or suspect misuse.", "Remove saved payment methods if the device or account settings exposed them."],
+    prevention: ["Use guest or temporary sign-in options where available.", "Keep a checkout reminder to remove personal accounts from shared devices."],
+    lesson: "Signing out of shared devices is part of protecting an account when leaving a hotel."
+  },
+  {
+    id: "TRAVEL-007", title: "Avoid leaving travel accounts signed in on shared computers", category: "travel",
+    platforms: ["Hotel business centre", "Internet café", "Shared computer"], threat: "credential and session theft on shared computers", risk: "high",
+    phrases: ["I need to check my email on a hotel lobby computer", "I logged into my bank from an internet cafe computer", "I used a shared computer to access my travel booking account"],
+    keywords: ["shared computer travel", "internet cafe login", "public computer credentials"],
+    summary: "Shared computers may contain monitoring software, saved passwords or leftover browser sessions.",
+    immediateActions: ["Avoid accessing banking or sensitive accounts from public computers.", "Never allow the browser to save your password and do not leave the device unattended while signed in."],
+    steps: ["Use your own device and mobile data for sensitive accounts whenever possible.", "If you must use a shared computer, use a private window and sign out fully.", "Close the browser and clear downloaded files without relying on that as a guarantee of privacy."],
+    ifAffected: ["From a trusted device, change any password entered and revoke active sessions.", "Check account activity and report suspicious transactions or access."],
+    prevention: ["Carry a secured personal device for travel tasks.", "Keep multi-factor authentication enabled and avoid approving unexpected prompts."],
+    lesson: "A private browsing window does not make an untrusted computer safe."
+  },
+  {
+    id: "TRAVEL-008", title: "Protect devices and accounts at border inspections", category: "travel",
+    platforms: ["Travel devices", "Border crossing", "Personal data"], threat: "unnecessary exposure of sensitive data during travel", risk: "caution",
+    phrases: ["I am travelling and worried about personal files on my phone being exposed", "Should I carry all my work documents on my travel laptop", "I need to prepare my devices before an international trip"],
+    keywords: ["travel device privacy", "border device inspection", "travel data minimisation"],
+    summary: "Travelling with unnecessary sensitive files or active business sessions increases the impact if a device is lost, inspected or accessed.",
+    immediateActions: ["Follow applicable laws and official border instructions; do not obstruct a lawful inspection.", "Before travel, consult your organisation's travel-security policy if carrying work data."],
+    steps: ["Carry only the data and accounts needed for the trip where practical.", "Back up important information securely and ensure recovery access is available.", "Use strong device authentication and keep sensitive work files in approved managed services."],
+    ifAffected: ["If a device may have been accessed or tampered with, report it to your organisation's security contact before reconnecting it to work systems.", "Change credentials and review sessions if they may have been exposed."],
+    prevention: ["Use a travel device or managed work profile when your organisation supports it.", "Avoid storing unneeded confidential files locally."],
+    lesson: "Travel preparation should minimise the sensitive data carried while respecting local law and official procedures."
+  },
+  {
+    id: "TRAVEL-009", title: "Secure rental and guest-house Wi-Fi", category: "travel",
+    platforms: ["Short-let", "Guest house", "Rental Wi-Fi"], threat: "untrusted shared network and router access", risk: "high",
+    phrases: ["The apartment host gave me a shared Wi-Fi password used by many guests", "I am staying in a short let and do not know who controls the router", "The guest house Wi-Fi opens a router admin page asking for details"],
+    keywords: ["rental wifi", "guest house router", "shared accommodation network"],
+    summary: "Guest networks may be shared, poorly maintained or controlled by unknown people. Other connected users should not be assumed trustworthy.",
+    immediateActions: ["Avoid entering router administrator credentials or installing certificates supplied through a guest network.", "Use mobile data for sensitive activity if the network seems suspicious."],
+    steps: ["Confirm the network name and password with the host through the booking platform.", "Keep device file sharing and network discovery off on public or guest networks.", "Use HTTPS and a trusted VPN for sensitive work where available."],
+    ifAffected: ["Disconnect and forget a suspicious network.", "If credentials were entered into an unknown page, change them from a trusted connection and review account sessions."],
+    prevention: ["Keep automatic Wi-Fi joining disabled for unfamiliar networks.", "Treat guest Wi-Fi as untrusted even when the host appears legitimate."],
+    lesson: "A guest network provides internet access; it does not guarantee privacy from other users or the network operator."
+  },
+  {
+    id: "TRAVEL-010", title: "Check QR codes before using travel services", category: "travel",
+    platforms: ["Airport", "Hotel", "Restaurant", "Transport"], threat: "QR-code replacement and phishing", risk: "high",
+    phrases: ["A QR code on a hotel desk asks me to pay a service charge", "A sticker QR code at the airport sends me to a login page", "I scanned a travel QR code and it opened an unfamiliar website"],
+    keywords: ["travel qr code", "fake hotel qr", "qr phishing"],
+    summary: "A QR code can lead to a fake payment or login page even when it is displayed in a familiar venue.",
+    immediateActions: ["Check the destination domain before opening it or entering information.", "Do not pay or sign in through a QR code that appears pasted over an official notice."],
+    steps: ["Ask staff to confirm the code and service using a separate trusted channel.", "Navigate to the official app or website yourself for payments and bookings.", "Check for misspelled or lookalike domains."],
+    ifAffected: ["If you entered a password, change it through the official service and revoke unknown sessions.", "If you paid, contact your bank or payment provider promptly and preserve the QR destination and receipt."],
+    prevention: ["Prefer official apps and manually entered website addresses for sensitive tasks.", "Treat unexpected QR payment requests like any other unverified payment link."],
+    lesson: "Scanning a code hides the destination until you inspect it; verify before paying or signing in."
+  },
+  {
+    id: "TRAVEL-011", title: "Protect your phone from theft during transit", category: "travel",
+    platforms: ["Bus", "Train", "Taxi", "Airport"], threat: "opportunistic device theft and shoulder surfing", risk: "caution",
+    phrases: ["Someone may have watched me enter my phone PIN on a bus", "My phone was grabbed while I was boarding a taxi", "I keep my phone in my hand in crowded travel places and feel unsafe"],
+    keywords: ["phone theft transit", "shoulder surfing", "travel device safety"],
+    summary: "Crowded transport areas can increase the chance of device theft and exposure of unlock codes.",
+    immediateActions: ["Keep the phone secured and avoid displaying unlock codes or sensitive account screens in crowds.", "If the device is taken, lock it remotely and contact your carrier and bank through verified channels."],
+    steps: ["Use a strong passcode and biometric unlock with a short automatic-lock period.", "Enable device tracking and keep notification previews private on the lock screen.", "Avoid leaving devices on tables, vehicle seats or unattended luggage."],
+    ifAffected: ["If someone may have seen your passcode, change it as soon as the device is secured or recovered.", "Review important accounts for unfamiliar sessions and payment activity."],
+    prevention: ["Use a secure, zipped pocket or bag while moving through crowded areas.", "Keep a record of device identifiers separately for reporting."],
+    lesson: "Physical device security and screen privacy matter as much as online protection during a journey."
+  },
+  {
+    id: "TRAVEL-012", title: "Handle travel eSIM and roaming activation safely", category: "travel",
+    platforms: ["eSIM", "Roaming", "Mobile carrier"], threat: "fake eSIM activation and carrier impersonation", risk: "high",
+    phrases: ["A travel agent sent me an eSIM QR code through an unknown link", "Someone called claiming to activate my roaming and asked for my carrier password", "My travel eSIM setup page asks for my email verification code"],
+    keywords: ["travel esim scam", "roaming activation", "fake esim qr"],
+    summary: "Fake eSIM instructions or carrier impersonation can steal account access or expose the phone number used for account recovery.",
+    immediateActions: ["Install an eSIM only through your carrier or a provider you independently verified.", "Do not disclose carrier passwords, one-time codes or account recovery details to an agent."],
+    steps: ["Check the provider's official website and confirm the plan and device compatibility.", "Use the official carrier app or documented activation instructions.", "Keep your primary number's account protected with a carrier PIN or port-out lock where supported."],
+    ifAffected: ["Contact the carrier through its official support channel if your number or service changes unexpectedly.", "Change exposed account credentials and review account recovery settings."],
+    prevention: ["Buy travel connectivity from verified providers.", "Treat unsolicited activation calls and unexpected QR codes as suspicious."],
+    lesson: "An eSIM QR code can provision a mobile plan; only use one from a provider you trust."
+  },
+  {
+    id: "TRAVEL-013", title: "Keep travel backups and recovery access available", category: "travel",
+    platforms: ["Cloud backup", "Travel device", "Recovery codes"], threat: "loss of access after device loss or damage", risk: "caution",
+    phrases: ["I am travelling and my only copy of my documents is on my phone", "I lost my phone abroad and cannot access my account recovery codes", "How do I back up important travel documents securely"],
+    keywords: ["travel backup", "recovery codes travel", "lost device account recovery"],
+    summary: "If a phone is lost or damaged, a single-device copy of travel documents and recovery details may become inaccessible.",
+    immediateActions: ["Keep a secure backup of essential documents and know how to reach it without the missing device.", "Do not store passwords or recovery codes in an unprotected photo gallery."],
+    steps: ["Use an encrypted, access-controlled backup or trusted password manager.", "Keep emergency contact details and critical booking references available through a separate secure method.", "Test account recovery before departure."],
+    ifAffected: ["Use the provider's official recovery process from a trusted device.", "Contact airlines, accommodation providers or authorities through verified channels if documents or bookings are affected."],
+    prevention: ["Maintain more than one secure way to access essential travel information.", "Keep backup access credentials separate from the device they protect."],
+    lesson: "A backup plan should remain usable when the primary phone is unavailable."
+  },
+  {
+    id: "TRAVEL-014", title: "Verify taxi and transport payment requests", category: "travel",
+    platforms: ["Taxi", "Ride-hailing", "Transport payment"], threat: "driver or transport-payment impersonation", risk: "high",
+    phrases: ["A taxi driver says the ride app payment failed and sends me a new link", "Someone claiming to be my driver asks me to transfer money outside the ride app", "A transport agent says I must pay a surprise fee to release my luggage"],
+    keywords: ["taxi payment scam", "ride hailing payment link", "transport fee fraud"],
+    summary: "Impersonators may exploit travel confusion to redirect payments or collect card and account details.",
+    immediateActions: ["Check the trip and payment status inside the official ride or transport app.", "Do not follow unsolicited payment links or transfer funds to newly supplied personal details."],
+    steps: ["Contact support through the official app or verified operator contact.", "Compare any additional fee with the published fare and policy.", "Keep receipts, trip details and messages."],
+    ifAffected: ["Contact your bank or payment provider promptly if you sent money or entered card details.", "Report the account or driver through the official platform and preserve evidence."],
+    prevention: ["Keep bookings and payments within the official service where possible.", "Agree on legitimate fees before travel and verify changes independently."],
+    lesson: "Travel pressure is not a reason to bypass the official booking and payment channel."
+  },
+  {
+    id: "TRAVEL-015", title: "Respond to suspicious travel account alerts", category: "travel",
+    platforms: ["Airline account", "Booking platform", "Email"], threat: "travel-account phishing and takeover", risk: "high",
+    phrases: ["I received an airline email saying my account will be suspended unless I sign in", "A booking website text says my ticket needs urgent verification through a link", "Someone tried to change the email on my airline or hotel booking account"],
+    keywords: ["airline account phishing", "booking account takeover", "ticket verification scam"],
+    summary: "Fake airline or booking alerts can steal credentials or redirect a reservation. A real account takeover may also change contact or itinerary details.",
+    immediateActions: ["Do not use the alert's link; open the airline or booking app directly.", "Check your reservation and account contact details through the official service."],
+    steps: ["Change the password if there is evidence of unauthorised access and enable multi-factor authentication.", "Review active sessions, saved payment methods and itinerary changes.", "Contact the airline or booking platform using verified support details if a booking was altered."],
+    ifAffected: ["Ask the provider to secure the account and confirm the reservation status.", "Contact your payment provider if an unauthorised charge appears and preserve booking references."],
+    prevention: ["Use a unique password for each travel service.", "Keep account recovery email and phone number secure and current."],
+    lesson: "Protect travel accounts like financial accounts because they can control tickets, identity details and payment information."
+  }
+];
+
+COACH_SCENARIOS.push(...TRAVEL_SCENARIOS);
+
 
 function normalise(value: string): string {
   return value.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
