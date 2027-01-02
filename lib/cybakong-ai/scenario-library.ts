@@ -5878,7 +5878,7 @@ const EDUCATION_SCENARIOS: CoachScenario[] = [
     immediateActions: ["Contact the school's IT or administration team through a known channel and report the access.", "Avoid sharing passwords, verification codes or sensitive student information with an unverified contact."],
     steps: ["Use the official recovery process and change the password from a trusted device.", "Check recent account activity and remove unfamiliar access where the service allows.", "Keep a record of the incident and the school's case or reference number."],
     ifAffected: ["Ask the school to review account activity and correct unauthorised changes.", "Preserve messages, screenshots and transaction or account details for the institution's investigation."],
-    prevention: ["Use a unique password and multi-factor authentication where available.", "Use official school portals and independently verified contact channels for important notices."],
+    prevention: ["Use unique credentials for each student or guardian and enable MFA where available.","Review recovery contacts and account permissions when family or school arrangements change."],
     lesson: "Secure a school management or student information account. Verify school accounts, notices and payment requests through the institution's established channels."
   },
   {
@@ -5890,7 +5890,7 @@ const EDUCATION_SCENARIOS: CoachScenario[] = [
     immediateActions: ["Do not use the message link; open the learning platform through the school's known website or app.", "Avoid sharing passwords, verification codes or sensitive student information with an unverified contact."],
     steps: ["Check the sender and course notice with the school independently.", "Check recent account activity and remove unfamiliar access where the service allows.", "Keep a record of the incident and the school's case or reference number."],
     ifAffected: ["Change exposed credentials and report the fake page to the school.", "Preserve messages, screenshots and transaction or account details for the institution's investigation."],
-    prevention: [undefined, "Use official school portals and independently verified contact channels for important notices."],
+    prevention: ["Bookmark the official LMS address and access it directly rather than through unexpected messages.","Be cautious of urgent account-closure warnings and unexpected password prompts."],
     lesson: "Recognise learning management system phishing. Verify school accounts, notices and payment requests through the institution's established channels."
   },
   {
@@ -5902,7 +5902,7 @@ const EDUCATION_SCENARIOS: CoachScenario[] = [
     immediateActions: ["Tell the teacher or meeting host and avoid sharing the classroom link further.", "Avoid sharing passwords, verification codes or sensitive student information with an unverified contact."],
     steps: ["Use waiting rooms, passcodes and host approval where supported.", "Check recent account activity and remove unfamiliar access where the service allows.", "Keep a record of the incident and the school's case or reference number."],
     ifAffected: ["Report incidents to the school and preserve relevant meeting details.", "Preserve messages, screenshots and transaction or account details for the institution's investigation."],
-    prevention: [undefined, "Use official school portals and independently verified contact channels for important notices."],
+    prevention: ["Share class links only through approved school channels.","Use unique meeting links, waiting rooms and host approval for lessons."],
     lesson: "Protect online classroom and video lesson access. Verify school accounts, notices and payment requests through the institution's established channels."
   },
   {
@@ -5914,7 +5914,7 @@ const EDUCATION_SCENARIOS: CoachScenario[] = [
     immediateActions: ["Report the suspected compromise to school IT and secure the account through its official recovery process.", "Avoid sharing passwords, verification codes or sensitive student information with an unverified contact."],
     steps: ["Change reused passwords on other services and review forwarding rules and active sessions.", "Check recent account activity and remove unfamiliar access where the service allows.", "Keep a record of the incident and the school's case or reference number."],
     ifAffected: ["Warn contacts about suspicious messages sent from the account.", "Preserve messages, screenshots and transaction or account details for the institution's investigation."],
-    prevention: [undefined, "Use official school portals and independently verified contact channels for important notices."],
+    prevention: ["Use a unique password and MFA for the student mailbox.","Treat unexpected sign-in prompts and password-reset notices as possible compromise signals."],
     lesson: "Respond to a compromised student email account. Verify school accounts, notices and payment requests through the institution's established channels."
   },
   {
@@ -5926,7 +5926,7 @@ const EDUCATION_SCENARIOS: CoachScenario[] = [
     immediateActions: ["Do not pay the new account or disclose student details until the request is confirmed.", "Avoid sharing passwords, verification codes or sensitive student information with an unverified contact."],
     steps: ["Call the school using a previously known official number and verify the fee and beneficiary.", "Check recent account activity and remove unfamiliar access where the service allows.", "Keep a record of the incident and the school's case or reference number."],
     ifAffected: ["If paid, contact your bank promptly and notify school management.", "Preserve messages, screenshots and transaction or account details for the institution's investigation."],
-    prevention: [undefined, "Use official school portals and independently verified contact channels for important notices."],
+    prevention: ["Confirm every new or changed payment instruction through a known independent school contact.","Do not rely on a familiar display name, profile photo or caller ID as proof of identity."],
     lesson: "Verify school staff impersonation and parent payment requests. Verify school accounts, notices and payment requests through the institution's established channels."
   },
   {
@@ -5938,7 +5938,7 @@ const EDUCATION_SCENARIOS: CoachScenario[] = [
     immediateActions: ["Do not enter credentials or pay an unofficial result-release fee.", "Avoid sharing passwords, verification codes or sensitive student information with an unverified contact."],
     steps: ["Open the examination or school portal independently and confirm the announcement with the institution.", "Check recent account activity and remove unfamiliar access where the service allows.", "Keep a record of the incident and the school's case or reference number."],
     ifAffected: ["Change exposed passwords and report the fake page to the school or examination body.", "Preserve messages, screenshots and transaction or account details for the institution's investigation."],
-    prevention: [undefined, "Use official school portals and independently verified contact channels for important notices."],
+    prevention: ["Save the official exam portal as a bookmark.","Treat unexpected result-release fees and requests for email passwords as warning signs."],
     lesson: "Check a suspicious exam timetable or results portal. Verify school accounts, notices and payment requests through the institution's established channels."
   },
   {
@@ -5950,7 +5950,7 @@ const EDUCATION_SCENARIOS: CoachScenario[] = [
     immediateActions: ["Do not install the unverified file or grant remote access.", "Avoid sharing passwords, verification codes or sensitive student information with an unverified contact."],
     steps: ["Confirm the exact software and download source with the institution's official exam instructions.", "Check recent account activity and remove unfamiliar access where the service allows.", "Keep a record of the incident and the school's case or reference number."],
     ifAffected: ["If installed, disconnect suspicious remote sessions and seek trusted technical help.", "Preserve messages, screenshots and transaction or account details for the institution's investigation."],
-    prevention: [undefined, "Use official school portals and independently verified contact channels for important notices."],
+    prevention: ["Download exam software only from links published by the institution or verified vendor.","Review requested permissions and avoid granting remote control without a clear, verified need."],
     lesson: "Verify online exam and proctoring software. Verify school accounts, notices and payment requests through the institution's established channels."
   },
   {
@@ -5962,7 +5962,7 @@ const EDUCATION_SCENARIOS: CoachScenario[] = [
     immediateActions: ["Sign out and close the session; change any password that may have been saved.", "Avoid sharing passwords, verification codes or sensitive student information with an unverified contact."],
     steps: ["Ask lab staff to remove saved credentials and review unexpected account activity.", "Check recent account activity and remove unfamiliar access where the service allows.", "Keep a record of the incident and the school's case or reference number."],
     ifAffected: ["Avoid saving passwords and sensitive files on shared devices.", "Preserve messages, screenshots and transaction or account details for the institution's investigation."],
-    prevention: [undefined, "Use official school portals and independently verified contact channels for important notices."],
+    prevention: ["Never save passwords or leave sensitive downloads on shared computers.","Sign out of every school service and close browser sessions before leaving the lab."],
     lesson: "Protect school computer labs and shared devices. Verify school accounts, notices and payment requests through the institution's established channels."
   },
   {
@@ -5974,7 +5974,7 @@ const EDUCATION_SCENARIOS: CoachScenario[] = [
     immediateActions: ["Do not share a verification code; report suspicious access to the school through a known channel.", "Avoid sharing passwords, verification codes or sensitive student information with an unverified contact."],
     steps: ["Recover the account, review linked guardians and contact details, and revoke unknown sessions.", "Check recent account activity and remove unfamiliar access where the service allows.", "Keep a record of the incident and the school's case or reference number."],
     ifAffected: ["Ask the school to correct unauthorised changes and review who can access the child's record.", "Preserve messages, screenshots and transaction or account details for the institution's investigation."],
-    prevention: [undefined, "Use official school portals and independently verified contact channels for important notices."],
+    prevention: ["Use a unique password and MFA for parent or guardian accounts.","Keep guardian permissions accurate and verify support requests through known school channels."],
     lesson: "Secure parent and guardian school portal access. Verify school accounts, notices and payment requests through the institution's established channels."
   },
   {
@@ -5986,7 +5986,7 @@ const EDUCATION_SCENARIOS: CoachScenario[] = [
     immediateActions: ["Do not open unexpected file invitations; restrict public access to sensitive work.", "Avoid sharing passwords, verification codes or sensitive student information with an unverified contact."],
     steps: ["Check sharing permissions and remove unknown collaborators.", "Check recent account activity and remove unfamiliar access where the service allows.", "Keep a record of the incident and the school's case or reference number."],
     ifAffected: ["Use school-approved collaboration tools and share with named recipients only.", "Preserve messages, screenshots and transaction or account details for the institution's investigation."],
-    prevention: [undefined, "Use official school portals and independently verified contact channels for important notices."],
+    prevention: ["Share files with named school accounts instead of public links.","Review permissions before submitting assignments and remove access when collaboration ends."],
     lesson: "Share student work and class files safely. Verify school accounts, notices and payment requests through the institution's established channels."
   },
   {
@@ -5998,7 +5998,7 @@ const EDUCATION_SCENARIOS: CoachScenario[] = [
     immediateActions: ["Verify the notice with the institution independently and do not follow embedded credential links.", "Avoid sharing passwords, verification codes or sensitive student information with an unverified contact."],
     steps: ["Ask what data was affected, when, and what protective steps the school recommends.", "Check recent account activity and remove unfamiliar access where the service allows.", "Keep a record of the incident and the school's case or reference number."],
     ifAffected: ["Watch for targeted impersonation and report misuse of exposed information.", "Preserve messages, screenshots and transaction or account details for the institution's investigation."],
-    prevention: [undefined, "Use official school portals and independently verified contact channels for important notices."],
+    prevention: ["Use unique passwords and MFA for school accounts.","Share only necessary personal information and review official school privacy notices."],
     lesson: "Respond to an education records data breach. Verify school accounts, notices and payment requests through the institution's established channels."
   },
   {
@@ -6010,7 +6010,7 @@ const EDUCATION_SCENARIOS: CoachScenario[] = [
     immediateActions: ["Report the event to school IT immediately and do not approve unexpected sign-in prompts.", "Avoid sharing passwords, verification codes or sensitive student information with an unverified contact."],
     steps: ["Secure the account, revoke unknown sessions and review forwarding or delegated access.", "Check recent account activity and remove unfamiliar access where the service allows.", "Keep a record of the incident and the school's case or reference number."],
     ifAffected: ["Notify affected families through verified school communication channels if needed.", "Preserve messages, screenshots and transaction or account details for the institution's investigation."],
-    prevention: [undefined, "Use official school portals and independently verified contact channels for important notices."],
+    prevention: ["Use MFA and unique credentials for staff accounts.","Limit administrator privileges and review access when staff roles change."],
     lesson: "Secure a teacher or school administrator account. Verify school accounts, notices and payment requests through the institution's established channels."
   },
   {
@@ -6022,7 +6022,7 @@ const EDUCATION_SCENARIOS: CoachScenario[] = [
     immediateActions: ["Pause payment and confirm the charge with the school or provider using known contact details.", "Avoid sharing passwords, verification codes or sensitive student information with an unverified contact."],
     steps: ["Check the beneficiary and approved payment method before paying.", "Check recent account activity and remove unfamiliar access where the service allows.", "Keep a record of the incident and the school's case or reference number."],
     ifAffected: ["Keep receipts and report unauthorised payment requests to the school.", "Preserve messages, screenshots and transaction or account details for the institution's investigation."],
-    prevention: [undefined, "Use official school portals and independently verified contact channels for important notices."],
+    prevention: ["Use the school's published payment channels and retain official receipts.","Verify changes to transport, meal or activity payment details before transferring money."],
     lesson: "Check suspicious school transport and meal payment messages. Verify school accounts, notices and payment requests through the institution's established channels."
   },
   {
@@ -6034,7 +6034,7 @@ const EDUCATION_SCENARIOS: CoachScenario[] = [
     immediateActions: ["Notify school IT and ask them to lock or revoke access to the device.", "Avoid sharing passwords, verification codes or sensitive student information with an unverified contact."],
     steps: ["Change exposed credentials and use device-management tools to locate, lock or erase it where authorised.", "Check recent account activity and remove unfamiliar access where the service allows.", "Keep a record of the incident and the school's case or reference number."],
     ifAffected: ["Keep school devices updated and report loss promptly.", "Preserve messages, screenshots and transaction or account details for the institution's investigation."],
-    prevention: [undefined, "Use official school portals and independently verified contact channels for important notices."],
+    prevention: ["Use device encryption, screen locks and automatic updates.","Keep school data in approved managed services and report lost devices immediately."],
     lesson: "Protect school-issued tablets and laptops. Verify school accounts, notices and payment requests through the institution's established channels."
   },
   {
@@ -6046,7 +6046,7 @@ const EDUCATION_SCENARIOS: CoachScenario[] = [
     immediateActions: ["Do not open attachments or submit information through the message link.", "Avoid sharing passwords, verification codes or sensitive student information with an unverified contact."],
     steps: ["Contact the school office using its established number or parent portal.", "Check recent account activity and remove unfamiliar access where the service allows.", "Keep a record of the incident and the school's case or reference number."],
     ifAffected: ["Report impersonation and preserve the message for the school to investigate.", "Preserve messages, screenshots and transaction or account details for the institution's investigation."],
-    prevention: [undefined, "Use official school portals and independently verified contact channels for important notices."],
+    prevention: ["Confirm sensitive attendance and disciplinary notices directly with the school.","Be cautious of messages that use fear or urgency to demand payment or personal information."],
     lesson: "Verify unexpected school disciplinary or attendance notices. Verify school accounts, notices and payment requests through the institution's established channels."
   }
 ];
