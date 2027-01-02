@@ -26,7 +26,7 @@ export function assessCoachConversation(history: string[], currentMessage = ""):
   const matchedSignals = SIGNALS.filter((signal) => signal.terms.some((term) =>
     (" " + transcript + " ").includes(" " + normalise(term) + " "),
   )).map((signal) => signal.id);
-  if (matchedSignals.length < 3 || !matchedSignals.includes("advance-payment-request")) return null;
+  if (matchedSignals.length < 3 || !matchedSignals.includes("relationship-or-trust-building") || !matchedSignals.includes("advance-payment-request")) return null;
 
   const strong = matchedSignals.length >= 4;
   return {
