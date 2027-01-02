@@ -190,7 +190,17 @@ export function assessCoachConversation(history: string[], currentMessage = ""):
     "they corrected the story", "the earlier message was wrong", "i misunderstood",
     "actually that is not true", "actually it is not true", "i need to correct that",
   ];
-  const contradictions = findClaimContradictions(messages);
+  const locationClaims = KNOWN_LOCATIONS.flatMap((location) => {
+    const phrases = ["currently in " + location, "i am in " + location, "im in " + location, "based in " + location, "working in " + location];
+    const messageIndex = messages.findIndex((message) => phrases.some((phrase) => message.includes(phrase)));
+    return messageIndex >= 0 ? [{ value: location, messageIndex }] : [];
+  }).sort((a, b) => a.messageIndex - b.messageIndex);
+  const contradictions = locationClaims.slice(1).flatMap((claim, index) => {
+    const earlier = locationClaims[index];
+    return earlier && earlier.value !== claim.value && earlier.messageIndex !== claim.messageIndex
+      ? [{ claimType: "stated-location", earlierValue: earlier.value, laterValue: claim.value, earlierMessageIndex: earlier.messageIndex, laterMessageIndex: claim.messageIndex }]
+      : [];
+  });
   const needsClarification = contradictions.length > 0 || messages.some((message) =>
     correctionTerms.some((term) => hasTerm(message, term)),
   );
