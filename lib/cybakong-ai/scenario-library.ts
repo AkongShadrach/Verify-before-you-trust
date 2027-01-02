@@ -3,7 +3,7 @@ export type CoachScenarioRisk = "low" | "caution" | "high";
 export type CoachScenario = {
   id: string;
   title: string;
-  category: "messaging" | "sms" | "email" | "financial" | "device" | "crypto" | "privacy" | "opportunities" | "ai-scams" | "authentication" | "browser" | "network" | "cloud" | "mobile-telecom" | "workplace" | "iot" | "travel" | "healthcare" | "public-services" | "education" | "nonprofit" | "media" | "legal";
+  category: "messaging" | "emergency" | "sms" | "email" | "financial" | "device" | "crypto" | "privacy" | "opportunities" | "ai-scams" | "authentication" | "browser" | "network" | "cloud" | "mobile-telecom" | "workplace" | "iot" | "travel" | "healthcare" | "public-services" | "education" | "nonprofit" | "media" | "legal";
   platforms: string[];
   threat: string;
   risk: CoachScenarioRisk;
@@ -6468,6 +6468,191 @@ const LEGAL_SCENARIOS: CoachScenario[] = [
   }
 ];
 COACH_SCENARIOS.push(...LEGAL_SCENARIOS);
+
+
+const EMERGENCY_SCENARIOS: CoachScenario[] = [
+  {
+    id: "EMERG-001", title: "Verify emergency alerts before sharing", category: "emergency",
+    platforms: ["SMS", "Messaging", "Social media", "Public alerts"], threat: "false emergency alert", risk: "high",
+    phrases: ["I received an emergency alert but cannot confirm if it is real", "A message says there is an immediate danger in my area", "Someone shared an urgent public safety warning in our group"],
+    keywords: ["emergency alert", "public safety warning", "false alert"],
+    summary: "False alerts can cause panic, unsafe movement and overloaded emergency services. A forwarded message is not an official confirmation.",
+    immediateActions: ["Do not forward the alert as fact until it is verified.", "Check official emergency-management, police or local-authority channels reached independently."],
+    steps: ["Check the issuing agency, location, date and exact area covered.", "Look for a matching notice on more than one trusted official channel.", "If danger appears immediate, follow verified local emergency instructions while avoiding unnecessary travel."],
+    ifAffected: ["If you shared a false alert, correct it in the same groups and clearly say it was unverified.", "If someone acted on it and may be in danger, contact appropriate local emergency services through a verified number."],
+    prevention: ["Keep official local alert channels bookmarked.", "Preserve the original source and timestamp when checking a warning."],
+    lesson: "Verify the issuing authority, affected location and timing before amplifying an emergency alert."
+  },
+  {
+    id: "EMERG-002", title: "Check a fake evacuation or shelter notice", category: "emergency",
+    platforms: ["SMS", "WhatsApp", "Social media", "Public services"], threat: "evacuation or shelter impersonation", risk: "high",
+    phrases: ["A message tells residents to evacuate to an unfamiliar location", "Someone shared a shelter address that may be fake", "I received an evacuation notice from an unknown account"],
+    keywords: ["evacuation notice", "fake shelter", "emergency shelter address"],
+    summary: "A fabricated evacuation or shelter notice can direct people into unsafe areas or expose them to theft and exploitation.",
+    immediateActions: ["Do not travel to an unverified meeting point solely because of a forwarded post.", "Confirm instructions with recognised emergency authorities or the facility using independently found contact details."],
+    steps: ["Check whether the notice names the responsible authority and precise affected area.", "Verify the shelter's location and operating status through official channels.", "If already evacuating, prioritise verified routes and instructions from authorised responders."],
+    ifAffected: ["Tell family or group members who received the notice that its details are unconfirmed.", "If you shared personal information or travelled to a suspicious location, contact trusted authorities and preserve the message."],
+    prevention: ["Agree on a family meeting point using reliable local information.", "Do not publish shelter capacity, resident lists or sensitive location details publicly."],
+    lesson: "An evacuation instruction must be checked for authority, location and current validity."
+  },
+  {
+    id: "EMERG-003", title: "Recognise emergency-service impersonation", category: "emergency",
+    platforms: ["Phone calls", "SMS", "WhatsApp", "Social media"], threat: "emergency-service impersonation", risk: "high",
+    phrases: ["Someone claiming to be an emergency officer is demanding money", "A caller says they are from emergency services and wants my bank details", "A person is impersonating a rescue team to collect a fee"],
+    keywords: ["fake emergency officer", "rescue team scam", "emergency service impersonation"],
+    summary: "Criminals may exploit fear by posing as rescuers, officials or emergency workers and demanding money, codes or sensitive information.",
+    immediateActions: ["Do not disclose passwords, OTPs, PINs or full payment-card details.", "Verify the caller through the agency's independently published contact channel."],
+    steps: ["Ask for the agency and office, then end the call and independently locate its official contact details.", "Confirm any claimed operation, fee or collection process directly with the agency.", "Do not allow an unverified caller to direct you to an isolated location."],
+    ifAffected: ["Contact your bank promptly if you transferred money or disclosed payment credentials.", "Report the impersonation to the relevant agency and preserve numbers, messages and payment records."],
+    prevention: ["Save verified emergency contacts before a crisis.", "Treat urgency, secrecy and demands for unusual payment as warning signs."],
+    lesson: "A uniform, title, caller ID or dramatic story does not prove that a person represents an emergency service."
+  },
+  {
+    id: "EMERG-004", title: "Verify missing-person and rescue appeals", category: "emergency",
+    platforms: ["WhatsApp", "Facebook", "Instagram", "Community groups"], threat: "false missing-person or rescue appeal", risk: "high",
+    phrases: ["A missing person post asks everyone to send money to a personal account", "A rescue appeal has no verifiable family or agency contact", "Someone shared a missing child alert with suspicious payment details"],
+    keywords: ["missing person appeal", "rescue donation", "fake missing child alert"],
+    summary: "False missing-person and rescue appeals can exploit sympathy, spread private information or collect money fraudulently.",
+    immediateActions: ["Do not send money or expose a person's private details based only on a viral post.", "Check whether the family or a recognised authority has confirmed the appeal."],
+    steps: ["Look for a credible original source, date, location and a safe contact route.", "Confirm donation details directly with the named family or registered organisation using an independent channel.", "Avoid reposting phone numbers, addresses or images where doing so could endanger the person."],
+    ifAffected: ["Ask groups to remove inaccurate or outdated information and post a correction.", "Contact your payment provider if you donated to a fraudulent account."],
+    prevention: ["Share only verified appeals and respect the person's privacy.", "Do not treat repost counts or emotional language as proof."],
+    lesson: "Verify both the appeal and the destination of any donation before sharing or contributing."
+  },
+  {
+    id: "EMERG-005", title: "Respond to emergency SMS phishing", category: "emergency",
+    platforms: ["SMS", "Mobile networks", "Messaging"], threat: "emergency-themed smishing", risk: "high",
+    phrases: ["An emergency text asks me to click a link to register for assistance", "I received an urgent disaster SMS requesting my identity number", "A crisis alert link wants my bank login to release relief"],
+    keywords: ["emergency smishing", "disaster SMS link", "relief registration phishing"],
+    summary: "Attackers use crisis language and fake relief registration pages to steal credentials, identity details or payments.",
+    immediateActions: ["Do not open the link or enter identity, banking or login information.", "Find the relief programme or agency independently and check whether registration is actually open."],
+    steps: ["Inspect the claimed agency and programme through official channels, not the SMS link.", "Confirm what information a legitimate application requires and why.", "Report the message to your mobile provider or relevant platform where supported."],
+    ifAffected: ["Change any exposed password from a trusted device and secure reused accounts.", "Contact your bank if payment details or OTPs were disclosed; monitor identity misuse."],
+    prevention: ["Use official websites or offices reached independently for relief applications.", "Be wary of urgent links, shortened URLs and requests for a processing fee."],
+    lesson: "Emergency assistance should be verified independently; a crisis-themed text is not proof of a genuine relief programme."
+  },
+  {
+    id: "EMERG-006", title: "Check disaster-relief and emergency donation campaigns", category: "emergency",
+    platforms: ["Social media", "Crowdfunding", "Messaging", "Bank transfers"], threat: "disaster-relief donation fraud", risk: "high",
+    phrases: ["A disaster relief fundraiser asks me to pay into an individual's account", "A viral flood appeal may be using stolen photos", "Someone is collecting emergency donations without naming an organisation"],
+    keywords: ["disaster relief scam", "fake emergency fundraiser", "relief donation fraud"],
+    summary: "Fraudulent campaigns can reuse old images, impersonate charities or divert donations during a crisis.",
+    immediateActions: ["Pause before donating and do not rely on a forwarded account number.", "Verify the organiser, beneficiary and use of funds through an independent source."],
+    steps: ["Check the organisation's legal identity and established public presence.", "Contact the organisation through a known official channel to confirm the campaign and payment destination.", "Prefer traceable payment methods and retain receipts."],
+    ifAffected: ["Contact your bank or payment provider quickly if you paid a fraudulent fundraiser.", "Report the page or account and warn others with a factual correction."],
+    prevention: ["Donate through organisations whose identity and campaign can be independently verified.", "Do not assume photographs, testimonials or urgency prove authenticity."],
+    lesson: "Verify the organiser and payment destination before contributing to crisis fundraising."
+  },
+  {
+    id: "EMERG-007", title: "Verify emergency phone numbers and callback requests", category: "emergency",
+    platforms: ["Phone calls", "SMS", "Websites", "Social media"], threat: "fake emergency contact details", risk: "high",
+    phrases: ["A viral post lists a new emergency number and asks us to call it", "A caller says I must call a different rescue hotline", "I am unsure whether an emergency contact number is genuine"],
+    keywords: ["fake emergency number", "rescue hotline", "emergency callback scam"],
+    summary: "False contact details can divert people away from genuine assistance or connect them to scammers posing as responders.",
+    immediateActions: ["Do not rely on an unverified number in a forwarded message.", "Use contact details published by the relevant authority through an independently located official channel."],
+    steps: ["Check the number against the agency's official website or verified public communication.", "If the situation is urgent, use a known official local emergency route rather than waiting for a social-media reply.", "Never share account codes or make unusual payments during a purported emergency callback."],
+    ifAffected: ["If you disclosed sensitive information, secure the affected accounts and contact the relevant provider.", "Report the false number to the impersonated agency and platform."],
+    prevention: ["Store verified local emergency contacts in advance.", "Review old contact lists when authorities announce confirmed changes."],
+    lesson: "Emergency contact details should come from the responsible authority, not an unverified forwarded list."
+  },
+  {
+    id: "EMERG-008", title: "Protect emergency alert and community information accounts", category: "emergency",
+    platforms: ["Social media", "Email", "Messaging", "Public alert platforms"], threat: "emergency communications account takeover", risk: "high",
+    phrases: ["Our community emergency page is posting alerts we did not publish", "Someone has taken over the account used for local safety updates", "An unknown admin is sending messages from our emergency group"],
+    keywords: ["emergency page hacked", "alert account takeover", "community warning group admin"],
+    summary: "Compromised public-safety accounts can distribute false instructions, malicious links or misleading information under a trusted identity.",
+    immediateActions: ["Use a separate trusted channel to tell the community that the account may be compromised.", "Secure the account and its linked email using the official recovery process."],
+    steps: ["Revoke unfamiliar sessions, connected apps and administrator access.", "Reset credentials from a trusted device and enable strong multi-factor authentication.", "Coordinate with the relevant authority before publishing replacement instructions."],
+    ifAffected: ["Preserve suspicious posts, login alerts and administrator changes.", "Correct false alerts through a trusted alternative channel and report the takeover to the platform."],
+    prevention: ["Use individual admin accounts, least privilege and secure recovery contacts.", "Maintain a pre-agreed backup channel for urgent corrections."],
+    lesson: "A trusted emergency information page needs strong account security and a verified fallback communication route."
+  },
+  {
+    id: "EMERG-009", title: "Avoid exposing emergency contact and responder lists", category: "emergency",
+    platforms: ["Spreadsheets", "Cloud storage", "Email", "Messaging"], threat: "emergency contact data exposure", risk: "high",
+    phrases: ["A public spreadsheet contains residents' emergency phone numbers", "Our volunteer contact list was shared with anyone who has the link", "A responder roster with personal details is publicly accessible"],
+    keywords: ["emergency contact list leak", "responder roster exposure", "volunteer phone list"],
+    summary: "Exposed contact lists can enable harassment, impersonation, targeted scams or risks to people seeking assistance.",
+    immediateActions: ["Restrict public access and revoke links that expose the list.", "Notify the responsible coordinator or privacy lead."],
+    steps: ["Identify which fields and people were exposed and for how long.", "Review access logs, downloads, external collaborators and copied versions.", "Share only the minimum information each authorised responder needs."],
+    ifAffected: ["Follow applicable incident and privacy-notification procedures.", "Warn affected people about targeted calls or messages without spreading the exposed list further."],
+    prevention: ["Use access-controlled directories and expiry dates for shared links.", "Keep public notices separate from private responder and resident records."],
+    lesson: "Emergency coordination data can be sensitive; restrict it to people with a genuine operational need."
+  },
+  {
+    id: "EMERG-010", title: "Verify emergency volunteer recruitment and deployment requests", category: "emergency",
+    platforms: ["WhatsApp", "Social media", "Email", "Web forms"], threat: "volunteer recruitment impersonation", risk: "caution",
+    phrases: ["A disaster volunteer group asks me to register with my ID and pay a fee", "Someone is recruiting emergency volunteers through an unknown form", "A rescue coordinator wants my personal details before I can help"],
+    keywords: ["fake emergency volunteer", "rescue volunteer recruitment", "volunteer registration scam"],
+    summary: "Fake volunteer drives may collect identity data, demand fees or direct people to unsafe locations.",
+    immediateActions: ["Do not pay a registration or deployment fee to an unverified organiser.", "Confirm the operation with a recognised organisation through independently verified contacts."],
+    steps: ["Check the organisation, named coordinator and official volunteer process.", "Ask what personal information is necessary and how it will be protected.", "Confirm the meeting point, safety arrangements and supervision before travelling."],
+    ifAffected: ["If identity documents were submitted, monitor for misuse and follow the issuing authority's guidance.", "If you paid, contact your payment provider and report the account."],
+    prevention: ["Volunteer through established organisations with clear safeguarding procedures.", "Do not publish identity documents or live location details in public groups."],
+    lesson: "A genuine emergency volunteer operation should have a verifiable organiser, safe deployment process and clear data handling."
+  },
+  {
+    id: "EMERG-011", title: "Check crisis misinformation and manipulated media", category: "emergency",
+    platforms: ["Social media", "Messaging", "Video platforms", "News"], threat: "crisis misinformation and synthetic media", risk: "high",
+    phrases: ["A video claims a disaster is happening here but I cannot verify it", "A voice note says violence has started in a nearby community", "An old disaster photo is being shared as breaking news today"],
+    keywords: ["crisis misinformation", "old disaster footage", "fake emergency video"],
+    summary: "Old, edited or AI-generated media can be recirculated as current emergency evidence and provoke fear or unsafe reactions.",
+    immediateActions: ["Do not forward the media as current or confirmed.", "Check the claim with credible local reporting and official updates."],
+    steps: ["Look for the original upload, date, location and context.", "Compare landmarks, weather and other details with reliable current information.", "Separate what the media visibly shows from the claims attached to it."],
+    ifAffected: ["Correct any inaccurate post you shared and identify the claim as unverified or false as appropriate.", "If the content creates an immediate safety risk, alert the relevant authority through a verified channel."],
+    prevention: ["Wait for corroboration before sharing crisis footage.", "Be cautious of dramatic audio, cropped clips and posts with no original source."],
+    lesson: "Authentic-looking media is not proof of when or where an emergency occurred."
+  },
+  {
+    id: "EMERG-012", title: "Secure emergency shelter and relief registration forms", category: "emergency",
+    platforms: ["Web forms", "Cloud services", "SMS", "Public services"], threat: "shelter registration data theft", risk: "high",
+    phrases: ["A shelter registration form asks for more identity details than necessary", "A relief application page may be collecting displaced people's data", "Someone sent a form to register children at an emergency shelter"],
+    keywords: ["shelter registration phishing", "displaced persons data", "relief application form"],
+    summary: "People seeking urgent help may be especially vulnerable to forms that harvest identity, family, health or location information.",
+    immediateActions: ["Do not submit sensitive details until the operator and purpose are verified.", "Confirm the form with the shelter or aid organisation using a trusted contact route."],
+    steps: ["Check the organisation's identity, privacy notice and secure submission method.", "Ask why each sensitive field is needed and who can access it.", "Provide only necessary information and avoid public forms for confidential case details."],
+    ifAffected: ["Contact the organisation to request containment and understand the exposure.", "Watch for targeted fraud and follow appropriate identity-protection guidance."],
+    prevention: ["Use minimal data collection, restricted access and clear retention periods.", "Never publish shelter resident lists or identifiable family details."],
+    lesson: "Emergency registration must balance access to assistance with protection of vulnerable people's information."
+  },
+  {
+    id: "EMERG-013", title: "Verify emergency payment and relief disbursement messages", category: "emergency",
+    platforms: ["SMS", "Banking", "Mobile money", "Messaging"], threat: "relief payment diversion", risk: "high",
+    phrases: ["A message says I must pay a fee before emergency relief enters my account", "Someone wants my bank OTP to process disaster assistance", "A relief agent sent a personal account for a beneficiary verification payment"],
+    keywords: ["relief payment scam", "emergency grant fee", "aid disbursement OTP"],
+    summary: "Fraudsters may impersonate aid distributors and demand advance fees, PINs or one-time codes to divert assistance payments.",
+    immediateActions: ["Never share an OTP, PIN or password to receive aid.", "Do not pay an unverified processing fee; confirm the programme through the named agency."],
+    steps: ["Find the aid provider's official contact independently.", "Confirm eligibility, payment method and any legitimate documented charges.", "Check incoming funds in your own bank or mobile-money account rather than trusting screenshots."],
+    ifAffected: ["Contact your bank or mobile-money provider immediately if credentials or funds were exposed.", "Preserve messages, phone numbers and transaction references for reporting."],
+    prevention: ["Keep payment credentials private even when a caller claims to be an aid worker.", "Use official programme announcements and verified payment channels."],
+    lesson: "Emergency assistance does not justify sharing account security codes or paying an unverified intermediary."
+  },
+  {
+    id: "EMERG-014", title: "Protect live locations during rescue and evacuation coordination", category: "emergency",
+    platforms: ["Messaging", "Maps", "Social media", "Mobile devices"], threat: "sensitive location exposure", risk: "high",
+    phrases: ["A public post shows the live location of people waiting for rescue", "Our evacuation group is sharing exact shelter locations openly", "Someone is asking residents to post their live location in a public chat"],
+    keywords: ["rescue location exposure", "live location privacy", "evacuation location sharing"],
+    summary: "Publicly exposing the live locations of displaced people, responders or vulnerable residents can create physical safety and privacy risks.",
+    immediateActions: ["Stop public sharing of live location links and remove access where possible.", "Use a trusted, restricted coordination channel for necessary location information."],
+    steps: ["Review who can view current and past location shares.", "Share precise locations only with verified responders who need them.", "Avoid posting identifiable images, shelter coordinates or movement plans publicly."],
+    ifAffected: ["Tell the coordination lead if a sensitive location was exposed and assess whether people need to move or receive a warning.", "Revoke shared links and preserve evidence if the exposure appears deliberate."],
+    prevention: ["Use time-limited location sharing with named recipients.", "Separate public safety updates from confidential operational maps."],
+    lesson: "Location information can become a physical safety risk during a crisis; share it narrowly and deliberately."
+  },
+  {
+    id: "EMERG-015", title: "Verify emergency dispatch and incident-reporting portals", category: "emergency",
+    platforms: ["Websites", "Mobile apps", "Email", "Public services"], threat: "emergency dispatch portal impersonation", risk: "high",
+    phrases: ["A website claiming to dispatch rescuers asks me to create an account and pay", "I found an emergency incident reporting portal but cannot verify it", "A link says submit a rescue request with my bank details"],
+    keywords: ["fake emergency portal", "dispatch portal phishing", "incident reporting website"],
+    summary: "Impersonated dispatch portals can steal personal data, delay genuine requests for help or collect fraudulent payments.",
+    immediateActions: ["Do not enter passwords, payment details or sensitive documents on an unverified portal.", "For an immediate threat, contact the appropriate emergency authority through a verified local route instead of relying on the suspicious site."],
+    steps: ["Confirm the portal is linked from the responsible agency's independently located official website.", "Check the domain carefully and avoid sponsored or forwarded lookalike links.", "Ask the agency whether online reporting is supported and what information is required."],
+    ifAffected: ["Change any exposed password and contact your bank if payment information was entered.", "Notify the agency that its name may be used by a fraudulent portal and preserve the URL."],
+    prevention: ["Bookmark verified reporting portals before an emergency.", "Do not pay an unknown intermediary to submit an emergency report."],
+    lesson: "A genuine emergency reporting route should be independently traceable to the responsible authority."
+  }
+];
+COACH_SCENARIOS.push(...EMERGENCY_SCENARIOS);
 
 function normalise(value: string): string {
   return value.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
