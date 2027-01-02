@@ -24,7 +24,13 @@ test("scenario library starts with a structured messaging, SMS and email collect
     assert.ok(scenario.steps.length);
     assert.ok(scenario.ifAffected.length);
     assert.ok(scenario.prevention.length);
+    for (const field of ["platforms", "phrases", "keywords", "immediateActions", "steps", "ifAffected", "prevention"]) {
+      assert.ok(Array.isArray(scenario[field]), id + " " + field + " must be an array");
+      assert.ok(scenario[field].every((item) => typeof item === "string" && item.trim().length > 0), id + " " + field + " must contain non-empty strings");
+    }
     assert.ok(scenario.lesson);
+    assert.equal(typeof scenario.lesson, "string");
+    assert.ok(scenario.lesson.trim().length > 0);
   }
   assert.ok(scenarioModule.COACH_SCENARIOS.some((item) => item.category === "messaging"));
   assert.ok(scenarioModule.COACH_SCENARIOS.some((item) => item.category === "sms"));
