@@ -5303,7 +5303,9 @@ const WORKPLACE_SCENARIOS: CoachScenario[] = [
 
 COACH_SCENARIOS.push(...WORKPLACE_SCENARIOS);
 
-COACH_SCENARIOS.push(...MOBILE_TELECOM_SCENARIOS);\n\nCOACH_SCENARIOS.push(...IOT_SCENARIOS);
+COACH_SCENARIOS.push(...MOBILE_TELECOM_SCENARIOS);
+
+COACH_SCENARIOS.push(...IOT_SCENARIOS);
 
 function normalise(value: string): string {
   return value.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
