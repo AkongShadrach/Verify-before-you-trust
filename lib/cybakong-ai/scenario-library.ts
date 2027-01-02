@@ -3,7 +3,7 @@ export type CoachScenarioRisk = "low" | "caution" | "high";
 export type CoachScenario = {
   id: string;
   title: string;
-  category: "messaging" | "sms" | "email" | "financial" | "device" | "crypto" | "privacy" | "opportunities" | "ai-scams";
+  category: "messaging" | "sms" | "email" | "financial" | "device" | "crypto" | "privacy" | "opportunities" | "ai-scams" | "authentication";
   platforms: string[];
   threat: string;
   risk: CoachScenarioRisk;
@@ -2332,6 +2332,590 @@ const AI_SCAM_SCENARIOS: CoachScenario[] = [
   }
 ];
 COACH_SCENARIOS.push(...AI_SCAM_SCENARIOS);
+
+
+const AUTHENTICATION_SCENARIOS: CoachScenario[] = [
+  {
+    "id": "AUTH-001",
+    "title": "Stop repeated MFA approval prompts",
+    "category": "authentication",
+    "platforms": [
+      "Online accounts",
+      "Email",
+      "Authenticator apps",
+      "Mobile devices"
+    ],
+    "threat": "MFA fatigue",
+    "risk": "high",
+    "phrases": [
+      "Stop repeated MFA approval prompts",
+      "MFA fatigue",
+      "How do I deal with MFA fatigue"
+    ],
+    "keywords": [
+      "mfa",
+      "fatigue"
+    ],
+    "summary": "Repeated sign-in approval prompts you did not initiate may mean someone knows your password and is trying to get through multi-factor authentication.",
+    "immediateActions": [
+      "Deny every request you did not initiate; never approve one just to stop the notifications."
+    ],
+    "steps": [
+      "Open the service directly and review recent sign-ins",
+      "Change a reused or exposed password from a trusted device",
+      "Revoke unfamiliar sessions and review MFA methods",
+      "Contact the provider if access or recovery details changed."
+    ],
+    "ifAffected": [
+      "If you approved a prompt, treat the account as potentially compromised: change the password, revoke sessions and tokens, reset MFA and inspect sensitive activity",
+      "Secure the email account used for recovery."
+    ],
+    "prevention": [
+      "Use number matching or phishing-resistant MFA where available",
+      "Never approve an unexpected prompt."
+    ],
+    "lesson": "Repeated sign-in approval prompts you did not initiate may mean someone knows your password and is trying to get through multi-factor authentication."
+  },
+  {
+    "id": "AUTH-002",
+    "title": "Investigate an unexpected login approval",
+    "category": "authentication",
+    "platforms": [
+      "Online accounts",
+      "Email",
+      "Authenticator apps",
+      "Mobile devices"
+    ],
+    "threat": "unexpected MFA push",
+    "risk": "high",
+    "phrases": [
+      "Investigate an unexpected login approval",
+      "unexpected MFA push",
+      "How do I deal with unexpected MFA push"
+    ],
+    "keywords": [
+      "unexpected",
+      "mfa",
+      "push"
+    ],
+    "summary": "An unexpected authenticator or login approval request can indicate an attempted sign-in, but does not alone prove access succeeded.",
+    "immediateActions": [
+      "Reject the request and do not share any code."
+    ],
+    "steps": [
+      "Check the account's security activity through its official app or site",
+      "If the password is reused or exposed, replace it with a unique one",
+      "Review recovery methods and active sessions."
+    ],
+    "ifAffected": [
+      "If you approved it or see an unfamiliar successful login, change credentials, revoke sessions and contact the provider."
+    ],
+    "prevention": [
+      "Approve only sign-ins you personally initiated and can match to the correct service and device."
+    ],
+    "lesson": "An unexpected authenticator or login approval request can indicate an attempted sign-in, but does not alone prove access succeeded."
+  },
+  {
+    "id": "AUTH-003",
+    "title": "Respond to a stolen login session",
+    "category": "authentication",
+    "platforms": [
+      "Online accounts",
+      "Email",
+      "Authenticator apps",
+      "Mobile devices"
+    ],
+    "threat": "session hijacking",
+    "risk": "high",
+    "phrases": [
+      "Respond to a stolen login session",
+      "session hijacking",
+      "How do I deal with session hijacking"
+    ],
+    "keywords": [
+      "session",
+      "hijacking"
+    ],
+    "summary": "A stolen session token or cookie can let an attacker use an already authenticated session, sometimes without knowing the password.",
+    "immediateActions": [
+      "Use the service's official security page to sign out all sessions and revoke unknown devices; secure the account from a trusted device."
+    ],
+    "steps": [
+      "Change the password, enable strong MFA, revoke suspicious app access and review account changes",
+      "Update the browser and device, remove suspicious extensions and run a reputable security scan."
+    ],
+    "ifAffected": [
+      "Contact the provider if sessions return or recovery details were changed",
+      "Secure linked email and financial accounts, and preserve relevant alerts."
+    ],
+    "prevention": [
+      "Keep browsers updated, avoid untrusted extensions and never share session files or browser profiles."
+    ],
+    "lesson": "A stolen session token or cookie can let an attacker use an already authenticated session, sometimes without knowing the password."
+  },
+  {
+    "id": "AUTH-004",
+    "title": "Remove unknown active sessions",
+    "category": "authentication",
+    "platforms": [
+      "Online accounts",
+      "Email",
+      "Authenticator apps",
+      "Mobile devices"
+    ],
+    "threat": "unknown active sessions",
+    "risk": "high",
+    "phrases": [
+      "Remove unknown active sessions",
+      "unknown active sessions",
+      "How do I deal with unknown active sessions"
+    ],
+    "keywords": [
+      "unknown",
+      "active",
+      "sessions"
+    ],
+    "summary": "An unfamiliar device or location in a session list may indicate unauthorised access, though location estimates can be imprecise.",
+    "immediateActions": [
+      "Sign out sessions you cannot identify and change the password if the activity is genuinely unfamiliar."
+    ],
+    "steps": [
+      "Review sign-in timestamps, device details, recovery methods and connected apps",
+      "Revoke unknown sessions and tokens; enable MFA and check for forwarding rules or account changes."
+    ],
+    "ifAffected": [
+      "If access persists, use the provider's recovery process and contact support through an official channel."
+    ],
+    "prevention": [
+      "Review active sessions periodically and sign out on shared devices."
+    ],
+    "lesson": "An unfamiliar device or location in a session list may indicate unauthorised access, though location estimates can be imprecise."
+  },
+  {
+    "id": "AUTH-005",
+    "title": "Review suspicious third-party app permissions",
+    "category": "authentication",
+    "platforms": [
+      "Online accounts",
+      "Email",
+      "Authenticator apps",
+      "Mobile devices"
+    ],
+    "threat": "OAuth consent phishing",
+    "risk": "high",
+    "phrases": [
+      "Review suspicious third-party app permissions",
+      "OAuth consent phishing",
+      "How do I deal with OAuth consent phishing"
+    ],
+    "keywords": [
+      "oauth",
+      "consent",
+      "phishing"
+    ],
+    "summary": "A malicious app may ask you to grant access to email, files, contacts or account data through a legitimate sign-in screen.",
+    "immediateActions": [
+      "Do not approve unexpected permissions; close the page and access the service independently."
+    ],
+    "steps": [
+      "Review connected apps and authorised services in the account's official security settings",
+      "Revoke access you do not recognise, then review account activity and change credentials if exposed."
+    ],
+    "ifAffected": [
+      "If data may have been accessed, secure affected services, notify relevant organisations and monitor for misuse."
+    ],
+    "prevention": [
+      "Check the app publisher, requested permissions and purpose before granting access",
+      "A familiar sign-in page does not make the requesting app trustworthy."
+    ],
+    "lesson": "A malicious app may ask you to grant access to email, files, contacts or account data through a legitimate sign-in screen."
+  },
+  {
+    "id": "AUTH-006",
+    "title": "Check an unexpected passkey or QR sign-in request",
+    "category": "authentication",
+    "platforms": [
+      "Online accounts",
+      "Email",
+      "Authenticator apps",
+      "Mobile devices"
+    ],
+    "threat": "passkey QR abuse",
+    "risk": "high",
+    "phrases": [
+      "Check an unexpected passkey or QR sign-in request",
+      "passkey QR abuse",
+      "How do I deal with passkey QR abuse"
+    ],
+    "keywords": [
+      "passkey",
+      "qr",
+      "abuse"
+    ],
+    "summary": "Cross-device passkey sign-in can legitimately use a QR code, but an unexpected request or unfamiliar destination may be an attempt to link an attacker-controlled device.",
+    "immediateActions": [
+      "Do not scan or approve a QR code you did not request. Cancel the sign-in."
+    ],
+    "steps": [
+      "Open the service directly and inspect passkeys, security keys and trusted devices",
+      "Remove entries you cannot identify and review recent sign-ins."
+    ],
+    "ifAffected": [
+      "If you approved an unknown device, revoke it, change account credentials where appropriate and contact the provider."
+    ],
+    "prevention": [
+      "Start passkey sign-in yourself from the official service and verify the device being paired."
+    ],
+    "lesson": "Cross-device passkey sign-in can legitimately use a QR code, but an unexpected request or unfamiliar destination may be an attempt to link an attacker-controlled device."
+  },
+  {
+    "id": "AUTH-007",
+    "title": "Recover access after losing a passkey device",
+    "category": "authentication",
+    "platforms": [
+      "Online accounts",
+      "Email",
+      "Authenticator apps",
+      "Mobile devices"
+    ],
+    "threat": "passkey device loss",
+    "risk": "high",
+    "phrases": [
+      "Recover access after losing a passkey device",
+      "passkey device loss",
+      "How do I deal with passkey device loss"
+    ],
+    "keywords": [
+      "passkey",
+      "device",
+      "loss"
+    ],
+    "summary": "Losing a device that stores a passkey does not always mean the account is lost; recovery depends on synced passkeys and the provider's recovery options.",
+    "immediateActions": [
+      "Use another trusted device or the provider's official account recovery process. Do not use recovery agents who contact you unsolicited."
+    ],
+    "steps": [
+      "Check whether your passkey is synced through your trusted password manager or platform account",
+      "Once recovered, review registered passkeys and remove credentials tied to a lost device if possible."
+    ],
+    "ifAffected": [
+      "If the device was stolen, remotely lock or erase it where appropriate and secure its platform account, email and other important accounts."
+    ],
+    "prevention": [
+      "Register more than one secure sign-in or recovery method where the service supports it; keep devices protected."
+    ],
+    "lesson": "Losing a device that stores a passkey does not always mean the account is lost; recovery depends on synced passkeys and the provider's recovery options."
+  },
+  {
+    "id": "AUTH-008",
+    "title": "Respond to suspected phone-number takeover",
+    "category": "authentication",
+    "platforms": [
+      "Online accounts",
+      "Email",
+      "Authenticator apps",
+      "Mobile devices"
+    ],
+    "threat": "telecom number takeover",
+    "risk": "high",
+    "phrases": [
+      "Respond to suspected phone-number takeover",
+      "telecom number takeover",
+      "How do I deal with telecom number takeover"
+    ],
+    "keywords": [
+      "telecom",
+      "number",
+      "takeover"
+    ],
+    "summary": "A SIM swap or number port can let someone receive calls or SMS codes intended for you and may affect account recovery.",
+    "immediateActions": [
+      "Contact your mobile operator through an official channel immediately and ask it to secure the number and investigate unauthorised SIM changes."
+    ],
+    "steps": [
+      "Contact important services through their official apps, especially email and finance providers",
+      "Replace SMS-only recovery where stronger options are available, change exposed passwords and review sessions."
+    ],
+    "ifAffected": [
+      "Ask providers to review account activity and transactions",
+      "Preserve operator messages and report unauthorised changes promptly."
+    ],
+    "prevention": [
+      "Protect your mobile account with a strong account PIN and reduce reliance on SMS recovery where possible."
+    ],
+    "lesson": "A SIM swap or number port can let someone receive calls or SMS codes intended for you and may affect account recovery."
+  },
+  {
+    "id": "AUTH-009",
+    "title": "Secure a compromised recovery email",
+    "category": "authentication",
+    "platforms": [
+      "Online accounts",
+      "Email",
+      "Authenticator apps",
+      "Mobile devices"
+    ],
+    "threat": "recovery email compromise",
+    "risk": "high",
+    "phrases": [
+      "Secure a compromised recovery email",
+      "recovery email compromise",
+      "How do I deal with recovery email compromise"
+    ],
+    "keywords": [
+      "recovery",
+      "email",
+      "compromise"
+    ],
+    "summary": "Access to a recovery mailbox may let an attacker reset passwords for other accounts linked to it.",
+    "immediateActions": [
+      "Secure the email account first from a trusted device; change its password and revoke unknown sessions."
+    ],
+    "steps": [
+      "Enable strong MFA, inspect forwarding rules, filters, delegates, recovery details and connected apps",
+      "Then review accounts that use this mailbox for password resets."
+    ],
+    "ifAffected": [
+      "Use each affected service's official recovery flow, revoke sessions and notify providers if you cannot regain control."
+    ],
+    "prevention": [
+      "Use a unique email password, strong MFA and a recovery address or method you control."
+    ],
+    "lesson": "Access to a recovery mailbox may let an attacker reset passwords for other accounts linked to it."
+  },
+  {
+    "id": "AUTH-010",
+    "title": "Protect exposed backup authentication codes",
+    "category": "authentication",
+    "platforms": [
+      "Online accounts",
+      "Email",
+      "Authenticator apps",
+      "Mobile devices"
+    ],
+    "threat": "backup code exposure",
+    "risk": "high",
+    "phrases": [
+      "Protect exposed backup authentication codes",
+      "backup code exposure",
+      "How do I deal with backup code exposure"
+    ],
+    "keywords": [
+      "backup",
+      "code",
+      "exposure"
+    ],
+    "summary": "Backup codes can bypass a normal second factor. Anyone who obtains unused codes may be able to access the account.",
+    "immediateActions": [
+      "Treat exposed codes as compromised and generate a new set through the official account security settings."
+    ],
+    "steps": [
+      "Revoke or regenerate all backup codes, review sessions and sign-in activity, and change the password if it may also be exposed."
+    ],
+    "ifAffected": [
+      "If you see unfamiliar access, revoke sessions and contact the provider; secure linked recovery accounts too."
+    ],
+    "prevention": [
+      "Store backup codes offline in a secure place and never send them in chats, email or screenshots."
+    ],
+    "lesson": "Backup codes can bypass a normal second factor. Anyone who obtains unused codes may be able to access the account."
+  },
+  {
+    "id": "AUTH-011",
+    "title": "Secure an account after an authenticator device is lost",
+    "category": "authentication",
+    "platforms": [
+      "Online accounts",
+      "Email",
+      "Authenticator apps",
+      "Mobile devices"
+    ],
+    "threat": "authenticator device loss",
+    "risk": "high",
+    "phrases": [
+      "Secure an account after an authenticator device is lost",
+      "authenticator device loss",
+      "How do I deal with authenticator device loss"
+    ],
+    "keywords": [
+      "authenticator",
+      "device",
+      "loss"
+    ],
+    "summary": "A lost phone or authenticator device can affect access to time-based codes or approval prompts.",
+    "immediateActions": [
+      "Use a backup sign-in method or official recovery process; do not pay an unsolicited recovery service."
+    ],
+    "steps": [
+      "After regaining access, remove the lost device's authenticator registration, set up a new trusted authenticator and regenerate backup codes",
+      "Secure the device platform account."
+    ],
+    "ifAffected": [
+      "If the device was stolen, remotely lock it, contact your mobile operator if relevant and review important account sessions."
+    ],
+    "prevention": [
+      "Keep backup codes securely and maintain a second trusted recovery option where supported."
+    ],
+    "lesson": "A lost phone or authenticator device can affect access to time-based codes or approval prompts."
+  },
+  {
+    "id": "AUTH-012",
+    "title": "Handle a password reset you did not request",
+    "category": "authentication",
+    "platforms": [
+      "Online accounts",
+      "Email",
+      "Authenticator apps",
+      "Mobile devices"
+    ],
+    "threat": "unauthorised password reset",
+    "risk": "high",
+    "phrases": [
+      "Handle a password reset you did not request",
+      "unauthorised password reset",
+      "How do I deal with unauthorised password reset"
+    ],
+    "keywords": [
+      "unauthorised",
+      "password",
+      "reset"
+    ],
+    "summary": "An unexpected reset message may mean someone entered your address or initiated a reset; it does not by itself prove account access.",
+    "immediateActions": [
+      "Do not share the reset link or code, and do not click unexpected links. Open the service directly."
+    ],
+    "steps": [
+      "Check recent sign-ins and recovery details",
+      "Use a unique password if needed, enable MFA and revoke sessions you do not recognise."
+    ],
+    "ifAffected": [
+      "If the password was changed without you, use the official recovery flow and secure the linked email account immediately."
+    ],
+    "prevention": [
+      "Ignore unsolicited reset links and never disclose reset codes to another person."
+    ],
+    "lesson": "An unexpected reset message may mean someone entered your address or initiated a reset; it does not by itself prove account access."
+  },
+  {
+    "id": "AUTH-013",
+    "title": "Respond to a suspected password manager compromise",
+    "category": "authentication",
+    "platforms": [
+      "Online accounts",
+      "Email",
+      "Authenticator apps",
+      "Mobile devices"
+    ],
+    "threat": "password vault compromise",
+    "risk": "high",
+    "phrases": [
+      "Respond to a suspected password manager compromise",
+      "password vault compromise",
+      "How do I deal with password vault compromise"
+    ],
+    "keywords": [
+      "password",
+      "vault",
+      "compromise"
+    ],
+    "summary": "If a password manager vault or master password is exposed, multiple saved accounts may be at risk.",
+    "immediateActions": [
+      "Use a trusted device to secure the password manager account and follow its official incident guidance. Do not enter the master password into a link from a message."
+    ],
+    "steps": [
+      "Change the master password if exposed, revoke other sessions and enable strong MFA",
+      "Prioritise changing passwords for email, finance and other critical accounts; review vault sharing and recovery settings."
+    ],
+    "ifAffected": [
+      "Contact the password manager if you cannot secure the vault",
+      "Assume stored credentials may be exposed and rotate them from the official services."
+    ],
+    "prevention": [
+      "Use a unique strong master password, MFA, device security and caution with fake vault-unlock pages."
+    ],
+    "lesson": "If a password manager vault or master password is exposed, multiple saved accounts may be at risk."
+  },
+  {
+    "id": "AUTH-014",
+    "title": "Avoid leaving credentials on a shared device",
+    "category": "authentication",
+    "platforms": [
+      "Online accounts",
+      "Email",
+      "Authenticator apps",
+      "Mobile devices"
+    ],
+    "threat": "shared device credential exposure",
+    "risk": "high",
+    "phrases": [
+      "Avoid leaving credentials on a shared device",
+      "shared device credential exposure",
+      "How do I deal with shared device credential exposure"
+    ],
+    "keywords": [
+      "shared",
+      "device",
+      "credential",
+      "exposure"
+    ],
+    "summary": "A public or shared computer may retain passwords, sessions, downloads or autofill data after use.",
+    "immediateActions": [
+      "Do not save credentials on the device. If you signed in, sign out and revoke that session from your own trusted device."
+    ],
+    "steps": [
+      "Check whether the browser saved passwords or offered to remember the session",
+      "Review account activity, revoke sessions and change credentials if the device may have retained them."
+    ],
+    "ifAffected": [
+      "If you entered sensitive information on an untrusted device, secure affected accounts from a trusted device and contact providers if needed."
+    ],
+    "prevention": [
+      "Use a private device for sensitive accounts where possible; avoid saving passwords and never leave a session open."
+    ],
+    "lesson": "A public or shared computer may retain passwords, sessions, downloads or autofill data after use."
+  },
+  {
+    "id": "AUTH-015",
+    "title": "Check an account that stays signed in after a password change",
+    "category": "authentication",
+    "platforms": [
+      "Online accounts",
+      "Email",
+      "Authenticator apps",
+      "Mobile devices"
+    ],
+    "threat": "persistent sessions after password change",
+    "risk": "high",
+    "phrases": [
+      "Check an account that stays signed in after a password change",
+      "persistent sessions after password change",
+      "How do I deal with persistent sessions after password change"
+    ],
+    "keywords": [
+      "persistent",
+      "sessions",
+      "after",
+      "password",
+      "change"
+    ],
+    "summary": "Some services keep existing sessions or app tokens active after a password change, so changing the password alone may not end an attacker's access.",
+    "immediateActions": [
+      "Use the account's security settings to sign out all devices and revoke unfamiliar sessions and connected app tokens."
+    ],
+    "steps": [
+      "Change the password from a trusted device, enable MFA and review recovery details, app passwords, OAuth grants and recent activity",
+      "Check the provider's guidance on session expiry."
+    ],
+    "ifAffected": [
+      "If suspicious access continues, contact the provider through its official support channel and secure linked email and recovery accounts."
+    ],
+    "prevention": [
+      "After suspected compromise, explicitly revoke sessions and tokens rather than assuming a password change invalidates them."
+    ],
+    "lesson": "Some services keep existing sessions or app tokens active after a password change, so changing the password alone may not end an attacker's access."
+  }
+];
+COACH_SCENARIOS.push(...AUTHENTICATION_SCENARIOS);
 
 function normalise(value: string): string {
   return value.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
