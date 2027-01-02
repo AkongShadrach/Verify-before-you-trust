@@ -5,6 +5,8 @@ export type CoachConversationAssessment = {
   title: string;
   summary: string;
   steps: string[];
+  timeline: Array<{ signal: string; firstMessageIndex: number }>;
+  needsClarification: boolean;
 } | null;
 
 type Pattern = {
@@ -117,26 +119,63 @@ function hasTerm(transcript: string, term: string): boolean {
 
 /** Evaluates learner-authored messages only; assistant responses never become evidence. */
 export function assessCoachConversation(history: string[], currentMessage = ""): CoachConversationAssessment {
-  const transcript = normalise([...history.slice(-8), currentMessage].filter(Boolean).join(" "));
-  if (transcript.length < 8) return null;
+  // Keep message boundaries: flattening the transcript would lose the order
+  // in which a story developed and could hide a later correction.
+  const messages = [...history.slice(-8), currentMessage]
+    .map((message) => normalise(message))
+    .filter(Boolean);
+  if (messages.join(" ").length < 8) return null;
+  const transcript = messages.join(" ");
 
   const assessments = PATTERNS.map((pattern) => {
-    const matchedSignals = pattern.signals.filter((signal) =>
-      signal.terms.some((term) => hasTerm(transcript, term)),
-    ).map((signal) => signal.id);
+    const evidence = pattern.signals.map((signal) => {
+      const firstMessageIndex = messages.findIndex((message) =>
+        signal.terms.some((term) => hasTerm(message, term)),
+      );
+      return { signal: signal.id, firstMessageIndex };
+    }).filter((item) => item.firstMessageIndex >= 0);
+    const matchedSignals = evidence.map((item) => item.signal);
     if (matchedSignals.length < pattern.minimum || !pattern.required.every((id) => matchedSignals.includes(id))) return null;
-    return { pattern, matchedSignals };
-  }).filter((value): value is { pattern: Pattern; matchedSignals: string[] } => value !== null);
+    return { pattern, matchedSignals, evidence };
+  }).filter((value): value is { pattern: Pattern; matchedSignals: string[]; evidence: Array<{ signal: string; firstMessageIndex: number }> } => value !== null);
 
   assessments.sort((a, b) => b.matchedSignals.length - a.matchedSignals.length);
   const best = assessments[0];
   if (!best) return null;
+
+  // Explicit corrections should lower confidence and prompt clarification,
+  // never silently convert an inconsistency into a fraud verdict.
+  const correctionTerms = [
+    "i was mistaken", "i made a mistake", "that was incorrect", "that is incorrect",
+    "they corrected the story", "the earlier message was wrong", "i misunderstood",
+    "actually that is not true", "actually it is not true", "i need to correct that",
+  ];
+  const needsClarification = messages.some((message) =>
+    correctionTerms.some((term) => hasTerm(message, term)),
+  );
+  const timeline = best.evidence
+    .sort((a, b) => a.firstMessageIndex - b.firstMessageIndex)
+    .map((item) => ({ signal: item.signal, firstMessageIndex: item.firstMessageIndex }));
+
+  const sequenceNote = timeline.length > 1
+    ? " The warning signs appeared across separate messages, so the order and development of the story matter."
+    : "";
+  const clarificationNote = needsClarification
+    ? " You also indicated that an earlier detail may need correcting. Please clarify which detail changed before treating this assessment as reliable."
+    : "";
+
   return {
     id: best.pattern.id,
     matchedSignals: best.matchedSignals,
-    confidence: best.matchedSignals.length >= best.pattern.minimum + 1 ? "strong" : "developing",
-    title: best.pattern.title,
-    summary: best.pattern.summary,
-    steps: best.pattern.steps,
+    confidence: needsClarification
+      ? "developing"
+      : best.matchedSignals.length >= best.pattern.minimum + 1 ? "strong" : "developing",
+    title: needsClarification ? "Some details need clarification before assessing this situation" : best.pattern.title,
+    summary: best.pattern.summary + sequenceNote + clarificationNote,
+    steps: needsClarification
+      ? ["Pause payments, transfers and other irreversible actions while the details are unclear.", "Clarify exactly which earlier statement was incorrect and what the corrected information is.", "Verify the identity and request independently using a previously trusted channel.", ...best.pattern.steps.slice(0, 3)]
+      : best.pattern.steps,
+    timeline,
+    needsClarification,
   };
 }
