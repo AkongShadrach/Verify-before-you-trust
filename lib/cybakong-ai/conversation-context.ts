@@ -132,7 +132,7 @@ function extractClaims(messages: string[]): ExtractedClaim[] {
   const claims: ExtractedClaim[] = [];
   messages.forEach((message, messageIndex) => {
     for (const location of KNOWN_LOCATIONS) {
-      const prefixes = ["i am in ", "i am currently in ", "im in ", "im currently in ", "currently based in ", "based in ", "currently working in ", "working in "];
+      const prefixes = ["currently in ", "i am in ", "im in ", "currently based in ", "based in ", "currently working in ", "working in "];
       if (prefixes.some((prefix) => message.includes(prefix + location))) {
         claims.push({ claimType: "stated-location", value: location, messageIndex });
       }
