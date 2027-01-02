@@ -7575,7 +7575,7 @@ const COMMUNITY_IMPERSONATION_SCENARIOS: CoachScenario[] = [
   {
     id: "COMM-004", title: "Detect fake community association executives", category: "community-impersonation",
     platforms: ["WhatsApp groups", "Facebook", "SMS", "Email"], threat: "community-association impersonation", risk: "high",
-    phrases: ["Someone pretending to be our town union chairman is collecting dues", "A fake association secretary sent members a new account number", "An account claiming to be our landlord association executive wants an urgent levy", "A person says the community committee changed its payment instructions"],
+    phrases: ["Someone pretending to be our town union chairman is collecting dues", "A person pretending to be our town union chairman is collecting dues", "A fake association secretary sent members a new account number", "An account claiming to be our landlord association executive wants an urgent levy", "A person says the community committee changed its payment instructions"],
     keywords: ["fake town union chairman", "association dues scam", "community levy account change", "fake secretary"],
     summary: "Scammers may impersonate association executives or committee members and announce new dues, levies, penalties or account details without authorisation.",
     immediateActions: ["Do not pay the newly supplied account until the executive confirms it.", "Do not post identity documents or member records in response to the message."],
