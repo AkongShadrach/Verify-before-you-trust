@@ -2,6 +2,7 @@ import { retrieveCoachKnowledge } from "./context";
 import { classifyCoachIntent } from "./triage";
 import { matchCoachScenario } from "./scenario-library";
 import { assessCoachConversation } from "./conversation-context";
+import { assessExplicitClaimContext } from "./claim-context";
 
 export type CoachCapability =
   | "ask"
@@ -101,6 +102,7 @@ export function runOfflineCoach(input: CoachInput): CoachResponse {
   const language = input.language ?? "english";
   const triage = classifyCoachIntent(message);
   const conversationAssessment = assessCoachConversation(input.conversationHistory ?? [], message);
+  const claimClarification = assessExplicitClaimContext([...(input.conversationHistory ?? []), message]);
   const topic = findTopic(message);
   let title = "Let's check this safely";
   let summary = "I don't have enough detail to identify the specific risk. CybaKong can still help you take a cautious next step.";
@@ -153,6 +155,15 @@ export function runOfflineCoach(input: CoachInput): CoachResponse {
       ];
       lesson = "This guidance explains a safety pattern; it does not prove that a specific person, message or website is fraudulent.";
     }
+  }
+
+  if (claimClarification) {
+    // Claim differences only request clarification; they never raise risk.
+    summary += " " + claimClarification.summary;
+    steps = [
+      claimClarification.prompt,
+      ...steps.filter((step) => step !== claimClarification.prompt),
+    ];
   }
 
   if (triage.intent !== "general") {
