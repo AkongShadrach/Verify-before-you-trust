@@ -13,7 +13,7 @@ const scenarioModule = await import(`data:text/javascript;base64,${Buffer.from(c
 
 
 test("scenario library starts with a structured messaging, SMS and email collection", () => {
-  assert.ok(scenarioModule.COACH_SCENARIOS.length >= 299);
+  assert.ok(scenarioModule.COACH_SCENARIOS.length >= 314);
   assert.equal(new Set(scenarioModule.COACH_SCENARIOS.map((item) => item.id)).size, scenarioModule.COACH_SCENARIOS.length);
   for (const scenario of scenarioModule.COACH_SCENARIOS) {
     assert.ok(scenario.id);
@@ -43,6 +43,7 @@ test("scenario library starts with a structured messaging, SMS and email collect
   assert.ok(scenarioModule.COACH_SCENARIOS.some((item) => item.category === "workplace"));
   assert.ok(scenarioModule.COACH_SCENARIOS.some((item) => item.category === "healthcare"));
   assert.ok(scenarioModule.COACH_SCENARIOS.some((item) => item.category === "public-services"));
+  assert.ok(scenarioModule.COACH_SCENARIOS.some((item) => item.category === "education"));
 });
 
 test("alternative descriptions resolve to the same canonical scenario", () => {
@@ -373,4 +374,37 @@ test("government portal and public-service scenarios cover distinct civic and ut
   assert.equal(scenarioModule.matchCoachScenario("Someone at my door claims to be a government inspector and wants my ID and bank details")?.id, "PUBLIC-013");
   assert.equal(scenarioModule.matchCoachScenario("A message says my transport card will expire unless I register through a link")?.id, "PUBLIC-014");
   assert.equal(scenarioModule.matchCoachScenario("I used a public government kiosk and may have left my account signed in")?.id, "PUBLIC-015");
+});
+
+
+test("education cybersecurity scenarios cover school systems, students, staff and families", () => {
+  const ids = new Set(scenarioModule.COACH_SCENARIOS.map((item) => item.id));
+  for (let n = 1; n <= 15; n++) {
+    const id = "EDU-" + String(n).padStart(3, "0");
+    assert.ok(ids.has(id), "missing " + id);
+    const scenario = scenarioModule.COACH_SCENARIOS.find((item) => item.id === id);
+    assert.equal(scenario.category, "education");
+    assert.ok(scenario.phrases.length >= 3);
+    assert.ok(scenario.immediateActions.length >= 2);
+    assert.ok(scenario.steps.length >= 2);
+    assert.ok(scenario.ifAffected.length >= 2);
+    assert.ok(scenario.prevention.length >= 2);
+    assert.ok(scenario.lesson);
+    assert.equal(scenarioModule.matchCoachScenario(scenario.phrases[0])?.id, id);
+  }
+  assert.equal(scenarioModule.matchCoachScenario("Someone logged into my school student portal without permission")?.id, "EDU-001");
+  assert.equal(scenarioModule.matchCoachScenario("A message says my school learning portal will close unless I sign in through a link")?.id, "EDU-002");
+  assert.equal(scenarioModule.matchCoachScenario("An unknown person joined my online class using a student's name")?.id, "EDU-003");
+  assert.equal(scenarioModule.matchCoachScenario("Someone is sending messages from my school email account")?.id, "EDU-004");
+  assert.equal(scenarioModule.matchCoachScenario("Someone claiming to be my child's teacher asked me to pay school fees into a personal account")?.id, "EDU-005");
+  assert.equal(scenarioModule.matchCoachScenario("A link says my exam results are ready but asks for my email password")?.id, "EDU-006");
+  assert.equal(scenarioModule.matchCoachScenario("An online exam requires me to download a proctoring app from a file-sharing link")?.id, "EDU-007");
+  assert.equal(scenarioModule.matchCoachScenario("I used a school computer and forgot to sign out of my student account")?.id, "EDU-008");
+  assert.equal(scenarioModule.matchCoachScenario("Someone accessed my parent school portal and viewed my child's details")?.id, "EDU-009");
+  assert.equal(scenarioModule.matchCoachScenario("A classmate shared a school document link that lets anyone edit it")?.id, "EDU-010");
+  assert.equal(scenarioModule.matchCoachScenario("My school says student records may have been exposed in a data breach")?.id, "EDU-011");
+  assert.equal(scenarioModule.matchCoachScenario("A teacher's school account is sending strange attachments to parents")?.id, "EDU-012");
+  assert.equal(scenarioModule.matchCoachScenario("A message asks me to pay school bus fees through a new personal account")?.id, "EDU-013");
+  assert.equal(scenarioModule.matchCoachScenario("My child lost a school tablet that still has their school account signed in")?.id, "EDU-014");
+  assert.equal(scenarioModule.matchCoachScenario("I received a school suspension notice from an unfamiliar email address")?.id, "EDU-015");
 });
