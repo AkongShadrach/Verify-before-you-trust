@@ -79,3 +79,29 @@ test("does not infer a claim from ambiguous or non-first-person wording", () => 
     "My job could be a nurse.",
   ]), []);
 });
+
+
+test("stops a location claim before a following sentence", () => {
+  const claims = module.extractExplicitClaims([
+    "I currently live in Lagos, Nigeria. I work as a teacher.",
+  ]);
+  assert.equal(claims[0]?.normalisedValue, "lagos nigeria");
+});
+
+test("preserves punctuation inside a place name and supports hyphenated names", () => {
+  const claims = module.extractExplicitClaims([
+    "I'm based in St. John's.",
+    "I currently live in Port-Harcourt.",
+  ]);
+  assert.deepEqual(claims.map((claim) => claim.normalisedValue), [
+    "st john s",
+    "port harcourt",
+  ]);
+});
+
+test("extracts at most one location and one job-role claim per message", () => {
+  const claims = module.extractExplicitClaims([
+    "I live in Lagos and I work as a nurse, but my second role is teaching.",
+  ]);
+  assert.deepEqual(claims.map((claim) => claim.kind), ["location", "job-role"]);
+});
