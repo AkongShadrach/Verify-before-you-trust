@@ -3,7 +3,7 @@ export type CoachScenarioRisk = "low" | "caution" | "high";
 export type CoachScenario = {
   id: string;
   title: string;
-  category: "energy" | "agriculture" | "messaging" | "insurance" | "emergency" | "sms" | "email" | "financial" | "device" | "crypto" | "privacy" | "opportunities" | "ai-scams" | "authentication" | "browser" | "network" | "cloud" | "mobile-telecom" | "workplace" | "iot" | "travel" | "healthcare" | "public-services" | "education" | "nonprofit" | "media" | "legal" | "romance" | "cross-border";
+  category: "energy" | "agriculture" | "messaging" | "insurance" | "emergency" | "sms" | "email" | "financial" | "device" | "crypto" | "privacy" | "opportunities" | "ai-scams" | "authentication" | "browser" | "network" | "cloud" | "mobile-telecom" | "workplace" | "iot" | "travel" | "healthcare" | "public-services" | "education" | "nonprofit" | "media" | "legal" | "romance" | "cross-border" | "persona-fraud";
   platforms: string[];
   threat: string;
   risk: CoachScenarioRisk;
@@ -7384,6 +7384,155 @@ const CROSS_BORDER_SCENARIOS: CoachScenario[] = [
   }
 ];
 COACH_SCENARIOS.push(...CROSS_BORDER_SCENARIOS);
+
+
+const PERSONA_FRAUD_SCENARIOS: CoachScenario[] = [
+  {
+    id: "PERS-001", title: "Verify people claiming to be deployed military personnel", category: "persona-fraud",
+    platforms: ["Social media", "Dating apps", "WhatsApp", "Email"], threat: "military-personnel impersonation", risk: "high",
+    phrases: ["An online soldier says he is deployed overseas and wants a relationship", "A military man abroad says he cannot video call because of deployment rules", "Someone using a soldier's uniform photo is asking me for money", "A person claiming to be in the army says he needs help from someone back home"],
+    keywords: ["fake soldier", "deployed military romance", "military uniform profile", "army officer online"],
+    summary: "A fraudster may copy a service member's photographs and invent a deployment story to build trust, explain limited contact or later request money. A uniform or service story does not establish identity.",
+    immediateActions: ["Do not send money, gift cards, cryptocurrency, identity documents or account credentials.", "Do not pay for leave, a phone, a parcel, a mission clearance or permission to communicate."],
+    steps: ["Ask for no sensitive information and do not rely on military ID images sent in chat.", "Verify any claimed identity through independently found official channels; do not use contact details supplied by the profile.", "Reverse-check profile photographs where possible and look for copied images or inconsistent histories.", "Treat claims that official military rules require a private payment as a warning sign."],
+    ifAffected: ["Stop payments and preserve profile links, messages, phone numbers and receipts.", "Contact your bank or payment provider immediately if money was sent and report the account to the platform."],
+    prevention: ["A genuine service member does not need an online stranger to pay personal leave or communication fees.", "Do not let a long-distance relationship replace independent identity checks."],
+    lesson: "Verify claimed professional identities independently. Uniforms, titles, photographs and official-looking documents can be copied or fabricated."
+  },
+  {
+    id: "PERS-002", title: "Spot fake overseas doctors and medical workers", category: "persona-fraud",
+    platforms: ["Social media", "Dating apps", "WhatsApp", "Email"], threat: "medical-professional impersonation", risk: "high",
+    phrases: ["A doctor working abroad says he needs me to pay for his hospital release", "Someone says she is a foreign nurse and needs money for an emergency", "My online doctor friend says hospital rules prevent him from accessing his salary", "A doctor I met online asks me to pay for medical clearance before he can travel"],
+    keywords: ["fake doctor abroad", "overseas nurse scam", "hospital release fee", "medical worker impersonation"],
+    summary: "A scammer may pose as a doctor, nurse or health worker overseas and use hospital emergencies, restricted access or unpaid wages to request money. The professional identity and emergency may be invented.",
+    immediateActions: ["Do not pay hospital, release, clearance or travel fees for an unverified online contact.", "Do not send medical records, identity documents or banking credentials."],
+    steps: ["Verify the person's claimed workplace through contact details independently sourced from the institution.", "Check professional registration with the relevant official regulator where appropriate.", "Contact the hospital using its published switchboard, not a number supplied in chat.", "Do not treat photographs in medical clothing or copied certificates as proof."],
+    ifAffected: ["Stop contact and preserve messages, documents and payment details.", "Contact your bank promptly if you transferred money; report impersonation to the platform."],
+    prevention: ["Real medical emergencies should be confirmed directly with the institution or family through independent channels.", "Do not pay a stranger's personal account to release a patient or worker."],
+    lesson: "A professional title is a claim, not proof. Independently verify the person, institution and payment request."
+  },
+  {
+    id: "PERS-003", title: "Check claims from overseas engineers and project contractors", category: "persona-fraud",
+    platforms: ["Social media", "WhatsApp", "Email", "Professional networks"], threat: "engineering-contractor impersonation", risk: "high",
+    phrases: ["An engineer on an overseas project says he needs money for site clearance", "Someone claiming to be an oil rig engineer asks me to pay for his work permit", "A foreign construction engineer says his company cannot release his wages", "An online contractor says I must pay a fee before he can leave a project site"],
+    keywords: ["fake engineer", "overseas project worker", "rig engineer fee", "contractor impersonation"],
+    summary: "A fraudster may claim to work on a remote construction, energy or engineering project and invent site restrictions, unpaid wages or emergency expenses to obtain money.",
+    immediateActions: ["Do not pay site-release, work-permit, safety-certificate or salary-clearance fees for the contact.", "Do not receive or forward unexplained funds on their behalf."],
+    steps: ["Verify the employer and project using official company contact information found independently.", "Ask the company to confirm the person's role through its formal public channels.", "Check professional credentials with the relevant regulator if the claimed role requires registration.", "Treat project photos, hard hats and access badges as unverified evidence."],
+    ifAffected: ["Preserve messages, company names, documents and payment details.", "Contact your bank promptly if you paid and report the impersonating profile."],
+    prevention: ["A real employer should handle staff payroll, site access and work permits through formal processes.", "Do not let technical jargon or impressive project photographs replace verification."],
+    lesson: "Confirm employment and project claims with the organisation through independently sourced channels before acting."
+  },
+  {
+    id: "PERS-004", title: "Recognise fake aid workers and humanitarian staff", category: "persona-fraud",
+    platforms: ["Social media", "WhatsApp", "Email", "Donation platforms"], threat: "humanitarian-worker impersonation", risk: "high",
+    phrases: ["A UN aid worker abroad says I must pay to receive humanitarian assistance", "Someone claiming to work for an NGO asks me to pay a registration fee", "A relief worker says a donation or grant is waiting after I pay processing", "An online humanitarian officer wants my bank details to release aid"],
+    keywords: ["fake aid worker", "NGO staff impersonation", "humanitarian grant fee", "UN officer scam"],
+    summary: "Scammers may impersonate aid agencies, charity staff or field workers to collect registration fees, personal data or supposed delivery charges. The organisation's name and logo can be copied.",
+    immediateActions: ["Do not pay a fee to unlock aid, a grant or humanitarian supplies based on a private message.", "Do not share passwords, OTPs, PINs or full identity documents."],
+    steps: ["Find the organisation's official website and contact it using independently sourced details.", "Check whether the programme and staff role are publicly confirmed by the organisation.", "Use only the organisation's published application and donation channels.", "Report copied logos, profiles and fake fundraising pages to the genuine organisation."],
+    ifAffected: ["Contact your bank if you paid and preserve transaction and communication records.", "If you shared identity data, contact the relevant issuing authority and monitor for misuse."],
+    prevention: ["Legitimate aid programmes publish eligibility and application procedures through official channels.", "Do not pay an individual to guarantee humanitarian assistance."],
+    lesson: "Verify charity and aid claims directly with the named organisation. A logo, badge or sympathetic story is not authentication."
+  },
+  {
+    id: "PERS-005", title: "Verify offshore oil, gas and maritime worker identities", category: "persona-fraud",
+    platforms: ["Social media", "Dating apps", "WhatsApp", "Email"], threat: "offshore-worker impersonation", risk: "high",
+    phrases: ["A man on an offshore oil rig says he cannot access his bank account", "Someone claiming to be a ship engineer needs money to leave the vessel", "An oil worker abroad says I must pay for helicopter transport from the rig", "A sailor I met online says his employer requires a private emergency payment"],
+    keywords: ["offshore worker scam", "oil rig impersonation", "ship worker online", "maritime emergency fee"],
+    summary: "A fraudster may pose as an offshore oil worker, seafarer or ship engineer and use limited connectivity, remote locations or employer restrictions to make unverifiable urgent requests.",
+    immediateActions: ["Do not pay transport, vessel-release, safety or emergency fees to a private contact.", "Do not accept screenshots or worksite photographs as proof of identity."],
+    steps: ["Verify the named employer or vessel operator through independently found official contacts.", "Check claimed maritime credentials with the relevant recognised authority where applicable.", "Ask the organisation to confirm the claimed emergency through its formal channels.", "Do not use links, phone numbers or email addresses supplied only by the requester."],
+    ifAffected: ["Stop further payments and preserve the profile, vessel details and messages.", "Contact your bank promptly and report the profile to the platform."],
+    prevention: ["Remote work conditions can be real, but they do not validate a private payment demand.", "Do not pay an online acquaintance to secure release from a vessel or worksite."],
+    lesson: "Verify the employer, vessel and emergency independently before sending money or personal information."
+  },
+  {
+    id: "PERS-006", title: "Check claims from overseas construction and ship crews", category: "persona-fraud",
+    platforms: ["Social media", "WhatsApp", "Email"], threat: "construction and crew impersonation", risk: "high",
+    phrases: ["A foreign ship crew member says his contract ends only after I pay a fee", "Someone on a construction project abroad asks me to pay for a travel permit", "A ship worker says the captain is holding his passport until a fee is paid", "An online crew member says he needs money for an emergency flight home"],
+    keywords: ["ship crew scam", "construction worker abroad", "contract completion fee", "crew travel fee"],
+    summary: "A scammer may invent a construction or maritime job and claim a captain, contractor or employer is withholding travel documents or wages until a private fee is paid.",
+    immediateActions: ["Do not pay a supposed captain, agent or employer through a personal account.", "Do not send passport scans or banking credentials to resolve the claimed issue."],
+    steps: ["Identify the actual employer, vessel operator or contractor independently.", "Contact the organisation through its published switchboard or official domain.", "Seek guidance from the relevant maritime, labour or consular authority if a genuine worker may be at risk.", "Do not accept a document image as proof that a contract or detention is real."],
+    ifAffected: ["Preserve the demand, account details and all documents.", "Contact your bank if you paid and report the profile to the platform."],
+    prevention: ["Employment contracts and travel arrangements should be confirmed with the real employer.", "Urgency and claims of withheld documents should trigger independent checks, not payment."],
+    lesson: "Verify employment, vessel and travel claims with the responsible organisation or authority using contact details you find yourself."
+  },
+  {
+    id: "PERS-007", title: "Detect people falsely claiming to be diplomats", category: "persona-fraud",
+    platforms: ["Social media", "WhatsApp", "Email"], threat: "diplomatic identity impersonation", risk: "high",
+    phrases: ["Someone says he is a diplomat abroad and needs me to pay a protocol fee", "An online contact claims to work at an embassy and asks for money", "A person with a diplomatic passport photo wants me to process a private payment", "A supposed embassy official says I must pay to approve a document"],
+    keywords: ["fake diplomat", "embassy staff impersonation", "diplomatic passport scam", "protocol fee"],
+    summary: "A scammer may use diplomatic titles, copied passport images or embassy terminology to make a private payment request appear official. This is distinct from genuine visa applications handled through formal channels.",
+    immediateActions: ["Do not pay protocol, diplomatic clearance or document approval fees to a private individual.", "Do not send passport details or account credentials through an unsolicited chat."],
+    steps: ["Find the embassy or foreign ministry's official contact details independently.", "Ask the institution whether the person and claimed process are genuine.", "Check published fee schedules and application routes on official government websites.", "Treat seals, badges and diplomatic passport images sent in chat as unverified."],
+    ifAffected: ["Preserve messages and documents and report the impersonation to the genuine institution.", "Contact your bank promptly if you paid."],
+    prevention: ["Official diplomatic services use identifiable institutional processes and published channels.", "A title or claimed diplomatic immunity does not justify a private transfer."],
+    lesson: "Verify official status and fees directly with the embassy or government institution, never through the claimant's private contact details."
+  },
+  {
+    id: "PERS-008", title: "Verify peacekeepers and private security contractors", category: "persona-fraud",
+    platforms: ["Social media", "Dating apps", "WhatsApp", "Email"], threat: "peacekeeper and security-contractor impersonation", risk: "high",
+    phrases: ["A peacekeeper deployed abroad says I must pay for his leave", "Someone claiming to be a security contractor needs money to exit a mission", "A UN soldier says a private fee is required before he can visit me", "An online security officer asks me to pay for mission clearance papers"],
+    keywords: ["fake peacekeeper", "security contractor scam", "mission leave fee", "deployment clearance"],
+    summary: "Fraudsters may impersonate peacekeepers or private security staff and invent leave, mission-exit or clearance charges to obtain money from online contacts.",
+    immediateActions: ["Do not pay leave, mission-exit, clearance or travel fees for an unverified person.", "Do not share identity documents or financial credentials."],
+    steps: ["Verify the claimed employer or mission through independently sourced official channels.", "Ask the organisation to confirm whether the person and process exist.", "Do not rely on military-style email addresses, certificates or uniform photographs supplied in chat.", "If a genuine safety concern is raised, contact the relevant organisation or authority directly."],
+    ifAffected: ["Stop payments, save all evidence and report the profile.", "Contact your bank promptly if money was transferred."],
+    prevention: ["A stranger online should not need you to finance official leave or mission administration.", "Pressure to prove affection or loyalty by paying is a warning sign."],
+    lesson: "Independently authenticate security and mission claims. Never pay a private requester for supposed official clearance."
+  },
+  {
+    id: "PERS-009", title: "Check identities of journalists and photographers working abroad", category: "persona-fraud",
+    platforms: ["Social media", "Professional networks", "WhatsApp", "Email"], threat: "journalist and photographer impersonation", risk: "high",
+    phrases: ["A foreign journalist says he needs money to leave a conflict zone", "Someone claiming to be a photographer abroad asks me to pay for equipment release", "An online reporter says customs is holding his camera and needs my help", "A journalist I met online says his employer cannot send him emergency funds"],
+    keywords: ["fake journalist abroad", "photographer impersonation", "camera release fee", "reporter emergency scam"],
+    summary: "A fraudster may pose as a foreign correspondent or photographer and use conflict-zone, assignment or equipment stories to request emergency money or personal information.",
+    immediateActions: ["Do not pay equipment-release, travel or emergency fees to an unverified online contact.", "Do not disclose your banking details or receive funds on their behalf."],
+    steps: ["Verify the person's employment or publication through its official website and independently found contact details.", "Check whether the claimed assignment or public reporting history is consistent.", "Contact the publication directly if it is named as the employer.", "Treat press cards, bylines and photographs as evidence to verify, not proof by themselves."],
+    ifAffected: ["Preserve the account, messages, publication claims and payment details.", "Contact your bank if you paid and report the profile."],
+    prevention: ["A genuine newsroom or employer should confirm staff and assignment matters through formal channels.", "Do not let dramatic conflict-zone stories rush a payment decision."],
+    lesson: "Verify media employment and assignment claims with the publication using independently sourced contacts."
+  },
+  {
+    id: "PERS-010", title: "Spot fake humanitarian-worker parcel and customs stories", category: "persona-fraud",
+    platforms: ["Social media", "WhatsApp", "Email"], threat: "aid-worker persona and parcel advance-fee fraud", risk: "high",
+    phrases: ["An aid worker abroad says he sent me a parcel that customs has detained", "Someone claiming to be a relief worker asks me to pay a courier fee for a gift", "A humanitarian officer says a diplomatic package is waiting for my clearance payment", "My online contact says his work organisation shipped valuables to me and I must pay customs"],
+    keywords: ["aid worker parcel scam", "humanitarian package fee", "customs gift scam", "relief worker courier"],
+    summary: "A fraudster may combine a humanitarian or aid-worker identity with a parcel story and demand customs, courier or diplomatic release fees. This may overlap with fake parcel schemes but the claimed professional identity is a key manipulation tactic.",
+    immediateActions: ["Do not pay a private person or an unverified courier to release a supposed parcel.", "Do not share identity or banking information to prove eligibility."],
+    steps: ["Request the courier's independently verifiable tracking number and identify the actual carrier.", "Contact the carrier through its official website or published phone number.", "Verify any customs duty directly with the relevant customs authority and official payment channel.", "Do not accept a diplomatic or NGO label as proof that the parcel exists."],
+    ifAffected: ["Save tracking claims, receipts, messages and payment details.", "Contact your bank promptly if you paid and report the account."],
+    prevention: ["Confirm the shipment with the named carrier independently before paying any legitimate assessed charge.", "Never pay an online acquaintance to unlock a mysterious package."],
+    lesson: "Verify the sender, carrier and any official fee independently. A humanitarian title does not authenticate a parcel."
+  },
+  {
+    id: "PERS-011", title: "Recognise stolen photographs and impersonated professionals", category: "persona-fraud",
+    platforms: ["Social media", "Dating apps", "Professional networks", "Messaging apps"], threat: "identity and photograph impersonation", risk: "high",
+    phrases: ["Someone is using a real doctor's photos with a different name online", "I found the same soldier's picture on several accounts with different names", "A professional says their photos and identity have been stolen", "The person I chat with has a profile photo that belongs to another worker"],
+    keywords: ["stolen professional photos", "fake identity profile", "photo impersonation", "copied doctor soldier picture"],
+    summary: "Fraudsters may steal photographs and biographies of real professionals to create convincing profiles. The person pictured may be a real individual who has no connection to the account contacting you.",
+    immediateActions: ["Do not accuse or contact the person shown in the photograph based only on the image.", "Do not send money or sensitive data until the account holder's identity is independently confirmed."],
+    steps: ["Compare profile history, names, employment claims and public professional records for inconsistencies.", "Use reverse-image search as a clue, not conclusive proof.", "Ask for a live, non-scripted verification that does not expose your own private information.", "Report impersonation to the platform and, where appropriate, alert the genuine person or organisation through official channels."],
+    ifAffected: ["Save profile URLs and screenshots with dates before reporting.", "If money or identity data was shared, contact the bank or relevant issuing authority."],
+    prevention: ["A genuine photograph proves only that an image exists, not who controls the account.", "Avoid sharing private images or documents as a reciprocal identity test."],
+    lesson: "Authenticate the account holder, not merely the person depicted. Stolen photos and copied biographies are common impersonation tools."
+  },
+  {
+    id: "PERS-012", title: "Reject fake emergency evacuation and professional release fees", category: "persona-fraud",
+    platforms: ["Social media", "WhatsApp", "Email"], threat: "fabricated professional emergency advance-fee fraud", risk: "high",
+    phrases: ["A doctor abroad says he needs money for emergency evacuation from his workplace", "A soldier says his family must pay for emergency leave after an accident", "An engineer claims insurance will pay me back after I fund his evacuation", "Someone says an overseas worker had an accident and I must pay a release fee"],
+    keywords: ["emergency evacuation fee", "professional accident scam", "fake emergency leave", "worksite release payment"],
+    summary: "A scammer may invent an accident, evacuation or urgent leave involving a supposed professional abroad and pressure contacts to pay a hospital, employer, insurer or agent. The emergency and payment channel may be fabricated.",
+    immediateActions: ["Do not transfer money under pressure to an individual or an account supplied in chat.", "Do not pay an alleged insurer, employer or hospital until independently verified."],
+    steps: ["Ask for the institution's name and independently locate its official contact details.", "Contact the hospital, employer, insurer or relevant authority directly to confirm the emergency and payment procedure.", "Verify the recipient account belongs to the institution before considering any legitimate charge.", "Do not rely on screenshots, voice notes or forwarded letters as confirmation."],
+    ifAffected: ["Contact your bank immediately and request advice on stopping or tracing the payment.", "Preserve all evidence and report the impersonating account."],
+    prevention: ["Urgency is not a substitute for verification, even when the story involves an accident.", "Do not accept promises of reimbursement or insurance payout as a reason to send money."],
+    lesson: "Verify emergencies and payment instructions with the named institution through independently sourced channels before acting."
+  }
+];
+COACH_SCENARIOS.push(...PERSONA_FRAUD_SCENARIOS);
 
 
 function normalise(value: string): string {
