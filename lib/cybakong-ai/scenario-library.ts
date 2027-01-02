@@ -3,7 +3,7 @@ export type CoachScenarioRisk = "low" | "caution" | "high";
 export type CoachScenario = {
   id: string;
   title: string;
-  category: "messaging" | "sms" | "email" | "financial" | "device" | "crypto" | "privacy" | "opportunities" | "ai-scams" | "authentication";
+  category: "messaging" | "sms" | "email" | "financial" | "device" | "crypto" | "privacy" | "opportunities" | "ai-scams" | "authentication" | "browser";
   platforms: string[];
   threat: string;
   risk: CoachScenarioRisk;
@@ -2916,6 +2916,576 @@ const AUTHENTICATION_SCENARIOS: CoachScenario[] = [
   }
 ];
 COACH_SCENARIOS.push(...AUTHENTICATION_SCENARIOS);
+
+
+const BROWSER_SCENARIOS: CoachScenario[] = [
+  {
+    "id": "WEB-001",
+    "title": "Review a suspicious browser extension",
+    "category": "browser",
+    "platforms": [
+      "Web browsers",
+      "Desktop",
+      "Mobile"
+    ],
+    "threat": "malicious browser extension",
+    "risk": "high",
+    "phrases": [
+      "Review a suspicious browser extension",
+      "malicious browser extension",
+      "How do I handle malicious browser extension"
+    ],
+    "keywords": [
+      "malicious",
+      "browser",
+      "extension"
+    ],
+    "summary": "An extension may read browsing data, alter pages or capture information depending on its permissions and behaviour.",
+    "immediateActions": [
+      "Do not enter sensitive information while you investigate; disable an extension you do not recognise or trust."
+    ],
+    "steps": [
+      "Review installed extensions and their permissions in the browser's official settings",
+      "Remove suspicious items, update the browser and check for unfamiliar changes to search, homepage or proxy settings."
+    ],
+    "ifAffected": [
+      "If credentials may have been exposed, change them from a trusted device, revoke sessions and review account activity."
+    ],
+    "prevention": [
+      "Install extensions only from trusted publishers, check requested permissions and periodically remove unused extensions."
+    ],
+    "lesson": "An extension may read browsing data, alter pages or capture information depending on its permissions and behaviour."
+  },
+  {
+    "id": "WEB-002",
+    "title": "Avoid fake browser update alerts",
+    "category": "browser",
+    "platforms": [
+      "Web browsers",
+      "Desktop",
+      "Mobile"
+    ],
+    "threat": "fake browser update",
+    "risk": "high",
+    "phrases": [
+      "Avoid fake browser update alerts",
+      "fake browser update",
+      "How do I handle fake browser update"
+    ],
+    "keywords": [
+      "fake",
+      "browser",
+      "update"
+    ],
+    "summary": "A webpage claiming your browser is out of date may be trying to make you download an untrusted installer.",
+    "immediateActions": [
+      "Do not download or run the file offered by the webpage."
+    ],
+    "steps": [
+      "Close the tab, open the browser's built-in About or Update page and check for updates there",
+      "Delete any suspicious download without opening it."
+    ],
+    "ifAffected": [
+      "If you ran the installer, disconnect from sensitive accounts, use reputable security tools and seek trusted technical help; change exposed passwords from a clean device."
+    ],
+    "prevention": [
+      "Update browsers through their built-in updater or official app store, never through pop-up links."
+    ],
+    "lesson": "A webpage claiming your browser is out of date may be trying to make you download an untrusted installer."
+  },
+  {
+    "id": "WEB-003",
+    "title": "Handle deceptive browser notification requests",
+    "category": "browser",
+    "platforms": [
+      "Web browsers",
+      "Desktop",
+      "Mobile"
+    ],
+    "threat": "malicious web notifications",
+    "risk": "high",
+    "phrases": [
+      "Handle deceptive browser notification requests",
+      "malicious web notifications",
+      "How do I handle malicious web notifications"
+    ],
+    "keywords": [
+      "malicious",
+      "web",
+      "notifications"
+    ],
+    "summary": "A site may ask for notification permission and then send deceptive alerts or fake security warnings.",
+    "immediateActions": [
+      "Do not allow notifications from an unfamiliar site; close the prompt or deny permission."
+    ],
+    "steps": [
+      "Review site notification permissions in browser settings and remove unfamiliar allowed sites",
+      "Do not click alerts claiming your device is infected or your account is locked."
+    ],
+    "ifAffected": [
+      "If you clicked an alert and entered credentials, change the password through the official service and revoke suspicious sessions."
+    ],
+    "prevention": [
+      "Grant notification permission only when the site has a clear, trusted reason to send updates."
+    ],
+    "lesson": "A site may ask for notification permission and then send deceptive alerts or fake security warnings."
+  },
+  {
+    "id": "WEB-004",
+    "title": "Respond to a fake technical-support pop-up",
+    "category": "browser",
+    "platforms": [
+      "Web browsers",
+      "Desktop",
+      "Mobile"
+    ],
+    "threat": "tech support pop-up scam",
+    "risk": "high",
+    "phrases": [
+      "Respond to a fake technical-support pop-up",
+      "tech support pop-up scam",
+      "How do I handle tech support pop-up scam"
+    ],
+    "keywords": [
+      "tech",
+      "support",
+      "pop-up",
+      "scam"
+    ],
+    "summary": "A webpage may display alarming warnings and a phone number to pressure you into calling a fake support agent.",
+    "immediateActions": [
+      "Do not call the displayed number, install remote-access software or share payment details."
+    ],
+    "steps": [
+      "Close the tab or browser",
+      "If it will not close, use the device's normal app controls to exit",
+      "Run a reputable security scan if a download was opened."
+    ],
+    "ifAffected": [
+      "If you gave remote access, disconnect the device from the internet, contact your bank from another device if financial accounts were exposed, and get trusted technical help to remove access."
+    ],
+    "prevention": [
+      "Real security alerts should be checked through the operating system or security app, not a phone number in a webpage."
+    ],
+    "lesson": "A webpage may display alarming warnings and a phone number to pressure you into calling a fake support agent."
+  },
+  {
+    "id": "WEB-005",
+    "title": "Check an unexpected browser download",
+    "category": "browser",
+    "platforms": [
+      "Web browsers",
+      "Desktop",
+      "Mobile"
+    ],
+    "threat": "unexpected or deceptive download",
+    "risk": "high",
+    "phrases": [
+      "Check an unexpected browser download",
+      "unexpected or deceptive download",
+      "How do I handle unexpected or deceptive download"
+    ],
+    "keywords": [
+      "unexpected",
+      "or",
+      "deceptive",
+      "download"
+    ],
+    "summary": "An unsolicited download may be a harmful installer, disguised document or unwanted application.",
+    "immediateActions": [
+      "Do not open the file or enable extra permissions to view it."
+    ],
+    "steps": [
+      "Check the file name, type and source without launching it",
+      "Delete it if unexpected, then update the browser and operating system",
+      "Scan with reputable security software if needed."
+    ],
+    "ifAffected": [
+      "If opened or installed, treat the device as potentially exposed and secure important accounts from another trusted device."
+    ],
+    "prevention": [
+      "Download files only from sources you independently trust and avoid unexpected attachments or installers."
+    ],
+    "lesson": "An unsolicited download may be a harmful installer, disguised document or unwanted application."
+  },
+  {
+    "id": "WEB-006",
+    "title": "Secure browser synchronisation across devices",
+    "category": "browser",
+    "platforms": [
+      "Web browsers",
+      "Desktop",
+      "Mobile"
+    ],
+    "threat": "browser sync account compromise",
+    "risk": "high",
+    "phrases": [
+      "Secure browser synchronisation across devices",
+      "browser sync account compromise",
+      "How do I handle browser sync account compromise"
+    ],
+    "keywords": [
+      "browser",
+      "sync",
+      "account",
+      "compromise"
+    ],
+    "summary": "A compromised browser-sync account may expose saved passwords, bookmarks, browsing data or extensions across devices.",
+    "immediateActions": [
+      "Review the sync account's security activity and sign out devices you do not recognise."
+    ],
+    "steps": [
+      "Secure the account's email and password, enable MFA, inspect synced passwords and extensions, and remove unfamiliar devices",
+      "Review whether sync is enabled on shared computers."
+    ],
+    "ifAffected": [
+      "If saved credentials may be exposed, change critical passwords from a trusted device and revoke sessions on affected services."
+    ],
+    "prevention": [
+      "Protect the account that controls browser sync and avoid syncing sensitive data to devices you do not control."
+    ],
+    "lesson": "A compromised browser-sync account may expose saved passwords, bookmarks, browsing data or extensions across devices."
+  },
+  {
+    "id": "WEB-007",
+    "title": "Review browser password and autofill exposure",
+    "category": "browser",
+    "platforms": [
+      "Web browsers",
+      "Desktop",
+      "Mobile"
+    ],
+    "threat": "browser autofill exposure",
+    "risk": "high",
+    "phrases": [
+      "Review browser password and autofill exposure",
+      "browser autofill exposure",
+      "How do I handle browser autofill exposure"
+    ],
+    "keywords": [
+      "browser",
+      "autofill",
+      "exposure"
+    ],
+    "summary": "Saved passwords, payment details and autofill data can be exposed if a browser profile or device is shared or compromised.",
+    "immediateActions": [
+      "Avoid using autofill on an untrusted or shared device and sign out of accounts you opened there."
+    ],
+    "steps": [
+      "Review saved passwords and payment methods, remove entries stored on shared devices, secure the browser profile and enable device locking",
+      "Use a reputable password manager where appropriate."
+    ],
+    "ifAffected": [
+      "Change credentials that may have been exposed and contact the card issuer if payment details were misused."
+    ],
+    "prevention": [
+      "Use device encryption and a strong screen lock; do not save credentials on public computers."
+    ],
+    "lesson": "Saved passwords, payment details and autofill data can be exposed if a browser profile or device is shared or compromised."
+  },
+  {
+    "id": "WEB-008",
+    "title": "Investigate a browser certificate or HTTPS warning",
+    "category": "browser",
+    "platforms": [
+      "Web browsers",
+      "Desktop",
+      "Mobile"
+    ],
+    "threat": "certificate or HTTPS warning",
+    "risk": "high",
+    "phrases": [
+      "Investigate a browser certificate or HTTPS warning",
+      "certificate or HTTPS warning",
+      "How do I handle certificate or HTTPS warning"
+    ],
+    "keywords": [
+      "certificate",
+      "or",
+      "https",
+      "warning"
+    ],
+    "summary": "A certificate warning can indicate a misconfigured site, intercepted connection or unsafe destination; it should not be bypassed casually.",
+    "immediateActions": [
+      "Do not enter passwords, payment details or personal information on the page while the warning appears."
+    ],
+    "steps": [
+      "Check the address carefully, retry on a trusted network and contact the site through independently verified details",
+      "Avoid disabling browser security checks."
+    ],
+    "ifAffected": [
+      "If credentials were entered despite the warning, change them through the genuine site and review account activity."
+    ],
+    "prevention": [
+      "Keep browser security checks enabled and do not ignore certificate warnings for sensitive services."
+    ],
+    "lesson": "A certificate warning can indicate a misconfigured site, intercepted connection or unsafe destination; it should not be bypassed casually."
+  },
+  {
+    "id": "WEB-009",
+    "title": "Respond to unexpected browser redirects or search changes",
+    "category": "browser",
+    "platforms": [
+      "Web browsers",
+      "Desktop",
+      "Mobile"
+    ],
+    "threat": "browser hijacking",
+    "risk": "high",
+    "phrases": [
+      "Respond to unexpected browser redirects or search changes",
+      "browser hijacking",
+      "How do I handle browser hijacking"
+    ],
+    "keywords": [
+      "browser",
+      "hijacking"
+    ],
+    "summary": "Repeated redirects, unfamiliar search engines or changed homepage settings may be caused by unwanted software or an extension.",
+    "immediateActions": [
+      "Do not sign in after an unexpected redirect; close the page and avoid its prompts."
+    ],
+    "steps": [
+      "Review extensions, homepage, search engine, proxy and notification settings",
+      "Remove unfamiliar items, update the browser and scan the device with reputable security software."
+    ],
+    "ifAffected": [
+      "If you entered credentials on a redirected page, change them through the official service and revoke active sessions."
+    ],
+    "prevention": [
+      "Install software carefully and review browser settings after installing new applications."
+    ],
+    "lesson": "Repeated redirects, unfamiliar search engines or changed homepage settings may be caused by unwanted software or an extension."
+  },
+  {
+    "id": "WEB-010",
+    "title": "Check an unfamiliar VPN or proxy configuration",
+    "category": "browser",
+    "platforms": [
+      "Web browsers",
+      "Desktop",
+      "Mobile"
+    ],
+    "threat": "untrusted proxy or VPN",
+    "risk": "high",
+    "phrases": [
+      "Check an unfamiliar VPN or proxy configuration",
+      "untrusted proxy or VPN",
+      "How do I handle untrusted proxy or VPN"
+    ],
+    "keywords": [
+      "untrusted",
+      "proxy",
+      "or",
+      "vpn"
+    ],
+    "summary": "An unknown proxy or VPN may route traffic through a party you do not trust or interfere with secure connections.",
+    "immediateActions": [
+      "Avoid sensitive sign-ins while an unexplained network setting is active."
+    ],
+    "steps": [
+      "Review VPN and proxy settings on the device and browser",
+      "Remove configurations you did not set, check installed apps and extensions, and contact your network administrator if the device is managed."
+    ],
+    "ifAffected": [
+      "If account credentials were entered while traffic may have been intercepted, change them from a trusted network and review sessions."
+    ],
+    "prevention": [
+      "Use reputable VPN services and avoid configuration profiles or certificates from unknown sources."
+    ],
+    "lesson": "An unknown proxy or VPN may route traffic through a party you do not trust or interfere with secure connections."
+  },
+  {
+    "id": "WEB-011",
+    "title": "Respond to suspicious clipboard replacement",
+    "category": "browser",
+    "platforms": [
+      "Web browsers",
+      "Desktop",
+      "Mobile"
+    ],
+    "threat": "clipboard hijacking",
+    "risk": "high",
+    "phrases": [
+      "Respond to suspicious clipboard replacement",
+      "clipboard hijacking",
+      "How do I handle clipboard hijacking"
+    ],
+    "keywords": [
+      "clipboard",
+      "hijacking"
+    ],
+    "summary": "Malware or a deceptive page may alter copied text, including payment addresses or commands, before it is pasted.",
+    "immediateActions": [
+      "Do not submit copied payment details or commands until you verify the pasted content."
+    ],
+    "steps": [
+      "For payments, compare the full recipient details with a trusted source before confirming",
+      "Close suspicious pages, review recent downloads and scan the device if clipboard changes recur."
+    ],
+    "ifAffected": [
+      "If a transfer went to the wrong recipient, contact the bank or payment provider immediately; preserve transaction details."
+    ],
+    "prevention": [
+      "Verify important copied values after pasting, especially account numbers, wallet addresses and commands."
+    ],
+    "lesson": "Malware or a deceptive page may alter copied text, including payment addresses or commands, before it is pasted."
+  },
+  {
+    "id": "WEB-012",
+    "title": "Avoid fake CAPTCHA instructions",
+    "category": "browser",
+    "platforms": [
+      "Web browsers",
+      "Desktop",
+      "Mobile"
+    ],
+    "threat": "fake CAPTCHA or ClickFix prompt",
+    "risk": "high",
+    "phrases": [
+      "Avoid fake CAPTCHA instructions",
+      "fake CAPTCHA or ClickFix prompt",
+      "How do I handle fake CAPTCHA or ClickFix prompt"
+    ],
+    "keywords": [
+      "fake",
+      "captcha",
+      "or",
+      "clickfix",
+      "prompt"
+    ],
+    "summary": "Some deceptive pages imitate human-verification checks and instruct visitors to paste commands or run scripts on their devices.",
+    "immediateActions": [
+      "Do not paste commands into system tools or run instructions from a webpage to prove you are human."
+    ],
+    "steps": [
+      "Close the page",
+      "If you followed its instructions, disconnect from sensitive accounts, run reputable security checks and seek trusted technical assistance."
+    ],
+    "ifAffected": [
+      "Change exposed passwords from a clean device, revoke sessions and contact financial providers if payment access may be affected."
+    ],
+    "prevention": [
+      "A normal CAPTCHA should not require you to run terminal commands, PowerShell scripts or unknown applications."
+    ],
+    "lesson": "Some deceptive pages imitate human-verification checks and instruct visitors to paste commands or run scripts on their devices."
+  },
+  {
+    "id": "WEB-013",
+    "title": "Review unexpected camera or microphone permission",
+    "category": "browser",
+    "platforms": [
+      "Web browsers",
+      "Desktop",
+      "Mobile"
+    ],
+    "threat": "browser camera or microphone abuse",
+    "risk": "high",
+    "phrases": [
+      "Review unexpected camera or microphone permission",
+      "browser camera or microphone abuse",
+      "How do I handle browser camera or microphone abuse"
+    ],
+    "keywords": [
+      "browser",
+      "camera",
+      "or",
+      "microphone",
+      "abuse"
+    ],
+    "summary": "A website may request camera or microphone access for legitimate functions, but an unexpected request can expose private audio or video.",
+    "immediateActions": [
+      "Deny permission unless you initiated a trusted feature that needs it."
+    ],
+    "steps": [
+      "Review site permissions in browser settings, revoke access for unfamiliar sites and close tabs you do not recognise",
+      "Check operating-system privacy controls too."
+    ],
+    "ifAffected": [
+      "If private content may have been captured or shared, preserve relevant evidence, report the site and seek appropriate support."
+    ],
+    "prevention": [
+      "Allow camera and microphone access only for trusted sites and only when needed."
+    ],
+    "lesson": "A website may request camera or microphone access for legitimate functions, but an unexpected request can expose private audio or video."
+  },
+  {
+    "id": "WEB-014",
+    "title": "Check a suspicious browser profile or managed setting",
+    "category": "browser",
+    "platforms": [
+      "Web browsers",
+      "Desktop",
+      "Mobile"
+    ],
+    "threat": "unauthorised browser management",
+    "risk": "high",
+    "phrases": [
+      "Check a suspicious browser profile or managed setting",
+      "unauthorised browser management",
+      "How do I handle unauthorised browser management"
+    ],
+    "keywords": [
+      "unauthorised",
+      "browser",
+      "management"
+    ],
+    "summary": "Unexpected managed-by-organisation messages, policies or locked settings may indicate a legitimate work policy or an unwanted configuration.",
+    "immediateActions": [
+      "Do not remove work or school management controls without checking with the administrator; if it is a personal device, investigate the unexpected change."
+    ],
+    "steps": [
+      "Check whether the device belongs to an employer or school",
+      "On a personal device, review installed profiles, applications and browser policies and seek trusted technical help before changing system settings."
+    ],
+    "ifAffected": [
+      "If an unknown profile or app was installed, secure accounts from another device and get help removing it safely."
+    ],
+    "prevention": [
+      "Install management profiles only when you understand who controls the device and why the profile is required."
+    ],
+    "lesson": "Unexpected managed-by-organisation messages, policies or locked settings may indicate a legitimate work policy or an unwanted configuration."
+  },
+  {
+    "id": "WEB-015",
+    "title": "Protect browsing sessions on a shared computer",
+    "category": "browser",
+    "platforms": [
+      "Web browsers",
+      "Desktop",
+      "Mobile"
+    ],
+    "threat": "shared browser profile exposure",
+    "risk": "high",
+    "phrases": [
+      "Protect browsing sessions on a shared computer",
+      "shared browser profile exposure",
+      "How do I handle shared browser profile exposure"
+    ],
+    "keywords": [
+      "shared",
+      "browser",
+      "profile",
+      "exposure"
+    ],
+    "summary": "A shared browser may retain open tabs, downloads, saved passwords, history or account sessions after a user leaves.",
+    "immediateActions": [
+      "Sign out of sensitive services and do not save passwords or choose remember-me on a shared computer."
+    ],
+    "steps": [
+      "Close private account tabs, clear session data where appropriate and remove downloaded sensitive files",
+      "From your own device, review active sessions and sign out the shared computer."
+    ],
+    "ifAffected": [
+      "If you cannot confirm that you signed out, revoke the session remotely and change credentials if they may have been saved."
+    ],
+    "prevention": [
+      "Use guest or private browsing where appropriate, but still sign out; private mode does not guarantee all traces are erased."
+    ],
+    "lesson": "A shared browser may retain open tabs, downloads, saved passwords, history or account sessions after a user leaves."
+  }
+];
+COACH_SCENARIOS.push(...BROWSER_SCENARIOS);
 
 function normalise(value: string): string {
   return value.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
