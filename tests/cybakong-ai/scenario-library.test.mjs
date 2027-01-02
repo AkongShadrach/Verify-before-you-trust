@@ -13,7 +13,7 @@ const scenarioModule = await import(`data:text/javascript;base64,${Buffer.from(c
 
 
 test("scenario library starts with a structured messaging, SMS and email collection", () => {
-  assert.ok(scenarioModule.COACH_SCENARIOS.length >= 405);
+  assert.ok(scenarioModule.COACH_SCENARIOS.length >= 417);
   assert.equal(new Set(scenarioModule.COACH_SCENARIOS.map((item) => item.id)).size, scenarioModule.COACH_SCENARIOS.length);
   for (const scenario of scenarioModule.COACH_SCENARIOS) {
     assert.ok(scenario.id);
@@ -568,4 +568,29 @@ test("discounted solar advert and escalating deposit-fee scam is recognised", ()
   assert.equal(scenarioModule.matchCoachScenario("A Facebook advert offers a very cheap solar panel package and asks for a deposit on WhatsApp")?.id, "ENERGY-001");
   assert.equal(scenarioModule.matchCoachScenario("I paid a deposit for solar equipment and the seller now demands more money for delivery")?.id, "ENERGY-001");
   assert.equal(scenarioModule.matchCoachScenario("The solar company keeps inventing new charges after I paid for the promotion")?.id, "ENERGY-001");
+});
+
+
+test("romance grooming, false overseas wealth, property-manager and remittance scams provide complete guidance", () => {
+  const ids = Array.from({ length: 12 }, (_, index) => "ROM-" + String(index + 1).padStart(3, "0"));
+  for (const id of ids) {
+    const scenario = scenarioModule.COACH_SCENARIOS.find((item) => item.id === id);
+    assert.ok(scenario, "missing " + id);
+    assert.equal(scenario.category, "romance");
+    assert.equal(scenario.risk, "high");
+    for (const field of ["platforms", "phrases", "keywords", "immediateActions", "steps", "ifAffected", "prevention"]) {
+      assert.ok(Array.isArray(scenario[field]), id + " " + field + " must be an array");
+      assert.ok(scenario[field].length >= 2, id + " " + field + " must contain guidance");
+      assert.ok(scenario[field].every((item) => typeof item === "string" && item.trim().length > 0), id + " " + field + " must contain non-empty strings");
+    }
+    assert.ok(scenario.phrases.length >= 4, id + " needs alternate descriptions");
+    assert.ok(typeof scenario.summary === "string" && scenario.summary.trim().length > 0);
+    assert.ok(typeof scenario.lesson === "string" && scenario.lesson.trim().length > 0);
+    assert.equal(scenarioModule.matchCoachScenario(scenario.phrases[0])?.id, id);
+  }
+  assert.equal(scenarioModule.matchCoachScenario("My online boyfriend says he is a rich man living abroad and wants to marry me")?.id, "ROM-001");
+  assert.equal(scenarioModule.matchCoachScenario("My online partner is chatting with my parents and siblings to gain their trust")?.id, "ROM-002");
+  assert.equal(scenarioModule.matchCoachScenario("A man abroad wants me to collect rent and supervise his Nigerian properties")?.id, "ROM-004");
+  assert.equal(scenarioModule.matchCoachScenario("He promised to refund my 200000 and add 500000 appreciation if I pay his engineer")?.id, "ROM-010");
+  assert.equal(scenarioModule.matchCoachScenario("He sent me a fake Western Union receipt and told me to go to the bank to collect money")?.id, "ROM-012");
 });
