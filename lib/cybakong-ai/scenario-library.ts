@@ -3,7 +3,7 @@ export type CoachScenarioRisk = "low" | "caution" | "high";
 export type CoachScenario = {
   id: string;
   title: string;
-  category: "messaging" | "sms" | "email" | "financial" | "device" | "crypto" | "privacy" | "opportunities" | "ai-scams" | "authentication" | "browser" | "network" | "cloud" | "mobile-telecom" | "workplace";
+  category: "messaging" | "sms" | "email" | "financial" | "device" | "crypto" | "privacy" | "opportunities" | "ai-scams" | "authentication" | "browser" | "network" | "cloud" | "mobile-telecom" | "workplace" | "iot";
   platforms: string[];
   threat: string;
   risk: CoachScenarioRisk;
@@ -4970,6 +4970,154 @@ const MOBILE_TELECOM_SCENARIOS: CoachScenario[] = [
 ];
 
 
+const IOT_SCENARIOS: CoachScenario[] = [
+  {
+    id: "IOT-001", title: "Secure a smart doorbell account", category: "iot",
+    platforms: ["Smart doorbell", "Home security", "Mobile app"], threat: "doorbell account exposure", risk: "high",
+    phrases: ["Someone else can view my smart doorbell recordings", "My video doorbell account has an unknown household member", "A stranger is accessing my doorbell camera feed"],
+    keywords: ["doorbell account", "doorbell recordings", "shared doorbell access"],
+    summary: "Unwanted access to a doorbell account can expose visitors, household routines and recordings.",
+    immediateActions: ["Review household members and active sessions in the official doorbell app.", "Remove access you do not recognise and change the account password from a trusted device."],
+    steps: ["Enable multi-factor authentication if supported and secure the recovery email.", "Review recording and sharing permissions, including installer or previous-owner access.", "Contact the manufacturer through its official support channel if unknown access returns."],
+    ifAffected: ["Preserve relevant account alerts and recording-access history.", "If footage or personal information was exposed, assess who may be affected and take appropriate privacy steps."],
+    prevention: ["Use a unique password and restrict household access to people who need it.", "Review shared users after a move, repair or change in household."],
+    lesson: "A smart doorbell is a camera and an online account; secure both the device and its sharing permissions."
+  },
+  {
+    id: "IOT-002", title: "Protect a connected smart lock", category: "iot",
+    platforms: ["Smart locks", "Home automation", "Mobile app"], threat: "smart-lock account or access abuse", risk: "high",
+    phrases: ["An unknown person has access to my smart door lock app", "Someone added an access code to my smart lock", "My smart lock is being controlled by another account"],
+    keywords: ["smart lock access code", "unknown lock user", "connected door lock"],
+    summary: "An unauthorised smart-lock user or access code may create a physical security risk.",
+    immediateActions: ["Use a trusted physical key or the manufacturer's safe fallback procedure while checking access.", "Remove unknown users or codes through the official app and secure the owner account."],
+    steps: ["Review access history, temporary codes and linked home accounts.", "Change administrator credentials and enable available multi-factor protection.", "Ask the manufacturer or a qualified installer to check unexpected behaviour."],
+    ifAffected: ["Prioritise the physical security of the property and contact the appropriate local support if entry may be at risk.", "Preserve access logs and reset the lock only using manufacturer instructions."],
+    prevention: ["Give each resident a separate account or code where supported.", "Remove temporary access promptly and keep lock firmware current."],
+    lesson: "Connected locks need the same careful access management as physical keys, with a tested fallback."
+  },
+  {
+    id: "IOT-003", title: "Check a smart baby monitor's privacy settings", category: "iot",
+    platforms: ["Baby monitors", "Home cameras", "Parenting devices"], threat: "baby-monitor privacy exposure", risk: "high",
+    phrases: ["I think someone is watching our baby monitor", "Our baby monitor has an unfamiliar login or viewer", "How can I stop strangers accessing a connected baby monitor"],
+    keywords: ["baby monitor security", "baby camera privacy", "unknown monitor viewer"],
+    summary: "A connected baby monitor can expose sensitive audio, video and household routines if its account or network is poorly secured.",
+    immediateActions: ["Disable remote viewing temporarily if you suspect unauthorised access, while keeping a safe way to monitor the child.", "Change the owner-account password and remove unfamiliar users."],
+    steps: ["Use the manufacturer's official app and update the monitor firmware.", "Enable multi-factor authentication where available and review all linked devices.", "Check whether remote access, guest sharing or cloud recording is necessary."],
+    ifAffected: ["Contact the manufacturer through an independently verified support channel.", "Preserve account alerts and review whether recordings or household information were shared."],
+    prevention: ["Use unique credentials and a protected home Wi-Fi network.", "Buy devices with clear update support and limit who can view or administer the monitor."],
+    lesson: "For devices used in private spaces, minimise remote access and carefully manage every authorised viewer."
+  },
+  {
+    id: "IOT-004", title: "Limit what a smart speaker or assistant can access", category: "iot",
+    platforms: ["Smart speakers", "Voice assistants", "Home automation"], threat: "voice-assistant privacy and account misuse", risk: "caution",
+    phrases: ["My smart speaker is linked to an account I do not recognise", "How do I stop a voice assistant recording or sharing too much", "A stranger may be controlling my smart home through the speaker"],
+    keywords: ["smart speaker privacy", "voice assistant permissions", "speaker linked account"],
+    summary: "Voice assistants may retain recordings, connect to services and control other home devices through linked accounts.",
+    immediateActions: ["Review linked accounts, household members and connected services in the official app.", "Remove unfamiliar integrations and change the account password if access looks suspicious."],
+    steps: ["Review voice history, recording-retention and deletion controls.", "Restrict purchases, voice match and device-control permissions to appropriate users.", "Check connected services and remove integrations no longer needed."],
+    ifAffected: ["Secure the main account and review activity across connected home services.", "Contact the provider if unknown access persists after account recovery."],
+    prevention: ["Use a unique account password and multi-factor authentication.", "Keep microphones muted when appropriate and review privacy settings periodically."],
+    lesson: "A voice assistant is also an account, microphone and control point for other connected services."
+  },
+  {
+    id: "IOT-005", title: "Review privacy settings on a connected television", category: "iot",
+    platforms: ["Smart TVs", "Streaming devices", "Home entertainment"], threat: "connected-TV privacy overcollection", risk: "caution",
+    phrases: ["My smart TV keeps asking to track what I watch", "How do I stop my television collecting viewing data", "An unfamiliar account is signed in on my smart TV"],
+    keywords: ["smart tv tracking", "television privacy", "tv account sign in"],
+    summary: "Connected televisions may collect viewing and usage data and can retain accounts after a device changes hands.",
+    immediateActions: ["Review privacy, advertising and viewing-data settings in the TV's official menus.", "Sign out of accounts you do not recognise and change credentials if an account may be exposed."],
+    steps: ["Disable optional tracking and voice features you do not want, where the manufacturer allows.", "Review installed apps and remove those you do not use or trust.", "Install updates through the TV's built-in official update function."],
+    ifAffected: ["Secure streaming accounts from a trusted device and sign out other sessions if available.", "Factory-reset the television before giving it away or selling it."],
+    prevention: ["Use separate profiles where supported and avoid reusing important passwords.", "Review app permissions and privacy settings after major updates."],
+    lesson: "A smart television is an internet-connected computer with accounts, apps and privacy controls."
+  },
+  {
+    id: "IOT-006", title: "Secure smart plugs and home automation devices", category: "iot",
+    platforms: ["Smart plugs", "Home automation", "Connected appliances"], threat: "unsafe smart-device control", risk: "caution",
+    phrases: ["A smart plug is switching on without my permission", "Unknown devices have appeared in my home automation app", "My connected appliance is being controlled unexpectedly"],
+    keywords: ["smart plug control", "home automation device", "unexpected appliance control"],
+    summary: "Unfamiliar users, weak account security or unsafe automations can cause connected appliances to behave unexpectedly.",
+    immediateActions: ["Use the physical switch or unplug the device if it is safe to do so and its behaviour creates a hazard.", "Review automation rules, linked users and recent activity in the official app."],
+    steps: ["Secure the account and remove unknown devices or integrations.", "Update device firmware using the manufacturer's official app.", "Check schedules, routines and voice-assistant links for unintended actions."],
+    ifAffected: ["Keep the appliance disconnected if it behaves unsafely and contact the manufacturer or a qualified technician.", "Preserve relevant activity history before resetting the device."],
+    prevention: ["Do not use low-trust connected plugs for safety-critical equipment.", "Use unique credentials and review automation permissions regularly."],
+    lesson: "Convenient automation should never replace physical safety controls or careful account permissions."
+  },
+  {
+    id: "IOT-007", title: "Verify a smart-device companion app", category: "iot",
+    platforms: ["Mobile apps", "Smart-home devices", "App stores"], threat: "fake or malicious companion app", risk: "high",
+    phrases: ["I found two different apps for my smart home device", "A QR code sent me to an unfamiliar smart-device app", "The device setup app is asking for unrelated permissions"],
+    keywords: ["fake companion app", "smart device setup app", "device QR code"],
+    summary: "A fake setup app can steal account credentials, collect unnecessary data or interfere with device configuration.",
+    immediateActions: ["Do not enter device or Wi-Fi credentials into an app whose publisher you cannot verify.", "Check the exact app name and publisher through the manufacturer's official website or documentation."],
+    steps: ["Remove suspicious apps and review their permissions.", "If credentials were entered, change them from a trusted device and review account sessions.", "Install the genuine app only from an official app store listing linked by the manufacturer."],
+    ifAffected: ["Secure affected accounts and check for unfamiliar devices or integrations.", "If sensitive information or payment details were entered, take the relevant account-protection steps."],
+    prevention: ["Avoid installing setup apps from unsolicited links or QR codes.", "Check publisher identity, requested permissions and official support documentation."],
+    lesson: "The app controlling a smart device is part of its security boundary; verify it before granting access."
+  },
+  {
+    id: "IOT-008", title: "Remove unnecessary shared access to smart-home services", category: "iot",
+    platforms: ["Smart-home platforms", "Household accounts", "Cloud services"], threat: "persistent shared smart-home access", risk: "caution",
+    phrases: ["A former housemate can still control our smart home", "My smart-home account is shared with people who moved out", "How do I remove an old installer from my connected home"],
+    keywords: ["smart home shared access", "former resident access", "installer account removal"],
+    summary: "Old household members, installers or shared logins may retain access to devices, cameras, routines and location information.",
+    immediateActions: ["Review all members, administrators and linked services in the platform's official account settings.", "Remove access that is no longer authorised and change shared credentials."],
+    steps: ["Transfer ownership to an account controlled by the current household.", "Review device-by-device permissions and any third-party integrations.", "Check whether access removal also requires resetting individual devices."],
+    ifAffected: ["Secure the primary email and platform account and review activity for unexpected changes.", "Contact the provider if a former administrator cannot be removed."],
+    prevention: ["Use named accounts and least-privilege roles instead of shared passwords.", "Review access after a move, repair, tenancy change or household change."],
+    lesson: "Smart-home access should be reviewed whenever the people responsible for a home change."
+  },
+  {
+    id: "IOT-009", title: "Replace or isolate an unsupported smart device", category: "iot",
+    platforms: ["IoT devices", "Smart appliances", "Home networks"], threat: "unsupported device vulnerabilities", risk: "high",
+    phrases: ["The manufacturer no longer provides updates for my smart device", "My connected appliance has reached end of support", "Is it safe to keep using a smart device that no longer gets security updates"],
+    keywords: ["iot end of life", "unsupported firmware", "device security updates"],
+    summary: "A device that no longer receives security fixes may remain exposed to vulnerabilities that will not be corrected.",
+    immediateActions: ["Check the manufacturer's official support status and last available firmware version.", "Disable remote access or disconnect the device if its risk cannot be acceptably managed."],
+    steps: ["Look for a supported replacement or an official extended-support option.", "Where continued use is necessary, isolate the device from sensitive computers and accounts using supported network controls.", "Remove unnecessary accounts and services from the device."],
+    ifAffected: ["Review the home network for unusual activity and update credentials if compromise is suspected.", "Seek manufacturer or qualified technical guidance before reconnecting the device."],
+    prevention: ["Check update-support periods before buying connected products.", "Prefer devices with transparent security-update commitments and a safe reset process."],
+    lesson: "A connected device's useful life should include the period in which it receives security maintenance."
+  },
+  {
+    id: "IOT-010", title: "Restrict remote access to home automation", category: "iot",
+    platforms: ["Home automation hubs", "Remote access", "IoT networks"], threat: "exposed home-automation administration", risk: "high",
+    phrases: ["My home automation hub is accessible from the internet", "I enabled remote control but do not know who can sign in", "How do I secure remote access to my smart home system"],
+    keywords: ["home automation remote access", "internet exposed hub", "iot admin access"],
+    summary: "Remote administration can expose many connected devices if accounts, access paths or permissions are weak.",
+    immediateActions: ["Disable remote administration if it is not needed or cannot be verified as secure.", "Change administrator credentials and review active sessions using the official management interface."],
+    steps: ["Use the manufacturer's supported secure remote-access method rather than exposing management interfaces directly.", "Enable multi-factor authentication and restrict administrator accounts.", "Review router forwarding rules and remove ones that are not required."],
+    ifAffected: ["Disconnect the hub from remote access while investigating and preserve relevant logs.", "Reset or restore it only using official instructions, then rotate credentials."],
+    prevention: ["Keep the hub and router updated and avoid default administrator credentials.", "Separate IoT devices from sensitive devices where the router supports network segmentation."],
+    lesson: "Remote convenience should be provided through a maintained, authenticated service—not an unnecessarily exposed admin interface."
+  },
+  {
+    id: "IOT-011", title: "Review location and presence data in smart-home routines", category: "iot",
+    platforms: ["Smart-home routines", "Location services", "Mobile apps"], threat: "household routine and location exposure", risk: "caution",
+    phrases: ["My smart-home app shares when I leave or arrive home", "A home automation routine reveals when nobody is home", "How can I stop smart devices sharing our household location"],
+    keywords: ["smart home location sharing", "presence detection", "home occupancy routine"],
+    summary: "Location-based routines and presence data can reveal household movements and periods when a property is empty.",
+    immediateActions: ["Review who can see location, presence and household routines in the official app.", "Disable unnecessary sharing and remove users who should no longer have access."],
+    steps: ["Check location permissions on phones connected to the home platform.", "Review automations that announce arrival, departure or occupancy to shared services.", "Limit notifications and logs to authorised household members."],
+    ifAffected: ["Secure the platform account and review any unfamiliar members or integrations.", "If physical safety may be affected, prioritise household security and seek appropriate local assistance."],
+    prevention: ["Share location only with people who need it and understand the consequences.", "Avoid public posts that reveal predictable absence patterns."],
+    lesson: "Smart-home convenience can expose private routines; treat presence and location as sensitive information."
+  },
+  {
+    id: "IOT-012", title: "Reset a smart device before selling or giving it away", category: "iot",
+    platforms: ["Smart devices", "Connected appliances", "Device resale"], threat: "residual smart-device account and data exposure", risk: "caution",
+    phrases: ["I sold a smart device but forgot to remove my account", "How do I wipe a connected appliance before giving it away", "The previous owner is still linked to my second-hand smart device"],
+    keywords: ["smart device resale reset", "remove owner account", "used iot device"],
+    summary: "A smart device may retain account links, Wi-Fi credentials, recordings or personal settings after a sale or handover.",
+    immediateActions: ["Remove the device from your account using the manufacturer's official process.", "Perform the documented factory reset before handing it over; do not rely only on deleting the mobile app."],
+    steps: ["Delete stored recordings and personal data where supported.", "Revoke device access and unlink integrations or household accounts.", "For a second-hand device, ask the previous owner to release it from their account before setup."],
+    ifAffected: ["Change Wi-Fi or service credentials if the device may still retain them.", "Contact the manufacturer if ownership transfer or account release is blocked."],
+    prevention: ["Follow the official transfer and reset checklist before selling, recycling or gifting connected equipment.", "Keep proof of ownership and avoid devices that cannot be securely reset."],
+    lesson: "A factory reset and account unlinking help prevent the next owner from inheriting your data—or you from inheriting theirs."
+  }
+];
+
+
 const WORKPLACE_SCENARIOS: CoachScenario[] = [
   {
     id: "WORK-001", title: "Respond to a compromised business email account", category: "workplace",
@@ -5155,7 +5303,7 @@ const WORKPLACE_SCENARIOS: CoachScenario[] = [
 
 COACH_SCENARIOS.push(...WORKPLACE_SCENARIOS);
 
-COACH_SCENARIOS.push(...MOBILE_TELECOM_SCENARIOS);
+COACH_SCENARIOS.push(...MOBILE_TELECOM_SCENARIOS);\n\nCOACH_SCENARIOS.push(...IOT_SCENARIOS);
 
 function normalise(value: string): string {
   return value.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
