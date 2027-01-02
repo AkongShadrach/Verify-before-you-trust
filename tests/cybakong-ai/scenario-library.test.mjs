@@ -232,7 +232,8 @@ test("mobile telecom scenarios cover SIM, carrier-account, porting and recovery 
   assert.equal(scenarioModule.matchCoachScenario("My number has been taken over by a SIM swap")?.id, "TEL-013");
 });
 
-\n
+
+
 test("IoT and smart-home scenarios cover distinct connected-device risks", () => {
   const ids = new Set(scenarioModule.COACH_SCENARIOS.map((item) => item.id));
   for (let n = 1; n <= 12; n++) {
