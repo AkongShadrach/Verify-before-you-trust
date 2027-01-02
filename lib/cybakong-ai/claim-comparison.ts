@@ -15,19 +15,40 @@ export type ClaimComparison = {
   explanation: string;
 };
 
-const CHANGE_EXPLANATIONS: Record<ExplicitClaim["kind"], RegExp[]> = {
-  location: [
-    /\b(?:i\s+)?(?:moved|relocated|transferred)\s+(?:to|from)\b/i,
-    /\b(?:i\s+)?(?:returned|came back|travelled|traveled)\s+to\b/i,
-    /\bmy\s+(?:new|current)\s+(?:home|location|base)\s+is\b/i,
-  ],
-  "job-role": [
-    /\b(?:i\s+)?(?:changed|switched)\s+(?:jobs?|roles?|careers?)\b/i,
-    /\b(?:i\s+)?(?:left|resigned from)\s+my\s+(?:job|role|position)\b/i,
-    /\b(?:i\s+)?(?:started|began)\s+(?:working|a new role)\b/i,
-    /\bmy\s+(?:new|current)\s+(?:job|role|position)\s+is\b/i,
-  ],
-};
+function normalise(value: string): string {
+  return value.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+}
+
+function isFirstPersonChangeStatement(message: string): boolean {
+  const trimmed = message.trim();
+  if (/\b(?:if|suppose|imagine|hypothetically)\b/i.test(trimmed)) return false;
+  if (/\b(?:i\s+(?:did not|didn't|never|have not|haven't)\s+(?:move|relocate|transfer|change|switch|leave|resign|start|begin)|i am not changing)\b/i.test(trimmed)) return false;
+  return /^\s*(?:actually\s+)?i\s+(?:moved|relocated|transferred|returned|came back|travelled|traveled|changed|switched|left|resigned|started|began)\b/i.test(trimmed)
+    || /^\s*my\s+(?:new|current)\s+(?:home|location|base|job|role|position)\s+is\b/i.test(trimmed);
+}
+
+function explainsLocationChange(message: string, values: string[]): boolean {
+  if (!isFirstPersonChangeStatement(message)) return false;
+  const destination = message.match(/\bi\s+(?:moved|relocated|transferred)\s+(?:from\s+.+?\s+)?to\s+([A-Za-z][A-Za-z ,.'-]{1,48})/i)?.[1]
+    ?? message.match(/\bi\s+(?:returned|came back|travelled|traveled)\s+to\s+([A-Za-z][A-Za-z ,.'-]{1,48})/i)?.[1]
+    ?? message.match(/\bmy\s+(?:new|current)\s+(?:home|location|base)\s+is\s+([A-Za-z][A-Za-z ,.'-]{1,48})/i)?.[1];
+  if (!destination) return false;
+  const cleanedDestination = normalise(destination.split(/\s+(?:last|this|in|on|since|for)\s+/i)[0]);
+  return values.some((value) => {
+    const normalisedValue = normalise(value);
+    return cleanedDestination === normalisedValue
+      || cleanedDestination.startsWith(normalisedValue + " ")
+      || normalisedValue.startsWith(cleanedDestination + " ");
+  });
+}
+
+function explainsJobChange(message: string, laterClaim: ExplicitClaim): boolean {
+  if (!isFirstPersonChangeStatement(message)) return false;
+  const normalisedMessage = normalise(message);
+  const normalisedRole = normalise(laterClaim.value);
+  const hasChangeLanguage = /\bi\s+(?:changed|switched)\s+(?:jobs?|roles?|careers?)\b|\bi\s+(?:left|resigned from)\s+my\s+(?:job|role|position)\b|\bi\s+(?:started|began)\s+(?:working|a new role)\b|\bmy\s+(?:new|current)\s+(?:job|role|position)\s+is\b/i.test(message);
+  return hasChangeLanguage && normalisedMessage.includes(normalisedRole);
+}
 
 /**
  * Compares already-extracted first-person claims without deciding whether
@@ -67,14 +88,16 @@ export function compareExplicitClaims(
       };
     }
 
-    const firstIndex = relevant[0].sourceMessageIndex;
-    const lastIndex = relevant[relevant.length - 1].sourceMessageIndex;
-    const interveningMessages = messages
-      .slice(Math.max(0, firstIndex), Math.min(messages.length, lastIndex + 1));
-
-    const hasChangeExplanation = interveningMessages.some((message) =>
-      CHANGE_EXPLANATIONS[kind].some((expression) => expression.test(message)),
+    const firstClaim = relevant[0];
+    const lastClaim = relevant[relevant.length - 1];
+    const interveningMessages = messages.slice(
+      Math.max(0, firstClaim.sourceMessageIndex + 1),
+      Math.min(messages.length, lastClaim.sourceMessageIndex + 1),
     );
+
+    const hasChangeExplanation = kind === "location"
+      ? interveningMessages.some((message) => explainsLocationChange(message, values))
+      : interveningMessages.some((message) => explainsJobChange(message, lastClaim));
 
     if (hasChangeExplanation) {
       return {
@@ -83,7 +106,7 @@ export function compareExplicitClaims(
         values,
         sourceMessageIndexes,
         needsClarification: false,
-        explanation: "The messages include language that may explain a move or role change. The change should not be treated as suspicious by itself.",
+        explanation: "A first-person statement appears to explain the change and aligns with the later claim. This is not suspicious by itself.",
       };
     }
 
