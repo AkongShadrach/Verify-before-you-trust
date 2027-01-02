@@ -3,7 +3,7 @@ export type CoachScenarioRisk = "low" | "caution" | "high";
 export type CoachScenario = {
   id: string;
   title: string;
-  category: "messaging" | "sms" | "email" | "financial" | "device" | "crypto" | "privacy" | "opportunities" | "ai-scams" | "authentication" | "browser" | "network" | "cloud" | "mobile-telecom" | "workplace" | "iot" | "travel" | "healthcare" | "public-services" | "education" | "nonprofit";
+  category: "messaging" | "sms" | "email" | "financial" | "device" | "crypto" | "privacy" | "opportunities" | "ai-scams" | "authentication" | "browser" | "network" | "cloud" | "mobile-telecom" | "workplace" | "iot" | "travel" | "healthcare" | "public-services" | "education" | "nonprofit" | "media";
   platforms: string[];
   threat: string;
   risk: CoachScenarioRisk;
@@ -6220,6 +6220,130 @@ const NONPROFIT_SCENARIOS: CoachScenario[] = [
   }
 ];
 COACH_SCENARIOS.push(...NONPROFIT_SCENARIOS);
+
+const MEDIA_SCENARIOS: CoachScenario[] = [
+  {
+    id: "MEDIA-001", title: "Secure a newsroom email account", category: "media",
+    platforms: ["Newsrooms", "Journalists", "Publishers", "Digital media"], threat: "newsroom email compromise", risk: "high",
+    phrases: ["Someone is sending emails from our newsroom address","A journalist's work email has been accessed by someone else","Our publication email account is sending suspicious attachments"], keywords: ["newsroom email compromise","journalism cybersecurity","newsroom security","media verification","publisher account safety"],
+    summary: "A compromised newsroom mailbox can expose confidential correspondence, impersonate journalists and provide access to editorial systems.", immediateActions: ["Alert newsroom IT and warn recipients through a separate verified channel.","Do not approve unexpected sign-in prompts or MFA requests."],
+    steps: ["Change the password from a trusted device and revoke unfamiliar sessions.","Inspect forwarding rules, delegated access, recovery methods and connected apps.","Check whether editorial systems or source correspondence were accessed."], ifAffected: ["Ask IT to preserve sign-in logs and investigate affected messages.","Notify people whose correspondence or information may have been exposed."], prevention: ["Use MFA and unique passwords for newsroom accounts.","Limit mailbox access and review forwarding rules regularly."],
+    lesson: "Secure a newsroom email account. Verify identities, media and access changes through independent trusted channels, and protect confidential sources."
+  },
+  {
+    id: "MEDIA-002", title: "Protect confidential journalistic sources", category: "media",
+    platforms: ["Newsrooms", "Journalists", "Publishers", "Digital media"], threat: "source identity exposure", risk: "high",
+    phrases: ["A document containing my confidential source details was shared publicly","Someone accessed our newsroom source contact list","A journalist accidentally exposed a source's identity in a shared folder"], keywords: ["source identity exposure","journalism cybersecurity","newsroom security","media verification","publisher account safety"],
+    summary: "Source identities and contact details may put people at risk if exposed through careless sharing or account compromise.", immediateActions: ["Restrict access to the exposed material and notify the newsroom editor or security lead.","Do not repost, forward or further distribute the exposed information."],
+    steps: ["Determine what information was exposed, who could access it and for how long.","Revoke public links and unknown collaborators and preserve relevant access logs.","Assess whether the source needs a safe, independently verified contact method."], ifAffected: ["Follow the newsroom's source-protection and legal review procedures.","Notify affected sources through a safe channel if doing so does not increase risk."], prevention: ["Collect and retain only necessary source information.","Use access-controlled storage, encryption and careful metadata review."],
+    lesson: "Protect confidential journalistic sources. Verify identities, media and access changes through independent trusted channels, and protect confidential sources."
+  },
+  {
+    id: "MEDIA-003", title: "Verify press releases and media attachments", category: "media",
+    platforms: ["Newsrooms", "Journalists", "Publishers", "Digital media"], threat: "malicious press release attachment", risk: "high",
+    phrases: ["A press release email contains an unexpected document attachment","Someone sent our newsroom a media kit that asks us to enable macros","A journalist received a suspicious interview brief download"], keywords: ["malicious press release attachment","journalism cybersecurity","newsroom security","media verification","publisher account safety"],
+    summary: "Malicious attachments can install malware, steal credentials or compromise newsroom devices.", immediateActions: ["Do not open the attachment or enable macros or active content.","Verify the sender and document through a separately known contact."],
+    steps: ["Check whether the release was expected and whether the sender domain is genuine.","Ask the organisation to confirm the attachment through its official website or known press contact.","Use approved security scanning and isolated review processes for suspicious files."], ifAffected: ["If opened, disconnect a suspected infected device from networks and contact IT.","Change credentials from a clean device if compromise is suspected and preserve the file for analysis."], prevention: ["Use managed devices and updated endpoint protection.","Treat unexpected document links and requests to enable macros as suspicious."],
+    lesson: "Verify press releases and media attachments. Verify identities, media and access changes through independent trusted channels, and protect confidential sources."
+  },
+  {
+    id: "MEDIA-004", title: "Prevent publication system account takeover", category: "media",
+    platforms: ["Newsrooms", "Journalists", "Publishers", "Digital media"], threat: "content management system compromise", risk: "high",
+    phrases: ["Someone published an article on our website without approval","Our newsroom CMS administrator account was accessed","A fake story appeared on our publication website"], keywords: ["content management system compromise","journalism cybersecurity","newsroom security","media verification","publisher account safety"],
+    summary: "An attacker with publishing access can alter stories, publish fraudulent content or damage the publication's credibility.", immediateActions: ["Suspend suspicious publishing sessions and alert the website administrator.","Preserve the unauthorised article and relevant change history."],
+    steps: ["Reset administrator credentials and revoke unknown sessions and API tokens.","Review editor roles, plugins, integrations and recent content changes.","Check whether hosting, domain or deployment access was also affected."], ifAffected: ["Restore verified content from a trusted version and investigate how access was obtained.","Notify readers through verified channels if false or harmful content was published."], prevention: ["Require MFA for privileged CMS accounts.","Use least-privilege editorial roles and keep CMS software and plugins updated."],
+    lesson: "Prevent publication system account takeover. Verify identities, media and access changes through independent trusted channels, and protect confidential sources."
+  },
+  {
+    id: "MEDIA-005", title: "Detect journalist and editor impersonation", category: "media",
+    platforms: ["Newsrooms", "Journalists", "Publishers", "Digital media"], threat: "journalist impersonation", risk: "high",
+    phrases: ["Someone is pretending to be a reporter from our newspaper","A fake editor is contacting sources using our publication name","An impostor journalist is requesting interviews and documents"], keywords: ["journalist impersonation","journalism cybersecurity","newsroom security","media verification","publisher account safety"],
+    summary: "Impersonators may exploit a publication's reputation to obtain information, money or access.", immediateActions: ["Warn the affected source or colleague through a known contact channel.","Do not send documents, credentials or money until the person's identity is confirmed."],
+    steps: ["Verify the journalist through the publication's official staff directory or newsroom desk.","Check email domains and contact details independently, not just profile images or press cards.","Report fake profiles or domains to the relevant platform or registrar."], ifAffected: ["If sensitive information was shared, alert the newsroom editor and assess the exposure.","Preserve messages and notify affected sources using a safe verified channel."], prevention: ["Publish official journalist verification contacts.","Train staff and sources to confirm unusual requests independently."],
+    lesson: "Detect journalist and editor impersonation. Verify identities, media and access changes through independent trusted channels, and protect confidential sources."
+  },
+  {
+    id: "MEDIA-006", title: "Protect unpublished drafts and embargoed material", category: "media",
+    platforms: ["Newsrooms", "Journalists", "Publishers", "Digital media"], threat: "embargoed content leak", risk: "high",
+    phrases: ["Our unpublished article draft was shared outside the newsroom","An embargoed report appeared online before publication","Someone accessed a confidential editorial folder"], keywords: ["embargoed content leak","journalism cybersecurity","newsroom security","media verification","publisher account safety"],
+    summary: "Unauthorised access to drafts can expose sources, compromise editorial independence or breach agreed publication terms.", immediateActions: ["Restrict the affected document or folder and notify the responsible editor.","Avoid deleting evidence or circulating the draft further."],
+    steps: ["Review sharing permissions, access logs and version history.","Revoke unknown collaborators and rotate exposed links or credentials.","Check whether the leak came from email, cloud storage or a compromised account."], ifAffected: ["Follow editorial and legal procedures for source, embargo and contractual concerns.","Notify affected partners or sources where appropriate and safe."], prevention: ["Use named-user access and expiry dates for external shares.","Separate public material from restricted drafts and review access before publication."],
+    lesson: "Protect unpublished drafts and embargoed material. Verify identities, media and access changes through independent trusted channels, and protect confidential sources."
+  },
+  {
+    id: "MEDIA-007", title: "Verify breaking-news tips and eyewitness submissions", category: "media",
+    platforms: ["Newsrooms", "Journalists", "Publishers", "Digital media"], threat: "false breaking news submission", risk: "caution",
+    phrases: ["Someone sent our newsroom a video claiming a major event just happened","A breaking news tip uses an old photo as current evidence","An anonymous account sent a dramatic claim and wants immediate publication"], keywords: ["false breaking news submission","journalism cybersecurity","newsroom security","media verification","publisher account safety"],
+    summary: "Fabricated or recycled submissions can mislead audiences and cause harm if published without verification.", immediateActions: ["Do not publish the claim as confirmed based on a single anonymous submission.","Preserve the original message and media file for verification."],
+    steps: ["Check the original source, date, location and context of the media.","Seek independent corroboration from reliable sources and on-the-ground reporting.","Use reverse image or video verification tools and document uncertainty."], ifAffected: ["If false information was published, correct it promptly and transparently.","Preserve the verification record and review how the claim passed editorial checks."], prevention: ["Use a documented verification checklist for breaking news.","Distinguish confirmed facts, claims and unknowns in editorial language."],
+    lesson: "Verify breaking-news tips and eyewitness submissions. Verify identities, media and access changes through independent trusted channels, and protect confidential sources."
+  },
+  {
+    id: "MEDIA-008", title: "Identify manipulated images, audio and video", category: "media",
+    platforms: ["Newsrooms", "Journalists", "Publishers", "Digital media"], threat: "synthetic media newsroom deception", risk: "high",
+    phrases: ["A voice note supposedly from a public official may be AI generated","A video sent to our newsroom looks manipulated","Someone sent an edited recording to influence our reporting"], keywords: ["synthetic media newsroom deception","journalism cybersecurity","newsroom security","media verification","publisher account safety"],
+    summary: "Synthetic or altered media can impersonate people and distort events or statements.", immediateActions: ["Do not treat the recording as authentic until independently verified.","Avoid amplifying the clip while its origin and context remain uncertain."],
+    steps: ["Seek the original recording and identify who captured or published it.","Compare the claim with trusted independent reporting and direct confirmation.","Inspect metadata and visual or audio inconsistencies while recognising that detection tools are imperfect."], ifAffected: ["If published, issue a correction and explain what could and could not be verified.","Preserve the original file and verification notes for editorial review."], prevention: ["Require independent corroboration for consequential recordings.","Label manipulated or synthetic media clearly when used in reporting."],
+    lesson: "Identify manipulated images, audio and video. Verify identities, media and access changes through independent trusted channels, and protect confidential sources."
+  },
+  {
+    id: "MEDIA-009", title: "Secure newsroom social media accounts", category: "media",
+    platforms: ["Newsrooms", "Journalists", "Publishers", "Digital media"], threat: "newsroom social account takeover", risk: "high",
+    phrases: ["Our newspaper's social media account is posting scam links","A newsroom social account recovery email was changed","Someone is impersonating our publication on social media"], keywords: ["newsroom social account takeover","journalism cybersecurity","newsroom security","media verification","publisher account safety"],
+    summary: "A hijacked publication account can spread false stories, fraudulent links or misleading emergency messages.", immediateActions: ["Warn followers through another verified publication channel.","Start recovery through the platform's official account process."],
+    steps: ["Secure the linked email account and reset social account credentials.","Revoke unknown sessions, connected apps and former administrators.","Review scheduled posts, profile links, ads and recovery details."], ifAffected: ["Report fraudulent posts and notify followers about false links or announcements.","Preserve evidence and request platform review of the compromise."], prevention: ["Use MFA and named administrators rather than shared passwords.","Review account access and recovery settings after staff changes."],
+    lesson: "Secure newsroom social media accounts. Verify identities, media and access changes through independent trusted channels, and protect confidential sources."
+  },
+  {
+    id: "MEDIA-010", title: "Protect newsroom devices from spyware and malware", category: "media",
+    platforms: ["Newsrooms", "Journalists", "Publishers", "Digital media"], threat: "newsroom device compromise", risk: "high",
+    phrases: ["A journalist's laptop is behaving strangely after opening a source file","A reporter suspects spyware on their phone","Our newsroom computer displayed a malware warning"], keywords: ["newsroom device compromise","journalism cybersecurity","newsroom security","media verification","publisher account safety"],
+    summary: "Compromised devices may expose unpublished work, source communications and newsroom credentials.", immediateActions: ["Stop using the suspected device for sensitive communications.","Contact newsroom IT or a trusted incident responder and preserve relevant alerts."],
+    steps: ["Disconnect the device from networks if active compromise is suspected.","Use a clean device to secure important accounts and revoke suspicious sessions.","Have IT assess the device before restoring files or reconnecting it."], ifAffected: ["Follow the newsroom incident process and assess whether source or staff data was exposed.","Restore from trusted backups only after the cause is addressed."], prevention: ["Keep operating systems and apps updated.","Use device encryption, screen locks and managed security tools."],
+    lesson: "Protect newsroom devices from spyware and malware. Verify identities, media and access changes through independent trusted channels, and protect confidential sources."
+  },
+  {
+    id: "MEDIA-011", title: "Secure freelance journalist and stringer access", category: "media",
+    platforms: ["Newsrooms", "Journalists", "Publishers", "Digital media"], threat: "freelancer access control", risk: "caution",
+    phrases: ["A freelance reporter still has access to our newsroom drive after a contract ended","A stringer is using a shared newsroom password","How should we give a freelance journalist access to editorial files"], keywords: ["freelancer access control","journalism cybersecurity","newsroom security","media verification","publisher account safety"],
+    summary: "Unmanaged freelance access and shared credentials can expose editorial systems and confidential material.", immediateActions: ["Review and restrict access that is no longer needed.","Avoid sharing master passwords or broad administrator accounts."],
+    steps: ["Create individual accounts with access limited to the assignment.","Set expiry dates and approved sharing locations.","Revoke sessions and links when the assignment ends."], ifAffected: ["Review whether former accounts accessed or downloaded restricted files.","Rotate any shared credentials that may have been exposed."], prevention: ["Use named accounts and least-privilege permissions for contributors.","Maintain a documented onboarding and offboarding process."],
+    lesson: "Secure freelance journalist and stringer access. Verify identities, media and access changes through independent trusted channels, and protect confidential sources."
+  },
+  {
+    id: "MEDIA-012", title: "Respond to newsroom ransomware", category: "media",
+    platforms: ["Newsrooms", "Journalists", "Publishers", "Digital media"], threat: "newsroom ransomware incident", risk: "high",
+    phrases: ["Our newsroom files have been encrypted and a ransom is demanded","A newspaper cannot access its editorial system after a malware alert","Our publication's computers show a ransomware note"], keywords: ["newsroom ransomware incident","journalism cybersecurity","newsroom security","media verification","publisher account safety"],
+    summary: "Ransomware can interrupt publishing, destroy access to archives and expose confidential editorial or source material.", immediateActions: ["Disconnect affected devices from networks without deleting evidence.","Alert newsroom leadership and IT incident responders immediately."],
+    steps: ["Use a clean device for communications and account resets.","Preserve ransom notes and alerts; avoid connecting backup drives to affected systems.","Assess whether cloud accounts, CMS access and shared credentials are also affected."], ifAffected: ["Restore from known-clean backups after systems are assessed and secured.","Assess data exposure and applicable notification duties.","Do not assume paying guarantees file recovery or deletion of stolen information."], prevention: ["Maintain offline or immutable backups and test restoration.","Patch systems, use MFA and limit administrator privileges."],
+    lesson: "Respond to newsroom ransomware. Verify identities, media and access changes through independent trusted channels, and protect confidential sources."
+  },
+  {
+    id: "MEDIA-013", title: "Verify requests for journalist credentials and press access", category: "media",
+    platforms: ["Newsrooms", "Journalists", "Publishers", "Digital media"], threat: "press credential phishing", risk: "caution",
+    phrases: ["An event organiser sent a link asking for my press card and login details","Someone says my journalist accreditation will be cancelled unless I upload my ID","A fake press access portal is collecting reporter information"], keywords: ["press credential phishing","journalism cybersecurity","newsroom security","media verification","publisher account safety"],
+    summary: "Fake accreditation portals may harvest identity documents, credentials or payments.", immediateActions: ["Do not upload identity documents or enter passwords through the unexpected link.","Contact the event organiser or issuing body through independently verified details."],
+    steps: ["Confirm the event and accreditation process on the organiser's official website.","Check whether the requested information is necessary and how it will be protected.","Ask the newsroom's assignment editor to review unusual credential requests."], ifAffected: ["If credentials were submitted, notify the issuing body and secure affected accounts.","Watch for identity misuse and preserve the original request."], prevention: ["Use official accreditation portals reached independently.","Share only necessary identity information and verify unusual fees or deadlines."],
+    lesson: "Verify requests for journalist credentials and press access. Verify identities, media and access changes through independent trusted channels, and protect confidential sources."
+  },
+  {
+    id: "MEDIA-014", title: "Protect newsroom source and staff communications on messaging apps", category: "media",
+    platforms: ["Newsrooms", "Journalists", "Publishers", "Digital media"], threat: "newsroom messaging exposure", risk: "high",
+    phrases: ["A reporter's WhatsApp account was taken over and source chats may be exposed","Someone added an unknown person to our newsroom group","A journalist received a message asking for confidential source details"], keywords: ["newsroom messaging exposure","journalism cybersecurity","newsroom security","media verification","publisher account safety"],
+    summary: "Messaging account compromise or unsafe group membership can expose source identities, unpublished information and staff contacts.", immediateActions: ["Stop sending sensitive material in the affected chat.","Verify group membership and alert the newsroom security contact."],
+    steps: ["Secure the affected messaging account and linked email or phone number.","Remove unknown participants and review linked devices and group invitation settings.","Move urgent sensitive communications to a verified secure channel while investigating."], ifAffected: ["Assess which conversations or attachments may have been exposed.","Warn affected sources through a safe channel if doing so does not create further risk."], prevention: ["Limit sensitive details in group chats.","Use strong account security and periodically review group membership and linked devices."],
+    lesson: "Protect newsroom source and staff communications on messaging apps. Verify identities, media and access changes through independent trusted channels, and protect confidential sources."
+  },
+  {
+    id: "MEDIA-015", title: "Protect publication domains and DNS settings", category: "media",
+    platforms: ["Newsrooms", "Journalists", "Publishers", "Digital media"], threat: "publication domain hijack", risk: "high",
+    phrases: ["Our newspaper website redirects visitors to an unfamiliar site","Someone changed our publication domain DNS records","Readers say our news website certificate or domain looks suspicious"], keywords: ["publication domain hijack","journalism cybersecurity","newsroom security","media verification","publisher account safety"],
+    summary: "Unauthorised domain or DNS changes can redirect readers, intercept traffic or disrupt access to a publication.", immediateActions: ["Contact the domain registrar and hosting provider through verified support channels.","Warn readers through a verified alternate channel if the website may be unsafe."],
+    steps: ["Secure registrar and DNS administrator accounts and enable MFA.","Review nameservers, DNS records, domain locks, recovery contacts and recent changes.","Preserve registrar alerts and hosting logs."], ifAffected: ["Ask the registrar to reverse unauthorised changes and investigate account access.","Check whether readers or staff entered credentials on the redirected site."], prevention: ["Use registrar locks and MFA for domain administration.","Restrict DNS privileges and review domain contacts and change alerts."],
+    lesson: "Protect publication domains and DNS settings. Verify identities, media and access changes through independent trusted channels, and protect confidential sources."
+  }
+];
+COACH_SCENARIOS.push(...MEDIA_SCENARIOS);
 
 function normalise(value: string): string {
   return value.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
