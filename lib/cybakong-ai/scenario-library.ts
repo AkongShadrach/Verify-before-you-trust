@@ -7748,7 +7748,14 @@ export function matchCoachScenarioCandidates(message: string, limit = 3): CoachS
     .slice(0, Math.max(1, Math.min(5, limit)));
 }
 
-/** Preserve the existing single-scenario API while using composite signal matching. */
+/** Keep single-message matching conservative; multi-message patterns use conversation-context. */
 export function matchCoachScenario(message: string): CoachScenario | null {
-  return matchCoachScenarioCandidates(message, 1)[0]?.scenario ?? null;
+  const query = normalise(message);
+  if (query.length < 5) return null;
+  const matches = COACH_SCENARIOS.flatMap((scenario) =>
+    scenario.phrases.map((phrase) => ({ scenario, phrase: normalise(phrase) })),
+  ).filter(({ phrase }) => phrase.length >= 8 &&
+    ((" " + query + " ").includes(" " + phrase + " ") || query.includes(phrase)));
+  matches.sort((a, b) => b.phrase.length - a.phrase.length);
+  return matches[0]?.scenario ?? null;
 }
