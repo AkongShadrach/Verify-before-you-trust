@@ -121,9 +121,10 @@ function hasTerm(transcript: string, term: string): boolean {
 export function assessCoachConversation(history: string[], currentMessage = ""): CoachConversationAssessment {
   // Keep message boundaries: flattening the transcript would lose the order
   // in which a story developed and could hide a later correction.
-  const messages = [...history.slice(-8), currentMessage]
-    .map((message) => normalise(message))
-    .filter(Boolean);
+  const messages = [...history, currentMessage]
+    .filter(Boolean)
+    .slice(-8)
+    .map((message) => normalise(message));
   if (messages.join(" ").length < 8) return null;
   const transcript = messages.join(" ");
 
